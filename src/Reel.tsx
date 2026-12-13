@@ -311,6 +311,14 @@ const SceneWrap: React.FC<{children: React.ReactNode; dur: number}> = ({children
   return <AbsoluteFill style={{opacity: out}}>{children}</AbsoluteFill>;
 };
 
+const Music: React.FC<{src: string}> = ({src}) => {
+  const {durationInFrames} = useVideoConfig();
+  return (
+    <Audio src={staticFile(src)} loop
+      volume={(f) => 0.12 * interpolate(f, [0, 15, durationInFrames - 25, durationInFrames], [0, 1, 1, 0], clamp)} />
+  );
+};
+
 export const Reel: React.FC<ReelProps> = ({scenes, music}) => {
   let from = 0;
   return (
@@ -329,7 +337,7 @@ export const Reel: React.FC<ReelProps> = ({scenes, music}) => {
         from += dur;
         return el;
       })}
-      {music && <Audio src={staticFile(music)} volume={0.1} loop />}
+      {music && <Music src={music} />}
     </AbsoluteFill>
   );
 };

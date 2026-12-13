@@ -2,7 +2,7 @@
 //   queue/AAAA-MM-DD/reel.json + reel.txt   (escenas del Reel + texto de la publicación)
 //   queue/AAAA-MM-DD/post.json + post.txt   (diseño de la imagen + texto)
 // Publica solo si AUTO_PUBLISH=true. Si no, arma todo y no sube nada (modo prueba).
-import {existsSync, mkdirSync, appendFileSync} from 'node:fs';
+import {existsSync, mkdirSync, appendFileSync, readFileSync, writeFileSync, readdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 
 const run = (cmd, args, env = {}) => execFileSync(cmd, args, {stdio: 'inherit', env: {...process.env, ...env}});
@@ -43,6 +43,15 @@ if (existsSync(`${dir}/reel.json`)) {
     props = `${dir}/reel.voiced.json`;
   } else {
     console.log('Sin clave de voz: el Reel sale sin voz.');
+  }
+  // Música chill de fondo: si el día no eligió una, rota entre las de public/music.
+  const pr = JSON.parse(readFileSync(props, 'utf8'));
+  if (!pr.music) {
+    const tracks = readdirSync('public/music').filter((f) => f.endsWith('.mp3')).sort();
+    const n = Math.floor(Date.parse(day) / 86400000);
+    pr.music = `music/${tracks[n % tracks.length]}`;
+    props = props.replace(/\.json$/, '.music.json');
+    writeFileSync(props, JSON.stringify(pr));
   }
   const mp4 = `out/${day}-reel.mp4`;
   run('npx', ['remotion', 'render', 'src/index.ts', 'Reel', mp4, `--props=${props}`, ...chrome]);
