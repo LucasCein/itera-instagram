@@ -14,6 +14,7 @@ const chrome = process.env.CHROME_PATH ? [`--browser-executable=${process.env.CH
 const repo = process.env.GITHUB_REPOSITORY || 'LucasCein/itera-instagram';
 const branch = process.env.GITHUB_REF_NAME || 'main';
 console.log(`Día ${day} · ${publish ? 'PUBLICANDO' : 'modo prueba'}`);
+run('node', ['scripts/check.mjs']);
 if (!existsSync(dir)) { console.log(`No hay contenido en ${dir}. Nada que hacer.`); process.exit(0); }
 mkdirSync(`media/${day}`, {recursive: true});
 const log = [];
