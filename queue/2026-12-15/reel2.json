@@ -1,0 +1,24 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "¿Cuántas veces por día buscás un dato en mil planillas?",
+   "highlight": "planillas",
+   "seconds": 3.5,
+   "say": "¿Cuántas veces por día buscás un dato perdido en mil planillas?"
+  },
+  {
+   "type": "dashboard",
+   "title": "Todo en |un solo lugar",
+   "seconds": 4,
+   "say": "Con un sistema a medida tenés clientes, ventas y stock en un solo lugar."
+  },
+  {
+   "type": "cta",
+   "text": "Ordená |tu negocio.",
+   "sub": "Escribinos SISTEMA",
+   "seconds": 3,
+   "say": "Escribinos sistema por mensaje y te mostramos cómo."
+  }
+ ]
+}

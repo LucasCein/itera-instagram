@@ -1,0 +1,24 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Vender por Instagram sin tienda online es perder ventas",
+   "highlight": "perder",
+   "seconds": 3.5,
+   "say": "Vender solo por mensajes, sin tienda online, es perder ventas todos los días."
+  },
+  {
+   "type": "ecommerce",
+   "title": "Tu catálogo, |siempre abierto",
+   "seconds": 5,
+   "say": "Con una tienda online el cliente ve todo, elige y paga sin esperar a que le respondas."
+  },
+  {
+   "type": "cta",
+   "text": "Tu tienda |online.",
+   "sub": "Escribinos TIENDA",
+   "seconds": 3,
+   "say": "Escribinos tienda por mensaje."
+  }
+ ]
+}

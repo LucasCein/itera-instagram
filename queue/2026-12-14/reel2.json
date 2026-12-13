@@ -1,0 +1,29 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Tu web tarda en cargar y el cliente ya se fue",
+   "highlight": "fue",
+   "seconds": 3,
+   "say": "Si tu página tarda en cargar, el cliente ya se fue a la competencia."
+  },
+  {
+   "type": "steps",
+   "title": "Lo que |hacemos",
+   "steps": [
+    "Web rápida",
+    "Pensada para el celular",
+    "Con botón a WhatsApp"
+   ],
+   "seconds": 4,
+   "say": "Hacemos webs rápidas, pensadas para el celular y con un botón directo a tu WhatsApp."
+  },
+  {
+   "type": "cta",
+   "text": "Tu web, |hecha para vender.",
+   "sub": "Escribinos WEB",
+   "seconds": 3,
+   "say": "Escribinos web por mensaje."
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Tu negocio merece algo mejor que una planilla",
+   "highlight": "mejor",
+   "seconds": 3,
+   "say": "Tu negocio merece algo mejor que una planilla compartida."
+  },
+  {
+   "type": "steps",
+   "title": "Un sistema |te da",
+   "steps": [
+    "Datos ordenados",
+    "Menos errores",
+    "Más tiempo para vender"
+   ],
+   "seconds": 4,
+   "say": "Un sistema te da datos ordenados, menos errores y más tiempo para vender."
+  },
+  {
+   "type": "cta",
+   "text": "Software para |tu operación.",
+   "sub": "Escribinos SISTEMA",
+   "seconds": 3,
+   "say": "Escribinos sistema por mensaje."
+  }
+ ]
+}

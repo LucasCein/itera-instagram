@@ -1,0 +1,40 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Esto se puede automatizar y lo hacés a mano",
+   "highlight": "automatizar",
+   "seconds": 3,
+   "say": "Esto se puede automatizar y seguramente lo estás haciendo a mano."
+  },
+  {
+   "type": "problem",
+   "title": "Tareas |repetitivas",
+   "items": [
+    "Pasar datos de un lado a otro",
+    "Mandar recordatorios",
+    "Armar reportes"
+   ],
+   "seconds": 4.5,
+   "say": "Pasar datos de un lado a otro, mandar recordatorios o armar reportes todas las semanas."
+  },
+  {
+   "type": "automation",
+   "title": "Que lo haga |el sistema",
+   "nodes": [
+    "Se dispara solo",
+    "Hace la tarea",
+    "Te avisa cuando termina"
+   ],
+   "seconds": 4,
+   "say": "Todo eso lo puede hacer un sistema solo, y avisarte cuando termina."
+  },
+  {
+   "type": "cta",
+   "text": "Automatizá |lo repetitivo.",
+   "sub": "Escribinos AUTOMATIZAR",
+   "seconds": 3,
+   "say": "Escribinos automatizar por mensaje."
+  }
+ ]
+}

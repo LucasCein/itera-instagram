@@ -2,12 +2,18 @@ name: Publicación diaria en Instagram
 
 on:
   schedule:
-    - cron: '0 15 * * *'   # todos los días 12:00 de Argentina
+    - cron: '0 15 * * *'   # 12:00 de Argentina: imagen + Reel
+    - cron: '0 22 * * *'   # 19:00 de Argentina: segundo Reel
   workflow_dispatch:
     inputs:
       day:
         description: 'Día a publicar (AAAA-MM-DD). Vacío = hoy'
         required: false
+      turno:
+        description: 'Turno'
+        type: choice
+        options: [mediodia, noche]
+        default: mediodia
       prueba:
         description: 'Solo prueba: arma el contenido sin publicar y lo deja en la rama previews'
         type: boolean
@@ -37,6 +43,7 @@ jobs:
       - name: Armar y publicar
         env:
           DAY: ${{ github.event.inputs.day }}
+          SLOT: ${{ github.event.inputs.turno || (github.event.schedule == '0 22 * * *' && 'noche' || 'mediodia') }}
           AUTO_PUBLISH: ${{ github.event.inputs.prueba == 'true' && 'false' || vars.AUTO_PUBLISH }}
           IG_USER_ID: '17841446735165840'
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}

@@ -1,0 +1,29 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "¿Querés que tu negocio funcione aunque no estés?",
+   "highlight": "funcione",
+   "seconds": 3,
+   "say": "¿Querés que tu negocio funcione aunque vos no estés?"
+  },
+  {
+   "type": "automation",
+   "title": "Así |funciona",
+   "nodes": [
+    "La web recibe el pedido",
+    "El sistema lo procesa",
+    "El cliente recibe aviso"
+   ],
+   "seconds": 4.5,
+   "say": "La web recibe el pedido, el sistema lo procesa y el cliente recibe el aviso. Sin vos."
+  },
+  {
+   "type": "cta",
+   "text": "Software para |tu operación.",
+   "sub": "Escribinos HOLA",
+   "seconds": 3,
+   "say": "Escribinos hola por mensaje y charlamos."
+  }
+ ]
+}

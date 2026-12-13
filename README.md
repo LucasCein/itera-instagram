@@ -1,14 +1,17 @@
 # Ítera · Instagram automático
 
-Todos los días a las 12:00 (hora de Argentina) este repositorio arma y publica en **@iteraconsultora**:
+Todos los días este repositorio arma y publica en **@iteraconsultora**:
 
-- **1 Reel animado** con el presentador de Ítera y voz en off.
-- **1 publicación de imagen** con los colores de la marca.
+- **12:00**: 1 publicación de imagen + 1 Reel animado (`reel`).
+- **19:00**: un segundo Reel animado (`reel2`).
+
+Los Reels llevan el presentador de Ítera, voz en off y música chill de fondo (rota entre las pistas de `public/music`).
 
 ## Cómo funciona
 1. El contenido de cada día está en `queue/AAAA-MM-DD/`:
    - `reel.json` (escenas del video) y `reel.txt` (texto de la publicación)
    - `post.json` (diseño de la imagen) y `post.txt` (texto)
+   - `reel2.json` y `reel2.txt` (segundo Reel del día)
 2. GitHub Actions (`.github/workflows/daily.yml`) corre todos los días, arma el video y la imagen y los sube a Instagram con la API oficial de Meta.
 3. Claude carga el contenido de la semana siguiente en `queue/`.
 

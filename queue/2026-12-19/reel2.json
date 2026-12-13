@@ -1,0 +1,29 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Sin web, para Google tu negocio no existe",
+   "highlight": "existe",
+   "seconds": 3,
+   "say": "Sin página web, para Google tu negocio directamente no existe."
+  },
+  {
+   "type": "steps",
+   "title": "Con una web |aparecés",
+   "steps": [
+    "Cuando te buscan",
+    "Con tus datos claros",
+    "Con un botón para escribirte"
+   ],
+   "seconds": 4,
+   "say": "Con una web aparecés cuando te buscan, con tus datos claros y un botón para escribirte."
+  },
+  {
+   "type": "cta",
+   "text": "Que te |encuentren.",
+   "sub": "Escribinos WEB",
+   "seconds": 3,
+   "say": "Escribinos web por mensaje."
+  }
+ ]
+}

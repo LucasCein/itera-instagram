@@ -1,6 +1,8 @@
 // Tarea diaria: arma y publica el Reel y la publicación del día que estén en queue/AAAA-MM-DD/.
 //   queue/AAAA-MM-DD/reel.json + reel.txt   (escenas del Reel + texto de la publicación)
 //   queue/AAAA-MM-DD/post.json + post.txt   (diseño de la imagen + texto)
+//   queue/AAAA-MM-DD/reel2.json + reel2.txt (segundo Reel, se publica a la noche)
+// SLOT=mediodia publica la imagen y reel.json; SLOT=noche publica reel2.json.
 // Publica solo si AUTO_PUBLISH=true. Si no, arma todo y no sube nada (modo prueba).
 import {existsSync, mkdirSync, appendFileSync, readFileSync, writeFileSync, readdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -18,9 +20,11 @@ run('node', ['scripts/check.mjs']);
 if (!existsSync(dir)) { console.log(`No hay contenido en ${dir}. Nada que hacer.`); process.exit(0); }
 mkdirSync(`media/${day}`, {recursive: true});
 const log = [];
+const slot = process.env.SLOT || 'mediodia';
+console.log('Turno:', slot);
 
 // 1. Publicación de imagen
-if (existsSync(`${dir}/post.json`)) {
+if (slot === 'mediodia' && existsSync(`${dir}/post.json`)) {
   const jpg = `media/${day}/post.jpg`;
   run('npx', ['remotion', 'still', 'src/index.ts', 'Post', jpg, `--props=${dir}/post.json`, '--image-format=jpeg', '--jpeg-quality=92', ...chrome]);
   if (publish) {
@@ -36,27 +40,31 @@ if (existsSync(`${dir}/post.json`)) {
 }
 
 // 2. Reel
-if (existsSync(`${dir}/reel.json`)) {
-  let props = `${dir}/reel.json`;
+async function reel(name, idx) {
+  if (!existsSync(`${dir}/${name}.json`)) return;
+  let props = `${dir}/${name}.json`;
   if (process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || process.env.ELEVENLABS_API_KEY || process.env.AZURE_SPEECH_KEY) {
     run('node', ['scripts/voice.mjs', props]);
-    props = `${dir}/reel.voiced.json`;
+    props = `${dir}/${name}.voiced.json`;
   } else {
     console.log('Sin clave de voz: el Reel sale sin voz.');
   }
-  // Música chill de fondo: si el día no eligió una, rota entre las de public/music.
+  // Música chill de fondo: si el Reel no eligió una, rota entre las de public/music.
   const pr = JSON.parse(readFileSync(props, 'utf8'));
   if (!pr.music) {
     const tracks = readdirSync('public/music').filter((f) => f.endsWith('.mp3')).sort();
-    const n = Math.floor(Date.parse(day) / 86400000);
+    const n = Math.floor(Date.parse(day) / 86400000) * 2 + idx;
     pr.music = `music/${tracks[n % tracks.length]}`;
     props = props.replace(/\.json$/, '.music.json');
     writeFileSync(props, JSON.stringify(pr));
   }
-  const mp4 = `out/${day}-reel.mp4`;
+  console.log('Música:', pr.music);
+  const mp4 = `out/${day}-${name}.mp4`;
   run('npx', ['remotion', 'render', 'src/index.ts', 'Reel', mp4, `--props=${props}`, ...chrome]);
-  run('node', ['scripts/publish.mjs', 'reel', mp4, `${dir}/reel.txt`, ...yes]);
-  log.push(`- ${day} reel`);
+  run('node', ['scripts/publish.mjs', 'reel', mp4, `${dir}/${name}.txt`, ...yes]);
+  log.push(`- ${day} ${name}`);
 }
+if (slot === 'mediodia') await reel('reel', 0);
+else await reel('reel2', 1);
 
 if (publish) appendFileSync('published.md', log.join('\n') + '\n');
