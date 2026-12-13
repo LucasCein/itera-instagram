@@ -8,6 +8,13 @@
    "say": "¿Cuántas veces por día buscás un dato perdido en mil planillas?"
   },
   {
+   "type": "sheet",
+   "title": "Mil |planillas",
+   "mode": "chaos",
+   "seconds": 3,
+   "say": "Una planilla para clientes, otra para ventas, otra para el stock."
+  },
+  {
    "type": "dashboard",
    "title": "Todo en |un solo lugar",
    "seconds": 4,

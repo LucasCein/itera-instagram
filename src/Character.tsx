@@ -3,7 +3,7 @@ import {useCurrentFrame} from 'remotion';
 import {brand} from './brand';
 
 // Presentador animado de Itera. `talk` va de 0 (boca cerrada) a 1 (boca bien abierta).
-export const Character: React.FC<{talk: number; width?: number}> = ({talk, width = 620}) => {
+export const Character: React.FC<{talk: number; width?: number; shirt?: string; shirtDark?: string}> = ({talk, width = 620, shirt: shirtColor, shirtDark: shirtDarkColor}) => {
   const f = useCurrentFrame();
   const t = Math.min(1, Math.max(0, talk));
 
@@ -20,8 +20,8 @@ export const Character: React.FC<{talk: number; width?: number}> = ({talk, width
   const skin = '#E9B994';
   const skinShade = '#D49C76';
   const hair = '#2A1D1A';
-  const shirt = brand.accent;
-  const shirtDark = brand.accentDark;
+  const shirt = shirtColor || brand.accent;
+  const shirtDark = shirtDarkColor || brand.accentDark;
 
   return (
     <svg viewBox="0 0 600 760" width={width} style={{overflow: 'visible'}}>

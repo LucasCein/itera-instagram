@@ -8,19 +8,19 @@
    "say": "Tu tienda online puede vender mientras vos dormís."
   },
   {
-   "type": "ecommerce",
-   "title": "Una tienda |que vende sola",
-   "seconds": 5,
-   "say": "El cliente entra, elige, paga y vos solo preparás el envío."
+   "type": "phone",
+   "title": "Mientras |dormís",
+   "notifications": [
+    "Nueva venta",
+    "Pago aprobado",
+    "Pedido listo para enviar"
+   ],
+   "seconds": 4,
+   "say": "El cliente entra, elige, paga y a vos te llega el aviso."
   },
   {
-   "type": "steps",
-   "title": "Lo que |incluye",
-   "steps": [
-    "Catálogo con tus productos",
-    "Pagos online",
-    "Envíos y stock conectados"
-   ],
+   "type": "ecommerce",
+   "title": "Tu tienda, |abierta siempre",
    "seconds": 4,
    "say": "Catálogo, pagos online y envíos conectados con tu stock."
   },

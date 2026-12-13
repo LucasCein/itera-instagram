@@ -8,12 +8,19 @@
    "say": "Si tu página tarda en cargar, el cliente ya se fue a la competencia."
   },
   {
+   "type": "loading",
+   "title": "Mientras tu web |carga…",
+   "end": "Se fue a la competencia",
+   "seconds": 4,
+   "say": "Cada segundo que tarda, es un cliente que se aburre y se va."
+  },
+  {
    "type": "steps",
-   "title": "Lo que |hacemos",
+   "title": "Una web |que vende",
    "steps": [
-    "Web rápida",
+    "Rápida",
     "Pensada para el celular",
-    "Con botón a WhatsApp"
+    "Botón directo a WhatsApp"
    ],
    "seconds": 4,
    "say": "Hacemos webs rápidas, pensadas para el celular y con un botón directo a tu WhatsApp."

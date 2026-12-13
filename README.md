@@ -32,5 +32,15 @@ npm run studio            # ver y editar las plantillas
 DAY=2026-12-14 npm run daily   # arma el contenido de ese día sin publicar
 ```
 
+## Que los videos no sean todos iguales
+
+- **Estilo visual (`look`)**: cada Reel usa uno de 4 estilos (0 lavanda, 1 noche, 2 cuadrícula, 3 violeta), con fondo, colores, transición, animación del gancho y lugar del presentador distintos. Si el JSON no trae `look`, rota solo.
+- **Escenas que muestran lo que se dice**: elegí la escena que ilustra la frase de la voz.
+  - `chat` (WhatsApp con mensajes que llegan), `calendar` (agenda que se llena de turnos), `sheet` (planilla caótica u ordenada),
+    `search` (búsqueda en Google, aparecés o no), `phone` (celular que recibe avisos), `compare` (antes/después),
+    `clock` (horas que se van), `loading` (web que no carga), `bigtext` (frase grande),
+    y las de siempre: `hook`, `problem`, `steps`, `automation`, `ecommerce`, `dashboard`, `stat`, `cta`.
+  - Regla: no repetir la misma combinación de escenas en el mismo día, y que cada escena tenga que ver con su `say`.
+
 Plantillas: `src/Reel.tsx` (escenas), `src/Character.tsx` (presentador), `src/Post.tsx` (imagen), `src/brand.ts` (colores y fuentes).
 Remotion se usa con licencia gratuita (equipo de 3 personas o menos).

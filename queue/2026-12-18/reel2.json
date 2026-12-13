@@ -8,13 +8,26 @@
    "say": "Tu negocio merece algo mejor que una planilla compartida."
   },
   {
-   "type": "steps",
-   "title": "Un sistema |te da",
-   "steps": [
+   "type": "sheet",
+   "title": "La planilla |compartida",
+   "mode": "chaos",
+   "seconds": 3,
+   "say": "Alguien la pisa, alguien la borra, y nadie sabe cuál es la última."
+  },
+  {
+   "type": "compare",
+   "before": [
+    "Datos desordenados",
+    "Errores",
+    "Tiempo perdido"
+   ],
+   "after": [
     "Datos ordenados",
     "Menos errores",
     "Más tiempo para vender"
    ],
+   "beforeLabel": "Planilla",
+   "afterLabel": "Sistema",
    "seconds": 4,
    "say": "Un sistema te da datos ordenados, menos errores y más tiempo para vender."
   },

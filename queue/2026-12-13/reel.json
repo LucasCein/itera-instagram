@@ -8,24 +8,31 @@
    "say": "¿Seguís dando turnos por WhatsApp, uno por uno?"
   },
   {
-   "type": "problem",
-   "title": "Lo que |te cuesta",
-   "items": [
-    "Horas respondiendo mensajes",
-    "Turnos que se superponen",
-    "Clientes que no vienen"
+   "type": "chat",
+   "title": "Turnos |por WhatsApp",
+   "contact": "Turnos",
+   "messages": [
+    {
+     "text": "¿Tenés turno mañana?"
+    },
+    {
+     "text": "¿Y el jueves?"
+    },
+    {
+     "me": true,
+     "text": "Dejame ver la agenda"
+    },
+    {
+     "text": "¿Podés a las 5?"
+    }
    ],
    "seconds": 4,
    "say": "Se te van horas respondiendo, los turnos se pisan y hay clientes que directamente no vienen."
   },
   {
-   "type": "automation",
-   "title": "Con una |agenda online",
-   "nodes": [
-    "El cliente elige horario",
-    "Se agenda solo",
-    "Le llega un recordatorio"
-   ],
+   "type": "calendar",
+   "title": "Agenda |online",
+   "note": "Recordatorio enviado",
    "seconds": 4,
    "say": "Con una agenda online, el cliente elige su horario, se agenda solo y le llega un recordatorio."
   },

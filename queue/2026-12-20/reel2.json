@@ -9,14 +9,25 @@
   },
   {
    "type": "automation",
-   "title": "Así |funciona",
+   "title": "Funciona |sin vos",
    "nodes": [
     "La web recibe el pedido",
     "El sistema lo procesa",
-    "El cliente recibe aviso"
+    "El cliente recibe el aviso"
    ],
-   "seconds": 4.5,
+   "seconds": 5,
    "say": "La web recibe el pedido, el sistema lo procesa y el cliente recibe el aviso. Sin vos."
+  },
+  {
+   "type": "phone",
+   "title": "Vos, |tranquilo",
+   "notifications": [
+    "Pedido recibido",
+    "Pedido procesado",
+    "Cliente avisado ✅"
+   ],
+   "seconds": 4,
+   "say": "Y vos te enterás con una notificación."
   },
   {
    "type": "cta",

@@ -58,7 +58,14 @@ async function reel(name, idx) {
     props = props.replace(/\.json$/, '.music.json');
     writeFileSync(props, JSON.stringify(pr));
   }
-  console.log('Música:', pr.music);
+  // Estilo visual: si el Reel no eligió uno, rota entre los 4 looks para que no se vean todos iguales.
+  if (pr.look === undefined) {
+    const n = Math.floor(Date.parse(day) / 86400000) * 2 + idx;
+    pr.look = (n * 3 + 1) % 4;
+    props = props.replace(/(\.music)?\.json$/, '.look.json');
+    writeFileSync(props, JSON.stringify(pr));
+  }
+  console.log('Música:', pr.music, '· Estilo:', pr.look);
   const mp4 = `out/${day}-${name}.mp4`;
   run('npx', ['remotion', 'render', 'src/index.ts', 'Reel', mp4, `--props=${props}`, ...chrome]);
   run('node', ['scripts/publish.mjs', 'reel', mp4, `${dir}/${name}.txt`, ...yes]);

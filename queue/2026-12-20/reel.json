@@ -13,15 +13,15 @@
    "steps": [
     "Entendemos tu negocio",
     "Diseñamos la solución",
-    "La construimos y te acompañamos"
+    "La construimos con vos"
    ],
-   "seconds": 4.5,
+   "seconds": 5,
    "say": "Primero entendemos tu negocio, después diseñamos la solución y la construimos con vos."
   },
   {
-   "type": "dashboard",
-   "title": "Hecho |a tu medida",
-   "seconds": 3.5,
+   "type": "bigtext",
+   "text": "Hecho |a tu medida",
+   "seconds": 3,
    "say": "Todo hecho a tu medida, sin pagar por cosas que no usás."
   },
   {

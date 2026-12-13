@@ -9,17 +9,17 @@
   },
   {
    "type": "dashboard",
-   "title": "Todo |en un panel",
+   "title": "Tu stock, |en vivo",
    "seconds": 4,
    "say": "Con un sistema a medida lo ves en un panel, actualizado al momento."
   },
   {
-   "type": "automation",
-   "title": "Y se |actualiza solo",
-   "nodes": [
-    "Vendés",
-    "Se descuenta el stock",
-    "Te avisa si falta"
+   "type": "phone",
+   "title": "Te avisa |a tiempo",
+   "notifications": [
+    "Venta: stock descontado",
+    "Quedan pocas unidades",
+    "Reponer producto"
    ],
    "seconds": 4,
    "say": "Cada venta descuenta el stock y te avisa cuando algo se está por terminar."

@@ -9,22 +9,22 @@
   },
   {
    "type": "problem",
-   "title": "Tareas |repetitivas",
+   "title": "Lo que hacés |a mano",
    "items": [
-    "Pasar datos de un lado a otro",
+    "Pasar datos",
     "Mandar recordatorios",
     "Armar reportes"
    ],
-   "seconds": 4.5,
+   "seconds": 4,
    "say": "Pasar datos de un lado a otro, mandar recordatorios o armar reportes todas las semanas."
   },
   {
-   "type": "automation",
-   "title": "Que lo haga |el sistema",
-   "nodes": [
-    "Se dispara solo",
-    "Hace la tarea",
-    "Te avisa cuando termina"
+   "type": "phone",
+   "title": "Listo, |sin vos",
+   "notifications": [
+    "Datos actualizados",
+    "Recordatorios enviados",
+    "Reporte listo ✅"
    ],
    "seconds": 4,
    "say": "Todo eso lo puede hacer un sistema solo, y avisarte cuando termina."

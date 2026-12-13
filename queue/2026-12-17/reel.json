@@ -8,25 +8,28 @@
    "say": "Una página web no es un folleto, es tu mejor vendedor."
   },
   {
-   "type": "problem",
-   "title": "Una web |que no sirve",
-   "items": [
-    "Tarda en cargar",
-    "No se ve en el celular",
-    "No tiene cómo contactarte"
-   ],
+   "type": "loading",
+   "title": "Si tu web |no ayuda…",
+   "end": "Cliente perdido",
    "seconds": 4,
    "say": "Si tarda en cargar, no se ve bien en el celular o no tiene cómo contactarte, no te sirve."
   },
   {
-   "type": "steps",
-   "title": "Una web |que vende",
-   "steps": [
-    "Rápida y en el celular",
-    "Clara: qué hacés y para quién",
-    "Un botón para escribirte"
+   "type": "compare",
+   "title": "Folleto |vs. vendedor",
+   "before": [
+    "Lenta",
+    "Confusa",
+    "Sin contacto"
    ],
-   "seconds": 4.5,
+   "after": [
+    "Rápida",
+    "Clarita",
+    "Botón para escribirte"
+   ],
+   "beforeLabel": "Folleto",
+   "afterLabel": "Vendedor",
+   "seconds": 5,
    "say": "Una buena web es rápida, explica clarito qué hacés y tiene un botón para que te escriban."
   },
   {

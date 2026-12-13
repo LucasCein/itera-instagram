@@ -8,13 +8,20 @@
    "say": "Sin página web, para Google tu negocio directamente no existe."
   },
   {
-   "type": "steps",
-   "title": "Con una web |aparecés",
-   "steps": [
-    "Cuando te buscan",
-    "Con tus datos claros",
-    "Con un botón para escribirte"
-   ],
+   "type": "search",
+   "query": "cerca de mí",
+   "title": "Te buscan |en Google",
+   "found": false,
+   "business": "Tu negocio",
+   "seconds": 4,
+   "say": "Te están buscando, pero encuentran a la competencia."
+  },
+  {
+   "type": "search",
+   "query": "cerca de mí",
+   "title": "Con |tu web",
+   "found": true,
+   "business": "Tu negocio",
    "seconds": 4,
    "say": "Con una web aparecés cuando te buscan, con tus datos claros y un botón para escribirte."
   },

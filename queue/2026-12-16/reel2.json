@@ -8,9 +8,30 @@
    "say": "Vender solo por mensajes, sin tienda online, es perder ventas todos los días."
   },
   {
+   "type": "chat",
+   "title": "Vender |por mensaje",
+   "contact": "Clientes",
+   "messages": [
+    {
+     "text": "¿Precio?"
+    },
+    {
+     "text": "¿Tenés en azul?"
+    },
+    {
+     "text": "¿Hacen envíos?"
+    },
+    {
+     "text": "Bueno, después veo"
+    }
+   ],
+   "seconds": 4,
+   "say": "Si tardás en responder, el cliente compra en otro lado."
+  },
+  {
    "type": "ecommerce",
-   "title": "Tu catálogo, |siempre abierto",
-   "seconds": 5,
+   "title": "Con tienda |online",
+   "seconds": 4,
    "say": "Con una tienda online el cliente ve todo, elige y paga sin esperar a que le respondas."
   },
   {

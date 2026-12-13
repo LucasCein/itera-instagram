@@ -8,26 +8,51 @@
    "say": "¿Respondés el mismo mensaje treinta veces por día?"
   },
   {
-   "type": "automation",
-   "title": "Respuestas |automáticas",
-   "nodes": [
-    "Te escriben",
-    "Responde al instante",
-    "Te pasa los interesados"
+   "type": "chat",
+   "title": "Siempre |lo mismo",
+   "contact": "Clientes",
+   "messages": [
+    {
+     "text": "¿Precio?"
+    },
+    {
+     "text": "¿Horarios?"
+    },
+    {
+     "text": "¿Precio?"
+    },
+    {
+     "text": "¿Dónde están?"
+    },
+    {
+     "text": "¿Precio?"
+    }
    ],
-   "seconds": 4.5,
-   "say": "Lo automatizamos: responde al instante y te pasa solo los clientes interesados."
+   "seconds": 4,
+   "say": "Precio, horarios, dirección. Una y otra vez."
   },
   {
-   "type": "steps",
-   "title": "Vos ganás",
-   "steps": [
-    "Tiempo",
-    "Respuestas más rápidas",
-    "Más ventas cerradas"
+   "type": "chat",
+   "title": "Respuesta |automática",
+   "contact": "Clientes",
+   "messages": [
+    {
+     "text": "¿Precio?"
+    },
+    {
+     "me": true,
+     "text": "¡Hola! Te paso la lista 👇"
+    },
+    {
+     "text": "Quiero comprar"
+    },
+    {
+     "me": true,
+     "text": "Genial, te contacto ya ✅"
+    }
    ],
-   "seconds": 3.5,
-   "say": "Vos ganás tiempo y tus clientes reciben respuesta enseguida."
+   "seconds": 5,
+   "say": "Lo automatizamos: responde al instante y te pasa solo los clientes interesados."
   },
   {
    "type": "cta",
