@@ -38,7 +38,7 @@ if (existsSync(`${dir}/post.json`)) {
 // 2. Reel
 if (existsSync(`${dir}/reel.json`)) {
   let props = `${dir}/reel.json`;
-  if (process.env.OPENAI_API_KEY || process.env.ELEVENLABS_API_KEY || process.env.AZURE_SPEECH_KEY) {
+  if (process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || process.env.ELEVENLABS_API_KEY || process.env.AZURE_SPEECH_KEY) {
     run('node', ['scripts/voice.mjs', props]);
     props = `${dir}/reel.voiced.json`;
   } else {

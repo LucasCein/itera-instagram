@@ -1,6 +1,6 @@
 // Genera la voz en off de cada escena y ajusta la duración al audio.
 // Uso: node scripts/voice.mjs content/AAAA-MM-DD.json
-// Proveedor: openai si hay OPENAI_API_KEY; si no elevenlabs si hay ELEVENLABS_API_KEY (+ ELEVENLABS_VOICE_ID), si no azure
+// Proveedor: gemini si hay GEMINI_API_KEY (gratis); si no openai si hay OPENAI_API_KEY; si no elevenlabs si hay ELEVENLABS_API_KEY (+ ELEVENLABS_VOICE_ID), si no azure
 // (AZURE_SPEECH_KEY + AZURE_SPEECH_REGION). VOICE_PROVIDER=espeak solo para pruebas locales.
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -10,7 +10,7 @@ const file = process.argv[2];
 const props = JSON.parse(readFileSync(file, 'utf8'));
 const name = basename(file, '.json');
 const provider = process.env.VOICE_PROVIDER ||
-  (process.env.OPENAI_API_KEY ? 'openai' : process.env.ELEVENLABS_API_KEY ? 'elevenlabs' : 'azure');
+  (process.env.GEMINI_API_KEY ? 'gemini' : process.env.OPENAI_API_KEY ? 'openai' : process.env.ELEVENLABS_API_KEY ? 'elevenlabs' : 'azure');
 const VOICE = process.env.AZURE_VOICE || 'es-AR-TomasNeural';
 mkdirSync('public/audio', {recursive: true});
 
@@ -28,6 +28,68 @@ async function azure(text, out) {
   });
   if (!res.ok) throw new Error(`Azure TTS ${res.status}: ${await res.text()}`);
   writeFileSync(out, Buffer.from(await res.arrayBuffer()));
+}
+
+// Gemini (Google): plan gratuito. Prueba el endpoint nuevo y, si falla, el clásico.
+const GEMINI_STYLE = 'Español rioplatense de Argentina, con voseo y acento porteño natural. ' +
+  'Tono cálido, cercano y con energía, como un presentador joven de redes sociales. Ritmo ágil, sin sonar leído.';
+async function gemini(text, out) {
+  const key = process.env.GEMINI_API_KEY;
+  const voice = process.env.GEMINI_VOICE || 'Puck';
+  const raw = out.replace(/\.mp3$/, '.raw');
+  const errors = [];
+  const tryInteractions = async (model) => {
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+      method: 'POST',
+      headers: {'x-goog-api-key': key, 'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model,
+        input: [{type: 'user_input', content: [{type: 'text', text,
+          annotations: [{type: 'speech_metadata', style: GEMINI_STYLE}]}]}],
+        response_format: {type: 'audio'},
+        generation_config: {speech_config: [{voice}]},
+      }),
+    });
+    const j = await res.json();
+    if (!res.ok) throw new Error(`${model} ${res.status}: ${JSON.stringify(j.error || j).slice(0, 300)}`);
+    const audio = (j.steps || []).filter((s) => s.type === 'model_output')
+      .flatMap((s) => s.content || []).filter((c) => c.type === 'audio').pop();
+    if (!audio?.data) throw new Error(`${model}: respuesta sin audio`);
+    writeFileSync(raw, Buffer.from(audio.data, 'base64'));
+    return audio.data.startsWith('UklGR'); // "RIFF" en base64 = ya es WAV
+  };
+  const tryGenerate = async (model) => {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: {'x-goog-api-key': key, 'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        contents: [{parts: [{text: `${GEMINI_STYLE}\nDecí exactamente este texto: ${text}`}]}],
+        generationConfig: {responseModalities: ['AUDIO'],
+          speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: voice}}}},
+      }),
+    });
+    const j = await res.json();
+    if (!res.ok) throw new Error(`${model} ${res.status}: ${JSON.stringify(j.error || j).slice(0, 300)}`);
+    const data = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData?.data;
+    if (!data) throw new Error(`${model}: respuesta sin audio`);
+    writeFileSync(raw, Buffer.from(data, 'base64'));
+    return data.startsWith('UklGR');
+  };
+  const attempts = [
+    () => tryInteractions(process.env.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts'),
+    () => tryInteractions('gemini-3.8-flash-lite-tts'),
+    () => tryGenerate('gemini-3.1-flash-tts-preview'),
+    () => tryGenerate('gemini-2.5-flash-preview-tts'),
+  ];
+  for (const attempt of attempts) {
+    try {
+      const isWav = await attempt();
+      const input = isWav ? ['-i', raw] : ['-f', 's16le', '-ar', '24000', '-ac', '1', '-i', raw];
+      execFileSync('ffmpeg', ['-v', 'error', '-y', ...input, '-b:a', '128k', out]);
+      return;
+    } catch (e) { errors.push(e.message); }
+  }
+  throw new Error('Gemini TTS falló:\n' + errors.join('\n'));
 }
 
 async function openai(text, out) {
@@ -74,6 +136,7 @@ for (const [i, s] of props.scenes.entries()) {
   const rel = `audio/${name}-${i}.mp3`;
   const out = `public/${rel}`;
   if (provider === 'espeak') espeak(s.say, out);
+  else if (provider === 'gemini') await gemini(s.say, out);
   else if (provider === 'openai') await openai(s.say, out);
   else if (provider === 'elevenlabs') await elevenlabs(s.say, out);
   else await azure(s.say, out);

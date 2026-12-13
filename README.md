@@ -19,7 +19,8 @@ La variable del repo `AUTO_PUBLISH` (Settings → Secrets and variables → Acti
 
 ## Secretos (Settings → Secrets and variables → Actions)
 - `IG_ACCESS_TOKEN`: token de la app de Meta "Itera Publicador" (no vence).
-- `AZURE_SPEECH_KEY` + variable `AZURE_SPEECH_REGION`: voz en off (voz Tomás, es-AR). Sin esto el Reel sale sin voz.
+- `GEMINI_API_KEY`: voz en off gratis de Google (aistudio.google.com/apikey). Variable opcional `GEMINI_VOICE` (por defecto Puck).
+- Alternativas pagas: `OPENAI_API_KEY`, `ELEVENLABS_API_KEY` (+ variable `ELEVENLABS_VOICE_ID`) o `AZURE_SPEECH_KEY` (+ `AZURE_SPEECH_REGION`). Sin ninguna, el Reel sale sin voz.
 
 ## Para probar en tu compu
 ```bash
