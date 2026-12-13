@@ -1,0 +1,35 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Copiar datos de un Excel a otro no es trabajo",
+   "highlight": "trabajo",
+   "seconds": 3,
+   "say": "Copiar datos de un Excel a otro no es trabajo, es tiempo perdido."
+  },
+  {
+   "type": "automation",
+   "title": "Lo hace |una automatización",
+   "nodes": [
+    "Llega el dato",
+    "Se copia solo",
+    "Se arma el reporte"
+   ],
+   "seconds": 4.5,
+   "say": "Una automatización toma el dato, lo pasa donde tiene que ir y te arma el reporte."
+  },
+  {
+   "type": "dashboard",
+   "title": "Y vos mirás |el resultado",
+   "seconds": 3.5,
+   "say": "Y vos solo mirás el resultado."
+  },
+  {
+   "type": "cta",
+   "text": "Automatizá |lo repetitivo.",
+   "sub": "Escribinos AUTOMATIZAR",
+   "seconds": 3,
+   "say": "Escribinos automatizar y vemos qué tareas te podemos sacar de encima."
+  }
+ ]
+}

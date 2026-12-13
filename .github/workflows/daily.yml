@@ -1,0 +1,54 @@
+name: Publicación diaria en Instagram
+
+on:
+  schedule:
+    - cron: '0 15 * * *'   # todos los días 12:00 de Argentina
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 'Día a publicar (AAAA-MM-DD). Vacío = hoy'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: daily-instagram
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm ci
+      - name: Configurar git
+        run: |
+          git config user.name "itera-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Armar y publicar
+        env:
+          DAY: ${{ github.event.inputs.day }}
+          AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
+          IG_USER_ID: '17841446735165840'
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION }}
+        run: node scripts/daily.mjs
+      - name: Guardar registro
+        if: success()
+        run: |
+          git add published.md media || true
+          git diff --cached --quiet || (git commit -m "Registro de publicaciones" && git push)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contenido-${{ github.run_id }}
+          path: |
+            out/*.mp4
+            media/
+          retention-days: 14

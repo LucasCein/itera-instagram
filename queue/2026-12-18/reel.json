@@ -1,0 +1,35 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "¿Sabés cuánto stock tenés ahora mismo?",
+   "highlight": "ahora",
+   "seconds": 3,
+   "say": "¿Sabés exactamente cuánto stock tenés ahora mismo?"
+  },
+  {
+   "type": "dashboard",
+   "title": "Todo |en un panel",
+   "seconds": 4,
+   "say": "Con un sistema a medida lo ves en un panel, actualizado al momento."
+  },
+  {
+   "type": "automation",
+   "title": "Y se |actualiza solo",
+   "nodes": [
+    "Vendés",
+    "Se descuenta el stock",
+    "Te avisa si falta"
+   ],
+   "seconds": 4,
+   "say": "Cada venta descuenta el stock y te avisa cuando algo se está por terminar."
+  },
+  {
+   "type": "cta",
+   "text": "Controlá |tu stock.",
+   "sub": "Escribinos STOCK",
+   "seconds": 3,
+   "say": "Escribinos stock por mensaje."
+  }
+ ]
+}

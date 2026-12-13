@@ -1,0 +1,35 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Tu tienda online vende mientras dormís",
+   "highlight": "dormís",
+   "seconds": 3,
+   "say": "Tu tienda online puede vender mientras vos dormís."
+  },
+  {
+   "type": "ecommerce",
+   "title": "Una tienda |que vende sola",
+   "seconds": 5,
+   "say": "El cliente entra, elige, paga y vos solo preparás el envío."
+  },
+  {
+   "type": "steps",
+   "title": "Lo que |incluye",
+   "steps": [
+    "Catálogo con tus productos",
+    "Pagos online",
+    "Envíos y stock conectados"
+   ],
+   "seconds": 4,
+   "say": "Catálogo, pagos online y envíos conectados con tu stock."
+  },
+  {
+   "type": "cta",
+   "text": "Tu tienda |lista para vender.",
+   "sub": "Escribinos TIENDA",
+   "seconds": 3,
+   "say": "Escribinos tienda por mensaje y armamos la tuya."
+  }
+ ]
+}

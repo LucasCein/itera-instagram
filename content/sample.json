@@ -1,0 +1,14 @@
+{
+  "scenes": [
+    {"type": "hook", "text": "Tu equipo pierde horas copiando datos a mano", "highlight": "horas", "seconds": 3,
+     "say": "¿Sabés cuántas horas pierde tu equipo copiando datos a mano?"},
+    {"type": "problem", "title": "¿Te |suena?", "items": ["Pedidos en planillas", "Stock que no cierra", "Mails sin responder"], "seconds": 4,
+     "say": "Pedidos en planillas, stock que nunca cierra y mails que nadie responde."},
+    {"type": "automation", "title": "Lo |automatizamos", "nodes": ["Entra un pedido", "Se actualiza el stock", "Se factura solo", "Le avisa al cliente"], "seconds": 5,
+     "say": "En Ítera lo automatizamos: entra el pedido, se actualiza el stock, se factura y le avisa al cliente. Solo."},
+    {"type": "dashboard", "title": "Y lo ves todo en |un panel", "seconds": 3.5,
+     "say": "Y vos ves todo en un solo panel, en tiempo real."},
+    {"type": "cta", "text": "Software para |tu operación.", "sub": "Escribinos AUTOMATIZAR", "seconds": 3,
+     "say": "Escribinos automatizar por mensaje y te mostramos cómo."}
+  ]
+}

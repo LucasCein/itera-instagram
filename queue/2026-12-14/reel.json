@@ -1,0 +1,40 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "¿Todavía anotás los pedidos en un cuaderno?",
+   "highlight": "cuaderno",
+   "seconds": 3,
+   "say": "¿Todavía anotás los pedidos en un cuaderno o en el WhatsApp?"
+  },
+  {
+   "type": "problem",
+   "title": "Lo que |se pierde",
+   "items": [
+    "Pedidos que se olvidan",
+    "Clientes que esperan",
+    "Cuentas que no cierran"
+   ],
+   "seconds": 4,
+   "say": "Así se pierden pedidos, los clientes esperan y a fin de mes las cuentas no cierran."
+  },
+  {
+   "type": "automation",
+   "title": "Cómo lo |resolvemos",
+   "nodes": [
+    "El cliente pide",
+    "Se carga solo",
+    "Te avisa al instante"
+   ],
+   "seconds": 4,
+   "say": "Nosotros armamos un sistema donde el pedido se carga solo y te avisa al instante."
+  },
+  {
+   "type": "cta",
+   "text": "Software para |tu operación.",
+   "sub": "Escribinos PEDIDOS",
+   "seconds": 3,
+   "say": "Si te pasa, escribinos pedidos por mensaje."
+  }
+ ]
+}

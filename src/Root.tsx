@@ -1,0 +1,27 @@
+import {Composition, Still} from 'remotion';
+import {Reel, ReelProps, reelDuration} from './Reel';
+import {Post, PostProps} from './Post';
+import sample from '../content/sample.json';
+
+const samplePost: PostProps = {
+  kicker: 'Automatización',
+  title: '3 tareas que tu negocio |ya no debería hacer a mano',
+  points: ['Cargar pedidos en planillas', 'Actualizar el stock', 'Mandar facturas por mail'],
+  footer: 'iteraconsultora.com.ar',
+};
+
+export const Root = () => (
+  <>
+    <Composition
+      id="Reel"
+      component={Reel}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={reelDuration(sample as ReelProps)}
+      defaultProps={sample as ReelProps}
+      calculateMetadata={({props}) => ({durationInFrames: reelDuration(props)})}
+    />
+    <Still id="Post" component={Post} width={1080} height={1350} defaultProps={samplePost} />
+  </>
+);

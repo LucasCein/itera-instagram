@@ -1,0 +1,40 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Respondés el mismo mensaje 30 veces por día",
+   "highlight": "30",
+   "seconds": 3,
+   "say": "¿Respondés el mismo mensaje treinta veces por día?"
+  },
+  {
+   "type": "automation",
+   "title": "Respuestas |automáticas",
+   "nodes": [
+    "Te escriben",
+    "Responde al instante",
+    "Te pasa los interesados"
+   ],
+   "seconds": 4.5,
+   "say": "Lo automatizamos: responde al instante y te pasa solo los clientes interesados."
+  },
+  {
+   "type": "steps",
+   "title": "Vos ganás",
+   "steps": [
+    "Tiempo",
+    "Respuestas más rápidas",
+    "Más ventas cerradas"
+   ],
+   "seconds": 3.5,
+   "say": "Vos ganás tiempo y tus clientes reciben respuesta enseguida."
+  },
+  {
+   "type": "cta",
+   "text": "Respondé |sin estar pendiente.",
+   "sub": "Escribinos RESPUESTAS",
+   "seconds": 3,
+   "say": "Escribinos respuestas por mensaje."
+  }
+ ]
+}

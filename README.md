@@ -1,0 +1,32 @@
+# Ítera · Instagram automático
+
+Todos los días a las 12:00 (hora de Argentina) este repositorio arma y publica en **@iteraconsultora**:
+
+- **1 Reel animado** con el presentador de Ítera y voz en off.
+- **1 publicación de imagen** con los colores de la marca.
+
+## Cómo funciona
+1. El contenido de cada día está en `queue/AAAA-MM-DD/`:
+   - `reel.json` (escenas del video) y `reel.txt` (texto de la publicación)
+   - `post.json` (diseño de la imagen) y `post.txt` (texto)
+2. GitHub Actions (`.github/workflows/daily.yml`) corre todos los días, arma el video y la imagen y los sube a Instagram con la API oficial de Meta.
+3. Claude carga el contenido de la semana siguiente en `queue/`.
+
+## Interruptor de publicación
+La variable del repo `AUTO_PUBLISH` (Settings → Secrets and variables → Actions → Variables):
+- `true`: publica de verdad.
+- cualquier otro valor o vacía: arma todo pero **no publica** (modo prueba). El video y la imagen quedan para descargar en la pestaña Actions.
+
+## Secretos (Settings → Secrets and variables → Actions)
+- `IG_ACCESS_TOKEN`: token de la app de Meta "Itera Publicador" (no vence).
+- `AZURE_SPEECH_KEY` + variable `AZURE_SPEECH_REGION`: voz en off (voz Tomás, es-AR). Sin esto el Reel sale sin voz.
+
+## Para probar en tu compu
+```bash
+npm ci
+npm run studio            # ver y editar las plantillas
+DAY=2026-12-14 npm run daily   # arma el contenido de ese día sin publicar
+```
+
+Plantillas: `src/Reel.tsx` (escenas), `src/Character.tsx` (presentador), `src/Post.tsx` (imagen), `src/brand.ts` (colores y fuentes).
+Remotion se usa con licencia gratuita (equipo de 3 personas o menos).

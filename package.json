@@ -1,0 +1,25 @@
+{
+  "name": "itera-instagram",
+  "version": "1.0.0",
+  "description": "Reels y publicaciones diarias de Ítera en Instagram",
+  "type": "module",
+  "scripts": {
+    "daily": "node scripts/daily.mjs",
+    "studio": "remotion studio src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "@remotion/media-utils": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}

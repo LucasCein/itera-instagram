@@ -1,0 +1,35 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "No necesitás ser una empresa grande para tener tu sistema",
+   "highlight": "grande",
+   "seconds": 3.5,
+   "say": "No necesitás ser una empresa grande para tener tu propio sistema."
+  },
+  {
+   "type": "steps",
+   "title": "Cómo |trabajamos",
+   "steps": [
+    "Entendemos tu negocio",
+    "Diseñamos la solución",
+    "La construimos y te acompañamos"
+   ],
+   "seconds": 4.5,
+   "say": "Primero entendemos tu negocio, después diseñamos la solución y la construimos con vos."
+  },
+  {
+   "type": "dashboard",
+   "title": "Hecho |a tu medida",
+   "seconds": 3.5,
+   "say": "Todo hecho a tu medida, sin pagar por cosas que no usás."
+  },
+  {
+   "type": "cta",
+   "text": "Software para |tu operación.",
+   "sub": "Escribinos HOLA",
+   "seconds": 3,
+   "say": "Escribinos hola por mensaje y charlamos."
+  }
+ ]
+}
