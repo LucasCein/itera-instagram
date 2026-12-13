@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '0 15 * * *'   # 12:00 de Argentina: imagen + Reel
     - cron: '0 22 * * *'   # 19:00 de Argentina: segundo Reel
+  push:
+    branches: [main]
+    paths: ['publicar-ahora.txt']   # cambiar este archivo publica ya el contenido de hoy (imagen + Reel)
   workflow_dispatch:
     inputs:
       day:
