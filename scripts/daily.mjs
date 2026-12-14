@@ -81,7 +81,14 @@ async function reel(name, idx) {
     props = props.replace(/(\.music)?\.json$/, '.look.json');
     writeFileSync(props, JSON.stringify(pr));
   }
-  console.log('Música:', pr.music, '· Estilo:', pr.look);
+  // Formato: el personaje aparece en 1 de cada 3 Reels; el resto, animación a pantalla completa con subtítulos grandes.
+  if (pr.format === undefined) {
+    const n = Math.floor(Date.parse(day) / 86400000) * 2 + idx;
+    pr.format = n % 3 === 0 ? 'presentador' : 'pantalla';
+    props = props.replace(/(\.music|\.look)?\.json$/, '.fmt.json');
+    writeFileSync(props, JSON.stringify(pr));
+  }
+  console.log('Música:', pr.music, '· Estilo:', pr.look, '· Formato:', pr.format);
   const mp4 = `out/${day}-${name}.mp4`;
   run('npx', ['remotion', 'render', 'src/index.ts', 'Reel', mp4, `--props=${props}`, ...chrome]);
   run('node', ['scripts/publish.mjs', 'reel', mp4, `${dir}/${name}.txt`, ...yes]);

@@ -35,6 +35,7 @@ DAY=2026-12-14 npm run daily   # arma el contenido de ese día sin publicar
 ## Que los videos no sean todos iguales
 
 - **Estilo visual (`look`)**: cada Reel usa uno de 4 estilos (0 lavanda, 1 noche, 2 cuadrícula, 3 violeta), con fondo, colores, transición, animación del gancho y lugar del presentador distintos. Si el JSON no trae `look`, rota solo.
+- **Formato (`format`)**: `presentador` (con el personaje) o `pantalla` (sin personaje: animación a pantalla completa, barra de progreso y subtítulos grandes palabra por palabra). Si no viene, el personaje aparece en 1 de cada 3 Reels. No lo pongas en el JSON salvo que quieras forzarlo.
 - **Escenas que muestran lo que se dice**: elegí la escena que ilustra la frase de la voz.
   - `chat` (WhatsApp con mensajes que llegan), `calendar` (agenda que se llena de turnos), `sheet` (planilla caótica u ordenada),
     `search` (búsqueda en Google, aparecés o no), `phone` (celular que recibe avisos), `compare` (antes/después),

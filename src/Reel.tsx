@@ -30,7 +30,9 @@ export type Scene = Base & (
 
 // look: estilo visual del video (fondo, colores, transición, posición del personaje).
 // 0 lavanda, 1 noche, 2 cuadrícula, 3 violeta. Si no viene, se usa 0.
-export type ReelProps = {scenes: Scene[]; music?: string; look?: number};
+// format: 'presentador' (con el personaje) o 'pantalla' (sin personaje: animación a pantalla completa
+// con subtítulos grandes palabra por palabra). Si no viene, 'presentador'.
+export type ReelProps = {scenes: Scene[]; music?: string; look?: number; format?: 'presentador' | 'pantalla'};
 
 const FPS = 30;
 export const reelDuration = (p: ReelProps) =>
@@ -56,6 +58,7 @@ const THEMES: Theme[] = [
     shirt: '#1C1530', shirtDark: '#0E0A1A'},
 ];
 const ThemeCtx = createContext<Theme>(THEMES[0]);
+const FullCtx = createContext(false);
 const useT = () => useContext(ThemeCtx);
 
 const usePop = (delay = 0) => {
@@ -128,11 +131,16 @@ const Background: React.FC = () => {
 
 const Content: React.FC<{children: React.ReactNode; center?: boolean}> = ({children, center}) => {
   const T = useT();
+  const full = useContext(FullCtx);
   const f = useCurrentFrame();
+  // Sin personaje: el contenido ocupa el centro de la pantalla y se ve más grande.
+  const top = full ? 330 : layout.contentTop;
+  const h = full ? 1040 : layout.contentHeight;
+  const sc = (full ? 1.05 : 1) * (1 + Math.min(f, 150) * 0.0002);
   return (
-    <div style={{transform: `scale(${1 + Math.min(f, 150) * 0.0002})`, transformOrigin: '50% 40%', position: 'absolute', top: layout.contentTop, left: layout.contentLeft, width: layout.contentWidth,
-      height: layout.contentHeight, display: 'flex', flexDirection: 'column',
-      justifyContent: center ? 'center' : 'flex-start', gap: 26, fontFamily: brand.font, color: T.text}}>
+    <div style={{transform: `scale(${sc})`, transformOrigin: '50% 50%', position: 'absolute', top, left: layout.contentLeft, width: layout.contentWidth,
+      height: h, display: 'flex', flexDirection: 'column',
+      justifyContent: center || full ? 'center' : 'flex-start', gap: 26, fontFamily: brand.font, color: T.text}}>
       {children}
     </div>
   );
@@ -407,7 +415,7 @@ const Chat: React.FC<{title?: string; contact?: string; messages: {me?: boolean;
   return (
     <Content>
       {title && <Title text={title} size={58} />}
-      <Card style={{padding: 0, overflow: 'hidden', flex: 1, display: 'flex', flexDirection: 'column', opacity: p,
+      <Card style={{padding: 0, overflow: 'hidden', flex: 1, maxHeight: 720, display: 'flex', flexDirection: 'column', opacity: p,
         transform: `translateY(${(1 - p) * 120}px)`, background: T.dark ? '#1E1636' : '#EFE9E1'}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 18, padding: '18px 24px', background: '#1F7A5C', color: '#fff'}}>
           <div style={{width: 56, height: 56, borderRadius: 28, background: '#ffffff44', display: 'grid', placeItems: 'center', fontSize: 30}}>👤</div>
@@ -710,6 +718,42 @@ const Subtitle: React.FC<{text?: string; dur: number}> = ({text, dur}) => {
   );
 };
 
+// Subtítulos grandes estilo Reels: grupos de 3 palabras, la palabra que se dice resaltada.
+const BigCaptions: React.FC<{text?: string; dur: number}> = ({text, dur}) => {
+  const f = useCurrentFrame();
+  const T = useT();
+  if (!text) return null;
+  const words = text.split(' ').filter(Boolean);
+  const speak = Math.max(1, dur - 12);
+  const wi = Math.min(words.length - 1, Math.floor((f / speak) * words.length));
+  const g = Math.floor(wi / 3);
+  const group = words.slice(g * 3, g * 3 + 3);
+  const gStart = (g * 3 / words.length) * speak;
+  const p = spring({frame: f - gStart, fps: FPS, config: {damping: 12, stiffness: 200}});
+  const hi = T.dark ? '#FFE9A8' : brand.accent;
+  return (
+    <div style={{position: 'absolute', top: 1450, left: 40, width: 1000, display: 'flex', justifyContent: 'center', flexWrap: 'wrap',
+      gap: 18, fontFamily: brand.font, transform: `scale(${0.7 + 0.3 * p})`}}>
+      {group.map((w, i) => {
+        const on = g * 3 + i === wi;
+        return <span key={i} style={{fontSize: 78, fontWeight: 900, letterSpacing: -1, textTransform: 'uppercase', lineHeight: 1.1,
+          color: on ? (T.dark ? brand.text : '#fff') : T.text, background: on ? hi : 'transparent', padding: '2px 16px', borderRadius: 14,
+          textShadow: on ? 'none' : (T.dark ? '0 4px 18px #0008' : '0 3px 0 #fff'), transform: `rotate(${on ? -2 : 0}deg)`}}>{w}</span>;
+      })}
+    </div>
+  );
+};
+
+// Barra de progreso arriba (estilo historias).
+const Progress: React.FC = () => {
+  const f = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  const T = useT();
+  return <div style={{position: 'absolute', top: 40, left: 80, right: 80, height: 8, borderRadius: 4, background: T.text + '22'}}>
+    <div style={{height: 8, borderRadius: 4, width: `${(f / durationInFrames) * 100}%`, background: T.dark ? '#fff' : brand.accent}} />
+  </div>;
+};
+
 const renderScene = (s: Scene, dur: number) => {
   switch (s.type) {
     case 'hook': return <Hook text={s.text} highlight={s.highlight} />;
@@ -778,20 +822,23 @@ const Music: React.FC<{src: string}> = ({src}) => {
   );
 };
 
-export const Reel: React.FC<ReelProps> = ({scenes, music, look = 0}) => {
+export const Reel: React.FC<ReelProps> = ({scenes, music, look = 0, format = 'presentador'}) => {
+  const full = format === 'pantalla';
   let from = 0;
   const theme = THEMES[((look % THEMES.length) + THEMES.length) % THEMES.length];
   return (
     <ThemeCtx.Provider value={theme}>
+     <FullCtx.Provider value={full}>
       <AbsoluteFill>
         <Background />
+        {full && <Progress />}
         {scenes.map((s, i) => {
           const dur = Math.round(s.seconds * FPS);
           const el = (
             <Sequence key={i} from={from} durationInFrames={dur}>
               <SceneWrap dur={dur}>{renderScene(s, dur)}</SceneWrap>
-              <Subtitle text={s.say} dur={dur} />
-              {s.audio ? <AudioMouth audio={s.audio} /> : <FakeMouth speaking={!!s.say} />}
+              {full ? <BigCaptions text={s.say} dur={dur} /> : <Subtitle text={s.say} dur={dur} />}
+              {!full && (s.audio ? <AudioMouth audio={s.audio} /> : <FakeMouth speaking={!!s.say} />)}
               {s.audio && <Audio src={staticFile(s.audio)} />}
             </Sequence>
           );
@@ -800,6 +847,7 @@ export const Reel: React.FC<ReelProps> = ({scenes, music, look = 0}) => {
         })}
         {music && <Music src={music} />}
       </AbsoluteFill>
+     </FullCtx.Provider>
     </ThemeCtx.Provider>
   );
 };
