@@ -3,6 +3,7 @@ import {staticFile} from 'remotion';
 
 // Fuentes de la web de Ítera, guardadas en public/fonts.
 loadFont({family: 'DM Sans', url: staticFile('fonts/dmsans.woff2'), weight: '100 1000'});
+loadFont({family: 'Anton', url: staticFile('fonts/anton.woff2'), weight: '400'});
 loadFont({family: 'Instrument Serif', url: staticFile('fonts/instrumentserif-italic.woff2'), style: 'italic', weight: '400'});
 const sans = {fontFamily: '"DM Sans", Arial, sans-serif'};
 const serif = {fontFamily: '"Instrument Serif", Georgia, serif'};
@@ -22,6 +23,7 @@ export const brand = {
   bad: '#D64550',
   font: sans.fontFamily,
   serif: serif.fontFamily,
+  condensed: '"Anton", Impact, sans-serif',
   name: 'Ítera',
 };
 // Zona segura de Reels 1080x1920.

@@ -6,6 +6,7 @@ import {
 import {useAudioData, visualizeAudio} from '@remotion/media-utils';
 import {brand, layout} from './brand';
 import {Character} from './Character';
+import {PodcastSet} from './Podcaster';
 
 type Base = {seconds: number; say?: string; audio?: string};
 export type Scene = Base & (
@@ -36,7 +37,8 @@ export type Scene = Base & (
 // 0 lavanda, 1 noche, 2 cuadrícula, 3 violeta. Si no viene, se usa 0.
 // format: 'presentador' (con el personaje) o 'pantalla' (sin personaje: animación a pantalla completa
 // con subtítulos grandes palabra por palabra). Si no viene, 'presentador'.
-export type ReelProps = {scenes: Scene[]; music?: string; look?: number; format?: 'presentador' | 'pantalla'};
+// 'podcast': arriba la animación, en el medio la palabra que se dice y abajo el presentador en su escritorio (estilo neón).
+export type ReelProps = {scenes: Scene[]; music?: string; look?: number; format?: 'presentador' | 'pantalla' | 'podcast'};
 
 const FPS = 30;
 export const reelDuration = (p: ReelProps) =>
@@ -47,7 +49,7 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 type Theme = {
   id: number; dark: boolean; text: string; muted: string; card: string; cardBorder: string; soft: string;
   serifColor: string; subBg: string; subFg: string; charLeft: number; shirt?: string; shirtDark?: string;
-  transition: 'fade' | 'slide' | 'zoom' | 'wipe'; hook: 'pop' | 'type' | 'zoom' | 'lines';
+  transition: 'fade' | 'slide' | 'zoom' | 'wipe'; hook: 'pop' | 'type' | 'zoom' | 'lines'; condensed?: boolean;
 };
 const THEMES: Theme[] = [
   {id: 0, dark: false, text: brand.text, muted: brand.muted, card: '#FFFFFF', cardBorder: brand.accent + '18', soft: brand.bgA,
@@ -60,9 +62,14 @@ const THEMES: Theme[] = [
   {id: 3, dark: true, text: '#FFFFFF', muted: '#E6DDFF', card: '#FFFFFF1C', cardBorder: '#FFFFFF30', soft: '#FFFFFF22',
     serifColor: '#FFE9A8', subBg: '#FFFFFF', subFg: brand.accentDark, charLeft: 230, transition: 'wipe', hook: 'lines',
     shirt: '#1C1530', shirtDark: '#0E0A1A'},
+  // 4 neón: fondo casi negro, tarjetas de vidrio, títulos gruesos en mayúsculas con brillo violeta.
+  {id: 4, dark: true, text: '#FFFFFF', muted: '#A99BC9', card: '#15111FEE', cardBorder: '#8B5CF655', soft: '#211A33',
+    serifColor: '#A98BFF', subBg: '#8B5CF6', subFg: '#fff', charLeft: 230, transition: 'zoom', hook: 'pop', condensed: true,
+    shirt: '#5B35C9', shirtDark: '#3A2290'},
 ];
 const ThemeCtx = createContext<Theme>(THEMES[0]);
 const FullCtx = createContext(false);
+const PodCtx = createContext(false);
 const useT = () => useContext(ThemeCtx);
 
 const usePop = (delay = 0) => {
@@ -115,6 +122,16 @@ const Background: React.FC = () => {
         <div style={{position: 'absolute', top: 0, left: 0, right: 0, height: 14, background: brand.accent}} />
       </>
     );
+  } else if (T.id === 4) {
+    bg = '#07060B';
+    deco = (
+      <>
+        <div style={{position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(#8B5CF614 2px, transparent 2px), linear-gradient(90deg, #8B5CF614 2px, transparent 2px)',
+          backgroundSize: '90px 90px', backgroundPosition: `0 ${f * 0.5}px`, maskImage: 'radial-gradient(circle at 50% 35%, #000 20%, transparent 75%)'}} />
+        <div style={{position: 'absolute', left: 140, top: 250, width: 800, height: 600, borderRadius: '50%', background: '#7B55F0',
+          opacity: 0.16 + 0.04 * Math.sin(f / 20), filter: 'blur(120px)'}} />
+      </>
+    );
   } else {
     bg = `linear-gradient(200deg, ${brand.accent} 0%, ${brand.accentDark} 75%)`;
     deco = [0, 1, 2, 3].map((i) => (
@@ -136,15 +153,16 @@ const Background: React.FC = () => {
 const Content: React.FC<{children: React.ReactNode; center?: boolean}> = ({children, center}) => {
   const T = useT();
   const full = useContext(FullCtx);
+  const pod = useContext(PodCtx);
   const f = useCurrentFrame();
-  // Sin personaje: el contenido ocupa el centro de la pantalla y se ve más grande.
-  const top = full ? 330 : layout.contentTop;
-  const h = full ? 1040 : layout.contentHeight;
-  const sc = (full ? 1.05 : 1) * (1 + Math.min(f, 150) * 0.0002);
+  // Sin personaje: el contenido ocupa el centro de la pantalla y se ve más grande. Podcast: mitad de arriba.
+  const top = pod ? 120 : full ? 330 : layout.contentTop;
+  const h = pod ? 760 : full ? 1040 : layout.contentHeight;
+  const sc = (pod ? 0.9 : full ? 1.05 : 1) * (1 + Math.min(f, 150) * 0.0002);
   return (
     <div style={{transform: `scale(${sc})`, transformOrigin: '50% 50%', position: 'absolute', top, left: layout.contentLeft, width: layout.contentWidth,
       height: h, display: 'flex', flexDirection: 'column',
-      justifyContent: center || full ? 'center' : 'flex-start', gap: 26, fontFamily: brand.font, color: T.text}}>
+      justifyContent: center || full || pod ? 'center' : 'flex-start', gap: 26, fontFamily: brand.font, color: T.text}}>
       {children}
     </div>
   );
@@ -155,6 +173,15 @@ const Title: React.FC<{text: string; size?: number; delay?: number}> = ({text, s
   const p = usePop(delay);
   const T = useT();
   const [main, accent] = text.split('|');
+  if (T.condensed) {
+    return (
+      <div style={{fontFamily: brand.condensed, fontSize: size * 1.15, lineHeight: 1, textTransform: 'uppercase', letterSpacing: 0,
+        transform: `translateY(${(1 - p) * 40}px)`, opacity: p, color: '#E9E4F5'}}>
+        {main}
+        {accent && <span style={{color: T.serifColor, textShadow: `0 0 24px ${T.serifColor}AA`}}>{accent}</span>}
+      </div>
+    );
+  }
   return (
     <div style={{fontSize: size, fontWeight: 700, lineHeight: 1.05, letterSpacing: -1.5,
       transform: `translateY(${(1 - p) * 40}px)`, opacity: p}}>
@@ -233,13 +260,15 @@ const Hook: React.FC<{text: string; highlight?: string}> = ({text, highlight}) =
       </Content>
     );
   }
+  const cond: React.CSSProperties = T.condensed ? {fontFamily: brand.condensed, fontWeight: 400, textTransform: 'uppercase', letterSpacing: 0, fontSize: 118, lineHeight: 1.0} : {};
+  const hlC: React.CSSProperties = T.condensed ? {color: T.serifColor, textShadow: `0 0 28px ${T.serifColor}`} : hlStyle;
   return (
     <Content center>
-      <div style={{fontSize: 96, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2.5}}>
+      <div style={{fontSize: 96, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2.5, ...cond}}>
         {words.map((w, i) => {
           const p = spring({frame: f - i * 3, fps: FPS, config: {damping: 12}});
           return <span key={i} style={{display: 'inline-block', marginRight: 22, opacity: p,
-            transform: `translateY(${(1 - p) * 60}px)`, ...(isHl(w, hl) ? hlStyle : {})}}>{w}</span>;
+            transform: `translateY(${(1 - p) * 60}px)`, ...(isHl(w, hl) ? hlC : {})}}>{w}</span>;
         })}
       </div>
     </Content>
@@ -871,7 +900,7 @@ const KEYWORDS: [RegExp, string][] = [
   [/^(negocio|empresa|local)/, '🏪'], [/^(crec|mejor)/, '📈'], [/^(gratis|ahorr)/, '💰'],
 ];
 const norm = (w: string) => w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ]/g, '');
-const Stickers: React.FC<{text?: string; dur: number; full: boolean; seed: number}> = ({text, dur, full, seed}) => {
+const Stickers: React.FC<{text?: string; dur: number; full: boolean; pod?: boolean; seed: number}> = ({text, dur, full, pod, seed}) => {
   const f = useCurrentFrame();
   if (!text) return null;
   const words = text.split(' ').filter(Boolean);
@@ -883,7 +912,9 @@ const Stickers: React.FC<{text?: string; dur: number; full: boolean; seed: numbe
     const k = KEYWORDS.find(([re]) => re.test(n));
     if (k && !used.has(k[1]) && hits.length < 3) { used.add(k[1]); hits.push({t: (i / words.length) * speak, e: k[1]}); }
   });
-  const spots = full
+  const spots = pod
+    ? [[40, 700], [890, 660], [880, 150], [50, 160]]
+    : full
     ? [[60, 1250], [830, 1220], [820, 300], [70, 330], [860, 1330]]
     : [[60, 1130], [840, 1100], [80, 1450], [860, 1420]];
   return (
@@ -916,18 +947,58 @@ const BigCaptions: React.FC<{text?: string; dur: number}> = ({text, dur}) => {
   const group = words.slice(g * 3, g * 3 + 3);
   const gStart = (g * 3 / words.length) * speak;
   const p = spring({frame: f - gStart, fps: FPS, config: {damping: 12, stiffness: 200}});
-  const hi = T.dark ? '#FFE9A8' : brand.accent;
+  const hi = T.id === 4 ? '#8B5CF6' : T.dark ? '#FFE9A8' : brand.accent;
   return (
     <div style={{position: 'absolute', top: 1450, left: 40, width: 1000, display: 'flex', justifyContent: 'center', flexWrap: 'wrap',
       gap: 18, fontFamily: brand.font, transform: `scale(${0.7 + 0.3 * p})`}}>
       {group.map((w, i) => {
         const on = g * 3 + i === wi;
         return <span key={i} style={{fontSize: 78, fontWeight: 900, letterSpacing: -1, textTransform: 'uppercase', lineHeight: 1.1,
-          color: on ? (T.dark ? brand.text : '#fff') : T.text, background: on ? hi : 'transparent', padding: '2px 16px', borderRadius: 14,
+          color: on ? (T.dark && T.id !== 4 ? brand.text : '#fff') : T.text, background: on ? hi : 'transparent', padding: '2px 16px', borderRadius: 14,
           textShadow: on ? 'none' : (T.dark ? '0 4px 18px #0008' : '0 3px 0 #fff'), transform: `rotate(${on ? -2 : 0}deg)`}}>{w}</span>;
       })}
     </div>
   );
+};
+
+// Podcast: la palabra que se está diciendo, grande, entre las dos mitades.
+const WordCaption: React.FC<{text?: string; dur: number}> = ({text, dur}) => {
+  const f = useCurrentFrame();
+  if (!text) return null;
+  const words = text.split(' ').filter(Boolean);
+  const speak = Math.max(1, dur - 12);
+  const wi = Math.min(words.length - 1, Math.floor((f / speak) * words.length));
+  const start = (wi / words.length) * speak;
+  const p = spring({frame: f - start, fps: FPS, config: {damping: 10, stiffness: 260}});
+  const w = words[wi].replace(/[.,]$/, '');
+  const hot = norm(w).length > 5;
+  return (
+    <div style={{position: 'absolute', top: 905, left: 0, width: 1080, textAlign: 'center', fontFamily: brand.condensed, fontSize: 84,
+      textTransform: 'uppercase', color: hot ? '#C9B6FF' : '#FFFFFF', textShadow: hot ? '0 0 30px #8B5CF6' : '0 4px 20px #000',
+      transform: `scale(${0.6 + 0.4 * p})`}}>{w}</div>
+  );
+};
+
+const PodcastBottom: React.FC<{talk: number; close: boolean}> = ({talk, close}) => (
+  <div style={{position: 'absolute', top: 960, left: 0}}>
+    <div style={{position: 'absolute', top: -40, left: 0, width: 1080, height: 40, background: 'linear-gradient(transparent, #07050C)'}} />
+    <PodcastSet talk={talk} close={close} />
+  </div>
+);
+const PodAudio: React.FC<{audio: string; close: boolean}> = ({audio, close}) => {
+  const f = useCurrentFrame();
+  const data = useAudioData(staticFile(audio));
+  let talk = 0;
+  if (data) {
+    const v = visualizeAudio({fps: FPS, frame: f, audioData: data, numberOfSamples: 16});
+    talk = Math.min(1, (v.slice(1, 8).reduce((a, b) => a + b, 0) / 7) * 9);
+  }
+  return <PodcastBottom talk={talk} close={close} />;
+};
+const PodFake: React.FC<{speaking: boolean; close: boolean}> = ({speaking, close}) => {
+  const f = useCurrentFrame();
+  const talk = speaking ? (Math.sin(f * 0.9) * 0.5 + 0.5) * (Math.sin(f * 0.23) * 0.3 + 0.7) : 0;
+  return <PodcastBottom talk={talk} close={close} />;
 };
 
 // Barra de progreso arriba (estilo historias).
@@ -1013,23 +1084,26 @@ const Music: React.FC<{src: string}> = ({src}) => {
 };
 
 export const Reel: React.FC<ReelProps> = ({scenes, music, look = 0, format = 'presentador'}) => {
+  const pod = format === 'podcast';
   const full = format === 'pantalla';
   let from = 0;
-  const theme = THEMES[((look % THEMES.length) + THEMES.length) % THEMES.length];
+  const theme = pod ? THEMES[4] : THEMES[((look % THEMES.length) + THEMES.length) % THEMES.length];
   return (
     <ThemeCtx.Provider value={theme}>
      <FullCtx.Provider value={full}>
+     <PodCtx.Provider value={pod}>
       <AbsoluteFill>
         <Background />
-        {full && <Progress />}
+        {(full || pod) && <Progress />}
         {scenes.map((s, i) => {
           const dur = Math.round(s.seconds * FPS);
           const el = (
             <Sequence key={i} from={from} durationInFrames={dur}>
               <SceneWrap dur={dur}>{renderScene(s, dur)}</SceneWrap>
-              {s.type !== 'cta' && <Stickers text={s.say} dur={dur} full={full} seed={i} />}
-              {full ? <BigCaptions text={s.say} dur={dur} /> : <Subtitle text={s.say} dur={dur} />}
-              {!full && (s.audio ? <AudioMouth audio={s.audio} /> : <FakeMouth speaking={!!s.say} />)}
+              {pod && (s.audio ? <PodAudio audio={s.audio} close={i % 2 === 1} /> : <PodFake speaking={!!s.say} close={i % 2 === 1} />)}
+              {s.type !== 'cta' && <Stickers text={s.say} dur={dur} full={full || pod} pod={pod} seed={i} />}
+              {pod ? <WordCaption text={s.say} dur={dur} /> : full ? <BigCaptions text={s.say} dur={dur} /> : <Subtitle text={s.say} dur={dur} />}
+              {!full && !pod && (s.audio ? <AudioMouth audio={s.audio} /> : <FakeMouth speaking={!!s.say} />)}
               {s.audio && <Audio src={staticFile(s.audio)} />}
             </Sequence>
           );
@@ -1038,6 +1112,7 @@ export const Reel: React.FC<ReelProps> = ({scenes, music, look = 0, format = 'pr
         })}
         {music && <Music src={music} />}
       </AbsoluteFill>
+     </PodCtx.Provider>
      </FullCtx.Provider>
     </ThemeCtx.Provider>
   );

@@ -74,17 +74,17 @@ async function reel(name, idx) {
     props = props.replace(/\.json$/, '.music.json');
     writeFileSync(props, JSON.stringify(pr));
   }
-  // Estilo visual: si el Reel no eligió uno, rota entre los 4 looks para que no se vean todos iguales.
+  // Estilo visual: si el Reel no eligió uno, rota entre los 5 looks para que no se vean todos iguales.
   if (pr.look === undefined) {
     const n = Math.floor(Date.parse(day) / 86400000) * 2 + idx;
-    pr.look = (n * 3 + 1) % 4;
+    pr.look = (n * 3 + 1) % 5;
     props = props.replace(/(\.music)?\.json$/, '.look.json');
     writeFileSync(props, JSON.stringify(pr));
   }
-  // Formato: el personaje aparece en 1 de cada 3 Reels; el resto, animación a pantalla completa con subtítulos grandes.
+  // Formato: rota entre podcast (presentador en su escritorio), pantalla (sin personaje) y presentador. 3 de cada 5 sin personaje.
   if (pr.format === undefined) {
     const n = Math.floor(Date.parse(day) / 86400000) * 2 + idx;
-    pr.format = n % 3 === 0 ? 'presentador' : 'pantalla';
+    pr.format = ['podcast', 'pantalla', 'presentador', 'pantalla', 'pantalla'][n % 5];
     props = props.replace(/(\.music|\.look)?\.json$/, '.fmt.json');
     writeFileSync(props, JSON.stringify(pr));
   }
