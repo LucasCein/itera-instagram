@@ -1,0 +1,69 @@
+{
+ "format": "pantalla",
+ "scenes": [
+  {
+   "type": "bigtext",
+   "text": "4 negocios. |4 problemas resueltos.",
+   "seconds": 3,
+   "say": "Cuatro negocios, cuatro problemas distintos. Mirá cómo los resolvimos."
+  },
+  {
+   "type": "project",
+   "image": "projects/kham-movil.jpg",
+   "device": "movil",
+   "url": "khammayorista.com",
+   "tag": "KHAM",
+   "points": [
+    "Precio por cantidad"
+   ],
+   "scroll": 10,
+   "seconds": 3,
+   "say": "KHAM vende gorras por mayor: la tienda calcula el precio sola."
+  },
+  {
+   "type": "project",
+   "image": "projects/curnuta-movil.jpg",
+   "device": "movil",
+   "url": "curnuta.com",
+   "tag": "Curnuta",
+   "points": [
+    "Cuadernos a medida"
+   ],
+   "scroll": 15,
+   "seconds": 3,
+   "say": "En Curnuta, cada cliente arma su cuaderno a medida."
+  },
+  {
+   "type": "project",
+   "image": "projects/ceyba-movil.jpg",
+   "device": "movil",
+   "url": "ceyba.com.ar",
+   "tag": "Ceyba",
+   "points": [
+    "Obras y servicios"
+   ],
+   "scroll": 8,
+   "seconds": 3,
+   "say": "Ceyba muestra sus obras y recibe consultas desde su web."
+  },
+  {
+   "type": "project",
+   "image": "projects/ceyba-interno-web.jpg",
+   "url": "erp.lucascein.dev/demo",
+   "tag": "Sistema interno",
+   "points": [
+    "Compras, stock y finanzas"
+   ],
+   "scroll": 100,
+   "seconds": 3.5,
+   "say": "Y su sistema interno conecta compras, stock y finanzas por obra."
+  },
+  {
+   "type": "cta",
+   "text": "¿El próximo |es el tuyo?",
+   "sub": "Escribinos HOLA",
+   "seconds": 3,
+   "say": "¿El próximo es el tuyo? Escribinos hola."
+  }
+ ]
+}

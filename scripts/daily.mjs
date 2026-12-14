@@ -2,7 +2,8 @@
 //   queue/AAAA-MM-DD/reel.json + reel.txt   (escenas del Reel + texto de la publicación)
 //   queue/AAAA-MM-DD/post.json + post.txt   (diseño de la imagen + texto)
 //   queue/AAAA-MM-DD/reel2.json + reel2.txt (segundo Reel, se publica a la noche)
-// SLOT=mediodia publica la imagen y reel.json; SLOT=noche publica reel2.json.
+//   queue/AAAA-MM-DD/reel3.json + reel3.txt (tercer Reel, se publica a la tarde, 16:00)
+// SLOT=mediodia publica la imagen y reel.json; SLOT=tarde publica reel3.json; SLOT=noche publica reel2.json.
 // Publica solo si AUTO_PUBLISH=true. Si no, arma todo y no sube nada (modo prueba).
 import {existsSync, mkdirSync, appendFileSync, readFileSync, writeFileSync, readdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -20,9 +21,10 @@ run('node', ['scripts/check.mjs']);
 if (!existsSync(dir)) { console.log(`No hay contenido en ${dir}. Nada que hacer.`); process.exit(0); }
 mkdirSync(`media/${day}`, {recursive: true});
 const log = [];
-// Turno: si no viene, se deduce de la hora de Argentina (antes de las 17 = mediodía).
+// Turno: si no viene, se deduce de la hora de Argentina (antes de 14 = mediodía, antes de 17:30 = tarde, después = noche).
 const hourAR = Number(new Intl.DateTimeFormat('en-US', {timeZone: 'America/Argentina/Buenos_Aires', hour: 'numeric', hourCycle: 'h23'}).format(new Date()));
-const slot = process.env.SLOT || (hourAR < 17 ? 'mediodia' : 'noche');
+const minAR = hourAR * 60 + Number(new Intl.DateTimeFormat('en-US', {timeZone: 'America/Argentina/Buenos_Aires', minute: 'numeric'}).format(new Date()));
+const slot = process.env.SLOT || (minAR < 14 * 60 ? 'mediodia' : minAR < 17 * 60 + 30 ? 'tarde' : 'noche');
 // Evita publicar dos veces lo mismo (hay corridas de respaldo por si GitHub atrasa el horario).
 const done = existsSync('published.md') ? readFileSync('published.md', 'utf8').split('\n') : [];
 const already = (name) => done.some((l) => l === `- ${day} ${name}` || l.startsWith(`- ${day} ${name}:`));
@@ -69,14 +71,14 @@ async function reel(name, idx) {
   const pr = JSON.parse(readFileSync(props, 'utf8'));
   if (!pr.music) {
     const tracks = readdirSync('public/music').filter((f) => f.endsWith('.mp3')).sort();
-    const n = Math.floor(Date.parse(day) / 86400000) * 2 + idx;
+    const n = Math.floor(Date.parse(day) / 86400000) * 3 + idx;
     pr.music = `music/${tracks[n % tracks.length]}`;
     props = props.replace(/\.json$/, '.music.json');
     writeFileSync(props, JSON.stringify(pr));
   }
   // Estilo visual: si el Reel no eligió uno, rota entre los 5 looks para que no se vean todos iguales.
   if (pr.look === undefined) {
-    const n = Math.floor(Date.parse(day) / 86400000) * 2 + idx;
+    const n = Math.floor(Date.parse(day) / 86400000) * 3 + idx;
     pr.look = (n * 3 + 1) % 5;
     props = props.replace(/(\.music)?\.json$/, '.look.json');
     writeFileSync(props, JSON.stringify(pr));
@@ -84,7 +86,7 @@ async function reel(name, idx) {
   // Formato: rota entre pantalla (sin personaje) y presentador. 3 de cada 5 sin personaje. (podcast queda disponible pero fuera de la rotación: Lucas lo prefiere tipo vendedor).
   if (process.env.FORMAT) pr.format = process.env.FORMAT; // para vistas previas
   if (pr.format === undefined) {
-    const n = Math.floor(Date.parse(day) / 86400000) * 2 + idx;
+    const n = Math.floor(Date.parse(day) / 86400000) * 3 + idx;
     // Si ya está el vendedor hecho con IA (public/character/base.png), abre y cierra el video ('guia').
     const guia = existsSync('public/character/base.png');
     pr.format = [guia ? 'guia' : 'presentador', 'pantalla', 'pantalla', guia ? 'guia' : 'presentador', 'pantalla'][n % 5];
@@ -106,6 +108,7 @@ async function reel(name, idx) {
   record(`- ${day} ${name}`);
 }
 if (slot === 'mediodia') await reel('reel', 0);
+else if (slot === 'tarde') await reel('reel3', 2);
 else await reel('reel2', 1);
 
 console.log(log.length ? log.join('\n') : 'Nada nuevo para publicar.');

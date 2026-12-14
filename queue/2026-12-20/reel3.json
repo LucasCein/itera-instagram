@@ -1,0 +1,45 @@
+{
+ "format": "presentador",
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "¿Seguís dando turnos por WhatsApp?",
+   "highlight": "WhatsApp",
+   "seconds": 3,
+   "say": "¿Seguís dando turnos uno por uno por WhatsApp?"
+  },
+  {
+   "type": "chat",
+   "title": "Así hoy",
+   "contact": "Cliente",
+   "messages": [
+    {
+     "text": "¿Tenés turno el jueves?"
+    },
+    {
+     "me": true,
+     "text": "A las 10 o a las 16"
+    },
+    {
+     "text": "Mmm, ¿y el viernes?"
+    }
+   ],
+   "seconds": 4,
+   "say": "Ida y vuelta de mensajes, y encima se olvidan de venir."
+  },
+  {
+   "type": "calendar",
+   "title": "Agenda |online",
+   "note": "Recordatorio enviado",
+   "seconds": 4,
+   "say": "Con una agenda online, el cliente elige su horario solo, y le llega un recordatorio."
+  },
+  {
+   "type": "cta",
+   "text": "Tus turnos, |solos.",
+   "sub": "Escribinos TURNOS",
+   "seconds": 3,
+   "say": "Escribinos turnos, y te contamos cómo."
+  }
+ ]
+}
