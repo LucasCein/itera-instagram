@@ -84,8 +84,18 @@ async function reel(name, idx) {
   // Formato: rota entre pantalla (sin personaje) y presentador. 3 de cada 5 sin personaje. (podcast queda disponible pero fuera de la rotación: Lucas lo prefiere tipo vendedor).
   if (pr.format === undefined) {
     const n = Math.floor(Date.parse(day) / 86400000) * 2 + idx;
-    pr.format = ['presentador', 'pantalla', 'pantalla', 'presentador', 'pantalla'][n % 5];
+    // Si ya está el vendedor hecho con IA (public/character/base.png), abre y cierra el video ('guia').
+    const guia = existsSync('public/character/base.png');
+    pr.format = [guia ? 'guia' : 'presentador', 'pantalla', 'pantalla', guia ? 'guia' : 'presentador', 'pantalla'][n % 5];
     props = props.replace(/(\.music|\.look)?\.json$/, '.fmt.json');
+    writeFileSync(props, JSON.stringify(pr));
+  }
+  if (pr.format === 'guia' && !pr.character) {
+    if (existsSync('public/character/base.png')) {
+      pr.character = {base: 'character/base.png'};
+      for (const v of ['a', 'o', 'blink']) if (existsSync(`public/character/${v}.png`)) pr.character[v] = `character/${v}.png`;
+    } else pr.format = 'presentador';
+    props = props.replace(/(\.music|\.look|\.fmt)?\.json$/, '.char.json');
     writeFileSync(props, JSON.stringify(pr));
   }
   console.log('Música:', pr.music, '· Estilo:', pr.look, '· Formato:', pr.format);

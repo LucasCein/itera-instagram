@@ -1,6 +1,6 @@
 import React, {createContext, useContext} from 'react';
 import {
-  AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile,
+  AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile,
   useCurrentFrame, useVideoConfig, Easing,
 } from 'remotion';
 import {useAudioData, visualizeAudio} from '@remotion/media-utils';
@@ -38,7 +38,9 @@ export type Scene = Base & (
 // format: 'presentador' (con el personaje) o 'pantalla' (sin personaje: animación a pantalla completa
 // con subtítulos grandes palabra por palabra). Si no viene, 'presentador'.
 // 'podcast': arriba la animación, en el medio la palabra que se dice y abajo el presentador en su escritorio (estilo neón).
-export type ReelProps = {scenes: Scene[]; music?: string; look?: number; format?: 'presentador' | 'pantalla' | 'podcast'};
+// 'guia': el vendedor (imágenes de IA en public/character) abre y cierra el video; en el medio, animación a pantalla completa.
+export type CharacterImgs = {base: string; a?: string; o?: string; blink?: string};
+export type ReelProps = {scenes: Scene[]; music?: string; look?: number; format?: 'presentador' | 'pantalla' | 'podcast' | 'guia'; character?: CharacterImgs};
 
 const FPS = 30;
 export const reelDuration = (p: ReelProps) =>
@@ -1001,6 +1003,42 @@ const PodFake: React.FC<{speaking: boolean; close: boolean}> = ({speaking, close
   return <PodcastBottom talk={talk} close={close} />;
 };
 
+// Vendedor hecho con IA: cambia de imagen según la voz (boca A / O), parpadea y se mueve.
+const SellerImg: React.FC<{imgs: CharacterImgs; talk: number; enter: boolean}> = ({imgs, talk, enter}) => {
+  const f = useCurrentFrame();
+  const p = enter ? spring({frame: f, fps: FPS, config: {damping: 13, stiffness: 120}}) : 1;
+  let src = imgs.base;
+  if (imgs.a && talk > 0.55) src = imgs.a;
+  else if ((imgs.o || imgs.a) && talk > 0.18) src = imgs.o || imgs.a!;
+  const blinking = imgs.blink && talk < 0.18 && f % 105 > 100;
+  if (blinking) src = imgs.blink!;
+  const sway = Math.sin(f / 28) * 1.2 + talk * 1.5;
+  const breathe = 1 + Math.sin(f / 18) * 0.008;
+  const bob = Math.sin(f / 15) * 4 - talk * 6;
+  return (
+    <div style={{position: 'absolute', top: 1010 + (1 - p) * 900, left: 0, width: 1080, height: 910, display: 'flex', justifyContent: 'center'}}>
+      <div style={{position: 'absolute', bottom: -30, width: 600, height: 80, borderRadius: '50%', background: '#00000033', filter: 'blur(20px)'}} />
+      <Img src={staticFile(src)} style={{height: 1040, transformOrigin: '50% 100%',
+        transform: `translateY(${bob}px) rotate(${sway}deg) scale(${breathe}, ${2 - breathe})`}} />
+    </div>
+  );
+};
+const SellerAudio: React.FC<{imgs: CharacterImgs; audio: string; enter: boolean}> = ({imgs, audio, enter}) => {
+  const f = useCurrentFrame();
+  const data = useAudioData(staticFile(audio));
+  let talk = 0;
+  if (data) {
+    const v = visualizeAudio({fps: FPS, frame: f, audioData: data, numberOfSamples: 16});
+    talk = Math.min(1, (v.slice(1, 8).reduce((a, b) => a + b, 0) / 7) * 9);
+  }
+  return <SellerImg imgs={imgs} talk={talk} enter={enter} />;
+};
+const SellerFake: React.FC<{imgs: CharacterImgs; speaking: boolean; enter: boolean}> = ({imgs, speaking, enter}) => {
+  const f = useCurrentFrame();
+  const talk = speaking ? (Math.sin(f * 0.9) * 0.5 + 0.5) * (Math.sin(f * 0.23) * 0.3 + 0.7) : 0;
+  return <SellerImg imgs={imgs} talk={talk} enter={enter} />;
+};
+
 // Barra de progreso arriba (estilo historias).
 const Progress: React.FC = () => {
   const f = useCurrentFrame();
@@ -1083,8 +1121,9 @@ const Music: React.FC<{src: string}> = ({src}) => {
   );
 };
 
-export const Reel: React.FC<ReelProps> = ({scenes, music, look = 0, format = 'presentador'}) => {
+export const Reel: React.FC<ReelProps> = ({scenes, music, look = 0, format = 'presentador', character}) => {
   const pod = format === 'podcast';
+  const guia = format === 'guia';
   const full = format === 'pantalla';
   let from = 0;
   const theme = pod ? THEMES[4] : THEMES[((look % THEMES.length) + THEMES.length) % THEMES.length];
@@ -1094,17 +1133,22 @@ export const Reel: React.FC<ReelProps> = ({scenes, music, look = 0, format = 'pr
      <PodCtx.Provider value={pod}>
       <AbsoluteFill>
         <Background />
-        {(full || pod) && <Progress />}
+        {(full || pod || guia) && <Progress />}
         {scenes.map((s, i) => {
           const dur = Math.round(s.seconds * FPS);
+          const guide = guia && (i === 0 || i === scenes.length - 1);
+          const sFull = full || (guia && !guide);
           const el = (
             <Sequence key={i} from={from} durationInFrames={dur}>
+             <FullCtx.Provider value={sFull}>
               <SceneWrap dur={dur}>{renderScene(s, dur)}</SceneWrap>
               {pod && (s.audio ? <PodAudio audio={s.audio} close={i % 2 === 1} /> : <PodFake speaking={!!s.say} close={i % 2 === 1} />)}
-              {s.type !== 'cta' && <Stickers text={s.say} dur={dur} full={full || pod} pod={pod} seed={i} />}
-              {pod ? <WordCaption text={s.say} dur={dur} /> : full ? <BigCaptions text={s.say} dur={dur} /> : <Subtitle text={s.say} dur={dur} />}
-              {!full && !pod && (s.audio ? <AudioMouth audio={s.audio} /> : <FakeMouth speaking={!!s.say} />)}
+              {s.type !== 'cta' && <Stickers text={s.say} dur={dur} full={sFull || pod} pod={pod} seed={i} />}
+              {pod ? <WordCaption text={s.say} dur={dur} /> : sFull ? <BigCaptions text={s.say} dur={dur} /> : <Subtitle text={s.say} dur={dur} />}
+              {guide && character && (s.audio ? <SellerAudio imgs={character} audio={s.audio} enter={i === 0} /> : <SellerFake imgs={character} speaking={!!s.say} enter={i === 0} />)}
+              {!sFull && !pod && !(guide && character) && (s.audio ? <AudioMouth audio={s.audio} /> : <FakeMouth speaking={!!s.say} />)}
               {s.audio && <Audio src={staticFile(s.audio)} />}
+             </FullCtx.Provider>
             </Sequence>
           );
           from += dur;
