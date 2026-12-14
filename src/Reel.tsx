@@ -1046,8 +1046,13 @@ const SellerAudio: React.FC<{imgs: CharacterImgs; audio: string; enter: boolean}
       const v = visualizeAudio({fps: FPS, frame: Math.max(0, fr), audioData: data, numberOfSamples: 16});
       return Math.min(1, (v.slice(1, 8).reduce((a, b) => a + b, 0) / 7) * 9);
     };
+    // Se normaliza contra el pico de la frase y se cierra la boca en los "valles" entre sílabas.
+    let peak = 0.05;
+    for (let k = 0; k < data.durationInSeconds * FPS; k += 4) peak = Math.max(peak, lvl(k));
+    const blk = (b: number) => (lvl(b) + lvl(b + 1) + lvl(b + 2)) / 3 / peak;
     const b = Math.floor(f / 3) * 3;
-    talk = (lvl(b) + lvl(b + 1) + lvl(b + 2)) / 3;
+    const now = blk(b), prev = blk(b - 3);
+    talk = now < 0.12 || (now < prev * 0.75 && now < 0.6) ? 0 : now < 0.55 ? 0.35 : 0.8;
   }
   return <SellerImg imgs={imgs} talk={talk} enter={enter} />;
 };
