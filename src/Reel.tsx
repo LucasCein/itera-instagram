@@ -1003,24 +1003,29 @@ const PodFake: React.FC<{speaking: boolean; close: boolean}> = ({speaking, close
   return <PodcastBottom talk={talk} close={close} />;
 };
 
-// Vendedor hecho con IA: cambia de imagen según la voz (boca A / O), parpadea y se mueve.
+// Vendedor hecho con IA: las variantes solo cambian la boca u ojos, así que se superponen con fundidos suaves.
+const sstep = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const BLINKS = [40, 150, 210, 330, 470, 520, 640, 790, 900, 1010];
 const SellerImg: React.FC<{imgs: CharacterImgs; talk: number; enter: boolean}> = ({imgs, talk, enter}) => {
   const f = useCurrentFrame();
-  const p = enter ? spring({frame: f, fps: FPS, config: {damping: 13, stiffness: 120}}) : 1;
-  let src = imgs.base;
-  if (imgs.a && talk > 0.55) src = imgs.a;
-  else if ((imgs.o || imgs.a) && talk > 0.18) src = imgs.o || imgs.a!;
-  const blinking = imgs.blink && talk < 0.18 && f % 105 > 100;
-  if (blinking) src = imgs.blink!;
-  const sway = Math.sin(f / 28) * 1.2 + talk * 1.5;
-  const breathe = 1 + Math.sin(f / 18) * 0.008;
-  const bob = Math.sin(f / 15) * 4 - talk * 6;
+  const {durationInFrames} = useVideoConfig();
+  const p = enter ? spring({frame: f, fps: FPS, config: {damping: 20, stiffness: 90}}) : 1;
+  const wa = imgs.a ? sstep(0.5, 0.75, talk) : 0;
+  const wo = (imgs.o || imgs.a) ? sstep(0.12, 0.32, talk) * (1 - wa) : 0;
+  const bt = BLINKS.map((b) => f - (b % 330)).find((d) => d >= 0 && d < 6);
+  const wb = imgs.blink && bt !== undefined ? Math.sin((bt / 6) * Math.PI) : 0;
+  const breathe = Math.sin(f / 22) * 3;
+  const push = 1 + 0.025 * (f / Math.max(1, durationInFrames));
+  const layer = (src: string, op: number) => op > 0.01 &&
+    <Img src={staticFile(src)} style={{position: 'absolute', left: 0, top: 0, height: 1280, opacity: op}} />;
   return (
-    <div style={{position: 'absolute', top: 1010 + (1 - p) * 900, left: 0, width: 1080, height: 910, display: 'flex', justifyContent: 'center'}}>
-      <div style={{position: 'absolute', bottom: -30, width: 600, height: 80, borderRadius: '50%', background: '#00000033', filter: 'blur(20px)'}} />
-      <div style={{position: 'relative', height: 1280, transformOrigin: '50% 100%',
-        transform: `translateY(${bob}px) rotate(${sway}deg) scale(${breathe}, ${2 - breathe})`}}>
-        <Img src={staticFile(src)} style={{height: 1280, display: 'block'}} />
+    <div style={{position: 'absolute', top: 1010 + (1 - p) * 500, left: 0, width: 1080, height: 910, display: 'flex', justifyContent: 'center', opacity: Math.min(1, p * 1.5)}}>
+      <div style={{position: 'relative', height: 1280, transformOrigin: '50% 30%', transform: `translateY(${breathe}px) scale(${push})`}}>
+        <Img src={staticFile(imgs.base)} style={{height: 1280, display: 'block'}} />
+        {imgs.o && layer(imgs.o, wo)}
+        {!imgs.o && imgs.a && layer(imgs.a, wo)}
+        {imgs.a && layer(imgs.a, wa)}
+        {imgs.blink && layer(imgs.blink, wb)}
         {imgs.logo && <svg viewBox="0 0 48 48" style={{position: 'absolute', left: `${imgs.logo.x * 100}%`, top: `${imgs.logo.y * 100}%`,
           width: `${imgs.logo.w * 100}%`, opacity: 0.95}}>
           <g fill="none" strokeWidth="7" strokeLinejoin="round">
@@ -1031,19 +1036,25 @@ const SellerImg: React.FC<{imgs: CharacterImgs; talk: number; enter: boolean}> =
     </div>
   );
 };
+// Volumen de la voz suavizado: se mide cada 3 cuadros y se interpola (como el lip-sync de animación).
 const SellerAudio: React.FC<{imgs: CharacterImgs; audio: string; enter: boolean}> = ({imgs, audio, enter}) => {
   const f = useCurrentFrame();
   const data = useAudioData(staticFile(audio));
   let talk = 0;
   if (data) {
-    const v = visualizeAudio({fps: FPS, frame: f, audioData: data, numberOfSamples: 16});
-    talk = Math.min(1, (v.slice(1, 8).reduce((a, b) => a + b, 0) / 7) * 9);
+    const lvl = (fr: number) => {
+      const v = visualizeAudio({fps: FPS, frame: Math.max(0, fr), audioData: data, numberOfSamples: 16});
+      return Math.min(1, (v.slice(1, 8).reduce((a, b) => a + b, 0) / 7) * 9);
+    };
+    const b = Math.floor(f / 3) * 3;
+    const l0 = (lvl(b) + lvl(b + 1)) / 2, l1 = (lvl(b + 3) + lvl(b + 4)) / 2;
+    talk = l0 + (l1 - l0) * ((f - b) / 3);
   }
   return <SellerImg imgs={imgs} talk={talk} enter={enter} />;
 };
 const SellerFake: React.FC<{imgs: CharacterImgs; speaking: boolean; enter: boolean}> = ({imgs, speaking, enter}) => {
   const f = useCurrentFrame();
-  const talk = speaking ? (Math.sin(f * 0.9) * 0.5 + 0.5) * (Math.sin(f * 0.23) * 0.3 + 0.7) : 0;
+  const talk = speaking ? (Math.sin(f * 0.45) * 0.5 + 0.5) * (Math.sin(f * 0.13) * 0.3 + 0.7) : 0;
   return <SellerImg imgs={imgs} talk={talk} enter={enter} />;
 };
 
