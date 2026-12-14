@@ -19,6 +19,13 @@
    "say": "Pasar datos de un lado a otro, mandar recordatorios o armar reportes todas las semanas."
   },
   {
+   "type": "slider",
+   "before": "Todo a mano",
+   "after": "Se hace solo",
+   "seconds": 3,
+   "say": "De hacerlo vos, a que se haga solo."
+  },
+  {
    "type": "phone",
    "title": "Listo, |sin vos",
    "notifications": [

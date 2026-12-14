@@ -25,6 +25,10 @@ export type Scene = Base & (
   | {type: 'compare'; title?: string; before: string[]; after: string[]; beforeLabel?: string; afterLabel?: string}
   | {type: 'clock'; title: string}
   | {type: 'loading'; title: string; end?: string}
+  | {type: 'storm'; title?: string; items: string[]}
+  | {type: 'flow'; title: string; steps: {icon: string; label: string}[]}
+  | {type: 'boxes'; title: string; alert?: string}
+  | {type: 'slider'; title?: string; before: string; after: string; beforeIcons?: string[]; afterIcons?: string[]}
   | {type: 'cta'; text: string; sub?: string}
 );
 
@@ -718,6 +722,188 @@ const Subtitle: React.FC<{text?: string; dur: number}> = ({text, dur}) => {
   );
 };
 
+
+// Lluvia de avisos: un montón de notificaciones que tapan la pantalla.
+const Storm: React.FC<{title?: string; items: string[]; dur: number}> = ({title, items, dur}) => {
+  const f = useCurrentFrame();
+  const T = useT();
+  const n = 12;
+  const icons = ['💬', '🔔', '📩', '📞', '❗', '💬'];
+  const gap = Math.max(3, (dur - 20) / n);
+  const shown = Math.min(n, Math.floor(Math.max(0, f - 4) / gap) + 1);
+  return (
+    <Content>
+      {title && <Title text={title} size={60} />}
+      <div style={{position: 'relative', flex: 1}}>
+        {Array.from({length: shown}).map((_, i) => {
+          const q = spring({frame: f - 4 - i * gap, fps: FPS, config: {damping: 11, stiffness: 180}});
+          const x = (i % 2) * 330 + Math.floor(i / 6) * 70 + ((i * 37) % 30);
+          const y = (i % 6) * 92 + Math.floor(i / 6) * 40;
+          const from = i % 2 ? 700 : -700;
+          const rot = ((i * 47) % 14) - 7;
+          return (
+            <div key={i} style={{position: 'absolute', left: x, top: y, width: 500, display: 'flex', gap: 14, alignItems: 'center',
+              background: '#FFFFFF', color: '#1B1B1B', borderRadius: 24, padding: '16px 20px', boxShadow: '0 14px 30px #00000030',
+              transform: `translateX(${(1 - q) * from}px) rotate(${rot * q}deg) scale(${0.9 + 0.1 * q})`,
+              border: `2px solid ${T.dark ? '#ffffff00' : brand.accent + '22'}`}}>
+              <div style={{fontSize: 40}}>{icons[i % icons.length]}</div>
+              <div style={{fontSize: 30, fontWeight: 600}}>{items[i % items.length]}</div>
+            </div>
+          );
+        })}
+        <div style={{position: 'absolute', right: 0, top: -20, minWidth: 90, height: 90, borderRadius: 45, background: brand.bad, color: '#fff',
+          display: 'grid', placeItems: 'center', fontSize: 44, fontWeight: 900, transform: `scale(${1 + 0.2 * Math.max(0, 1 - ((f - 4) % gap) / 5)})`,
+          boxShadow: '0 10px 30px #D6455066'}}>{shown * 3}</div>
+      </div>
+    </Content>
+  );
+};
+
+// Recorrido: un paquete viaja por los pasos y cada uno se enciende al llegar.
+const Flow: React.FC<{title: string; steps: {icon: string; label: string}[]; dur: number}> = ({title, steps, dur}) => {
+  const f = useCurrentFrame();
+  const T = useT();
+  const N = steps.length;
+  const travel = interpolate(f, [10, dur - 16], [0, N - 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const rowH = Math.min(150, 520 / Math.max(1, N - 1));
+  return (
+    <Content>
+      <Title text={title} size={60} />
+      <div style={{position: 'relative', height: rowH * (N - 1) + 130, marginTop: 10}}>
+        <div style={{position: 'absolute', left: 62, top: 60, width: 8, height: rowH * (N - 1), background: T.text + '18', borderRadius: 4}} />
+        <div style={{position: 'absolute', left: 62, top: 60, width: 8, height: rowH * travel, background: brand.good, borderRadius: 4}} />
+        {steps.map((st, i) => {
+          const lit = travel >= i - 0.05;
+          const q = spring({frame: f - 4 - i * 4, fps: FPS, config: {damping: 14}});
+          const pulse = lit ? spring({frame: f - (10 + (i / Math.max(1, N - 1)) * (dur - 26)), fps: FPS, config: {damping: 8}}) : 0;
+          return (
+            <div key={i} style={{position: 'absolute', left: 0, top: i * rowH, display: 'flex', alignItems: 'center', gap: 28, opacity: q}}>
+              <div style={{width: 132, height: 132, borderRadius: 66, display: 'grid', placeItems: 'center', fontSize: 64,
+                background: lit ? brand.good : T.card, border: `4px solid ${lit ? brand.good : T.cardBorder}`,
+                boxShadow: lit ? `0 0 0 ${pulse * 18}px ${brand.good}33` : 'none', transform: `scale(${1 + 0.12 * Math.sin(pulse * Math.PI)})`}}>{st.icon}</div>
+              <div style={{fontSize: 46, fontWeight: 700, opacity: lit ? 1 : 0.55}}>{st.label}{lit ? ' ✓' : ''}</div>
+            </div>
+          );
+        })}
+        <div style={{position: 'absolute', left: 26, top: travel * rowH + 26, width: 80, height: 80, display: 'grid', placeItems: 'center',
+          fontSize: 54, filter: 'drop-shadow(0 6px 10px #0004)', transform: `rotate(${Math.sin(f / 4) * 10}deg)`}}>📦</div>
+      </div>
+    </Content>
+  );
+};
+
+// Cajas de stock: se apilan, se venden y salta el aviso.
+const Boxes: React.FC<{title: string; alert?: string; dur: number}> = ({title, alert = 'Quedan pocas unidades', dur}) => {
+  const f = useCurrentFrame();
+  const T = useT();
+  const total = 15;
+  const sellStart = dur * 0.45;
+  const sold = Math.floor(interpolate(f, [sellStart, dur - 22], [0, 11], clamp));
+  const al = spring({frame: f - (dur - 20), fps: FPS, config: {damping: 9}});
+  return (
+    <Content>
+      <Title text={title} size={60} />
+      <div style={{position: 'relative', height: 520}}>
+        {Array.from({length: total}).map((_, i) => {
+          const col = i % 5, row = Math.floor(i / 5);
+          const q = spring({frame: f - 4 - i * 1.6, fps: FPS, config: {damping: 12}});
+          const k = total - 1 - i;
+          const gone = k < sold;
+          const g = gone ? spring({frame: f - sellStart - k * ((dur - 22 - sellStart) / 11), fps: FPS, config: {damping: 14}}) : 0;
+          return (
+            <div key={i} style={{position: 'absolute', left: 40 + col * 168, top: 360 - row * 150 - (1 - q) * 600, width: 150, height: 140,
+              borderRadius: 16, background: 'linear-gradient(180deg, #D9A066, #B97A42)', border: '4px solid #8A5A2E',
+              display: 'grid', placeItems: 'center', fontSize: 44, opacity: 1 - g,
+              transform: `translateX(${g * 600}px) rotate(${g * 25}deg)`}}>
+              <div style={{width: '100%', height: 14, background: '#8A5A2E55', position: 'absolute', top: 30}} />📦
+            </div>
+          );
+        })}
+        <div style={{position: 'absolute', right: 0, top: -10, background: T.card, borderRadius: 20, padding: '14px 22px', fontSize: 36,
+          fontWeight: 800, border: `2px solid ${T.cardBorder}`}}>Stock: {total - sold}</div>
+        <div style={{position: 'absolute', left: 60, top: 120, background: brand.bad, color: '#fff', fontSize: 40, fontWeight: 800,
+          padding: '18px 30px', borderRadius: 20, opacity: al, transform: `scale(${0.5 + 0.5 * al}) rotate(-3deg)`,
+          boxShadow: '0 12px 30px #D6455055'}}>🔔 {alert}</div>
+      </div>
+    </Content>
+  );
+};
+
+// Deslizador antes/después: una línea barre la pantalla y deja ver la versión ordenada.
+const Slider: React.FC<{title?: string; before: string; after: string; beforeIcons?: string[]; afterIcons?: string[]; dur: number}> = (
+  {title, before, after, beforeIcons = ['😩', '📄', '❌', '⏰', '📞'], afterIcons = ['✅', '⚡', '📈', '😌', '🙌'], dur}) => {
+  const f = useCurrentFrame();
+  const x = interpolate(f, [dur * 0.35, dur * 0.7], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const panel = (txt: string, icons: string[], good: boolean) => (
+    <div style={{position: 'absolute', inset: 0, borderRadius: 32, overflow: 'hidden', display: 'flex', flexDirection: 'column',
+      justifyContent: 'center', alignItems: 'center', gap: 30,
+      background: good ? 'linear-gradient(160deg, #2E9E6B, #1C6B48)' : 'linear-gradient(160deg, #3A2B2E, #1E1416)'}}>
+      {icons.map((ic, i) => (
+        <div key={i} style={{position: 'absolute', fontSize: 80, left: `${10 + ((i * 37) % 75)}%`, top: `${8 + ((i * 53) % 78)}%`,
+          transform: good ? `translateY(${Math.sin(f / 10 + i) * 10}px)` : `rotate(${Math.sin(f / 2 + i) * 12}deg) translateX(${Math.sin(f / 1.5 + i) * 5}px)`,
+          opacity: 0.85}}>{ic}</div>
+      ))}
+      <div style={{fontSize: 70, fontWeight: 900, color: '#fff', textAlign: 'center', padding: '0 50px', lineHeight: 1.05,
+        textShadow: '0 6px 20px #0006', position: 'relative'}}>{txt}</div>
+    </div>
+  );
+  return (
+    <Content>
+      {title && <Title text={title} size={60} />}
+      <div style={{position: 'relative', flex: 1, minHeight: 520}}>
+        {panel(before, beforeIcons, false)}
+        <div style={{position: 'absolute', inset: 0, clipPath: `inset(0 ${(1 - x) * 100}% 0 0)`}}>{panel(after, afterIcons, true)}</div>
+        <div style={{position: 'absolute', top: -10, bottom: -10, left: `calc(${x * 100}% - 5px)`, width: 10, background: '#fff', borderRadius: 5,
+          boxShadow: '0 0 20px #fff', opacity: x > 0 && x < 1 ? 1 : 0}} />
+      </div>
+    </Content>
+  );
+};
+
+// Íconos animados que saltan cuando la voz dice ciertas palabras.
+const KEYWORDS: [RegExp, string][] = [
+  [/^(whatsapp|mensaje|chat|respond|escrib)/, '💬'], [/^(vend|venta|cobr|plata|dinero|pago|pagar|paga$|pagos)/, '💸'], [/^(compr|carrito|tienda)/, '🛒'],
+  [/^(pedido|envio|stock|producto|caja)/, '📦'], [/^(tiempo|hora|minuto|segundo|semana|tard|espera)/, '⏰'],
+  [/^(google|busc|encuentr|aparec)/, '🔍'], [/^(web|pagina|online|internet)/, '💻'], [/^(celular|telefono)/, '📱'],
+  [/^(turno|agenda|horario|dia)/, '📅'], [/^(cliente)/, '🙋'], [/^(planilla|excel|dato|reporte|cuenta)/, '📊'],
+  [/^(perd|olvid|error|pis)/, '😩'], [/^(automat|sistema|solo$|sola$)/, '🤖'], [/^(dorm|noche)/, '🌙'],
+  [/^(rapid|instante|enseguida|al instante)/, '⚡'], [/^(avis|notific|recordatorio)/, '🔔'], [/^(competencia)/, '🏃'],
+  [/^(negocio|empresa|local)/, '🏪'], [/^(crec|mejor)/, '📈'], [/^(gratis|ahorr)/, '💰'],
+];
+const norm = (w: string) => w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ]/g, '');
+const Stickers: React.FC<{text?: string; dur: number; full: boolean; seed: number}> = ({text, dur, full, seed}) => {
+  const f = useCurrentFrame();
+  if (!text) return null;
+  const words = text.split(' ').filter(Boolean);
+  const speak = Math.max(1, dur - 12);
+  const hits: {t: number; e: string}[] = [];
+  const used = new Set<string>();
+  words.forEach((w, i) => {
+    const n = norm(w);
+    const k = KEYWORDS.find(([re]) => re.test(n));
+    if (k && !used.has(k[1]) && hits.length < 3) { used.add(k[1]); hits.push({t: (i / words.length) * speak, e: k[1]}); }
+  });
+  const spots = full
+    ? [[60, 1250], [830, 1220], [820, 300], [70, 330], [860, 1330]]
+    : [[60, 1130], [840, 1100], [80, 1450], [860, 1420]];
+  return (
+    <>
+      {hits.map((h, i) => {
+        const q = spring({frame: f - h.t, fps: FPS, config: {damping: 9, stiffness: 220}});
+        if (f < h.t) return null;
+        const life = f - h.t;
+        const out = interpolate(life, [45, 55], [1, 0], clamp);
+        const [x, y] = spots[(i + seed) % spots.length];
+        return (
+          <div key={i} style={{position: 'absolute', left: x, top: y - life * 0.6, width: 150, height: 150, borderRadius: 40,
+            background: '#FFFFFF', display: 'grid', placeItems: 'center', fontSize: 92, boxShadow: '0 16px 40px #00000033',
+            transform: `scale(${q * out}) rotate(${(1 - q) * -40 + Math.sin(life / 6) * 6}deg)`}}>{h.e}</div>
+        );
+      })}
+    </>
+  );
+};
+
 // Subtítulos grandes estilo Reels: grupos de 3 palabras, la palabra que se dice resaltada.
 const BigCaptions: React.FC<{text?: string; dur: number}> = ({text, dur}) => {
   const f = useCurrentFrame();
@@ -772,6 +958,10 @@ const renderScene = (s: Scene, dur: number) => {
     case 'compare': return <Compare title={s.title} before={s.before} after={s.after} beforeLabel={s.beforeLabel} afterLabel={s.afterLabel} dur={dur} />;
     case 'clock': return <Clock title={s.title} />;
     case 'loading': return <Loading title={s.title} end={s.end} dur={dur} />;
+    case 'storm': return <Storm title={s.title} items={s.items} dur={dur} />;
+    case 'flow': return <Flow title={s.title} steps={s.steps} dur={dur} />;
+    case 'boxes': return <Boxes title={s.title} alert={s.alert} dur={dur} />;
+    case 'slider': return <Slider title={s.title} before={s.before} after={s.after} beforeIcons={s.beforeIcons} afterIcons={s.afterIcons} dur={dur} />;
     case 'cta': return <Cta text={s.text} sub={s.sub} />;
   }
 };
@@ -837,6 +1027,7 @@ export const Reel: React.FC<ReelProps> = ({scenes, music, look = 0, format = 'pr
           const el = (
             <Sequence key={i} from={from} durationInFrames={dur}>
               <SceneWrap dur={dur}>{renderScene(s, dur)}</SceneWrap>
+              {s.type !== 'cta' && <Stickers text={s.say} dur={dur} full={full} seed={i} />}
               {full ? <BigCaptions text={s.say} dur={dur} /> : <Subtitle text={s.say} dur={dur} />}
               {!full && (s.audio ? <AudioMouth audio={s.audio} /> : <FakeMouth speaking={!!s.say} />)}
               {s.audio && <Audio src={staticFile(s.audio)} />}

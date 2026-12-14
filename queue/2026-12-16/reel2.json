@@ -8,22 +8,14 @@
    "say": "Vender solo por mensajes, sin tienda online, es perder ventas todos los días."
   },
   {
-   "type": "chat",
+   "type": "storm",
    "title": "Vender |por mensaje",
-   "contact": "Clientes",
-   "messages": [
-    {
-     "text": "¿Precio?"
-    },
-    {
-     "text": "¿Tenés en azul?"
-    },
-    {
-     "text": "¿Hacen envíos?"
-    },
-    {
-     "text": "Bueno, después veo"
-    }
+   "items": [
+    "¿Precio?",
+    "¿Tenés en azul?",
+    "¿Hacen envíos?",
+    "Hola??",
+    "¿Sigue disponible?"
    ],
    "seconds": 4,
    "say": "Si tardás en responder, el cliente compra en otro lado."

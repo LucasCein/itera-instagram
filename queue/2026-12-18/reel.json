@@ -14,14 +14,10 @@
    "say": "Con un sistema a medida lo ves en un panel, actualizado al momento."
   },
   {
-   "type": "phone",
-   "title": "Te avisa |a tiempo",
-   "notifications": [
-    "Venta: stock descontado",
-    "Quedan pocas unidades",
-    "Reponer producto"
-   ],
-   "seconds": 4,
+   "type": "boxes",
+   "title": "Cada venta, |descontada",
+   "alert": "Quedan pocas unidades",
+   "seconds": 5,
    "say": "Cada venta descuenta el stock y te avisa cuando algo se está por terminar."
   },
   {

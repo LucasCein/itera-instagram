@@ -15,6 +15,13 @@
    "say": "Cada segundo que tarda, es un cliente que se aburre y se va."
   },
   {
+   "type": "slider",
+   "before": "Web lenta",
+   "after": "Web que vende",
+   "seconds": 3,
+   "say": "Y el cliente se queda y te escribe."
+  },
+  {
    "type": "steps",
    "title": "Una web |que vende",
    "steps": [

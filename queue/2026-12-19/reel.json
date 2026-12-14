@@ -8,25 +8,14 @@
    "say": "¿Respondés el mismo mensaje treinta veces por día?"
   },
   {
-   "type": "chat",
+   "type": "storm",
    "title": "Siempre |lo mismo",
-   "contact": "Clientes",
-   "messages": [
-    {
-     "text": "¿Precio?"
-    },
-    {
-     "text": "¿Horarios?"
-    },
-    {
-     "text": "¿Precio?"
-    },
-    {
-     "text": "¿Dónde están?"
-    },
-    {
-     "text": "¿Precio?"
-    }
+   "items": [
+    "¿Precio?",
+    "¿Horarios?",
+    "¿Dónde están?",
+    "¿Precio?",
+    "¿Hacen envíos?"
    ],
    "seconds": 4,
    "say": "Precio, horarios, dirección. Una y otra vez."

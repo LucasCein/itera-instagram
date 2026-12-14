@@ -19,6 +19,26 @@
    "say": "El cliente entra, elige, paga y a vos te llega el aviso."
   },
   {
+   "type": "flow",
+   "title": "Así de |simple",
+   "steps": [
+    {
+     "icon": "🛍️",
+     "label": "Elige"
+    },
+    {
+     "icon": "💳",
+     "label": "Paga"
+    },
+    {
+     "icon": "🚚",
+     "label": "Sale el envío"
+    }
+   ],
+   "seconds": 4,
+   "say": "Elige, paga y sale el envío, sin que tengas que estar."
+  },
+  {
    "type": "ecommerce",
    "title": "Tu tienda, |abierta siempre",
    "seconds": 4,
