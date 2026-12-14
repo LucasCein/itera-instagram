@@ -1004,16 +1004,16 @@ const PodFake: React.FC<{speaking: boolean; close: boolean}> = ({speaking, close
 };
 
 // Vendedor hecho con IA: las variantes solo cambian la boca u ojos, así que se superponen con fundidos suaves.
-const sstep = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const BLINKS = [40, 150, 210, 330, 470, 520, 640, 790, 900, 1010];
 const SellerImg: React.FC<{imgs: CharacterImgs; talk: number; enter: boolean}> = ({imgs, talk, enter}) => {
   const f = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const p = enter ? spring({frame: f, fps: FPS, config: {damping: 20, stiffness: 90}}) : 1;
-  const wa = imgs.a ? sstep(0.5, 0.75, talk) : 0;
-  const wo = (imgs.o || imgs.a) ? sstep(0.12, 0.32, talk) * (1 - wa) : 0;
-  const bt = BLINKS.map((b) => f - (b % 330)).find((d) => d >= 0 && d < 6);
-  const wb = imgs.blink && bt !== undefined ? Math.sin((bt / 6) * Math.PI) : 0;
+  // Cambios de boca secos (sin fundido, que deja doble boca) y sostenidos por bloques de 3 cuadros.
+  const wa = imgs.a && talk > 0.55 ? 1 : 0;
+  const wo = (imgs.o || imgs.a) && !wa && talk > 0.2 ? 1 : 0;
+  const bt = BLINKS.map((b) => f - (b % 330)).find((d) => d >= 0 && d < 4);
+  const wb = imgs.blink && bt !== undefined && !wa && !wo ? 1 : 0;
   const breathe = Math.sin(f / 22) * 3;
   const push = 1 + 0.025 * (f / Math.max(1, durationInFrames));
   const layer = (src: string, op: number) => op > 0.01 &&
@@ -1047,14 +1047,14 @@ const SellerAudio: React.FC<{imgs: CharacterImgs; audio: string; enter: boolean}
       return Math.min(1, (v.slice(1, 8).reduce((a, b) => a + b, 0) / 7) * 9);
     };
     const b = Math.floor(f / 3) * 3;
-    const l0 = (lvl(b) + lvl(b + 1)) / 2, l1 = (lvl(b + 3) + lvl(b + 4)) / 2;
-    talk = l0 + (l1 - l0) * ((f - b) / 3);
+    talk = (lvl(b) + lvl(b + 1) + lvl(b + 2)) / 3;
   }
   return <SellerImg imgs={imgs} talk={talk} enter={enter} />;
 };
 const SellerFake: React.FC<{imgs: CharacterImgs; speaking: boolean; enter: boolean}> = ({imgs, speaking, enter}) => {
   const f = useCurrentFrame();
-  const talk = speaking ? (Math.sin(f * 0.45) * 0.5 + 0.5) * (Math.sin(f * 0.13) * 0.3 + 0.7) : 0;
+  const b = Math.floor(f / 3) * 3;
+  const talk = speaking ? (Math.sin(b * 0.45) * 0.5 + 0.5) * (Math.sin(b * 0.13) * 0.3 + 0.7) : 0;
   return <SellerImg imgs={imgs} talk={talk} enter={enter} />;
 };
 
