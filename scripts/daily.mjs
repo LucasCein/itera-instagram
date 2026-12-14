@@ -20,11 +20,26 @@ run('node', ['scripts/check.mjs']);
 if (!existsSync(dir)) { console.log(`No hay contenido en ${dir}. Nada que hacer.`); process.exit(0); }
 mkdirSync(`media/${day}`, {recursive: true});
 const log = [];
-const slot = process.env.SLOT || 'mediodia';
+// Turno: si no viene, se deduce de la hora de Argentina (antes de las 17 = mediodía).
+const hourAR = Number(new Intl.DateTimeFormat('en-US', {timeZone: 'America/Argentina/Buenos_Aires', hour: 'numeric', hourCycle: 'h23'}).format(new Date()));
+const slot = process.env.SLOT || (hourAR < 17 ? 'mediodia' : 'noche');
+// Evita publicar dos veces lo mismo (hay corridas de respaldo por si GitHub atrasa el horario).
+const done = existsSync('published.md') ? readFileSync('published.md', 'utf8').split('\n') : [];
+const already = (name) => done.some((l) => l === `- ${day} ${name}` || l.startsWith(`- ${day} ${name}:`));
+const record = (line) => {
+  log.push(line);
+  if (!publish) return;
+  appendFileSync('published.md', line + '\n');
+  run('git', ['add', 'published.md']);
+  run('git', ['commit', '-m', `Publicado: ${line.slice(2, 40)}`]);
+  run('git', ['pull', '--rebase', '-q']);
+  run('git', ['push']);
+};
 console.log('Turno:', slot);
 
 // 1. Publicación de imagen
-if (slot === 'mediodia' && existsSync(`${dir}/post.json`)) {
+if (slot === 'mediodia' && already('imagen')) console.log('La imagen de hoy ya estaba publicada.');
+else if (slot === 'mediodia' && existsSync(`${dir}/post.json`)) {
   const jpg = `media/${day}/post.jpg`;
   run('npx', ['remotion', 'still', 'src/index.ts', 'Post', jpg, `--props=${dir}/post.json`, '--image-format=jpeg', '--jpeg-quality=92', ...chrome]);
   if (publish) {
@@ -36,12 +51,13 @@ if (slot === 'mediodia' && existsSync(`${dir}/post.json`)) {
   }
   const url = `https://raw.githubusercontent.com/${repo}/${branch}/${jpg}`;
   run('node', ['scripts/publish.mjs', 'image', url, `${dir}/post.txt`, ...yes]);
-  log.push(`- ${day} imagen: ${url}`);
+  record(`- ${day} imagen: ${url}`);
 }
 
 // 2. Reel
 async function reel(name, idx) {
   if (!existsSync(`${dir}/${name}.json`)) return;
+  if (already(name)) { console.log(`${name} de hoy ya estaba publicado.`); return; }
   let props = `${dir}/${name}.json`;
   if (process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || process.env.ELEVENLABS_API_KEY || process.env.AZURE_SPEECH_KEY) {
     run('node', ['scripts/voice.mjs', props]);
@@ -69,9 +85,9 @@ async function reel(name, idx) {
   const mp4 = `out/${day}-${name}.mp4`;
   run('npx', ['remotion', 'render', 'src/index.ts', 'Reel', mp4, `--props=${props}`, ...chrome]);
   run('node', ['scripts/publish.mjs', 'reel', mp4, `${dir}/${name}.txt`, ...yes]);
-  log.push(`- ${day} ${name}`);
+  record(`- ${day} ${name}`);
 }
 if (slot === 'mediodia') await reel('reel', 0);
 else await reel('reel2', 1);
 
-if (publish) appendFileSync('published.md', log.join('\n') + '\n');
+console.log(log.length ? log.join('\n') : 'Nada nuevo para publicar.');
