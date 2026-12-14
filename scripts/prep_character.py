@@ -9,6 +9,7 @@ Solo `base` es obligatoria.
 """
 import sys, glob, os
 import numpy as np
+from scipy import ndimage
 from PIL import Image
 
 src = sys.argv[1]
@@ -57,7 +58,19 @@ for name in ['a', 'o', 'blink']:
     dy, dx = shift_of(gray(layers['base']), gray(k))
     if abs(dy) < 80 and abs(dx) < 80:
         k = np.roll(k, (dy, dx), axis=(0, 1))
-    print(f'{name}: corrida {dx},{dy} px')
+        img = Image.fromarray(np.roll(np.asarray(img), (dy, dx), axis=(0, 1)))
+    # Solo tomamos de la variante la zona que cambia (boca u ojos) y el resto queda igual a la base: así no tiembla.
+    diff = np.abs(np.asarray(img).astype(np.float32) - np.asarray(base).astype(np.float32)).mean(2) > 30
+    diff = ndimage.binary_opening(diff, iterations=3)
+    lab, n = ndimage.label(diff)
+    if n:
+        sizes = ndimage.sum(diff, lab, range(1, n + 1))
+        keep = np.isin(lab, 1 + np.where(sizes >= max(400, sizes.max() * 0.15))[0])
+        keep = ndimage.binary_dilation(keep, iterations=18)
+        m = ndimage.gaussian_filter(keep.astype(np.float32), 8)[..., None]
+        k = (k.astype(np.float32) * m + layers['base'].astype(np.float32) * (1 - m)).astype(np.uint8)
+        ys, xs = np.where(keep)
+        print(f'{name}: corrida {dx},{dy} px · zona x{xs.min()}-{xs.max()} y{ys.min()}-{ys.max()}')
     layers[name] = k
 
 al = layers['base'][..., 3] > 20

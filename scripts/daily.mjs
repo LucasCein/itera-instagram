@@ -82,6 +82,7 @@ async function reel(name, idx) {
     writeFileSync(props, JSON.stringify(pr));
   }
   // Formato: rota entre pantalla (sin personaje) y presentador. 3 de cada 5 sin personaje. (podcast queda disponible pero fuera de la rotación: Lucas lo prefiere tipo vendedor).
+  if (process.env.FORMAT) pr.format = process.env.FORMAT; // para vistas previas
   if (pr.format === undefined) {
     const n = Math.floor(Date.parse(day) / 86400000) * 2 + idx;
     // Si ya está el vendedor hecho con IA (public/character/base.png), abre y cierra el video ('guia').

@@ -1,0 +1,49 @@
+name: Vista previa (sin publicar)
+
+# Cambiar vista-previa.txt arma un Reel con voz SIN publicarlo y lo deja en la rama previews.
+# Formato del archivo (una línea): DIA TURNO [FORMATO]   ej: 2026-12-16 noche guia
+on:
+  push:
+    branches: [main]
+    paths: ['vista-previa.txt']
+
+permissions:
+  contents: write
+
+jobs:
+  previa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm ci
+      - name: Leer pedido
+        run: |
+          read DAY SLOT FORMAT < vista-previa.txt
+          echo "DAY=$DAY" >> $GITHUB_ENV
+          echo "SLOT=$SLOT" >> $GITHUB_ENV
+          echo "FORMAT=$FORMAT" >> $GITHUB_ENV
+      - name: Armar sin publicar
+        env:
+          AUTO_PUBLISH: 'false'
+          IG_USER_ID: '17841446735165840'
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_VOICE: ${{ vars.GEMINI_VOICE }}
+        run: node scripts/daily.mjs
+      - name: Guardar vista previa
+        run: |
+          git config user.name "itera-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/prev && cp out/*.mp4 /tmp/prev/
+          git switch --orphan previews-tmp
+          git rm -rq --cached . || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/prev/* .
+          git add -A && git commit -m "Vista previa $DAY $SLOT $FORMAT"
+          git push -f origin previews-tmp:previews
