@@ -81,10 +81,10 @@ async function reel(name, idx) {
     props = props.replace(/(\.music)?\.json$/, '.look.json');
     writeFileSync(props, JSON.stringify(pr));
   }
-  // Formato: rota entre podcast (presentador en su escritorio), pantalla (sin personaje) y presentador. 3 de cada 5 sin personaje.
+  // Formato: rota entre pantalla (sin personaje) y presentador. 3 de cada 5 sin personaje. (podcast queda disponible pero fuera de la rotación: Lucas lo prefiere tipo vendedor).
   if (pr.format === undefined) {
     const n = Math.floor(Date.parse(day) / 86400000) * 2 + idx;
-    pr.format = ['podcast', 'pantalla', 'presentador', 'pantalla', 'pantalla'][n % 5];
+    pr.format = ['presentador', 'pantalla', 'pantalla', 'presentador', 'pantalla'][n % 5];
     props = props.replace(/(\.music|\.look)?\.json$/, '.fmt.json');
     writeFileSync(props, JSON.stringify(pr));
   }
