@@ -92,7 +92,7 @@ async function reel(name, idx) {
   }
   if (pr.format === 'guia' && !pr.character) {
     if (existsSync('public/character/base.png')) {
-      pr.character = {base: 'character/base.png'};
+      pr.character = {base: 'character/base.png', logo: {x: 0.55, y: 0.43, w: 0.09}};
       for (const v of ['a', 'o', 'blink']) if (existsSync(`public/character/${v}.png`)) pr.character[v] = `character/${v}.png`;
     } else pr.format = 'presentador';
     props = props.replace(/(\.music|\.look|\.fmt)?\.json$/, '.char.json');

@@ -39,7 +39,7 @@ export type Scene = Base & (
 // con subtítulos grandes palabra por palabra). Si no viene, 'presentador'.
 // 'podcast': arriba la animación, en el medio la palabra que se dice y abajo el presentador en su escritorio (estilo neón).
 // 'guia': el vendedor (imágenes de IA en public/character) abre y cierra el video; en el medio, animación a pantalla completa.
-export type CharacterImgs = {base: string; a?: string; o?: string; blink?: string};
+export type CharacterImgs = {base: string; a?: string; o?: string; blink?: string; logo?: {x: number; y: number; w: number}};
 export type ReelProps = {scenes: Scene[]; music?: string; look?: number; format?: 'presentador' | 'pantalla' | 'podcast' | 'guia'; character?: CharacterImgs};
 
 const FPS = 30;
@@ -1018,8 +1018,16 @@ const SellerImg: React.FC<{imgs: CharacterImgs; talk: number; enter: boolean}> =
   return (
     <div style={{position: 'absolute', top: 1010 + (1 - p) * 900, left: 0, width: 1080, height: 910, display: 'flex', justifyContent: 'center'}}>
       <div style={{position: 'absolute', bottom: -30, width: 600, height: 80, borderRadius: '50%', background: '#00000033', filter: 'blur(20px)'}} />
-      <Img src={staticFile(src)} style={{height: 1040, transformOrigin: '50% 100%',
-        transform: `translateY(${bob}px) rotate(${sway}deg) scale(${breathe}, ${2 - breathe})`}} />
+      <div style={{position: 'relative', height: 1280, transformOrigin: '50% 100%',
+        transform: `translateY(${bob}px) rotate(${sway}deg) scale(${breathe}, ${2 - breathe})`}}>
+        <Img src={staticFile(src)} style={{height: 1280, display: 'block'}} />
+        {imgs.logo && <svg viewBox="0 0 48 48" style={{position: 'absolute', left: `${imgs.logo.x * 100}%`, top: `${imgs.logo.y * 100}%`,
+          width: `${imgs.logo.w * 100}%`, opacity: 0.95}}>
+          <g fill="none" strokeWidth="7" strokeLinejoin="round">
+            <path stroke="#FFFFFF" d="M5 31V19l13-13h14L19 19v10" /><path stroke="#D9CCFF" d="M43 17v12L30 42H16l13-13V19" />
+          </g>
+        </svg>}
+      </div>
     </div>
   );
 };
