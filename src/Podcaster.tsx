@@ -36,6 +36,11 @@ export const PodcastSet: React.FC<{talk: number; close?: boolean; neon?: string}
           <feGaussianBlur stdDeviation="10" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
         <filter id="soft"><feGaussianBlur stdDeviation="30" /></filter>
+        <filter id="blur6"><feGaussianBlur stdDeviation="6" /></filter>
+        <linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4A3328" /><stop offset="1" stopColor="#1E1411" /></linearGradient>
+        <linearGradient id="beardG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3A2820" /><stop offset="1" stopColor="#1A110E" /></linearGradient>
+        <radialGradient id="iris" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stopColor="#7A5238" /><stop offset="1" stopColor="#2A1A12" /></radialGradient>
+        <clipPath id="faceClip"><path d="M395 300 C395 140 685 140 685 300 L685 380 C685 480 610 545 540 545 C470 545 395 480 395 380 Z" /></clipPath>
       </defs>
       <rect width="1080" height="960" fill="url(#wall)" />
       <g transform={cam}>
@@ -84,11 +89,22 @@ export const PodcastSet: React.FC<{talk: number; close?: boolean; neon?: string}
           <ellipse cx="392" cy="350" rx="30" ry="44" fill={skinS} />
           <ellipse cx="688" cy="350" rx="30" ry="44" fill={skinS} />
           <path d="M395 300 C395 140 685 140 685 300 L685 380 C685 480 610 545 540 545 C470 545 395 480 395 380 Z" fill="url(#face)" />
+          <g clipPath="url(#faceClip)">
+            {/* sombra del pelo en la frente y luz de borde violeta */}
+            <path d="M380 215 C450 250 620 250 700 215 L700 260 C620 285 460 285 380 260 Z" fill="#8A5A40" opacity="0.35" filter="url(#blur6)" />
+            <path d="M672 260 C690 330 690 420 650 480" stroke={neon} strokeWidth="14" fill="none" opacity="0.45" filter="url(#blur6)" />
+            <path d="M408 270 C398 340 400 420 430 470" stroke="#000" strokeWidth="22" fill="none" opacity="0.10" filter="url(#blur6)" />
+            {/* mejillas */}
+            <ellipse cx="452" cy="395" rx="34" ry="20" fill="#E07A6A" opacity="0.28" filter="url(#blur6)" />
+            <ellipse cx="628" cy="395" rx="34" ry="20" fill="#E07A6A" opacity="0.28" filter="url(#blur6)" />
+          </g>
           {/* barba */}
-          <path d="M398 375 C405 490 480 548 540 548 C600 548 675 490 682 375 C660 450 610 470 540 470 C470 470 420 450 398 375 Z" fill={hair} />
+          <path d="M398 375 C405 490 480 548 540 548 C600 548 675 490 682 375 C660 450 610 470 540 470 C470 470 420 450 398 375 Z" fill="url(#beardG)" />
           <path d="M470 440 C500 425 580 425 610 440 C590 432 490 432 470 440 Z" fill={hair} />
           {/* pelo con jopo */}
-          <path d="M388 320 C360 170 450 92 560 96 C670 100 720 190 692 320 C682 250 655 215 610 210 C560 232 480 222 440 208 C410 235 395 275 388 320 Z" fill={hair} />
+          <path d="M388 320 C360 170 450 92 560 96 C670 100 720 190 692 320 C682 250 655 215 610 210 C560 232 480 222 440 208 C410 235 395 275 388 320 Z" fill="url(#hairG)" />
+          <path d="M470 120 C520 100 600 102 640 128" stroke="#7A5644" strokeWidth="10" fill="none" strokeLinecap="round" opacity="0.6" />
+          <path d="M500 140 C540 126 590 128 620 142" stroke="#7A5644" strokeWidth="6" fill="none" strokeLinecap="round" opacity="0.4" />
           <path d="M455 150 C500 112 600 110 640 150 C600 132 510 132 455 150 Z" fill={hairL} />
           {/* auriculares */}
           <path d="M378 330 C370 120 710 120 702 330" stroke="#1A1424" strokeWidth="26" fill="none" strokeLinecap="round" />
@@ -105,16 +121,20 @@ export const PodcastSet: React.FC<{talk: number; close?: boolean; neon?: string}
           <g transform={`translate(0 320) scale(1 ${blink}) translate(0 -320)`}>
             <ellipse cx="485" cy="322" rx="26" ry="24" fill="#fff" />
             <ellipse cx="595" cy="322" rx="26" ry="24" fill="#fff" />
-            <circle cx={488 + look} cy="324" r="15" fill="#3B2A22" />
-            <circle cx={598 + look} cy="324" r="15" fill="#3B2A22" />
+            <circle cx={488 + look} cy="324" r="15" fill="url(#iris)" />
+            <circle cx={598 + look} cy="324" r="15" fill="url(#iris)" />
             <circle cx={488 + look} cy="324" r="8" fill="#0D0A0A" />
             <circle cx={598 + look} cy="324" r="8" fill="#0D0A0A" />
             <circle cx={494 + look} cy="317" r="5" fill="#fff" />
             <circle cx={604 + look} cy="317" r="5" fill="#fff" />
+            <path d="M457 316 C470 296 500 294 513 312" stroke="#3A2820" strokeWidth="6" fill="none" strokeLinecap="round" />
+            <path d="M567 312 C580 294 610 296 623 316" stroke="#3A2820" strokeWidth="6" fill="none" strokeLinecap="round" />
           </g>
           {/* nariz */}
           <path d="M540 335 C528 375 522 392 545 398 C556 400 562 394 560 388" stroke={skinS} strokeWidth="8" fill="none" strokeLinecap="round" />
           <ellipse cx="520" cy="300" rx="70" ry="22" fill="#fff" opacity="0.06" />
+          <ellipse cx="548" cy="395" rx="22" ry="10" fill="#B9775A" opacity="0.35" filter="url(#blur6)" />
+          <ellipse cx="533" cy="352" rx="6" ry="20" fill="#fff" opacity="0.25" filter="url(#blur6)" />
           {/* boca */}
           {t < 0.06 ? (
             <path d="M505 440 Q540 462 575 440" stroke="#6B2E2E" strokeWidth="9" fill="none" strokeLinecap="round" />
