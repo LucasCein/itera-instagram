@@ -44,6 +44,7 @@ DAY=2026-12-14 npm run daily   # arma el contenido de ese día sin publicar
     `clock` (horas que se van), `loading` (web que no carga), `bigtext` (frase grande),
     `storm` (lluvia de mensajes), `flow` (un pedido que recorre los pasos, con íconos), `boxes` (cajas de stock que se venden), `slider` (deslizador antes/después),
     y las de siempre: `hook`, `problem`, `steps`, `automation`, `ecommerce`, `dashboard`, `stat`, `cta`.
+- **Videos de proyectos reales (casos de éxito)**: escena `project` muestra la página real en un navegador (`device: web`) o celular (`device: movil`) que se desplaza sola. Campos: `image` (`projects/{id}-web.jpg` o `-movil.jpg`), `url`, `title`, `tag`, `points`, `scroll` (cuánto baja, en %; páginas largas en celular: 5-12). Las capturas se sacan solas: editá `proyectos.json` y pusheá (workflow shots). Usar `"format": "pantalla"`. Al menos 1 Reel de proyecto por semana, rotando proyectos; textos SOLO con lo que dice el portfolio de iteraconsultora.com.ar (no inventar números). PulsePadel bloquea robots: no hay captura.
   - Regla: no repetir la misma combinación de escenas en el mismo día, y que cada escena tenga que ver con su `say`.
 
 Plantillas: `src/Reel.tsx` (escenas), `src/Character.tsx` (presentador), `src/Post.tsx` (imagen), `src/brand.ts` (colores y fuentes).

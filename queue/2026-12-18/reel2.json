@@ -1,42 +1,45 @@
 {
+ "format": "pantalla",
  "scenes": [
   {
    "type": "hook",
-   "text": "Tu negocio merece algo mejor que una planilla",
-   "highlight": "mejor",
+   "text": "Tu web tiene que mostrar lo que hacés",
+   "highlight": "mostrar",
    "seconds": 3,
-   "say": "Tu negocio merece algo mejor que una planilla compartida."
+   "say": "Si tu empresa hace trabajos grandes, tu web lo tiene que mostrar."
   },
   {
-   "type": "sheet",
-   "title": "La planilla |compartida",
-   "mode": "chaos",
-   "seconds": 3,
-   "say": "Alguien la pisa, alguien la borra, y nadie sabe cuál es la última."
+   "type": "project",
+   "title": "Ceyba |construcción y minería",
+   "image": "projects/ceyba-web.jpg",
+   "url": "ceyba.com.ar",
+   "tag": "Web institucional",
+   "points": [
+    "Obras y servicios",
+    "Capacidad del equipo"
+   ],
+   "scroll": 30,
+   "seconds": 5,
+   "say": "Para Ceyba, de construcción y minería, hicimos un sitio con recorridos por sus obras y servicios."
   },
   {
-   "type": "compare",
-   "before": [
-    "Datos desordenados",
-    "Errores",
-    "Tiempo perdido"
+   "type": "project",
+   "image": "projects/ceyba-movil.jpg",
+   "device": "movil",
+   "url": "ceyba.com.ar",
+   "points": [
+    "Consultas por proyecto"
    ],
-   "after": [
-    "Datos ordenados",
-    "Menos errores",
-    "Más tiempo para vender"
-   ],
-   "beforeLabel": "Planilla",
-   "afterLabel": "Sistema",
+   "scroll": 5,
    "seconds": 4,
-   "say": "Un sistema te da datos ordenados, menos errores y más tiempo para vender."
+   "say": "El cliente conoce al equipo, y puede consultar por su proyecto ahí mismo."
   },
   {
    "type": "cta",
-   "text": "Software para |tu operación.",
-   "sub": "Escribinos SISTEMA",
+   "text": "Tu web |profesional.",
+   "sub": "Escribinos WEB",
    "seconds": 3,
-   "say": "Escribinos sistema por mensaje."
+   "say": "¿Querés una web así? Escribinos web."
   }
  ]
 }

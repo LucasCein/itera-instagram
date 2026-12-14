@@ -1,47 +1,46 @@
 {
+ "format": "pantalla",
  "scenes": [
   {
    "type": "hook",
-   "text": "Esto se puede automatizar y lo hacés a mano",
-   "highlight": "automatizar",
+   "text": "Productos a pedido, sin mil mensajes",
+   "highlight": "pedido",
    "seconds": 3,
-   "say": "Esto se puede automatizar y seguramente lo estás haciendo a mano."
+   "say": "¿Vendés productos que se arman a pedido? Mirá este caso."
   },
   {
-   "type": "problem",
-   "title": "Lo que hacés |a mano",
-   "items": [
-    "Pasar datos",
-    "Mandar recordatorios",
-    "Armar reportes"
+   "type": "project",
+   "title": "Curnuta |cuadernos",
+   "image": "projects/curnuta-web.jpg",
+   "url": "curnuta.com",
+   "tag": "Tienda online",
+   "points": [
+    "Elegís el formato",
+    "Hojas y tapa"
    ],
-   "seconds": 4,
-   "say": "Pasar datos de un lado a otro, mandar recordatorios o armar reportes todas las semanas."
+   "scroll": 35,
+   "seconds": 5,
+   "say": "Para Curnuta hicimos una tienda donde cada cliente elige el formato, las hojas y la tapa de su cuaderno."
   },
   {
-   "type": "slider",
-   "before": "Todo a mano",
-   "after": "Se hace solo",
-   "seconds": 3,
-   "say": "De hacerlo vos, a que se haga solo."
-  },
-  {
-   "type": "phone",
-   "title": "Listo, |sin vos",
-   "notifications": [
-    "Datos actualizados",
-    "Recordatorios enviados",
-    "Reporte listo ✅"
+   "type": "project",
+   "image": "projects/curnuta-movil.jpg",
+   "device": "movil",
+   "url": "curnuta.com",
+   "points": [
+    "Diseño propio",
+    "Todo desde el celular"
    ],
-   "seconds": 4,
-   "say": "Todo eso lo puede hacer un sistema solo, y avisarte cuando termina."
+   "scroll": 12,
+   "seconds": 4.5,
+   "say": "Puede elegir un diseño de la colección, o subir su propia imagen. Todo desde el celular."
   },
   {
    "type": "cta",
-   "text": "Automatizá |lo repetitivo.",
-   "sub": "Escribinos AUTOMATIZAR",
+   "text": "Tu tienda |online.",
+   "sub": "Escribinos TIENDA",
    "seconds": 3,
-   "say": "Escribinos automatizar por mensaje."
+   "say": "¿Querés algo así? Escribinos tienda."
   }
  ]
 }

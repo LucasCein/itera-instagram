@@ -30,6 +30,7 @@ export type Scene = Base & (
   | {type: 'flow'; title: string; steps: {icon: string; label: string}[]}
   | {type: 'boxes'; title: string; alert?: string}
   | {type: 'slider'; title?: string; before: string; after: string; beforeIcons?: string[]; afterIcons?: string[]}
+  | {type: 'project'; title?: string; image: string; device?: 'web' | 'movil'; url: string; tag?: string; points?: string[]; scroll?: number}
   | {type: 'cta'; text: string; sub?: string}
 );
 
@@ -891,6 +892,57 @@ const Slider: React.FC<{title?: string; before: string; after: string; beforeIco
   );
 };
 
+// Proyecto real: la captura del sitio dentro de un navegador o celular que se recorre solo.
+const Project: React.FC<{title?: string; image: string; device?: 'web' | 'movil'; url: string; tag?: string; points?: string[]; scroll?: number; dur: number}> = (
+  {title, image, device = 'web', url, tag, points = [], scroll = 30, dur}) => {
+  const f = useCurrentFrame();
+  const T = useT();
+  const full = useContext(FullCtx);
+  const p = spring({frame: f, fps: FPS, config: {damping: 15, stiffness: 120}});
+  const y = interpolate(f, [12, dur - 6], [0, scroll], {...clamp, easing: Easing.inOut(Easing.quad)});
+  const chars = Math.floor(interpolate(f, [4, 4 + url.length * 0.8], [0, url.length], clamp));
+  const screen: React.CSSProperties = {backgroundImage: `url(${staticFile(image)})`, backgroundSize: '100% auto',
+    backgroundPosition: `50% ${y}%`, backgroundRepeat: 'no-repeat', backgroundColor: '#fff'};
+  const movil = device === 'movil';
+  const frame = movil ? (
+    <div style={{width: full ? 470 : 300, height: full ? 940 : 560, borderRadius: 58, background: '#15101F', padding: 12, flexShrink: 0,
+      boxShadow: '0 30px 60px #00000040'}}>
+      <div style={{width: '100%', height: '100%', borderRadius: 44, overflow: 'hidden', position: 'relative', ...screen}}>
+        <div style={{position: 'absolute', top: 10, left: '50%', width: 100, height: 28, marginLeft: -50, borderRadius: 14, background: '#000'}} />
+      </div>
+    </div>
+  ) : (
+    <div style={{width: 920, borderRadius: 22, overflow: 'hidden', background: '#fff', boxShadow: '0 30px 60px #00000035', border: '1.5px solid #00000014'}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 10, padding: '14px 18px', background: '#F1EEF7'}}>
+        {['#F87171', '#FBBF24', '#34D399'].map((c) => <div key={c} style={{width: 14, height: 14, borderRadius: 7, background: c}} />)}
+        <div style={{flex: 1, marginLeft: 12, background: '#fff', borderRadius: 10, padding: '6px 16px', fontSize: 22, color: '#555', fontFamily: brand.font}}>
+          🔒 {url.slice(0, chars)}</div>
+      </div>
+      <div style={{height: full ? 620 : 470, ...screen}} />
+    </div>
+  );
+  return (
+    <Content>
+      {title && <Title text={title} size={58} />}
+      <div style={{display: 'flex', gap: 26, alignItems: movil ? 'center' : 'flex-start', flexDirection: movil ? 'row' : 'column',
+        transform: `translateY(${(1 - p) * 160}px) scale(${0.92 + 0.08 * p})`, opacity: p}}>
+        {frame}
+        {(tag || points.length > 0) && (
+          <div style={{display: 'flex', flexDirection: movil ? 'column' : 'row', flexWrap: 'wrap', gap: 14}}>
+            {tag && <div style={{alignSelf: 'flex-start', background: brand.accent, color: '#fff', fontSize: 30, fontWeight: 800,
+              padding: '10px 22px', borderRadius: 999}}>{tag}</div>}
+            {points.map((pt, i) => {
+              const q = spring({frame: f - 14 - i * 8, fps: FPS, config: {damping: 12}});
+              return <div key={i} style={{alignSelf: 'flex-start', background: T.card, border: `2px solid ${T.cardBorder}`, fontSize: 30, fontWeight: 600,
+                padding: '10px 20px', borderRadius: 18, opacity: q, transform: `scale(${0.7 + 0.3 * q})`}}>✓ {pt}</div>;
+            })}
+          </div>
+        )}
+      </div>
+    </Content>
+  );
+};
+
 // Íconos animados que saltan cuando la voz dice ciertas palabras.
 const KEYWORDS: [RegExp, string][] = [
   [/^(whatsapp|mensaje|chat|respond|escrib)/, '💬'], [/^(vend|venta|cobr|plata|dinero|pago|pagar|paga$|pagos)/, '💸'], [/^(compr|carrito|tienda)/, '🛒'],
@@ -1095,6 +1147,7 @@ const renderScene = (s: Scene, dur: number) => {
     case 'flow': return <Flow title={s.title} steps={s.steps} dur={dur} />;
     case 'boxes': return <Boxes title={s.title} alert={s.alert} dur={dur} />;
     case 'slider': return <Slider title={s.title} before={s.before} after={s.after} beforeIcons={s.beforeIcons} afterIcons={s.afterIcons} dur={dur} />;
+    case 'project': return <Project title={s.title} image={s.image} device={s.device} url={s.url} tag={s.tag} points={s.points} scroll={s.scroll} dur={dur} />;
     case 'cta': return <Cta text={s.text} sub={s.sub} />;
   }
 };
@@ -1167,7 +1220,7 @@ export const Reel: React.FC<ReelProps> = ({scenes, music, look = 0, format = 'pr
              <FullCtx.Provider value={sFull}>
               <SceneWrap dur={dur}>{renderScene(s, dur)}</SceneWrap>
               {pod && (s.audio ? <PodAudio audio={s.audio} close={i % 2 === 1} /> : <PodFake speaking={!!s.say} close={i % 2 === 1} />)}
-              {s.type !== 'cta' && <Stickers text={s.say} dur={dur} full={sFull || pod} pod={pod} seed={i} />}
+              {s.type !== 'cta' && s.type !== 'project' && <Stickers text={s.say} dur={dur} full={sFull || pod} pod={pod} seed={i} />}
               {pod ? <WordCaption text={s.say} dur={dur} /> : sFull ? <BigCaptions text={s.say} dur={dur} /> : <Subtitle text={s.say} dur={dur} />}
               {guide && character && (s.audio ? <SellerAudio imgs={character} audio={s.audio} enter={i === 0} /> : <SellerFake imgs={character} speaking={!!s.say} enter={i === 0} />)}
               {!sFull && !pod && !(guide && character) && (s.audio ? <AudioMouth audio={s.audio} /> : <FakeMouth speaking={!!s.say} />)}

@@ -1,37 +1,46 @@
 {
+ "format": "pantalla",
  "scenes": [
   {
    "type": "hook",
-   "text": "Vender por Instagram sin tienda online es perder ventas",
-   "highlight": "perder",
-   "seconds": 3.5,
-   "say": "Vender solo por mensajes, sin tienda online, es perder ventas todos los días."
+   "text": "¿Vendés por unidad y por mayor?",
+   "highlight": "mayor",
+   "seconds": 3,
+   "say": "¿Vendés por unidad y también por mayor? Mirá lo que hicimos para KHAM."
   },
   {
-   "type": "storm",
-   "title": "Vender |por mensaje",
-   "items": [
-    "¿Precio?",
-    "¿Tenés en azul?",
-    "¿Hacen envíos?",
-    "Hola??",
-    "¿Sigue disponible?"
+   "type": "project",
+   "title": "KHAM |gorras",
+   "image": "projects/kham-web.jpg",
+   "url": "khammayorista.com",
+   "tag": "Tienda online",
+   "points": [
+    "Precio según cantidad",
+    "Reserva el stock"
    ],
-   "seconds": 4,
-   "say": "Si tardás en responder, el cliente compra en otro lado."
+   "scroll": 25,
+   "seconds": 5,
+   "say": "Les armamos una tienda que calcula sola el precio según la cantidad, y reserva el stock."
   },
   {
-   "type": "ecommerce",
-   "title": "Con tienda |online",
-   "seconds": 4,
-   "say": "Con una tienda online el cliente ve todo, elige y paga sin esperar a que le respondas."
+   "type": "project",
+   "image": "projects/kham-movil.jpg",
+   "device": "movil",
+   "url": "khammayorista.com",
+   "points": [
+    "Sigue su pedido",
+    "Envíos desde un panel"
+   ],
+   "scroll": 6,
+   "seconds": 4.5,
+   "say": "El comprador sigue su pedido, y el equipo maneja los envíos desde un panel."
   },
   {
    "type": "cta",
-   "text": "Tu tienda |online.",
+   "text": "¿Tu negocio |es el próximo?",
    "sub": "Escribinos TIENDA",
    "seconds": 3,
-   "say": "Escribinos tienda por mensaje."
+   "say": "¿Querés algo así para tu negocio? Escribinos tienda."
   }
  ]
 }

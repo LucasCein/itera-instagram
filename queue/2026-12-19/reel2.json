@@ -1,36 +1,40 @@
 {
+ "format": "pantalla",
  "scenes": [
   {
    "type": "hook",
-   "text": "Sin web, para Google tu negocio no existe",
-   "highlight": "existe",
-   "seconds": 3,
-   "say": "Sin página web, para Google tu negocio directamente no existe."
+   "text": "¿Cada dato de tu obra en una planilla distinta?",
+   "highlight": "planilla",
+   "seconds": 3.5,
+   "say": "¿Las compras, el stock y la plata de cada obra están en planillas distintas?"
   },
   {
-   "type": "search",
-   "query": "cerca de mí",
-   "title": "Te buscan |en Google",
-   "found": false,
-   "business": "Tu negocio",
-   "seconds": 4,
-   "say": "Te están buscando, pero encuentran a la competencia."
+   "type": "project",
+   "title": "Sistema |de gestión",
+   "image": "projects/ceyba-interno-web.jpg",
+   "url": "erp.lucascein.dev/demo",
+   "tag": "Sistema a medida",
+   "points": [
+    "Órdenes de compra",
+    "Stock",
+    "Finanzas por obra"
+   ],
+   "scroll": 100,
+   "seconds": 5.5,
+   "say": "Para Ceyba conectamos las órdenes de compra, la recepción, el stock y las finanzas de cada obra en un solo sistema."
   },
   {
-   "type": "search",
-   "query": "cerca de mí",
-   "title": "Con |tu web",
-   "found": true,
-   "business": "Tu negocio",
-   "seconds": 4,
-   "say": "Con una web aparecés cuando te buscan, con tus datos claros y un botón para escribirte."
+   "type": "bigtext",
+   "text": "Todo |conectado.",
+   "seconds": 2.5,
+   "say": "Todo conectado, en un solo lugar."
   },
   {
    "type": "cta",
-   "text": "Que te |encuentren.",
-   "sub": "Escribinos WEB",
+   "text": "Tu sistema |a medida.",
+   "sub": "Escribinos SISTEMA",
    "seconds": 3,
-   "say": "Escribinos web por mensaje."
+   "say": "¿Querés ordenar tu empresa así? Escribinos sistema."
   }
  ]
 }
