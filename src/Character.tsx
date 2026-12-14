@@ -59,9 +59,14 @@ export const Character: React.FC<{talk: number; width?: number; shirt?: string; 
         {/* cara */}
         <path d="M175 270 C175 150 425 150 425 270 L425 360 C425 450 360 500 300 500 C240 500 175 450 175 360 Z" fill={skin} />
         {/* barba corta */}
-        <path d="M180 360 C190 455 250 500 300 500 C350 500 410 455 420 360 C400 420 360 440 300 440 C240 440 200 420 180 360 Z" fill={hair} opacity="0.85" />
+        {/* barba: sigue el borde de la cara, desde las patillas hasta el mentón, con bigote */}
+        <path d="M174 290 L174 360 C174 454 244 504 300 504 C356 504 426 454 426 360 L426 290 L411 290 C410 360 396 405 362 425 C345 434 335 452 300 456 C265 452 255 434 238 425 C204 405 190 360 189 290 Z" fill={hair} opacity="0.9" />
+        <path d="M258 388 C276 376 324 376 342 388 C332 394 314 392 300 388 C286 392 268 394 258 388 Z" fill={hair} opacity="0.9" />
         {/* pelo */}
-        <path d="M165 290 C150 160 230 95 320 100 C420 105 460 180 435 290 C425 230 400 200 360 195 C320 215 250 205 215 190 C190 215 175 250 165 290 Z" fill={hair} />
+        {/* pelo corto pegado a la cabeza, con jopo y patillas que se unen a la barba */}
+        <path d="M172 292 C160 190 222 118 300 114 C382 118 442 188 428 292 L410 292 C408 250 398 226 378 214 C338 230 262 230 222 214 C202 226 192 250 190 292 Z" fill={hair} />
+        <path d="M232 136 C258 102 342 98 370 126 C340 116 268 118 232 136 Z" fill={hair} />
+        <path d="M250 130 C280 114 325 112 355 124" stroke="#4A3328" strokeWidth="6" fill="none" strokeLinecap="round" opacity="0.7" />
         {/* cejas */}
         <g transform={`translate(0 ${brow})`}>
           <rect x="215" y="255" width="58" height="13" rx="6" fill={hair} />
