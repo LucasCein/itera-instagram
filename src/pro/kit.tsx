@@ -6,7 +6,7 @@ import {DotGrid, Grain, Lights, Vignette} from '../campaign/components/Backdrop'
 
 export {C, F, ease, tw};
 export type Mode = 'noche' | 'dia';
-export type SceneProps = {s: any; d: number; mode: Mode; index: number; total: number; talk?: number; presenter?: boolean};
+export type SceneProps = {s: any; d: number; mode: Mode; index: number; total: number; talk?: number; presenter?: boolean; cast?: 'host' | 'loop' | 'duo'};
 
 // Saca emojis (en el servidor pueden salir como cuadraditos) y espacios dobles.
 export const clean = (t = '') => t.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();

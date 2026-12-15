@@ -78,9 +78,9 @@ async function reel(name, idx) {
   let pro = process.env.PRO !== 'false';
   if (pro) try {
     // Reel premium (plantilla de calidad agencia, 60 fps): mismos guiones, escenas rediseñadas.
-    // Formato: el presentador abre y cierra en 2 de cada 5 Reels; el resto, solo animación.
-    if (process.env.FORMAT) pr.format = process.env.FORMAT;
-    if (!pr.format || pr.format === 'guia' || pr.format === 'podcast') pr.format = ['presentador', 'pantalla', 'pantalla', 'presentador', 'pantalla'][n % 5];
+    // Formato (rota para que los Reels no se vean iguales): solo Loop, sin personajes, solo presentador, Loop + presentador.
+    // Loop y el presentador son personajes 3D (src/loop). Con FORMAT=... se fuerza uno (vistas previas).
+    pr.format = process.env.FORMAT || ['loop', 'pantalla', 'presentador', 'duo', 'pantalla', 'loop'][n % 6];
     // Banda sonora original (música + efectos sincronizados, baja sola cuando habla la voz).
     const bed = `audio/${day}-${name}-bed.wav`;
     const tmp = props.replace(/\.json$/, '.pro.json');
@@ -90,7 +90,7 @@ async function reel(name, idx) {
     writeFileSync(tmp, JSON.stringify(pr));
     console.log('Reel premium · Formato:', pr.format);
     const raw = mp4.replace(/\.mp4$/, '.raw.mp4');
-    run('npx', ['remotion', 'render', 'src/index.ts', 'ReelPro', raw, `--props=${tmp}`, '--crf=16', '--audio-bitrate=256k', ...chrome]);
+    run('npx', ['remotion', 'render', 'src/index.ts', 'ReelPro', raw, `--props=${tmp}`, '--crf=16', '--audio-bitrate=256k', '--gl=swangle', ...chrome]);
     // Terminación para Instagram: volumen estándar (-14 LUFS), color en rango de video y arranque rápido.
     run('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-profile:v', 'high',
       '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
