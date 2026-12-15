@@ -50,7 +50,7 @@ export const Host: React.FC<{d: number; talk: number; mode: Mode; cast?: Cast; k
       {glow}
       {cast !== 'loop' && (
         <Loop3D who="host" width={1080} height={H} actions={hostActs} talk={talk} shadow={0} seed={7}
-          cam={cast === 'duo' ? [0.85, 0.05, 11.2, 0.85, -0.45, 0, 26] : [0, 0.1, 10.9, 0, -0.4, 0, 26]} />
+          cam={cast === 'duo' ? [1.2, 0.3, 15, 1.2, 0.9, 0, 26] : [0, 0.3, 15, 0, 0.9, 0, 26]} />
       )}
       {cast === 'loop' && (
         <Loop3D who="loop" width={1080} height={H} actions={loopSolo} talk={talk} shadow={shadow}
