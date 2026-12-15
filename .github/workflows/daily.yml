@@ -55,8 +55,6 @@ jobs:
           IG_USER_ID: '17841446735165840'
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_VOICE: ${{ vars.GEMINI_VOICE }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_VOICE: ${{ vars.OPENAI_VOICE }}
@@ -77,6 +75,18 @@ jobs:
           cp /tmp/prev/* .
           git add -A && git commit -m "Vista previa ${{ github.event.inputs.day }}"
           git push -f origin previews-tmp:previews
+      - name: Guardar el video para TikTok
+        if: success() && github.event.inputs.prueba != 'true'
+        continue-on-error: true   # nunca frena la publicación en Instagram
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 0
+          gh release view tiktok >/dev/null 2>&1 || gh release create tiktok --title "Videos para TikTok" --notes "Cada Reel publicado en Instagram queda acá para bajarlo y subirlo a TikTok." --latest=false
+          for f in out/*.mp4; do
+            case "$f" in *.raw.mp4|*.tiktok.mp4) continue;; esac
+            gh release upload tiktok "$f" --clobber
+          done
       - name: Guardar registro
         if: success() && github.event.inputs.prueba != 'true'
         run: |

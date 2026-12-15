@@ -67,17 +67,8 @@ Por eso `scripts/daily.mjs` ahora arma cada Reel con la composición **`ReelPro`
 Plantillas: `src/Reel.tsx` (escenas), `src/Character.tsx` (presentador), `src/Post.tsx` (imagen), `src/brand.ts` (colores y fuentes).
 Remotion se usa con licencia gratuita (equipo de 3 personas o menos).
 
-## TikTok (con un toque)
+## TikTok (a mano)
 
-TikTok no deja publicar en público desde apps sin auditar, así que cada Reel que sale en Instagram
-llega también a un bot de Telegram con el video y el texto aparte. Desde el celular: guardar el video,
-subirlo en TikTok y pegar el texto.
-
-Configuración (una sola vez):
-1. En Telegram, abrir **@BotFather**, mandar `/newbot` y elegir un nombre (ej. "Itera Reels"). Te da un token.
-2. Abrir el bot nuevo y mandarle cualquier mensaje (ej. "hola").
-3. En GitHub → Settings → Secrets and variables → Actions → New repository secret:
-   `TELEGRAM_BOT_TOKEN` = el token del paso 1. (`TELEGRAM_CHAT_ID` es opcional: si falta, se toma solo
-   del mensaje del paso 2.)
-
-Sin el token, la publicación en Instagram sigue igual y simplemente no se manda nada a Telegram.
+Cada Reel que se publica en Instagram queda también en la release
+[`tiktok`](https://github.com/LucasCein/itera-instagram/releases/tag/tiktok) (`AAAA-MM-DD-reel.mp4`, `-reel2`, `-reel3`).
+El texto está en `queue/AAAA-MM-DD/<reel>.txt`. Claude los pasa al hilo del proyecto y Lucas los sube a TikTok desde el celular.
