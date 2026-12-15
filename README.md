@@ -66,3 +66,9 @@ Por eso `scripts/daily.mjs` ahora arma cada Reel con la composición **`ReelPro`
 
 Plantillas: `src/Reel.tsx` (escenas), `src/Character.tsx` (presentador), `src/Post.tsx` (imagen), `src/brand.ts` (colores y fuentes).
 Remotion se usa con licencia gratuita (equipo de 3 personas o menos).
+
+## TikTok (a mano)
+
+Cada Reel que se publica en Instagram queda también en la release
+[`tiktok`](https://github.com/LucasCein/itera-instagram/releases/tag/tiktok) (`AAAA-MM-DD-reel.mp4`, `-reel2`, `-reel3`).
+El texto está en `queue/AAAA-MM-DD/<reel>.txt`. Claude los pasa al hilo del proyecto y Lucas los sube a TikTok desde el celular.
