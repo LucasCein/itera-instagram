@@ -1,0 +1,10 @@
+export const PRO_FPS: number;
+export const OVERLAP: number;
+export const MIN_SECONDS: Record<string, number>;
+export const DEFAULT_MODE: Record<string, string>;
+export function modeOf(s: any): string;
+export function hookVisual(s: any): string;
+export const T: Record<string, (d: number, s?: any) => any>;
+export function cuesFor(s: any, d: number): [number, string][];
+export function layout(scenes: any[]): {from: number; dur: number; voiceAt: number}[];
+export function totalFrames(scenes: any[]): number;

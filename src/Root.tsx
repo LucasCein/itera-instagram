@@ -2,6 +2,8 @@ import {Composition, Still} from 'remotion';
 import {Reel, ReelProps, reelDuration} from './Reel';
 import {Post, PostProps} from './Post';
 import sample from '../content/sample.json';
+import {CopyPasteAd, COPY_PASTE_DURATION} from './campaign/CopyPasteAd';
+import {ReelPro, ReelProProps, reelProDuration} from './pro/ReelPro';
 
 const samplePost: PostProps = {
   kicker: 'Automatización',
@@ -21,6 +23,25 @@ export const Root = () => (
       durationInFrames={reelDuration(sample as ReelProps)}
       defaultProps={sample as ReelProps}
       calculateMetadata={({props}) => ({durationInFrames: reelDuration(props)})}
+    />
+    <Composition
+      id="ReelPro"
+      component={ReelPro}
+      width={1080}
+      height={1920}
+      fps={60}
+      durationInFrames={reelProDuration(sample as unknown as ReelProProps)}
+      defaultProps={sample as unknown as ReelProProps}
+      calculateMetadata={({props}) => ({durationInFrames: reelProDuration(props)})}
+    />
+    <Composition
+      id="CampanaCopiarPegar"
+      component={CopyPasteAd}
+      width={1080}
+      height={1920}
+      fps={60}
+      durationInFrames={COPY_PASTE_DURATION}
+      defaultProps={{showSafeZone: false, withAudio: true}}
     />
     <Still id="Post" component={Post} width={1080} height={1350} defaultProps={samplePost} />
   </>

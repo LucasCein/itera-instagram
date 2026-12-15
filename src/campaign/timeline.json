@@ -1,0 +1,30 @@
+{
+  "fps": 60,
+  "bpm": 120,
+  "scenes": [
+    {"id": "hook", "from": 0, "dur": 180},
+    {"id": "problem", "from": 180, "dur": 300},
+    {"id": "turn", "from": 480, "dur": 150},
+    {"id": "solution", "from": 630, "dur": 390},
+    {"id": "projects", "from": 1020, "dur": 270},
+    {"id": "cta", "from": 1290, "dur": 270}
+  ],
+  "sfx": [
+    ["hook", 8, "key"], ["hook", 32, "key"], ["hook", 52, "key"], ["hook", 68, "key"], ["hook", 81, "key"],
+    ["hook", 92, "key"], ["hook", 101, "key"], ["hook", 109, "key"], ["hook", 116, "key"], ["hook", 122, "key"],
+    ["hook", 127, "key"], ["hook", 132, "key"], ["hook", 136, "key"], ["hook", 140, "key"], ["hook", 144, "key"], ["hook", 147, "key"],
+    ["hook", 146, "suck"],
+    ["problem", 0, "whoosh_soft"], ["problem", 36, "pop"], ["problem", 60, "select"], ["problem", 52, "whoosh_soft"],
+    ["problem", 80, "whoosh"], ["problem", 112, "type", 18, 1], ["problem", 132, "type", 2, 5],
+    ["problem", 132, "whoosh_soft"], ["problem", 160, "whoosh"], ["problem", 198, "type", 2, 5],
+    ["problem", 222, "error"], ["problem", 268, "glitch"], ["problem", 282, "zap"],
+    ["turn", 0, "riser"], ["turn", 120, "impact"],
+    ["solution", 34, "pop"], ["solution", 62, "data"], ["solution", 112, "tick"], ["solution", 140, "ding"],
+    ["solution", 170, "data"], ["solution", 206, "type", 3, 8], ["solution", 232, "stamp"],
+    ["solution", 262, "data"], ["solution", 292, "pop"], ["solution", 312, "ding"], ["solution", 330, "whoosh_soft"],
+    ["solution", 366, "whoosh"],
+    ["projects", 0, "whoosh_soft"], ["projects", 70, "swipe"], ["projects", 126, "swipe"], ["projects", 182, "swipe"],
+    ["projects", 238, "whoosh"],
+    ["cta", 0, "logo"], ["cta", 104, "pop"], ["cta", 165, "click"]
+  ]
+}
