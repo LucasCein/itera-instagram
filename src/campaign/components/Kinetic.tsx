@@ -28,7 +28,7 @@ const tokenize = (line: string): Tok[] => {
   for (const raw of line.split(' ')) {
     if (!raw) continue;
     let w = raw;
-    let open = em;
+    let open: boolean = em;
     if (w.startsWith('*')) {
       open = true;
       w = w.slice(1);

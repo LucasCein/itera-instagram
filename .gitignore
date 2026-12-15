@@ -1,3 +1,10 @@
 node_modules
 out
 .env
+public/audio/
+queue/**/*.voiced*.json
+queue/**/*.pro.json
+queue/**/*.music.json
+queue/**/*.look.json
+queue/**/*.fmt.json
+queue/**/*.char.json

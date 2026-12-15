@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {C, F, ease, tw} from '../theme';
 import {Kinetic} from '../components/Kinetic';
 import {Laptop, Phone} from '../components/Devices';
@@ -31,7 +31,7 @@ const Shots: React.FC<{kind: 'web' | 'mob'; screenW: number; screenH: number; px
         const y = interpolate(f, [s + 6, s + EACH + 20], [0, maxTravel], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease.soft});
         return (
           <AbsoluteFill key={i} style={{clipPath: `inset(${(1 - reveal) * 100}% 0 0 0)`, background: '#fff'}}>
-            <img src={staticFile(kind === 'web' ? p.web : p.mob)} style={{width: screenW, display: 'block', transform: `translateY(${-y}px)`}} />
+            <Img src={staticFile(kind === 'web' ? p.web : p.mob)} style={{width: screenW, display: 'block', transform: `translateY(${-y}px)`}} />
           </AbsoluteFill>
         );
       })}

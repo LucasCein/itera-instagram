@@ -8,8 +8,9 @@ export const Odometer: React.FC<{value: number; digits?: number; style?: React.C
       // los dígitos altos solo se mueven cuando cambia el de abajo
       const lower = value % 10 ** p;
       const snapped = p === 0 ? d : Math.floor(d) + Math.max(0, (lower - (10 ** p - 1))) ;
+      const hidden = p > 0 && value < 10 ** p - 0.5;
       return (
-        <div key={p} style={{display: 'flex', flexDirection: 'column', width: '0.6em', textAlign: 'center', transform: `translateY(${-snapped}em)`}}>
+        <div key={p} style={{display: 'flex', flexDirection: 'column', width: hidden ? 0 : '0.6em', overflow: hidden ? 'hidden' : undefined, textAlign: 'center', transform: `translateY(${-snapped}em)`}}>
           {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n, k) => <div key={k} style={{height: '1em'}}>{n}</div>)}
         </div>
       );

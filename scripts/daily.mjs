@@ -5,7 +5,7 @@
 //   queue/AAAA-MM-DD/reel3.json + reel3.txt (tercer Reel, se publica a la tarde, 16:00)
 // SLOT=mediodia publica la imagen y reel.json; SLOT=tarde publica reel3.json; SLOT=noche publica reel2.json.
 // Publica solo si AUTO_PUBLISH=true. Si no, arma todo y no sube nada (modo prueba).
-import {existsSync, mkdirSync, appendFileSync, readFileSync, writeFileSync, readdirSync} from 'node:fs';
+import {existsSync, mkdirSync, appendFileSync, readFileSync, writeFileSync, readdirSync, rmSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 
 const run = (cmd, args, env = {}) => execFileSync(cmd, args, {stdio: 'inherit', env: {...process.env, ...env}});
@@ -72,43 +72,69 @@ async function reel(name, idx) {
   } else {
     console.log('Sin clave de voz: el Reel sale sin voz.');
   }
-  // Música chill de fondo: si el Reel no eligió una, rota entre las de public/music.
   const pr = JSON.parse(readFileSync(props, 'utf8'));
-  if (!pr.music) {
-    const tracks = readdirSync('public/music').filter((f) => f.endsWith('.mp3')).sort();
-    const n = Math.floor(Date.parse(day) / 86400000) * 3 + idx;
-    pr.music = `music/${tracks[n % tracks.length]}`;
-    props = props.replace(/\.json$/, '.music.json');
-    writeFileSync(props, JSON.stringify(pr));
-  }
-  // Estilo visual: si el Reel no eligió uno, rota entre los 5 looks para que no se vean todos iguales.
-  if (pr.look === undefined) {
-    const n = Math.floor(Date.parse(day) / 86400000) * 3 + idx;
-    pr.look = (n * 3 + 1) % 5;
-    props = props.replace(/(\.music)?\.json$/, '.look.json');
-    writeFileSync(props, JSON.stringify(pr));
-  }
-  // Formato: rota entre pantalla (sin personaje) y presentador. 3 de cada 5 sin personaje. (podcast queda disponible pero fuera de la rotación: Lucas lo prefiere tipo vendedor).
-  if (process.env.FORMAT) pr.format = process.env.FORMAT; // para vistas previas
-  if (pr.format === undefined) {
-    const n = Math.floor(Date.parse(day) / 86400000) * 3 + idx;
-    // Si ya está el vendedor hecho con IA (public/character/base.png), abre y cierra el video ('guia').
-    const guia = existsSync('public/character/base.png');
-    pr.format = [guia ? 'guia' : 'presentador', 'pantalla', 'pantalla', guia ? 'guia' : 'presentador', 'pantalla'][n % 5];
-    props = props.replace(/(\.music|\.look)?\.json$/, '.fmt.json');
-    writeFileSync(props, JSON.stringify(pr));
-  }
-  if (pr.format === 'guia' && !pr.character) {
-    if (existsSync('public/character/base.png')) {
-      pr.character = {base: 'character/base.png', logo: {x: 0.55, y: 0.43, w: 0.09}};
-      for (const v of ['a', 'o', 'blink']) if (existsSync(`public/character/${v}.png`)) pr.character[v] = `character/${v}.png`;
-    } else pr.format = 'presentador';
-    props = props.replace(/(\.music|\.look|\.fmt)?\.json$/, '.char.json');
-    writeFileSync(props, JSON.stringify(pr));
-  }
-  console.log('Música:', pr.music, '· Estilo:', pr.look, '· Formato:', pr.format);
+  const n = Math.floor(Date.parse(day) / 86400000) * 3 + idx;
   const mp4 = `out/${day}-${name}.mp4`;
-  run('npx', ['remotion', 'render', 'src/index.ts', 'Reel', mp4, `--props=${props}`, ...chrome]);
+  let pro = process.env.PRO !== 'false';
+  if (pro) try {
+    // Reel premium (plantilla de calidad agencia, 60 fps): mismos guiones, escenas rediseñadas.
+    // Formato: el presentador abre y cierra en 2 de cada 5 Reels; el resto, solo animación.
+    if (process.env.FORMAT) pr.format = process.env.FORMAT;
+    if (!pr.format || pr.format === 'guia' || pr.format === 'podcast') pr.format = ['presentador', 'pantalla', 'pantalla', 'presentador', 'pantalla'][n % 5];
+    // Banda sonora original (música + efectos sincronizados, baja sola cuando habla la voz).
+    const bed = `audio/${day}-${name}-bed.wav`;
+    const tmp = props.replace(/\.json$/, '.pro.json');
+    writeFileSync(tmp, JSON.stringify(pr));
+    run('node', ['scripts/pro/sound.mjs', tmp, `public/${bed}`, `${day}-${name}`]);
+    pr.bed = bed;
+    writeFileSync(tmp, JSON.stringify(pr));
+    console.log('Reel premium · Formato:', pr.format);
+    const raw = mp4.replace(/\.mp4$/, '.raw.mp4');
+    run('npx', ['remotion', 'render', 'src/index.ts', 'ReelPro', raw, `--props=${tmp}`, '--crf=16', '--audio-bitrate=256k', ...chrome]);
+    // Terminación para Instagram: volumen estándar (-14 LUFS), color en rango de video y arranque rápido.
+    run('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-profile:v', 'high',
+      '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+      '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', mp4]);
+    rmSync(raw, {force: true});
+  } catch (e) {
+    // Si la plantilla premium falla, no se pierde el día: se arma con la plantilla clásica.
+    console.log('⚠️  Falló el Reel premium, uso la plantilla clásica:', e.message);
+    pro = false;
+  }
+  if (!pro) {
+    // Música chill de fondo: si el Reel no eligió una, rota entre las de public/music.
+    if (!pr.music) {
+      const tracks = readdirSync('public/music').filter((f) => f.endsWith('.mp3')).sort();
+      pr.music = `music/${tracks[n % tracks.length]}`;
+      props = props.replace(/\.json$/, '.music.json');
+      writeFileSync(props, JSON.stringify(pr));
+    }
+    // Estilo visual: si el Reel no eligió uno, rota entre los 5 looks para que no se vean todos iguales.
+    if (pr.look === undefined) {
+      pr.look = (n * 3 + 1) % 5;
+      props = props.replace(/(\.music)?\.json$/, '.look.json');
+      writeFileSync(props, JSON.stringify(pr));
+    }
+    // Formato: rota entre pantalla (sin personaje) y presentador. 3 de cada 5 sin personaje. (podcast queda disponible pero fuera de la rotación: Lucas lo prefiere tipo vendedor).
+    if (process.env.FORMAT) pr.format = process.env.FORMAT; // para vistas previas
+    if (pr.format === undefined) {
+      // Si ya está el vendedor hecho con IA (public/character/base.png), abre y cierra el video ('guia').
+      const guia = existsSync('public/character/base.png');
+      pr.format = [guia ? 'guia' : 'presentador', 'pantalla', 'pantalla', guia ? 'guia' : 'presentador', 'pantalla'][n % 5];
+      props = props.replace(/(\.music|\.look)?\.json$/, '.fmt.json');
+      writeFileSync(props, JSON.stringify(pr));
+    }
+    if (pr.format === 'guia' && !pr.character) {
+      if (existsSync('public/character/base.png')) {
+        pr.character = {base: 'character/base.png', logo: {x: 0.55, y: 0.43, w: 0.09}};
+        for (const v of ['a', 'o', 'blink']) if (existsSync(`public/character/${v}.png`)) pr.character[v] = `character/${v}.png`;
+      } else pr.format = 'presentador';
+      props = props.replace(/(\.music|\.look|\.fmt)?\.json$/, '.char.json');
+      writeFileSync(props, JSON.stringify(pr));
+    }
+    console.log('Música:', pr.music, '· Estilo:', pr.look, '· Formato:', pr.format);
+    run('npx', ['remotion', 'render', 'src/index.ts', 'Reel', mp4, `--props=${props}`, ...chrome]);
+  }
   run('node', ['scripts/publish.mjs', 'reel', mp4, `${dir}/${name}.txt`, ...yes]);
   record(`- ${day} ${name}`);
 }

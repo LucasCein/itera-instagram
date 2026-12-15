@@ -32,7 +32,22 @@ npm run studio            # ver y editar las plantillas
 DAY=2026-12-14 npm run daily   # arma el contenido de ese día sin publicar
 ```
 
-## Que los videos no sean todos iguales
+## Reels premium (desde el 15/12/2026)
+
+Pedido de Lucas: **todos** los Reels se hacen con la calidad de la campaña "Copiar y pegar" (`src/campaign`).
+Por eso `scripts/daily.mjs` ahora arma cada Reel con la composición **`ReelPro`** (`src/pro/`, 1080×1920 a 60 fps):
+
+- Usa **los mismos guiones** de `queue/` (mismos tipos de escena y campos: `hook`, `chat`, `flow`, `project`, `cta`, etc.). La tarea semanal sigue escribiendo igual que siempre.
+- Cada tipo de escena está rediseñado: mockups 3D de celular y notebook, tipografía cinética con la serif itálica de la marca, luces, transiciones (circular cuando cambia de noche a día), microinteracciones y cámara.
+- **Luz**: el problema va en "noche" (fondo oscuro) y la solución en "día" (lavanda). Cada tipo ya trae su luz; se puede forzar con `"mode": "noche"` o `"dia"` en una escena.
+- **Presentador**: en formato `presentador` el personaje original abre (gancho) y cierra (llamado a la acción) hablando con la voz, con luz de estudio. Rota solo: 2 de cada 5 Reels.
+- **Sonido**: `scripts/pro/sound.mjs` compone música original y efectos sincronizados con cada animación, y baja la música cuando habla la voz. Es audio propio, sin licencias de terceros. Al final se normaliza a -14 LUFS (lo que pide Instagram).
+- Escenas nuevas opcionales: `stat` (`from`, `to`, `prefix`, `suffix`, `label`: número grande que rueda). En `hook` se puede elegir `visual`: `keys`, `notifs`, `stock`, `search`, `calendar`, `browser`, `clock`, `orbs` (si no, se elige solo por el tema).
+- Para que se luzcan: títulos cortos (hasta ~30 letras, lo destacado después de `|`), 3 o 4 ítems por lista, textos de botón cortos (`sub` de `cta`, hasta ~20 letras).
+- Revisar fotogramas sin renderizar todo: `node scripts/pro/frames.mjs queue/AAAA-MM-DD/reel.json /tmp/hoja.png 2`.
+- Si la plantilla premium fallara en GitHub, el día no se pierde: sale con la plantilla clásica (`Reel`). `PRO=false` fuerza la clásica.
+
+## Que los videos no sean todos iguales (plantilla clásica)
 
 - **Estilo visual (`look`)**: cada Reel usa uno de 4 estilos (0 lavanda, 1 noche, 2 cuadrícula, 3 violeta, 4 neón: fondo negro, títulos gruesos en mayúsculas y brillo violeta), con fondo, colores, transición, animación del gancho y lugar del presentador distintos. Si el JSON no trae `look`, rota solo.
 - **Íconos automáticos**: cuando la voz dice palabras como WhatsApp, venta, tiempo, stock, Google, turno o cliente, salta un ícono animado en ese momento.
@@ -44,7 +59,7 @@ DAY=2026-12-14 npm run daily   # arma el contenido de ese día sin publicar
     `clock` (horas que se van), `loading` (web que no carga), `bigtext` (frase grande),
     `storm` (lluvia de mensajes), `flow` (un pedido que recorre los pasos, con íconos), `boxes` (cajas de stock que se venden), `slider` (deslizador antes/después),
     y las de siempre: `hook`, `problem`, `steps`, `automation`, `ecommerce`, `dashboard`, `stat`, `cta`.
-- **Para la tarea semanal (IMPORTANTE, manda sobre su texto)**: 2 Reels por día (reel 12:00 y reel2 19:00) + imagen; NO crear reel3 (Lucas eligió 2 por día el 14/12). Mezcla semanal de los 14 Reels (pedido de Lucas: MUCHA variedad): unos 4 de proyectos reales (cada vez con otro ángulo: un proyecto, recorrido de varios, antes/después del problema, web vs celular), unos 6 de venta directa (problema del cliente → solución → palabra clave), y el resto educativos o de marca (mitos, errores comunes, cómo trabajamos, preguntas frecuentes). Variar ganchos, escenas, formato con/sin personaje y largo. Hay Reels de reserva listos en queue-backlog/: se pueden reusar (revisar que no se repitan con published.md). No usar formatos podcast ni guia.
+- **Para la tarea semanal (IMPORTANTE, manda sobre su texto)**: 2 Reels por día (reel 12:00 y reel2 19:00) + imagen; NO crear reel3 (Lucas eligió 2 por día el 14/12). Mezcla semanal de los 14 Reels (pedido de Lucas: MUCHA variedad): unos 4 de proyectos reales (cada vez con otro ángulo: un proyecto, recorrido de varios, antes/después del problema, web vs celular), unos 6 de venta directa (problema del cliente → solución → palabra clave), y el resto educativos o de marca (mitos, errores comunes, cómo trabajamos, preguntas frecuentes). Variar ganchos, escenas, formato con/sin personaje y largo. Hay Reels de reserva listos en queue-backlog/: se pueden reusar (revisar que no se repitan con published.md). No usar formatos podcast ni guia. Desde el 15/12 todos los Reels salen con la plantilla premium (ver "Reels premium"): mantener las mismas ideas y el mismo calendario, con títulos cortos y listas de 3-4 ítems.
 - El código soporta un turno `tarde` (reel3, 16:00) pero está apagado: no hay cron ni archivos reel3.
 - **Videos de proyectos reales (casos de éxito)**: escena `project` muestra la página real en un navegador (`device: web`) o celular (`device: movil`) que se desplaza sola. Campos: `image` (`projects/{id}-web.jpg` o `-movil.jpg`), `url`, `title`, `tag`, `points`, `scroll` (cuánto baja, en %; páginas largas en celular: 5-12). Las capturas se sacan solas: editá `proyectos.json` y pusheá (workflow shots). Usar `"format": "pantalla"`. Al menos 1 Reel de proyecto por semana, rotando proyectos; textos SOLO con lo que dice el portfolio de iteraconsultora.com.ar (no inventar números). PulsePadel bloquea robots: no hay captura.
   - Regla: no repetir la misma combinación de escenas en el mismo día, y que cada escena tenga que ver con su `say`.
