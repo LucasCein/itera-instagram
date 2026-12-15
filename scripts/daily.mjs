@@ -38,6 +38,11 @@ const record = (line) => {
   run('git', ['push']);
 };
 console.log('Turno:', slot);
+// GitHub a veces arranca los horarios con muchas horas de atraso: si una corrida programada llega fuera de horario, no publica.
+if (process.env.GITHUB_EVENT_NAME === 'schedule' && !(hourAR >= 12 && hourAR < 14) && !(hourAR >= 19 && hourAR < 22)) {
+  console.log(`Corrida programada fuera de horario (${hourAR} h en Argentina): no publico nada.`);
+  process.exit(0);
+}
 
 // 1. Publicación de imagen
 if (slot === 'mediodia' && already('imagen')) console.log('La imagen de hoy ya estaba publicada.');
