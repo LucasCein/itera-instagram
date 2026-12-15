@@ -44,8 +44,8 @@ DAY=2026-12-14 npm run daily   # arma el contenido de ese día sin publicar
     `clock` (horas que se van), `loading` (web que no carga), `bigtext` (frase grande),
     `storm` (lluvia de mensajes), `flow` (un pedido que recorre los pasos, con íconos), `boxes` (cajas de stock que se venden), `slider` (deslizador antes/después),
     y las de siempre: `hook`, `problem`, `steps`, `automation`, `ecommerce`, `dashboard`, `stat`, `cta`.
-- **Para la tarea semanal (IMPORTANTE, manda sobre su texto)**: además de reel y reel2, cada día lleva reel3 (16:00). Al menos 2 Reels por semana de proyectos reales (ver abajo). No usar formatos podcast ni guia.
-- **3 Reels por día**: `reel` 12:00 (con la imagen `post`), `reel3` 16:00 y `reel2` 19:00 (hora Argentina). Cada semana: 3 Reels distintos por día, temas y escenas variados, al menos 2 de proyectos reales.
+- **Para la tarea semanal (IMPORTANTE, manda sobre su texto)**: 2 Reels por día (reel 12:00 y reel2 19:00) + imagen; NO crear reel3 (Lucas eligió 2 por día el 14/12). Al menos 2 Reels por semana de proyectos reales (ver abajo). Hay Reels de reserva listos en queue-backlog/: se pueden reusar (revisar que no se repitan con published.md). No usar formatos podcast ni guia.
+- El código soporta un turno `tarde` (reel3, 16:00) pero está apagado: no hay cron ni archivos reel3.
 - **Videos de proyectos reales (casos de éxito)**: escena `project` muestra la página real en un navegador (`device: web`) o celular (`device: movil`) que se desplaza sola. Campos: `image` (`projects/{id}-web.jpg` o `-movil.jpg`), `url`, `title`, `tag`, `points`, `scroll` (cuánto baja, en %; páginas largas en celular: 5-12). Las capturas se sacan solas: editá `proyectos.json` y pusheá (workflow shots). Usar `"format": "pantalla"`. Al menos 1 Reel de proyecto por semana, rotando proyectos; textos SOLO con lo que dice el portfolio de iteraconsultora.com.ar (no inventar números). PulsePadel bloquea robots: no hay captura.
   - Regla: no repetir la misma combinación de escenas en el mismo día, y que cada escena tenga que ver con su `say`.
 
