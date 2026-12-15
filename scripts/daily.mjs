@@ -137,6 +137,9 @@ async function reel(name, idx) {
   }
   run('node', ['scripts/publish.mjs', 'reel', mp4, `${dir}/${name}.txt`, ...yes]);
   record(`- ${day} ${name}`);
+  // Copia para TikTok: llega al Telegram de Lucas para publicarla con un toque. Si falla, Instagram ya quedó publicado.
+  if (publish) try { run('node', ['scripts/tiktok.mjs', mp4, `${dir}/${name}.txt`, `${day} ${slot}`]); }
+  catch (e) { console.log('⚠️  No se pudo mandar el Reel a Telegram para TikTok:', e.message); }
 }
 if (slot === 'mediodia') await reel('reel', 0);
 else if (slot === 'tarde') await reel('reel3', 2);
