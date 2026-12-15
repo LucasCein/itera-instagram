@@ -20,7 +20,7 @@ export function phys(color, o = {}) {
 
 // ---------- Estudio ----------
 export function makeStudio(canvas, w, h, pr = 1, opts = {}) {
-  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true, alpha: false});
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true, alpha: !!opts.transparent, premultipliedAlpha: true});
   renderer.setPixelRatio(pr);
   renderer.setSize(w, h, false);
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -30,7 +30,8 @@ export function makeStudio(canvas, w, h, pr = 1, opts = {}) {
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
-  scene.background = gradientBg(opts.bg ?? ['#FBF9FF', '#E6DCFA'], opts.glow ?? 'rgba(255,255,255,0.9)');
+  if (opts.transparent) renderer.setClearColor(0x000000, 0);
+  else scene.background = gradientBg(opts.bg ?? ['#FBF9FF', '#E6DCFA'], opts.glow ?? 'rgba(255,255,255,0.9)');
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = opts.env ?? 0.6;
@@ -53,7 +54,7 @@ export function makeStudio(canvas, w, h, pr = 1, opts = {}) {
   scene.add(new THREE.HemisphereLight('#ffffff', '#cdb9f7', 0.45));
 
   const floorY = opts.floorY ?? -1.75;
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({color: PAL.deep, opacity: 0.16}));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({color: opts.shadowColor ?? PAL.deep, opacity: opts.shadowOpacity ?? 0.16}));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = floorY;
   floor.receiveShadow = true;
@@ -61,7 +62,7 @@ export function makeStudio(canvas, w, h, pr = 1, opts = {}) {
 
   // sombra de contacto suave
   const blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
-    map: radialTex(), color: PAL.deep, transparent: true, opacity: 0.32, depthWrite: false}));
+    map: radialTex(), color: opts.shadowColor ?? PAL.deep, transparent: true, opacity: opts.blobOpacity ?? 0.32, depthWrite: false}));
   blob.rotation.x = -Math.PI / 2;
   blob.position.y = floorY + 0.002;
   blob.scale.set(2.6, 1.3, 1);
@@ -70,7 +71,8 @@ export function makeStudio(canvas, w, h, pr = 1, opts = {}) {
   const camera = new THREE.PerspectiveCamera(opts.fov ?? 26, w / h, 0.1, 100);
   camera.position.set(0, 0.5, 11);
   camera.lookAt(0, 0, 0);
-  return {renderer, scene, camera, key, floor, blob, floorY};
+  return {renderer, scene, camera, key, rim, floor, blob, floorY,
+    dispose() { pmrem.dispose(); renderer.dispose(); renderer.forceContextLoss?.(); }};
 }
 
 function gradientBg([top, bottom], glow) {
@@ -224,7 +226,7 @@ export function makeBrow({len, rad, mat, arch = 0.25}) {
 }
 
 // ---------- Boca (forma dinámica que se adapta a la curvatura) ----------
-export function makeMouth({W, H, R = 3, color = PAL.plum, tongue = '#D86F9B', glyph = false}) {
+export function makeMouth({W, H, R = 3, color = PAL.plum, tongue = '#D86F9B', glyph = false, lip = null}) {
   const g = new THREE.Group();
   const mat = glyph
     ? new THREE.MeshBasicMaterial({color, toneMapped: false})
@@ -233,6 +235,8 @@ export function makeMouth({W, H, R = 3, color = PAL.plum, tongue = '#D86F9B', gl
   const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat);
   const tmesh = new THREE.Mesh(new THREE.BufferGeometry(), tmat);
   g.add(mesh, tmesh);
+  const lmesh = lip ? new THREE.Mesh(new THREE.BufferGeometry(), phys(lip, {roughness: 0.5, clearcoat: 0.3})) : null;
+  if (lmesh) g.add(lmesh);
   const wrap = (geo, dz) => {
     const p = geo.attributes.position;
     for (let i = 0; i < p.count; i++) {
@@ -258,6 +262,13 @@ export function makeMouth({W, H, R = 3, color = PAL.plum, tongue = '#D86F9B', gl
       s.bezierCurveTo(hx, ly, -hx, ly, -w, yl);
       mesh.geometry.dispose();
       mesh.geometry = wrap(new THREE.ShapeGeometry(s, 32), 0);
+      if (lmesh) {
+        const lg = new THREE.ShapeGeometry(s, 32);
+        const c = (yl + yr) / 2;
+        lg.translate(0, -c, 0); lg.scale(1.12, 1 + 0.06 / Math.max(0.02, Math.abs(ly - uy)), 1); lg.translate(0, c, 0);
+        lmesh.geometry.dispose();
+        lmesh.geometry = wrap(lg, -0.004);
+      }
       tmesh.visible = !glyph && open > 0.25 && smile > 0.3;
       if (tmesh.visible) {
         const t = new THREE.Shape();
@@ -273,19 +284,21 @@ export function makeMouth({W, H, R = 3, color = PAL.plum, tongue = '#D86F9B', gl
 }
 
 // ---------- Mano (palma + 3 dedos + pulgar, cada dedo se dobla) ----------
-export function makeHand({size = 1, mat, side = 1}) {
+export function makeHand({size = 1, mat, side = 1, fingers: nF = 3}) {
   const s = size;
   const g = new THREE.Group();
   const palm = new THREE.Mesh(new THREE.SphereGeometry(0.5 * s, 40, 28), mat);
   palm.scale.set(1, 0.95, 0.62);
   g.add(palm);
   const fingers = [];
-  const fx = [-0.27, 0, 0.27];
-  for (let i = 0; i < 3; i++) {
+  const fx = nF === 4 ? [-0.3, -0.1, 0.1, 0.3] : [-0.27, 0, 0.27];
+  const fl = nF === 4 ? [0.36, 0.44, 0.42, 0.34] : [0.4, 0.46, 0.4];
+  const fr = nF === 4 ? 0.105 : 0.135;
+  for (let i = 0; i < nF; i++) {
     const knuckle = new THREE.Group();
-    knuckle.position.set(fx[i] * s, 0.3 * s, 0.02 * s);
-    const len = (i === 1 ? 0.46 : 0.4) * s;
-    const f = new THREE.Mesh(new THREE.CapsuleGeometry(0.135 * s, len, 8, 20), mat);
+    knuckle.position.set(fx[i] * s * side * -1, 0.3 * s, 0.02 * s);
+    const len = fl[i] * s;
+    const f = new THREE.Mesh(new THREE.CapsuleGeometry(fr * s, len, 8, 20), mat);
     f.position.y = len / 2 + 0.05 * s;
     knuckle.add(f);
     g.add(knuckle);
@@ -301,8 +314,9 @@ export function makeHand({size = 1, mat, side = 1}) {
     g,
     set({curl = [0.15, 0.15, 0.15], thumb: th = 0.2, spread = 0.3}) {
       fingers.forEach((k, i) => {
-        k.rotation.x = curl[i] * 2.3;
-        k.rotation.z = (1 - i) * spread * 0.35 * -1;
+        const c = curl[Math.min(2, i)];
+        k.rotation.x = c * 2.3;
+        k.rotation.z = -((nF - 1) / 2 - i) * spread * (nF === 4 ? 0.22 : 0.35) * side;
         k.position.z = 0.02 * s;
       });
       // pulgar: 0 = pegado, 1 = hacia arriba/afuera

@@ -122,14 +122,14 @@ const HookVisual: React.FC<{v: string; t: any; d: number; mode: 'noche' | 'dia'}
   return center(<div style={{transform: `scale(1.2)`}}><Logo3D size={260} rx={12} ry={interpolate(f, [0, d], [-30, 20])} depth={18} /></div>);
 };
 
-export const Hook: React.FC<SceneProps> = ({s, d, mode, presenter, talk}) => {
+export const Hook: React.FC<SceneProps> = ({s, d, mode, presenter, talk, cast}) => {
   const f = useCurrentFrame();
   const t = T.hook(d, s);
   return (
     <Stage mode={mode} d={d} glow={t.presses ? Math.max(0, ...t.presses.map((p: number) => hit(f, p, 2, 16))) : 0}>
       {!presenter && <HookVisual v={t.v} t={t} d={d} mode={mode} />}
       <Title text={s.text || s.title} highlight={s.highlight} mode={mode} start={4} top={presenter ? 270 : 330} />
-      {presenter && <Host d={d} talk={talk ?? 0} mode={mode} />}
+      {presenter && <Host d={d} talk={talk ?? 0} mode={mode} cast={cast} kind="hook" />}
     </Stage>
   );
 };
@@ -156,7 +156,7 @@ export const BigText: React.FC<SceneProps> = ({s, d, mode}) => {
 };
 
 // ---------- CIERRE ----------
-export const CTA: React.FC<SceneProps> = ({s, d, mode, presenter, talk}) => {
+export const CTA: React.FC<SceneProps> = ({s, d, mode, presenter, talk, cast}) => {
   const f = useCurrentFrame();
   const t = T.cta(d);
   const ry = interpolate(f, [0, 60, d], [95, -14, -24], {easing: ease.out, extrapolateRight: 'clamp'});
@@ -208,8 +208,8 @@ export const CTA: React.FC<SceneProps> = ({s, d, mode, presenter, talk}) => {
           @iteraconsultora · <span style={{color: 'rgba(255,255,255,0.85)'}}>Salta, Argentina</span>
         </div>
       )}
-      {presenter && <Host d={d} talk={talk ?? 0} mode={mode} />}
-      {f >= t.click - 36 && <div style={{opacity: 1 - tw(f, t.click + 30, t.click + 50)}}><Cursor x={cx} y={cy} click={click} ripple={ripple} size={70} /></div>}
+      {presenter && <Host d={d} talk={talk ?? 0} mode={mode} cast={cast} kind="cta" clickAt={t.click} />}
+      {f >= t.click - 36 && cast !== 'loop' && cast !== 'duo' && <div style={{opacity: 1 - tw(f, t.click + 30, t.click + 50)}}><Cursor x={cx} y={cy} click={click} ripple={ripple} size={70} /></div>}
     </Stage>
   );
 };

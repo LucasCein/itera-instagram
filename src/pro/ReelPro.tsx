@@ -5,6 +5,7 @@ import {C, ease, tw, Mode, SceneProps, Caption} from './kit';
 import {layout, modeOf, OVERLAP, PRO_FPS, totalFrames} from './timing.js';
 import {Hook, BigText, CTA} from './scenes/TextScenes';
 import {Project, Chat, PhoneNotifs, Search, Ecommerce, Loading, Calendar, Dashboard} from './scenes/DeviceScenes';
+import {LoopCameo} from '../loop/LoopCameo';
 import {Flow, Automation, Steps, Problem, Storm, Sheet, Boxes, Compare, Slider, Clock, Stat} from './scenes/SystemScenes';
 
 // Reel premium automático (1080x1920, 60 fps). Usa los MISMOS guiones JSON de queue/ (mismos tipos de escena),
@@ -48,7 +49,12 @@ const Talk: React.FC<{audio?: string; offset: number; render: (talk: number) => 
 
 export const ReelPro: React.FC<ReelProProps> = ({scenes, bed, format, subtitles}) => {
   const lay = layout(scenes);
-  const presenter = format === 'presentador' || format === 'guia' || format === 'podcast';
+  // Formatos: 'presentador' (solo presentador), 'loop' (solo Loop), 'duo' (los dos), 'pantalla' (sin personajes).
+  const cast = format === 'loop' ? 'loop' : format === 'duo' ? 'duo' : format === 'presentador' || format === 'guia' || format === 'podcast' ? 'host' : undefined;
+  const presenter = !!cast;
+  // Loop se asoma en algunas escenas del medio (formatos con Loop).
+  const middle = scenes.map((s, i) => i).filter((i) => i > 0 && i < scenes.length - 1 && scenes[i].type !== 'bigtext');
+  const cameos = cast === 'loop' || cast === 'duo' ? middle.filter((_, k) => k % 2 === (cast === 'loop' ? 0 : 1)).slice(0, cast === 'loop' ? 2 : 1) : [];
   return (
     <AbsoluteFill style={{background: C.ink}}>
       {scenes.map((s, i) => {
@@ -62,10 +68,11 @@ export const ReelPro: React.FC<ReelProProps> = ({scenes, bed, format, subtitles}
           <Sequence key={i} from={l.from} durationInFrames={l.dur} name={`${i} ${s.type}`}>
             <Enter i={i} change={change}>
               {withHost ? (
-                <Talk audio={s.audio} offset={voiceOffset} render={(talk) => <Scene s={s} d={l.dur} mode={mode} index={i} total={scenes.length} presenter talk={talk} />} />
+                <Talk audio={s.audio} offset={voiceOffset} render={(talk) => <Scene s={s} d={l.dur} mode={mode} index={i} total={scenes.length} presenter cast={cast} talk={talk} />} />
               ) : (
                 <Scene s={s} d={l.dur} mode={mode} index={i} total={scenes.length} />
               )}
+              {cameos.includes(i) && <LoopCameo type={s.type} d={l.dur} mode={mode} index={i} />}
               {subtitles && <Caption text={s.say} d={l.dur} mode={mode} />}
             </Enter>
             {s.audio && <Sequence from={voiceOffset}><Audio src={staticFile(s.audio)} /></Sequence>}

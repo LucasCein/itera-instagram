@@ -3,11 +3,15 @@ import {THREE} from './lib.js';
 
 const D2R = Math.PI / 180;
 
-export function assemble({root, bodyG, headG, eyes, brows, browBase, browScale = 1, mouth, hands, handSpace, extra}) {
+export function assemble({root, bodyG, headG, eyes, brows, browBase, browScale = 1, mouth, hands, handSpace, extra, squashK = 1}) {
   return {
     root,
     apply(p, t = 0) {
-      const [sq, lean, y] = p.body;
+      const [sq0, lean, y] = p.body;
+      const sq = sq0 * squashK;
+      root.position.set(p.pos[0], p.pos[1], p.pos[2]);
+      root.scale.setScalar(Math.max(0.001, p.size));
+      root.rotation.y = p.spinY * D2R;
       bodyG.position.y = y;
       bodyG.scale.set(1 - sq * 0.5, 1 + sq, 1 - sq * 0.5);
       bodyG.rotation.z = lean * D2R;

@@ -1,9 +1,9 @@
-// Concepto A — "Burbuja": criatura blanda de vinilo violeta, ojos grandes,
-// manos flotantes y un mechón con la forma del isotipo de Itera.
+// Loop, la mascota de Itera (concepto "Burbuja"): criatura blanda de vinilo violeta, ojos grandes,
+// manos flotantes y un mechón con la forma del isotipo de Itera. Se construye una sola vez y se anima con poses.
 import {THREE, PAL, phys, makeEye, makeBrow, makeMouth, makeHand, isoGeometries, surfacePoint, shadowAll, radialTex} from './lib.js';
 import {assemble, v3} from './character.js';
 
-export const meta = {id: 'a', name: 'Burbuja', floorY: -1.5};
+export const meta = {id: 'loop', name: 'Loop', floorY: -1.5};
 
 export function build() {
   const root = new THREE.Group();
