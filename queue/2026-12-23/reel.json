@@ -1,0 +1,49 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "¿Vendés por Instagram contestando precio por precio?",
+   "highlight": "precio",
+   "seconds": 3.5,
+   "say": "¿Vendés por Instagram y contestás precio por precio?",
+   "visual": "notifs"
+  },
+  {
+   "type": "storm",
+   "title": "Todo |por privado",
+   "items": [
+    "¿Precio?",
+    "¿Talle?",
+    "¿Hay stock?",
+    "¿Envíos?",
+    "¿Precio?"
+   ],
+   "seconds": 3.5,
+   "say": "Precio, talle, stock, envío. Uno por uno, todo el día."
+  },
+  {
+   "type": "ecommerce",
+   "title": "Tu tienda |abierta",
+   "seconds": 4,
+   "say": "Con una tienda online el cliente ve todo, elige y paga solo."
+  },
+  {
+   "type": "phone",
+   "title": "Vos, |cobrando",
+   "notifications": [
+    "Nueva venta 🛍️",
+    "Pago aprobado ✅",
+    "Pedido para enviar 📦"
+   ],
+   "seconds": 3.5,
+   "say": "Y a vos te llega el aviso de la venta."
+  },
+  {
+   "type": "cta",
+   "text": "Vendé |sin responder todo.",
+   "sub": "Escribinos TIENDA",
+   "seconds": 3,
+   "say": "Escribinos tienda por mensaje."
+  }
+ ]
+}

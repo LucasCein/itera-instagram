@@ -1,0 +1,60 @@
+{
+ "format": "pantalla",
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Tres negocios, tres soluciones",
+   "highlight": "soluciones",
+   "seconds": 3,
+   "say": "Tres negocios distintos, tres soluciones distintas. Mirá."
+  },
+  {
+   "type": "project",
+   "title": "KHAM",
+   "image": "projects/kham-web.jpg",
+   "url": "khammayorista.com",
+   "tag": "Tienda mayorista",
+   "points": [
+    "Precio según cantidad"
+   ],
+   "scroll": 30,
+   "seconds": 3.5,
+   "say": "KHAM vende gorras por mayor, y su tienda calcula el precio sola."
+  },
+  {
+   "type": "project",
+   "title": "Ceyba",
+   "image": "projects/ceyba-interno-movil.jpg",
+   "device": "movil",
+   "url": "erp.lucascein.dev/demo",
+   "tag": "Sistema a medida",
+   "points": [
+    "Compras, stock y finanzas"
+   ],
+   "scroll": 8,
+   "seconds": 4,
+   "say": "Ceyba ordena compras, stock y finanzas de cada obra en su propio sistema."
+  },
+  {
+   "type": "project",
+   "title": "Curnuta",
+   "image": "projects/curnuta-movil.jpg",
+   "device": "movil",
+   "url": "curnuta.com",
+   "tag": "Tienda a medida",
+   "points": [
+    "Cuadernos personalizados"
+   ],
+   "scroll": 10,
+   "seconds": 3.5,
+   "say": "Y en Curnuta, cada cliente arma su cuaderno a medida."
+  },
+  {
+   "type": "cta",
+   "text": "¿El próximo |es el tuyo?",
+   "sub": "Escribinos HOLA",
+   "seconds": 3,
+   "say": "¿El próximo es el tuyo? Escribinos hola."
+  }
+ ]
+}

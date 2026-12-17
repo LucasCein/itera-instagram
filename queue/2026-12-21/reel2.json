@@ -1,0 +1,41 @@
+{
+ "format": "pantalla",
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "¿Calculás a mano el precio por cantidad?",
+   "highlight": "a mano",
+   "seconds": 3.5,
+   "say": "¿Vendés por mayor y calculás a mano el precio según la cantidad?"
+  },
+  {
+   "type": "sheet",
+   "title": "Listas |y más listas",
+   "mode": "chaos",
+   "seconds": 3.5,
+   "say": "Una lista para unidad, otra para mayorista, y siempre alguna desactualizada."
+  },
+  {
+   "type": "project",
+   "title": "KHAM |gorras",
+   "image": "projects/kham-movil.jpg",
+   "device": "movil",
+   "url": "khammayorista.com",
+   "tag": "Tienda online",
+   "points": [
+    "Precio según cantidad",
+    "Reserva el stock"
+   ],
+   "scroll": 8,
+   "seconds": 5,
+   "say": "A KHAM le armamos una tienda que calcula sola el precio según la cantidad, y reserva el stock."
+  },
+  {
+   "type": "cta",
+   "text": "Tu tienda |mayorista.",
+   "sub": "Escribinos TIENDA",
+   "seconds": 3,
+   "say": "¿Querés algo así? Escribinos tienda."
+  }
+ ]
+}

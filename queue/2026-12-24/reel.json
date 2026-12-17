@@ -1,0 +1,42 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "¿Para saber cómo va tu negocio tenés que preguntar?",
+   "highlight": "preguntar",
+   "seconds": 3.5,
+   "say": "¿Para saber cómo va tu negocio tenés que llamar y preguntarle a cada uno?"
+  },
+  {
+   "type": "slider",
+   "title": "De preguntar |a mirar",
+   "before": "Preguntar a cada uno",
+   "after": "Verlo en una pantalla",
+   "beforeIcons": [
+    "📞",
+    "💬",
+    "📋"
+   ],
+   "afterIcons": [
+    "📊",
+    "✅",
+    "⚡"
+   ],
+   "seconds": 4,
+   "say": "Pasá de preguntar a cada uno, a verlo todo en una pantalla."
+  },
+  {
+   "type": "dashboard",
+   "title": "Tu negocio, |en vivo",
+   "seconds": 4.5,
+   "say": "Un sistema a medida te muestra ventas, pedidos y stock al día, estés donde estés."
+  },
+  {
+   "type": "cta",
+   "text": "Todo |a la vista.",
+   "sub": "Escribinos SISTEMA",
+   "seconds": 3,
+   "say": "Escribinos sistema por mensaje."
+  }
+ ]
+}

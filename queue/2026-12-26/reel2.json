@@ -1,0 +1,35 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "3 preguntas antes de abrir tu tienda online",
+   "highlight": "3 preguntas",
+   "seconds": 3,
+   "say": "Antes de abrir tu tienda online, respondé estas tres preguntas."
+  },
+  {
+   "type": "problem",
+   "title": "Antes |de arrancar",
+   "items": [
+    "¿Qué vas a vender primero?",
+    "¿Cómo vas a cobrar?",
+    "¿Cómo vas a enviar?"
+   ],
+   "seconds": 5,
+   "say": "¿Qué vas a vender primero? ¿Cómo vas a cobrar? ¿Y cómo vas a enviar o entregar?"
+  },
+  {
+   "type": "ecommerce",
+   "title": "Con eso, |a vender",
+   "seconds": 4,
+   "say": "Con esas tres respuestas, nosotros armamos la tienda."
+  },
+  {
+   "type": "cta",
+   "text": "Tu tienda, |sin vueltas.",
+   "sub": "Escribinos TIENDA",
+   "seconds": 3,
+   "say": "Escribinos tienda y te ayudamos a responderlas."
+  }
+ ]
+}

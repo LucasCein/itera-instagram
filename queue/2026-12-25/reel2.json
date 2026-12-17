@@ -1,0 +1,51 @@
+{
+ "format": "pantalla",
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Tu web, en la compu y en el celular",
+   "highlight": "celular",
+   "seconds": 3,
+   "say": "Tu web tiene que verse bien en la compu y también en el celular."
+  },
+  {
+   "type": "project",
+   "title": "Ceyba |obras y servicios",
+   "image": "projects/ceyba-web.jpg",
+   "url": "ceyba.com.ar",
+   "tag": "Web institucional",
+   "points": [
+    "Obras y servicios",
+    "El equipo"
+   ],
+   "scroll": 55,
+   "seconds": 4.5,
+   "say": "Para Ceyba hicimos un sitio que recorre sus obras, sus servicios y su equipo."
+  },
+  {
+   "type": "bigtext",
+   "text": "Y en el |celular, igual.",
+   "seconds": 2.5,
+   "say": "Y en el celular se ve igual de bien."
+  },
+  {
+   "type": "project",
+   "image": "projects/ceyba-movil.jpg",
+   "device": "movil",
+   "url": "ceyba.com.ar",
+   "points": [
+    "Consultas por proyecto"
+   ],
+   "scroll": 9,
+   "seconds": 4,
+   "say": "Ahí mismo, el cliente puede consultar por su proyecto."
+  },
+  {
+   "type": "cta",
+   "text": "Una web |que trabaja.",
+   "sub": "Escribinos WEB",
+   "seconds": 3,
+   "say": "¿Querés una web así? Escribinos web."
+  }
+ ]
+}

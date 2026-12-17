@@ -1,0 +1,32 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "¿Cuántas horas se te van coordinando turnos?",
+   "highlight": "horas",
+   "seconds": 3.5,
+   "say": "¿Cuántas horas por semana se te van coordinando turnos por mensaje?",
+   "visual": "calendar"
+  },
+  {
+   "type": "clock",
+   "title": "Horas |que no vuelven",
+   "seconds": 3.5,
+   "say": "Que si mañana a las diez, que mejor a las once, que lo cambio para el jueves."
+  },
+  {
+   "type": "calendar",
+   "title": "Agenda |que se llena sola",
+   "note": "Turno confirmado ✅",
+   "seconds": 4.5,
+   "say": "Con una agenda online, tus clientes eligen el horario libre y el turno queda anotado solo."
+  },
+  {
+   "type": "cta",
+   "text": "Turnos |sin idas y vueltas.",
+   "sub": "Escribinos TURNOS",
+   "seconds": 3,
+   "say": "Escribinos turnos por mensaje y te mostramos cómo."
+  }
+ ]
+}

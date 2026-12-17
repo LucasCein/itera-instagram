@@ -1,0 +1,47 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "¿Tardás un día en mandar un presupuesto?",
+   "highlight": "un día",
+   "seconds": 3,
+   "say": "¿Tardás un día entero en mandar un presupuesto?"
+  },
+  {
+   "type": "clock",
+   "title": "Mientras, |el cliente espera",
+   "seconds": 3.5,
+   "say": "Mientras lo armás a mano, el cliente le pide precio a otro."
+  },
+  {
+   "type": "chat",
+   "title": "Presupuesto |al toque",
+   "contact": "Cliente nuevo",
+   "messages": [
+    {
+     "text": "¿Me pasás presupuesto?"
+    },
+    {
+     "me": true,
+     "text": "¡Claro! Elegí qué necesitás 👇"
+    },
+    {
+     "text": "Listo, elegí todo"
+    },
+    {
+     "me": true,
+     "text": "Acá tenés tu presupuesto 📄"
+    }
+   ],
+   "seconds": 5,
+   "say": "Lo automatizamos: el cliente elige lo que necesita y recibe su presupuesto en minutos."
+  },
+  {
+   "type": "cta",
+   "text": "Presupuestos |en minutos.",
+   "sub": "Escribinos PRESUPUESTO",
+   "seconds": 3,
+   "say": "Escribinos presupuesto por mensaje."
+  }
+ ]
+}

@@ -42,6 +42,8 @@ Por eso `scripts/daily.mjs` ahora arma cada Reel con la composición **`ReelPro`
 - **Luz**: el problema va en "noche" (fondo oscuro) y la solución en "día" (lavanda). Cada tipo ya trae su luz; se puede forzar con `"mode": "noche"` o `"dia"` en una escena.
 - **Presentador**: en formato `presentador` el personaje original abre (gancho) y cierra (llamado a la acción) hablando con la voz, con luz de estudio. Rota solo: 2 de cada 5 Reels.
 - **Sonido**: `scripts/pro/sound.mjs` compone música original y efectos sincronizados con cada animación, y baja la música cuando habla la voz. Es audio propio, sin licencias de terceros. Al final se normaliza a -14 LUFS (lo que pide Instagram).
+- En `chat`, `badge` cambia la etiqueta "⚡ Respuesta automática" (texto propio, o `false` para ocultarla) cuando el chat no es un bot.
+- En `phone` se puede poner la hora y la fecha de la pantalla bloqueada: `time` (ej. `"23:14"`) y `date` (ej. `"Esta noche"`), para que coincidan con lo que dice la voz. Si no vienen, sale 9:41.
 - Escenas nuevas opcionales: `stat` (`from`, `to`, `prefix`, `suffix`, `label`: número grande que rueda). En `hook` se puede elegir `visual`: `keys`, `notifs`, `stock`, `search`, `calendar`, `browser`, `clock`, `orbs` (si no, se elige solo por el tema).
 - Para que se luzcan: títulos cortos (hasta ~30 letras, lo destacado después de `|`), 3 o 4 ítems por lista, textos de botón cortos (`sub` de `cta`, hasta ~20 letras).
 - Revisar fotogramas sin renderizar todo: `node scripts/pro/frames.mjs queue/AAAA-MM-DD/reel.json /tmp/hoja.png 2`.

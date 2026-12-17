@@ -1,0 +1,12 @@
+{
+ "kicker": "Turnos y agenda",
+ "title": "Tu agenda online |tiene que…",
+ "points": [
+  "Mostrar solo horarios libres",
+  "Confirmar el turno al instante",
+  "Recordarle al cliente que viene",
+  "Dejarte ver el día de un vistazo"
+ ],
+ "footer": "Escribinos TURNOS",
+ "variant": "light"
+}

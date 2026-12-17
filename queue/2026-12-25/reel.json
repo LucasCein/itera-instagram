@@ -1,0 +1,61 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Te escriben a las 23 y contestás al otro día",
+   "highlight": "23",
+   "seconds": 3,
+   "say": "Te escriben a las once de la noche y contestás al otro día."
+  },
+  {
+   "type": "phone",
+   "title": "23:14, |nuevo mensaje",
+   "notifications": [
+    "Nuevo mensaje 💬",
+    "\"¿Tienen disponible?\"",
+    "\"Bueno, pregunto en otro lado\""
+   ],
+   "seconds": 4,
+   "say": "Para ese momento, el cliente ya le preguntó a otro.",
+   "time": "23:14",
+   "date": "Esta noche",
+   "mode": "noche"
+  },
+  {
+   "type": "chat",
+   "title": "Respuesta |al instante",
+   "contact": "Cliente",
+   "messages": [
+    {
+     "text": "¿Tienen disponible?"
+    },
+    {
+     "me": true,
+     "text": "¡Hola! Sí, te paso opciones 👇"
+    },
+    {
+     "text": "Perfecto, quiero esta"
+    },
+    {
+     "me": true,
+     "text": "Listo, mañana te confirmamos ✅"
+    }
+   ],
+   "seconds": 5,
+   "say": "Con respuestas automáticas, contesta al instante y te deja el pedido listo."
+  },
+  {
+   "type": "bigtext",
+   "text": "Atendé |aunque duermas.",
+   "seconds": 2.5,
+   "say": "Tu negocio atiende, aunque duermas."
+  },
+  {
+   "type": "cta",
+   "text": "Nunca más |un cliente sin respuesta.",
+   "sub": "Escribinos CHAT",
+   "seconds": 3,
+   "say": "Escribinos chat por mensaje."
+  }
+ ]
+}

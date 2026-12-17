@@ -1,0 +1,53 @@
+{
+ "format": "pantalla",
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Que tu cliente arme su producto",
+   "highlight": "arme",
+   "seconds": 3,
+   "say": "¿Y si tu cliente pudiera armar su propio producto desde la web?"
+  },
+  {
+   "type": "project",
+   "title": "Curnuta |cuadernos",
+   "image": "projects/curnuta-web.jpg",
+   "url": "curnuta.com",
+   "tag": "Tienda online",
+   "points": [
+    "Producto a medida",
+    "Pedido completo"
+   ],
+   "scroll": 45,
+   "seconds": 4.5,
+   "say": "Eso hicimos para Curnuta: cada cliente arma su cuaderno a medida."
+  },
+  {
+   "type": "flow",
+   "title": "Lo arma |en 3 pasos",
+   "steps": [
+    {
+     "icon": "📐",
+     "label": "Elige el formato"
+    },
+    {
+     "icon": "📄",
+     "label": "Elige las hojas"
+    },
+    {
+     "icon": "🎨",
+     "label": "Elige o sube la tapa"
+    }
+   ],
+   "seconds": 5,
+   "say": "Elige el formato, las hojas y la tapa. Hasta puede subir su propia imagen."
+  },
+  {
+   "type": "cta",
+   "text": "Productos |a medida.",
+   "sub": "Escribinos TIENDA",
+   "seconds": 3,
+   "say": "¿Vendés algo personalizado? Escribinos tienda."
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "\"Automatizar es solo para empresas grandes\"",
+   "highlight": "grandes",
+   "seconds": 3,
+   "say": "¿Pensás que automatizar es solo para empresas grandes?"
+  },
+  {
+   "type": "compare",
+   "title": "Mito vs |realidad",
+   "beforeLabel": "Mito",
+   "afterLabel": "Realidad",
+   "before": [
+    "Hay que cambiar todo",
+    "Es para empresas grandes",
+    "Es complicado de usar"
+   ],
+   "after": [
+    "Se arranca por una tarea",
+    "Sirve a cualquier negocio",
+    "Lo usás sin saber de tecnología"
+   ],
+   "seconds": 5,
+   "say": "Mito. Se arranca por una sola tarea, sirve a cualquier negocio y lo usás sin saber de tecnología."
+  },
+  {
+   "type": "steps",
+   "title": "Cómo |arrancar",
+   "steps": [
+    "Elegís la tarea que más te cansa",
+    "La automatizamos",
+    "Sumás otra cuando quieras"
+   ],
+   "seconds": 4.5,
+   "say": "Elegís la tarea que más te cansa, la automatizamos, y después sumás otra si querés."
+  },
+  {
+   "type": "cta",
+   "text": "Empezá |por una tarea.",
+   "sub": "Escribinos AUTOMATIZAR",
+   "seconds": 3,
+   "say": "Escribinos automatizar por mensaje."
+  }
+ ]
+}

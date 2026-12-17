@@ -1,0 +1,53 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Hablás directo con quien lo hace",
+   "highlight": "directo",
+   "seconds": 3.5,
+   "say": "En Ítera hablás directo con quien hace tu proyecto. Sin intermediarios."
+  },
+  {
+   "type": "chat",
+   "title": "Sin |intermediarios",
+   "contact": "Cliente nuevo",
+   "messages": [
+    {
+     "text": "Hola, necesito una web"
+    },
+    {
+     "me": true,
+     "text": "¡Hola! Contame de tu negocio 🙂"
+    },
+    {
+     "text": "¿Y si después quiero cambiar algo?"
+    },
+    {
+     "me": true,
+     "text": "Nos escribís y lo vemos juntos ✅"
+    }
+   ],
+   "seconds": 5,
+   "say": "Nos contás tu negocio, te proponemos algo simple, y si después querés cambiar algo, nos escribís.",
+   "badge": "🤝 Te responde quien lo hace"
+  },
+  {
+   "type": "steps",
+   "title": "Así |trabajamos",
+   "steps": [
+    "Charlamos",
+    "Te proponemos",
+    "Lo hacemos con vos"
+   ],
+   "seconds": 4,
+   "say": "Charlamos, te proponemos y lo hacemos con vos."
+  },
+  {
+   "type": "cta",
+   "text": "Hablemos |de tu negocio.",
+   "sub": "Escribinos HOLA",
+   "seconds": 3,
+   "say": "Escribinos hola por mensaje."
+  }
+ ]
+}

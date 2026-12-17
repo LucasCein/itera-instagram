@@ -129,9 +129,9 @@ export const Chat: React.FC<SceneProps> = ({s, d, mode}) => {
                     </div>
                   );
                 })}
-                {msgs.some((m) => m.me) && f > t.msgs[1] && (
+                {s.badge !== false && msgs.some((m) => m.me) && f > t.msgs[1] && (
                   <div style={{alignSelf: 'flex-end', fontSize: 16, fontWeight: 650, color: C.violet, background: '#fff', padding: '6px 12px', borderRadius: 20,
-                    opacity: tw(f, (t.msgs[1] ?? 0) + 10, (t.msgs[1] ?? 0) + 22)}}>⚡ Respuesta automática</div>
+                    opacity: tw(f, (t.msgs[1] ?? 0) + 10, (t.msgs[1] ?? 0) + 22)}}>{typeof s.badge === 'string' ? s.badge : '⚡ Respuesta automática'}</div>
                 )}
               </div>
             </div>
@@ -156,8 +156,8 @@ export const PhoneNotifs: React.FC<SceneProps> = ({s, d, mode}) => {
             <AbsoluteFill style={{background: 'radial-gradient(circle at 30% 20%, #7B55E8 0%, #3A2380 45%, #140C2C 100%)'}} />
             <div style={{position: 'relative', fontFamily: F.sans, color: '#fff'}}>
               <StatusBar dark />
-              <div style={{textAlign: 'center', marginTop: 50, fontSize: 30, fontWeight: 500, opacity: 0.8}}>martes 15 de diciembre</div>
-              <div style={{textAlign: 'center', fontSize: 150, fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1}}>9:41</div>
+              <div style={{textAlign: 'center', marginTop: 50, fontSize: 30, fontWeight: 500, opacity: 0.8}}>{s.date || 'martes 15 de diciembre'}</div>
+              <div style={{textAlign: 'center', fontSize: 150, fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1}}>{s.time || '9:41'}</div>
               <div style={{padding: '40px 20px', display: 'flex', flexDirection: 'column', gap: 14}}>
                 {items.map((n, i) => {
                   const p = tw(f, t.items[i], t.items[i] + 22, 0, 1, ease.back);

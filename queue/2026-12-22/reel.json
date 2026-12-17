@@ -1,0 +1,44 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Te buscan en Google y aparece otro",
+   "highlight": "otro",
+   "seconds": 3.5,
+   "say": "Si alguien te busca en Google y no aparecés, ya está hablando con otro."
+  },
+  {
+   "type": "search",
+   "query": "arquitecto cerca de mí",
+   "title": "¿Aparecés?",
+   "found": false,
+   "seconds": 4,
+   "say": "Hoy casi todos buscan así antes de elegir a quién llamar."
+  },
+  {
+   "type": "compare",
+   "title": "Sin web vs |con web",
+   "beforeLabel": "Sin web",
+   "afterLabel": "Con web",
+   "before": [
+    "No te encuentran",
+    "Parecés chico",
+    "Todo por mensaje"
+   ],
+   "after": [
+    "Aparecés",
+    "Mostrás tu trabajo",
+    "Te consultan directo"
+   ],
+   "seconds": 5,
+   "say": "Con una web propia aparecés, mostrás tu trabajo y te consultan directo."
+  },
+  {
+   "type": "cta",
+   "text": "Que te |encuentren.",
+   "sub": "Escribinos WEB",
+   "seconds": 3,
+   "say": "Escribinos web por mensaje."
+  }
+ ]
+}
