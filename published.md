@@ -15,3 +15,4 @@
 - 2026-12-18 imagen: https://raw.githubusercontent.com/LucasCein/itera-instagram/main/media/2026-12-18/post.jpg
 - 2026-12-18 reel
 - 2026-12-18 reel2
+- 2026-12-19 imagen: https://raw.githubusercontent.com/LucasCein/itera-instagram/main/media/2026-12-19/post.jpg
