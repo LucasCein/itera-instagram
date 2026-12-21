@@ -5,6 +5,7 @@ import sample from '../content/sample.json';
 import {CopyPasteAd, COPY_PASTE_DURATION} from './campaign/CopyPasteAd';
 import {ReelPro, ReelProProps, reelProDuration} from './pro/ReelPro';
 import {LoopPreview, LOOP_PREVIEW_ACTIONS} from './loop/LoopPreview';
+import {Equilibrio, EQ_FPS, EQ_DUR} from './estudio/equilibrio/Equilibrio';
 import {Decidis, DEC_FPS, DEC_DUR} from './estudio/decidis/Decidis';
 import {Manos, MANOS_FPS, MANOS_DUR} from './estudio/manos/Manos';
 import {PantallaManos, PM_W, PM_H, PM_FPS, PM_DUR} from './estudio/manos/PantallaManos';
@@ -65,6 +66,7 @@ export const Root = () => (
     />
     <Composition id="LoopPreview" component={LoopPreview} width={1080} height={1920} fps={60} durationInFrames={60 * 19}
       defaultProps={{actions: LOOP_PREVIEW_ACTIONS, dark: false}} />
+    <Composition id="Equilibrio" component={Equilibrio} width={1080} height={1920} fps={EQ_FPS} durationInFrames={EQ_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Decidis" component={Decidis} width={1080} height={1920} fps={DEC_FPS} durationInFrames={DEC_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Manos" component={Manos} width={1080} height={1920} fps={MANOS_FPS} durationInFrames={MANOS_DUR} defaultProps={{withAudio: true}} />
     <Composition id="PantallaManos" component={PantallaManos} width={PM_W} height={PM_H} fps={PM_FPS} durationInFrames={PM_DUR} />
