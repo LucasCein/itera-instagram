@@ -15,6 +15,9 @@ import {Collage, COLLAGE_DURATION} from './collage/Collage';
 import {Conjunto, CONJUNTO_DURATION} from './conjunto/Conjunto';
 import {Medida, MEDIDA_DURATION, MEDIDA_FPS} from './medida/Medida';
 import {Evoluciono, EVO_DURATION, EVO_FPS} from './evoluciono/Evoluciono';
+import {UnaVez, UNAVEZ_DURATION, UNAVEZ_FPS} from './estudio/UnaVez';
+import {Vidriera, VIDRIERA_DURATION, VIDRIERA_FPS} from './estudio/Vidriera';
+import {Nudo, NUDO_DURATION, NUDO_FPS} from './estudio/Nudo';
 
 const samplePost: PostProps = {
   kicker: 'Automatización',
@@ -71,6 +74,9 @@ export const Root = () => (
       defaultProps={{withAudio: false}} />
     <Composition id="Evoluciono" component={Evoluciono} width={1080} height={1920} fps={EVO_FPS} durationInFrames={EVO_DURATION}
       defaultProps={{withAudio: false}} />
+    <Composition id="UnaVez" component={UnaVez} width={1080} height={1920} fps={UNAVEZ_FPS} durationInFrames={UNAVEZ_DURATION} />
+    <Composition id="Vidriera" component={Vidriera} width={1080} height={1920} fps={VIDRIERA_FPS} durationInFrames={VIDRIERA_DURATION} />
+    <Composition id="Nudo" component={Nudo} width={1080} height={1920} fps={NUDO_FPS} durationInFrames={NUDO_DURATION} />
     <Still id="ObjetoCollage" component={ObjetoCollage} width={1000} height={1000} defaultProps={{name: 'mano'}} />
     <Still id="EstiloMuestra" component={EstiloMuestra} width={1080} height={1920} defaultProps={{estilo: 'diario', label: true}} />
     <Still id="Post" component={Post} width={1080} height={1350} defaultProps={samplePost} />
