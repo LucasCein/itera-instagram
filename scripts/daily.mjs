@@ -95,7 +95,10 @@ async function reel(name, idx) {
     // Reel premium (plantilla de calidad agencia, 60 fps): mismos guiones, escenas rediseñadas.
     // Formato (rota para que los Reels no se vean iguales): solo Loop, sin personajes, solo presentador, Loop + presentador.
     // Loop y el presentador son personajes 3D (src/loop). Con FORMAT=... se fuerza uno (vistas previas).
-    pr.format = process.env.FORMAT || ['loop', 'pantalla', 'presentador', 'duo', 'pantalla', 'loop'][n % 6];
+    // Lucas (21/12): el presentador y Loop aparecen muy de vez en cuando; la mayoría sale sin personajes.
+    // n avanza 3 por día: en 14 días hay 1 Reel con presentador, 1 con Loop y 1 con los dos.
+    const rueda = Array(14).fill('pantalla'); rueda[0] = 'presentador'; rueda[5] = 'loop'; rueda[10] = 'duo';
+    pr.format = process.env.FORMAT || rueda[n % 14];
     // Nivel intermedio (Lucas, 21/12): el Reel de las 19:00 usa sets fotorrealistas de Blender (public/sets) con la
     // interfaz proyectada sobre el teléfono o la laptop del set. NIVEL=plantilla vuelve a la plantilla anterior.
     if (name === 'reel2' && process.env.NIVEL !== 'plantilla') pr.nivel = 'intermedio';
