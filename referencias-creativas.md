@@ -54,6 +54,19 @@ Pendiente: ver completos los videos de Vimeo (Dumbar, FutureDeluxe, MvsM) desde 
 - **BUCK · Comfy** (https://buck.co/work/comfy-brand-refresh) y **Builders Club** (https://builders-club.com/):
   vidrio con esfera adentro, degradés violeta-azul, producto en blanco infinito con macro y profundidad de campo.
 
+## Cómo se aplicaron en «Tu vidriera no cierra» v2
+
+- **Ordinary Folk · Webflow E-commerce**: el producto se muestra con interfaz real y profunda (tienda con fotos,
+  talles, carrito), con cámara que cambia de altura y de lente en cada paso en lugar de repetir el mismo encuadre.
+- **Ordinary Folk · A new era of no-code (Manifesto)**: transiciones que transforman, no que cortan: la última
+  ranura de luz de la persiana se convierte en el canto del teléfono.
+- **FutureDeluxe · Squarespace**: set de producto escultórico (podios cerámicos, vitrinas retroiluminadas,
+  luz de estudio con recorte) para el cierre, con un solo objeto protagonista.
+- **BUCK · Nothing Playground**: textura secundaria discreta (grano, etiquetas mono «01 · ELEGÍS») que acompaña
+  sin competir con la imagen.
+- Propio de Ítera: violetas de la marca en la luz, DM Sans + Instrument Serif, datos de demostración («Vereda ·
+  tienda demo», pedidos ficticios), reloj que avanza de 20:58 a 08:00.
+
 ## Aprendizajes de producción
 
 - Blender 5 corre en el container con `pip install bpy` en un Python 3.11 (`/opt/bpyenv`). Cycles CPU:
@@ -61,4 +74,8 @@ Pendiente: ver completos los videos de Vimeo (Dumbar, FutureDeluxe, MvsM) desde 
   Renderizar dos cosas a la vez en 4 núcleos multiplica los tiempos: mejor en serie.
 - Three.js dentro de Remotion con `GL=swangle`: sombras suaves, RoomEnvironment y texturas de lienzo alcanzan
   un look tipo Ordinary Folk. PCFSoftShadowMap ya no existe en three 0.187 (usa PCF).
+- Vidriera v2 en Cycles CPU: la calle (vidrio, luces de interior) cuesta ~37 s por cuadro a 810×1440 y 20 muestras;
+  el set de estudio ~10 s. Los style frames a 1080×1920 y 48 muestras, ~1,5 min cada uno.
+- La pantalla del teléfono es una imagen por cuadro renderizada en Remotion (`VidrieraPantalla`) y aplicada como
+  emisión en Blender; bajar el brillo del reflejo (Layer Weight 0,07) evita que se lave con fondos claros.
 - La tipografía de la marca (DM Sans) es variable de 100 a 1000: animar el peso es un recurso propio.
