@@ -159,6 +159,31 @@ def _(args):
     return sc, cam, t, 'telefono'
 
 
+def _cenital(nombre, noche):
+    def fn(args):
+        sc = escena_base(nombre, args, '#120D22' if noche else '#EDE6F8', 0.25 if noche else 0.45)
+        escritorio(sc, noche)
+        ob = bpy.data.objects
+        ob['escritorio'].scale = (1.6, 2.2, 1.0)  # que el borde no entre en el plano cenital
+        for n, d in (('taza', (0.12, 0.66)), ('asa', (0.12, 0.66)), ('cafe', (0.12, 0.66)),
+                     ('cuaderno', (-0.22, 0.12)), ('lapiz', (-0.02, 0.5))):
+            ob[n].location.x += d[0]
+            ob[n].location.y += d[1]
+        t = telefono(sc, NEGRO)
+        t['root'].location = (0.02, 0.0, PH_D / 2 + 0.002)
+        t['root'].rotation_euler = (0, 0, math.radians(8))
+        luces_noche(sc, True) if noche else luces_dia(sc)
+        cam, cd = camara(sc)
+        # plano cenital: cámara casi vertical sobre el escritorio
+        encuadrar(cam, (0.05, 0.12, 2.3), (0.05, 0.16, 0.0), lens=30, fstop=5.6, foco=(0.02, 0.0, 0.0))
+        return sc, cam, t, 'telefono'
+    return fn
+
+
+SETS['cenital-escritorio-dia'] = _cenital('cenital-escritorio-dia', False)
+SETS['cenital-escritorio-noche'] = _cenital('cenital-escritorio-noche', True)
+
+
 @registrar('laptop-oficina-dia')
 def _(args):
     sc = escena_base('laptop-oficina-dia', args, '#EDE6F8', 0.4)
@@ -211,7 +236,8 @@ for _n, _noche, _mesa in (('fondo-estudio-noche', True, False), ('fondo-estudio-
 
 
 POST_SHIFT = {'telefono-podio-noche': -0.2, 'telefono-podio-dia': -0.2, 'telefono-escritorio-dia': -0.17,
-              'telefono-escritorio-noche': -0.17, 'laptop-oficina-dia': 0.0, 'laptop-oficina-noche': 0.0}
+              'telefono-escritorio-noche': -0.17, 'laptop-oficina-dia': 0.0, 'laptop-oficina-noche': 0.0,
+              'cenital-escritorio-dia': -0.17, 'cenital-escritorio-noche': -0.17}
 
 
 def main():
