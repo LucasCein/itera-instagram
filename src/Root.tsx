@@ -26,6 +26,7 @@ import {UnaVez, UNAVEZ_DURATION, UNAVEZ_FPS} from './estudio/UnaVez';
 import {Vidriera, VIDRIERA_DURATION, VIDRIERA_FPS} from './estudio/Vidriera';
 import {Nudo, NUDO_DURATION, NUDO_FPS} from './estudio/Nudo';
 import {Pantalla, PANTALLA_W, PANTALLA_H} from './estudio/vidriera2/Pantalla';
+import {TableroDemo} from './estudio/lib/demo/TableroDemo';
 import {VidrieraV2, V2_DURATION, V2_FPS} from './estudio/vidriera2/VidrieraV2';
 
 const samplePost: PostProps = {
@@ -94,6 +95,7 @@ export const Root = () => (
     <Composition id="Vidriera" component={Vidriera} width={1080} height={1920} fps={VIDRIERA_FPS} durationInFrames={VIDRIERA_DURATION} />
     <Composition id="Nudo" component={Nudo} width={1080} height={1920} fps={NUDO_FPS} durationInFrames={NUDO_DURATION} />
     <Composition id="VidrieraPantalla" component={Pantalla} width={PANTALLA_W} height={PANTALLA_H} fps={24} durationInFrames={360} />
+    <Composition id="TableroDemo" component={TableroDemo} width={1600} height={1000} fps={24} durationInFrames={1} />
     <Composition id="VidrieraV2" component={VidrieraV2} width={1080} height={1920} fps={V2_FPS} durationInFrames={V2_DURATION} defaultProps={{dir: "estudio/vidriera2", withAudio: true}} />
     <Still id="ObjetoCollage" component={ObjetoCollage} width={1000} height={1000} defaultProps={{name: 'mano'}} />
     <Still id="EstiloMuestra" component={EstiloMuestra} width={1080} height={1920} defaultProps={{estilo: 'diario', label: true}} />
