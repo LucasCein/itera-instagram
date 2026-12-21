@@ -2,6 +2,10 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import '../../brand';
 import {tw, E} from '../lib';
+import {loadFont} from '@remotion/fonts';
+import {staticFile} from 'remotion';
+loadFont({family: 'Caveat', url: staticFile('fonts/caveat.woff2'), weight: '400 700'});
+loadFont({family: 'IBM Plex Mono', url: staticFile('fonts/plexmono-500.woff2'), weight: '500'});
 
 // Texturas de «03:12 · Madrugada» (depósito real en Blender). Todas con datos de DEMOSTRACIÓN.
 // Se renderizan a PNG (scripts/estudio/madrugada_tex.mjs) y Blender las aplica como pantalla o papel impreso.
@@ -11,6 +15,27 @@ const MONO = '"IBM Plex Mono", monospace';
 const INK = '#1C1530';
 const VIO = '#663ADA';
 const OK = '#2E9E62';
+
+
+const BARRAS: React.FC<{titulo: string; vals: number[]; etiquetas: string[]; alto?: number}> = ({titulo, vals, etiquetas, alto = 260}) => {
+  const max = Math.max(...vals);
+  return (
+    <div style={{background: '#fff', borderRadius: 22, padding: '26px 30px', boxShadow: '0 6px 20px rgba(28,21,48,0.06)', marginTop: 30}}>
+      <div style={{display: 'flex', justifyContent: 'space-between'}}>
+        <div style={{fontWeight: 800, fontSize: 28}}>{titulo}</div>
+        <div style={{fontFamily: MONO, fontSize: 20, opacity: 0.5}}>HOY</div>
+      </div>
+      <div style={{display: 'flex', alignItems: 'flex-end', gap: 14, height: alto, marginTop: 18}}>
+        {vals.map((v, i) => (
+          <div key={i} style={{flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8}}>
+            <div style={{width: '100%', height: (v / max) * (alto - 40), borderRadius: 10, background: i === vals.length - 1 ? VIO : '#D9CEF5'}} />
+            <div style={{fontFamily: MONO, fontSize: 16, opacity: 0.55}}>{etiquetas[i]}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 // ---------- pantalla de la notebook (1600×1000) ----------
 // t = segundos de la historia (0 = 03:12:00). modo: qué vista muestra el sistema.
@@ -75,6 +100,7 @@ export const MadPantalla: React.FC<{t?: number; modo?: 'pedidos' | 'chat' | 'res
             </div>
           </div>
         )}
+        {modo === 'pedidos' && <BARRAS titulo="Pedidos por hora · automáticos" vals={[3, 5, 2, 4, 6, 3, 2, 1, 2, 1, 1, 2, 3, 2, 4, 1]} etiquetas={['18', '19', '20', '21', '22', '23', '00', '', '01', '', '02', '', '03', '', '', '03:12']} alto={300} />}
         {modo === 'chat' && (
           <div style={{marginTop: 30, height: 760, borderRadius: 22, background: '#EFE9DF', padding: 34, display: 'flex', flexDirection: 'column', gap: 18, justifyContent: 'flex-end'}}>
             <div style={{alignSelf: 'flex-start', maxWidth: 640, background: '#fff', borderRadius: '24px 24px 24px 6px', padding: '18px 24px', fontSize: 26}}>Hola! Les hago el pedido de siempre, 12 cajas 🙏<div style={{fontFamily: MONO, fontSize: 16, opacity: 0.5, marginTop: 6}}>03:11</div></div>
@@ -95,6 +121,7 @@ export const MadPantalla: React.FC<{t?: number; modo?: 'pedidos' | 'chat' | 'res
             ))}
           </div>
         )}
+        {modo === 'resumen' && <BARRAS titulo="Pedidos procesados solos esta noche" vals={[1, 2, 1, 3, 2, 1, 1, 2, 1]} etiquetas={['00', '01', '02', '03', '04', '05', '06', '07', '08']} alto={250} />}
         {modo === 'pedidos' && notif > 0 && (
           <div style={{position: 'absolute', right: 40, top: 110, width: 520, background: INK, color: '#fff', borderRadius: 22, padding: '22px 26px', display: 'flex', gap: 18, alignItems: 'center',
             transform: `translateY(${(1 - notif) * -40}px)`, opacity: Math.min(1, notif) * (1 - tw(t, 3.4, 3.8)), boxShadow: '0 16px 40px rgba(0,0,0,0.25)'}}>
@@ -181,3 +208,33 @@ export const MadReloj: React.FC = () => (
     </svg>
   </AbsoluteFill>
 );
+
+// ---------- pizarra blanca con anotaciones a mano (1400×900) ----------
+export const MadPizarra: React.FC = () => (
+  <AbsoluteFill style={{background: '#F4F5F2', fontFamily: '"Caveat", cursive', color: '#1F3A8A', padding: '50px 70px'}}>
+    <div style={{fontSize: 92, fontWeight: 700}}>Semana 51</div>
+    <div style={{fontSize: 64, marginTop: 10, lineHeight: 1.25}}>
+      — Reponer yerba 1 kg (lunes)<br />
+      — Ruta norte: jueves 8 hs<br />
+      <span style={{color: '#B3261E'}}>— ¡Cierre de mes el 30!</span><br />
+      — Llamar a El Sol x lista nueva
+    </div>
+    <div style={{position: 'absolute', right: 80, top: 80, width: 300, height: 220, border: '6px solid #1F3A8A', borderRadius: 20, transform: 'rotate(4deg)',
+      display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 70, textAlign: 'center', lineHeight: 1}}>meta:<br />120 ped.</div>
+  </AbsoluteFill>
+);
+
+// ---------- reloj LED de pared (800×300): hh:mm ----------
+export const MadLed: React.FC<{hm?: string}> = ({hm = '03:12'}) => (
+  <AbsoluteFill style={{background: '#050506', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+    <div style={{fontFamily: MONO, fontWeight: 500, fontSize: 230, color: '#FF5A4E', letterSpacing: 6, textShadow: '0 0 18px rgba(255,90,78,0.8)'}}>{hm}</div>
+  </AbsoluteFill>
+);
+
+// Secuencia de la pantalla para Blender: elige la vista según el momento de la historia (24 fps, 456 cuadros).
+export const MadPantallaSeq: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = frame / 24;
+  const modo = t < 6.0 ? 'pedidos' : t < 7.6 ? 'chat' : t < 13.4 ? 'pedidos' : 'resumen';
+  return <MadPantalla t={t} modo={modo} />;
+};
