@@ -1,0 +1,10 @@
+{
+  "voice": "Puck",
+  "style": "Locutor de publicidad premium argentina, cálido y artesanal, español rioplatense con voseo y acento porteño natural. Ritmo pausado, como contando un oficio; remate seguro y cercano.",
+  "lines": [
+    {"id": "i1", "text": "Las mejores cosas no salen de una plantilla."},
+    {"id": "i2", "text": "Se eligen letra por letra. Se entintan. Se prueban."},
+    {"id": "i3", "text": "Así hacemos tu web: a medida, pensada para tu marca."},
+    {"id": "i4", "text": "Que se note que es tuya. Escribinos por DM."}
+  ]
+}

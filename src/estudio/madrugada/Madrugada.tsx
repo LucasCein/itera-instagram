@@ -30,7 +30,9 @@ export const Madrugada: React.FC<P> = ({withAudio = true, fondo, dir = 'estudio/
   ];
   return (
     <AbsoluteFill style={{background: '#06070D'}}>
-      <Secuencia dir={dir} f={f} />
+      <AbsoluteFill style={{filter: (t >= 2.0 && t < 3.5) || (t >= 6.0 && t < 7.6) ? 'contrast(1.14) brightness(0.97)' : undefined}}>
+        <Secuencia dir={dir} f={f} />
+      </AbsoluteFill>
       <Velo lado="abajo" fuerza={0.85} alto={36} />
       <Velo lado="arriba" fuerza={0.55} alto={18} />
       <Vineta fuerza={0.4} />
