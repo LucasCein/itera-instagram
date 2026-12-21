@@ -120,8 +120,10 @@ Un video no se entrega como definitivo si falla cualquiera de estos puntos:
 10. **Identidad Ítera**: violetas #663ADA / #382078 / lavanda #F4F0FC como acentos (no como fondo obligatorio),
     DM Sans + Instrument Serif, isotipo real.
 11. **Cierre publicitario**: composición propia, isotipo + «Ítera», servicio concreto y CTA.
-12. **Sonido sincronizado** con licencia comercial (sintetizado o con licencia verificada). Voz cuando el formato
-    la pida.
+12. **Sonido sincronizado** con licencia comercial (sintetizado o con licencia verificada) y **voz en off por
+    defecto** (pedido de Lucas, 21/12/2026: «llaman mucho más la atención con voz»). Voz gratis de Gemini TTS
+    (acento rioplatense) con `locucion/<nombre>.json` → workflow `locucion.yml`; medir pausas con `silencedetect` y
+    sincronizar los textos con lo que se dice. Sin voz solo si Lucas lo pide para una pieza puntual.
 13. **Técnico**: 1080×1920, H.264 + AAC, 24-60 fps, sin artefactos, sin elementos que atraviesen otros, sin bordes
     que sobresalgan (ej.: pantalla fuera del marco del teléfono).
 

@@ -111,13 +111,21 @@ def madera(name, c1='#7A5236', c2='#4E3322', escala=3.0, rough=0.45):
     m = principled(name, c1, rough=rough, coat=0.15)
     nt = m.node_tree
     b = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    mp = nt.nodes.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (1.0, 0.08, 1.0)  # veta larga a lo largo de Y
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
     wv = nt.nodes.new('ShaderNodeTexWave')
     wv.inputs['Scale'].default_value = escala
-    wv.inputs['Distortion'].default_value = 6
-    wv.inputs['Detail'].default_value = 4
+    wv.inputs['Distortion'].default_value = 9
+    wv.inputs['Detail'].default_value = 6
+    wv.inputs['Detail Roughness'].default_value = 0.6
+    nt.links.new(mp.outputs['Vector'], wv.inputs['Vector'])
     ramp = nt.nodes.new('ShaderNodeValToRGB')
     ramp.color_ramp.elements[0].color = srgb(c2)
+    ramp.color_ramp.elements[0].position = 0.25
     ramp.color_ramp.elements[1].color = srgb(c1)
+    ramp.color_ramp.elements[1].position = 0.85
     nt.links.new(wv.outputs['Fac'], ramp.inputs['Fac'])
     nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
     return noise_rough(m, rough, 0.15, 60)

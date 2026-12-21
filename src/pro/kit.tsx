@@ -3,6 +3,7 @@ import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {C, F, ease, tw} from '../campaign/theme';
 import {Kinetic} from '../campaign/components/Kinetic';
 import {DotGrid, Grain, Lights, Vignette} from '../campaign/components/Backdrop';
+import {SetFondo, useIntermedio} from './intermedio';
 
 export {C, F, ease, tw};
 export type Mode = 'noche' | 'dia';
@@ -52,6 +53,20 @@ export const Title: React.FC<{text?: string; highlight?: string; mode: Mode; sta
 export const Stage: React.FC<{mode: Mode; d: number; children: React.ReactNode; glow?: number; drift?: boolean; red?: number}> = ({mode, d, children, glow = 0, drift = true, red = 0}) => {
   const f = useCurrentFrame();
   const z = drift ? interpolate(f, [0, d], [1.0, 1.035]) : 1;
+  const nivel = useIntermedio();
+  if (nivel.on) {
+    // Nivel intermedio: set fotorrealista de fondo (ver ./intermedio.tsx).
+    return (
+      <AbsoluteFill style={{overflow: 'hidden', background: C.ink}}>
+        <SetFondo d={d} mode={mode} z={1} />
+        {red > 0 && <AbsoluteFill style={{background: `radial-gradient(circle at 50% 58%, rgba(255,77,94,${0.28 * red}) 0%, rgba(255,77,94,0) 60%)`}} />}
+        {glow > 0 && <AbsoluteFill style={{background: `radial-gradient(circle at 50% 60%, rgba(142,107,255,${0.25 * glow}) 0%, rgba(142,107,255,0) 55%)`}} />}
+        <AbsoluteFill style={{transform: `scale(${z})`}}>{children}</AbsoluteFill>
+        <Vignette strength={mode === 'noche' ? 0.5 : 0.25} />
+        <Grain opacity={mode === 'noche' ? 0.075 : 0.055} />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       {mode === 'noche' ? (
