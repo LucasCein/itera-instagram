@@ -5,7 +5,7 @@
 //   queue/AAAA-MM-DD/reel3.json + reel3.txt (tercer Reel, se publica a la tarde, 16:00)
 // SLOT=mediodia publica la imagen y reel.json; SLOT=tarde publica reel3.json; SLOT=noche publica reel2.json.
 // Publica solo si AUTO_PUBLISH=true. Si no, arma todo y no sube nada (modo prueba).
-import {existsSync, mkdirSync, appendFileSync, readFileSync, writeFileSync, readdirSync, rmSync} from 'node:fs';
+import {existsSync, mkdirSync, copyFileSync, appendFileSync, readFileSync, writeFileSync, readdirSync, rmSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 
 const run = (cmd, args, env = {}) => execFileSync(cmd, args, {stdio: 'inherit', env: {...process.env, ...env}});
@@ -69,6 +69,8 @@ async function reel(name, idx) {
   if (existsSync(`${dir}/${name}.mp4`)) {
     const txt = existsSync(`${dir}/${name}.txt`) ? `${dir}/${name}.txt` : `${dir}/reel.txt`;
     console.log(`Publicando video producido: ${dir}/${name}.mp4`);
+    mkdirSync('out', {recursive: true});
+    copyFileSync(`${dir}/${name}.mp4`, `out/${day}-${name}.mp4`); // así también queda para TikTok
     run('node', ['scripts/publish.mjs', 'reel', `${dir}/${name}.mp4`, txt, ...yes]);
     record(`- ${day} ${name}`);
     return;
