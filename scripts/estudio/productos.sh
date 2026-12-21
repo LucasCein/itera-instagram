@@ -14,4 +14,10 @@ get gorra 38655380         # Close-Up of a Textured Baseball Cap in Monochrome
 get buzos 9594669          # Minimalist Fashion Sweatshirts on Hangers
 get local 5490970          # Interior of stylish boutique with colorful clothes
 get local2 5418897         # Clothes Hanging on a Boutique
+# «Hecha a mano» (imprenta → web de la panadería demo «Brasa»)
+get pan-hero 33735154      # Artisan Sourdough Bread Freshly Baked
+get pan-semillas 6605337   # Delicious loaves of sourdough bread on table
+get pan-hogaza 36370202    # Rustic Artisan Sourdough Bread Loaf
+get pan-miga 33988128      # Close-up of Rustic Sourdough Bread Slice
+python3 scripts/estudio/semitono.py "$D" pan-hero pan-semillas pan-hogaza pan-miga
 echo ok

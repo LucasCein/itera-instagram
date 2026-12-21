@@ -8,6 +8,8 @@ import {LoopPreview, LOOP_PREVIEW_ACTIONS} from './loop/LoopPreview';
 import {Equilibrio, EQ_FPS, EQ_DUR} from './estudio/equilibrio/Equilibrio';
 import {TallerAna, ANA_FPS, ANA_DUR} from './estudio/ana/TallerAna';
 import {Tres, TRES_FPS, TRES_DUR} from './estudio/tres/Tres';
+import {ImpWeb, ImpPliego} from './estudio/imprenta/Texturas';
+import {Imprenta, IMP_FPS, IMP_DUR} from './estudio/imprenta/Imprenta';
 import {Madrugada, MAD_FPS, MAD_DUR} from './estudio/madrugada/Madrugada';
 import {MadPantalla, MadFactura, MadEtiqueta, MadRotulo, MadReloj, MadPizarra, MadLed, MadPantallaSeq} from './estudio/madrugada/Texturas';
 import {Decidis, DEC_FPS, DEC_DUR} from './estudio/decidis/Decidis';
@@ -81,6 +83,9 @@ export const Root = () => (
     <Composition id="MadRotulo" component={MadRotulo} width={800} height={500} fps={24} durationInFrames={1} />
     <Composition id="MadPizarra" component={MadPizarra} width={1400} height={900} fps={24} durationInFrames={1} />
     <Composition id="MadPantallaSeq" component={MadPantallaSeq} width={1600} height={1000} fps={24} durationInFrames={456} />
+    <Composition id="Imprenta" component={Imprenta} width={1080} height={1920} fps={IMP_FPS} durationInFrames={IMP_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="ImpWeb" component={ImpWeb} width={1600} height={1000} fps={24} durationInFrames={1} />
+    <Composition id="ImpPliego" component={ImpPliego} width={1780} height={1140} fps={24} durationInFrames={1} />
     <Composition id="MadLed" component={MadLed} width={800} height={300} fps={24} durationInFrames={1} defaultProps={{hm: '03:12'}} />
     <Composition id="MadReloj" component={MadReloj} width={1000} height={1000} fps={24} durationInFrames={1} />
     <Composition id="Decidis" component={Decidis} width={1080} height={1920} fps={DEC_FPS} durationInFrames={DEC_DUR} defaultProps={{withAudio: true}} />
