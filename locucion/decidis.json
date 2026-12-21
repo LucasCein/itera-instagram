@@ -1,0 +1,10 @@
+{
+  "voice": "Puck",
+  "style": "Locutor de publicidad editorial argentina: seguro, ágil y con ritmo, español rioplatense con voseo y acento porteño natural. Preguntas con intención, remate firme y pausado.",
+  "lines": [
+    {"id": "d1", "text": "¿Cuánto vendiste ayer? ¿Qué producto se está por agotar? ¿Quién te debe plata?"},
+    {"id": "d2", "text": "Si para responder tenés que abrir tres planillas… ya es tarde."},
+    {"id": "d3", "text": "Con Ítera, tus números se ordenan solos, en un tablero que se actualiza en tiempo real."},
+    {"id": "d4", "text": "Mirás. Entendés. Decidís. Escribinos por DM."}
+  ]
+}
