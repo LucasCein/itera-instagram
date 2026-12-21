@@ -1,0 +1,67 @@
+{
+ "beat": 0.5,
+ "tempo": 1.08,
+ "end": 29.5,
+ "lines": [
+  {
+   "id": "b1",
+   "text": "Este es Beto. Tiene un negocio.",
+   "at": 0.75,
+   "dur": 2.031
+  },
+  {
+   "id": "b2",
+   "text": "Y un celular.",
+   "at": 3.25,
+   "dur": 1.058
+  },
+  {
+   "id": "b3",
+   "text": "Pedidos por WhatsApp. Planillas. Papelitos.",
+   "at": 4.75,
+   "dur": 3.882
+  },
+  {
+   "id": "b4",
+   "text": "Y más. Y más. ¡Y más!",
+   "at": 9,
+   "dur": 2.53
+  },
+  {
+   "id": "b5",
+   "text": "Hasta que Beto no dio más.",
+   "at": 12,
+   "dur": 1.999
+  },
+  {
+   "id": "b6",
+   "text": "Entonces llegó Ítera, y ordenó todo.",
+   "at": 14.75,
+   "dur": 2.432
+  },
+  {
+   "id": "b7",
+   "text": "Los pedidos entran solos.",
+   "at": 17.75,
+   "dur": 1.964
+  },
+  {
+   "id": "b8",
+   "text": "Y Beto vuelve a lo suyo.",
+   "at": 20.25,
+   "dur": 1.811
+  },
+  {
+   "id": "b9",
+   "text": "Menos tareas. Más tiempo para crecer.",
+   "at": 23,
+   "dur": 2.615
+  },
+  {
+   "id": "b10",
+   "text": "Ítera. Escribinos.",
+   "at": 26,
+   "dur": 1.56
+  }
+ ]
+}

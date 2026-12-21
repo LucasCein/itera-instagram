@@ -9,6 +9,7 @@ import {Maquina, MAQUINA_DURATION} from './maquina/Maquina';
 import {EstiloMuestra} from './estilos/Estilos';
 import {Tipografico, TIPO_DURATION} from './tipo/Tipografico';
 import {HojaBeto} from './personajes/HojaBeto';
+import {Corto, CORTO_DURATION} from './beto/Corto';
 
 const samplePost: PostProps = {
   kicker: 'Automatización',
@@ -55,6 +56,8 @@ export const Root = () => (
     <Composition id="Tipografico" component={Tipografico} width={1080} height={1920} fps={60} durationInFrames={TIPO_DURATION}
       defaultProps={{withAudio: true}} />
     <Still id="HojaBeto" component={HojaBeto} width={1080} height={1920} />
+    <Composition id="CortoBeto" component={Corto} width={1080} height={1920} fps={30} durationInFrames={CORTO_DURATION}
+      defaultProps={{withAudio: false}} />
     <Still id="EstiloMuestra" component={EstiloMuestra} width={1080} height={1920} defaultProps={{estilo: 'diario', label: true}} />
     <Still id="Post" component={Post} width={1080} height={1350} defaultProps={samplePost} />
   </>
