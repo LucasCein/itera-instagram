@@ -1,0 +1,16 @@
+{
+  "voice": "Puck",
+  "style": "Narrador de un corto animado publicitario argentino: cálido, simpático y con timing de humor, español rioplatense con voseo y acento porteño natural. Frases cortas, como contando una fábula.",
+  "lines": [
+    {"id": "b1", "text": "Este es Beto. Tiene un negocio."},
+    {"id": "b2", "text": "Y un celular."},
+    {"id": "b3", "text": "Pedidos por WhatsApp. Planillas. Papelitos."},
+    {"id": "b4", "text": "Más pedidos. Más planillas. Más papelitos."},
+    {"id": "b5", "text": "Hasta que Beto no dio más."},
+    {"id": "b6", "text": "Entonces llegó Ítera, y ordenó todo."},
+    {"id": "b7", "text": "Los pedidos entran solos. El stock se actualiza solo."},
+    {"id": "b8", "text": "Y Beto vuelve a lo suyo."},
+    {"id": "b9", "text": "Menos tareas. Más tiempo para crecer."},
+    {"id": "b10", "text": "Ítera. Escribinos."}
+  ]
+}
