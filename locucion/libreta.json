@@ -1,0 +1,14 @@
+{
+  "voice": "Kore",
+  "style": "Comerciante argentina de barrio, de unos cuarenta años, cálida y simpática, contando su propia historia con humor. Español rioplatense con voseo y acento porteño natural. Conversacional, sin sonar leída.",
+  "lines": [
+    {"id": "b1", "text": "Esta es mi libreta."},
+    {"id": "b2", "text": "Acá anoto todo: pedidos, señas, quién me debe plata."},
+    {"id": "b3", "text": "Funcionaba bárbaro... hasta que un día..."},
+    {"id": "b4", "text": "Perdí tres pedidos. Y un cliente."},
+    {"id": "b5", "text": "Ahora mi libreta vive en el celu."},
+    {"id": "b6", "text": "Los pedidos entran solos, el stock se actualiza, y me avisa quién me debe."},
+    {"id": "b7", "text": "Y yo duermo tranquila."},
+    {"id": "b8", "text": "¿Tu negocio todavía vive en una libreta? Escribile a Ítera."}
+  ]
+}

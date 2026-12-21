@@ -1,0 +1,17 @@
+{
+  "voice": "Puck",
+  "style": "Locutor de una campaña publicitaria argentina de diseño: voz segura, moderna y cercana, español rioplatense con voseo y acento porteño natural. Ritmo editorial, frases cortas con pausas marcadas, con un dejo de ironía en las preguntas.",
+  "lines": [
+    {"id": "t1", "text": "Tu negocio cambió."},
+    {"id": "t2", "text": "Vendés por Instagram."},
+    {"id": "t3", "text": "Cobrás por transferencia."},
+    {"id": "t4", "text": "Respondés a las once de la noche."},
+    {"id": "t5", "text": "Pero tus herramientas siguen igual."},
+    {"id": "t6", "text": "¿Tu tecnología también cambió?"},
+    {"id": "t7", "text": "Páginas web."},
+    {"id": "t8", "text": "Sistemas a medida."},
+    {"id": "t9", "text": "Automatización."},
+    {"id": "t10", "text": "Tecnología a la medida de cómo trabajás hoy."},
+    {"id": "t11", "text": "Ítera. Escribinos."}
+  ]
+}

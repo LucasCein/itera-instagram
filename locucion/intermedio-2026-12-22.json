@@ -1,0 +1,22 @@
+{
+ "voice": "Puck",
+ "style": "Español rioplatense de Argentina, con voseo y acento porteño natural. Tono cálido, cercano y con energía, como un comercial de radio bien hecho.",
+ "lines": [
+  {
+   "id": "e1",
+   "text": "¿Tardás un día entero en mandar un presupuesto?"
+  },
+  {
+   "id": "e2",
+   "text": "Mientras lo armás a mano, el cliente le pide precio a otro."
+  },
+  {
+   "id": "e3",
+   "text": "Lo automatizamos: el cliente elige lo que necesita y recibe su presupuesto en minutos."
+  },
+  {
+   "id": "e4",
+   "text": "Escribinos presupuesto por mensaje."
+  }
+ ]
+}

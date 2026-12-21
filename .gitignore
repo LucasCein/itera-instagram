@@ -8,3 +8,5 @@ queue/**/*.music.json
 queue/**/*.look.json
 queue/**/*.fmt.json
 queue/**/*.char.json
+public/estudio/
+__pycache__/

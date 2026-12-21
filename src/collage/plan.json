@@ -1,0 +1,19 @@
+{
+ "estimado": true,
+ "end": 18.6,
+ "lines": [
+  {"id": "p1", "text": "¿Seguís haciendo todo a mano?", "at": 0.35, "dur": 1.7},
+  {"id": "p2", "text": "Contestar mensajes.", "at": 2.5, "dur": 0.95},
+  {"id": "p3", "text": "Cambiar precios.", "at": 3.6, "dur": 0.9},
+  {"id": "p4", "text": "Anotar ventas.", "at": 4.65, "dur": 0.85},
+  {"id": "p5", "text": "Contar el stock.", "at": 5.65, "dur": 0.9},
+  {"id": "p6", "text": "Armar pedidos.", "at": 6.7, "dur": 0.85},
+  {"id": "p7", "text": "Todos los días.", "at": 7.8, "dur": 0.9},
+  {"id": "p8", "text": "Todo el día.", "at": 8.8, "dur": 0.8},
+  {"id": "p9", "text": "¡A mano!", "at": 9.75, "dur": 0.7},
+  {"id": "p10", "text": "Ítera lo automatiza.", "at": 11.0, "dur": 1.2},
+  {"id": "p11", "text": "Automatizá lo repetitivo.", "at": 12.6, "dur": 1.4},
+  {"id": "p12", "text": "Enfocate en lo importante.", "at": 14.2, "dur": 1.5},
+  {"id": "p13", "text": "Ítera. Escribinos.", "at": 16.1, "dur": 1.2}
+ ]
+}

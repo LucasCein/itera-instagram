@@ -1,0 +1,11 @@
+{
+ "estimado": true,
+ "end": 20.6,
+ "lines": [
+  {"id": "d1", "text": "Cada área de tu negocio trabaja por su lado.", "at": 0.6, "dur": 2.7},
+  {"id": "d2", "text": "Conectamos.", "at": 5.6, "dur": 0.9},
+  {"id": "d3", "text": "Simplificamos.", "at": 8.5, "dur": 1.0},
+  {"id": "d4", "text": "Automatizamos.", "at": 12.0, "dur": 1.1},
+  {"id": "d5", "text": "Ítera. Todo funcionando en conjunto.", "at": 16.4, "dur": 2.4}
+ ]
+}

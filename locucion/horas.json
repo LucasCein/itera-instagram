@@ -1,0 +1,15 @@
+{
+  "voice": "Charon",
+  "style": "Locutor argentino de noticias de último momento, español rioplatense con voseo. Enérgico, urgente y contundente, como leyendo titulares de tapa. Ritmo rápido, pausas cortas y marcadas.",
+  "lines": [
+    {"id": "h1", "text": "Once horas."},
+    {"id": "h2", "text": "Eso perdés por semana haciendo a mano lo que podría hacerse solo."},
+    {"id": "h3", "text": "Pasar pedidos del WhatsApp a la planilla."},
+    {"id": "h4", "text": "Contestar cien veces: ¿tenés stock?"},
+    {"id": "h5", "text": "Armar presupuestos, uno por uno."},
+    {"id": "h6", "text": "En un año son quinientas setenta y dos horas."},
+    {"id": "h7", "text": "Veinticuatro días enteros."},
+    {"id": "h8", "text": "Nosotros automatizamos todo eso."},
+    {"id": "h9", "text": "Ítera. Recuperá tu tiempo. Escribinos."}
+  ]
+}

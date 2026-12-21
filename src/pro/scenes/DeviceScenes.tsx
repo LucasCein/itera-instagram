@@ -2,7 +2,8 @@ import React from 'react';
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {C, F, ease, tw, SceneProps, Stage, Title, Card, Icon, clean, pop, rise, iconFor, titleLines} from '../kit';
 import {T} from '../timing.js';
-import {Phone, Laptop, Check} from '../../campaign/components/Devices';
+import {Check} from '../../campaign/components/Devices';
+import {Phone, Laptop, useIntermedio} from '../intermedio';
 import {Odometer} from '../../campaign/components/Odometer';
 import {Cursor} from '../../campaign/components/Cursor';
 import {hit, jitter} from '../../campaign/theme';
@@ -11,6 +12,11 @@ import {hit, jitter} from '../../campaign/theme';
 const Orbit: React.FC<{d: number; children: React.ReactNode; from?: number; to?: number; tilt?: number}> = ({d, children, from = -10, to = 8, tilt = 6}) => {
   const f = useCurrentFrame();
   const enter = tw(f, 0, 32, 0, 1, ease.out);
+  const nivel = useIntermedio();
+  if (nivel.on && nivel.kind !== 'fondo') {
+    // El dispositivo ya está en el set: lo que flota (tarjetas, cursores) entra sin girar.
+    return <AbsoluteFill style={{transform: `translateY(${(1 - enter) * 120}px)`, opacity: Math.min(1, enter * 1.6)}}>{children}</AbsoluteFill>;
+  }
   return (
     <AbsoluteFill style={{perspective: 2000}}>
       <AbsoluteFill style={{transformStyle: 'preserve-3d',

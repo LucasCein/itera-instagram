@@ -1,0 +1,233 @@
+# Estándar audiovisual de Ítera Consultora
+
+**Referencia oficial:** [`estandares/referencia/itera-vidriera-v2.mp4`](referencia/itera-vidriera-v2.mp4)
+(«Tu vidriera no cierra» v2, 15 s, 1080×1920, H.264 + AAC, 21/12/2026). Cuadros clave en `referencia/cuadros/`.
+
+Lucas (21/12/2026): «Este video representa nuestro estándar mínimo de calidad, no nuestro máximo potencial.»
+Prefiere **tres videos extraordinarios por semana antes que siete básicos**. La frecuencia, la velocidad y el
+ahorro de tokens nunca se priorizan por encima de la calidad. **No se entrega como definitivo un video que se vea
+peor que la referencia.**
+
+Este documento es obligatorio antes de cualquier producción (lo exige `CLAUDE.md`). Antes de empezar:
+1. Mirá el video de referencia completo y los cuadros de `referencia/cuadros/`.
+2. Leé este documento entero.
+3. Revisá `historial-videos.md` para no repetir conceptos, metáforas ni universos visuales.
+
+---
+
+## 1. Cómo se construyó la referencia (ingeniería inversa)
+
+### Arquitectura en tres capas
+
+| Capa | Herramienta | Qué hace | Archivos |
+|---|---|---|---|
+| 1. Interfaz | Remotion (`VidrieraPantalla`, 720×1560, 24 fps) | Una app completa y animada (home, producto, talles, carrito, pago, confirmación, notificaciones, reloj de estado) con **fotos reales** de producto y datos demo. Se renderiza cuadro a cuadro a PNG y se le dibujan esquinas redondeadas y dynamic island. | `src/estudio/vidriera2/Pantalla.tsx` |
+| 2. Mundo físico | Blender 5 + Cycles (Python, sin GUI) | Dos sets modelados en escenas separadas del mismo .blend (calle y estudio). La pantalla de la capa 1 se aplica como **emisión** sobre un teléfono modelado. 7 planos con cámara, lente y luz propios. | `scripts/estudio/vidriera2.py` |
+| 3. Edición | Remotion (`VidrieraV2`, 1080×1920) | Tipografía cinética, transiciones motivadas, velos de legibilidad, grano, viñeta, destellos de corte, cierre de marca y sonido. | `src/estudio/vidriera2/VidrieraV2.tsx`, `scripts/estudio/vidriera2_sound.py` |
+
+### Decisiones que hicieron la diferencia
+
+**Mundo creíble, no ilustración.**
+- Los objetos están **modelados con espesor y biseles** (ningún canto a 90°): la luz necesita un borde que atrapar.
+- **Materiales con imperfección**: rugosidad variable por ruido (`noise_rough`), relieve (revoque con bump, ladrillo
+  procedural, cerámica esmaltada con coat, aluminio anodizado, vidrio real con transmisión). Nada de colores planos.
+- Detalle a escala humana: tablillas de persiana con perfil y Solidify, guías, candado, cartel corpóreo con letras
+  extruidas, apliques, horarios en vinilo, zócalos, perchero con ropa, lámparas colgantes. El ojo cree en lo que
+  tiene detalle secundario.
+
+**Fotografía real.** Productos (zapatilla, campera, buzos, remera, anteojos, gorra) e interior del local son fotos
+de Pexels (uso comercial, sin marcas visibles). Aparecen dentro de la interfaz, en vitrinas retroiluminadas y en el
+fondo del local. **Ningún producto se representó con formas geométricas ni dibujos vectoriales.**
+
+**Luz cinematográfica y motivada.**
+- Calle: cielo de atardecer en degradé, apliques con spots cálidos, interior que se apaga, luz que justifica la hora.
+- Estudio: esquema clave cálida grande + recorte de color + relleno suave + cenital fría «luna». **Cada plano
+  reubica la clave y el recorte respecto de la cámara.** La luz cuenta el tiempo (barrido de luna a amanecer).
+- Tonemapping AgX «Medium High Contrast», denoise OpenImageDenoise. Grano y viñeta en la edición.
+
+**Cámara de cine.** 7 planos en 15 s, ninguno repite encuadre:
+
+| Plano | Tamaño | Lente | Movimiento | Profundidad |
+|---|---|---|---|---|
+| Calle | general → medio | 30 → 34 mm | grúa que baja con la persiana | f/5.6 → 2.8 |
+| Teléfono aparece | detalle → medio | 70 → 50 mm | dolly hacia atrás + giro del objeto desde el canto | f/2.8 |
+| Elegís | macro | 56 mm | deslizamiento con rolido | f/2 |
+| Carrito | medio 3/4 rasante | 60 mm | dolly lateral | f/2.4 |
+| Pagás | cenital | 50 mm | giro lento | f/5.6 |
+| Pedidos | medio | 55 mm | luz que barre (paso de horas) | f/2.8 |
+| Cierre | general de producto | 40 mm | dolly de acercamiento | f/4 |
+
+**Continuidad y transiciones motivadas.** El último resquicio de luz de la persiana se convierte en el canto del
+teléfono (no hay fundidos genéricos). Reloj que avanza de 20:58 a 08:00 a lo largo de todo el video: hilo narrativo.
+Destello breve en cada corte. Palabras que suben desde una máscara y salen hacia arriba.
+
+**Tipografía elegante y legible.** DM Sans 700-800 con tracking negativo + remate en Instrument Serif itálica +
+etiquetas mono (IBM Plex Mono) para contexto. Siempre sobre un **velo** (degradé) que garantiza contraste. Márgenes
+de 84 px, zona segura de Reels respetada.
+
+**Cierre publicitario profesional.** Set de producto propio (podios cerámicos, vitrinas con fotos, luz de mañana),
+titular con subrayado dibujado a mano, isotipo real de Ítera que se dibuja, servicio concreto y CTA en píldora.
+
+**Sonido sincronizado.** Foley por cada evento visual (tablillas, golpe y resonancia de chapa, candado, taps, swish,
+campana de éxito, «ding» por pedido, tictac que se acelera), pulso suave durante la acción y acorde abierto en el
+cierre. Sintetizado desde cero: uso comercial libre.
+
+**Proceso.** Style frames a 1080×1920 y 48 muestras **verificados como piezas gráficas independientes** antes de
+animar, animatic de baja resolución con sonido para el ritmo, y recién después el render final (~3 h de CPU).
+Los errores encontrados en la revisión (espacios entre palabras, títulos pisados por el teléfono, reflejos que
+lavaban la pantalla, pantalla que sobresalía del marco) se corrigieron antes de entregar.
+
+---
+
+## 2. Por qué los videos posteriores salieron peores (diagnóstico)
+
+Comparados con la referencia («Mirás. Entendés. Decidís.», «Ana», «03:12», «Manos ocupadas», «Equilibrio», 21/12):
+
+| Falla | Dónde | Qué exige el estándar |
+|---|---|---|
+| Ilustración vectorial plana, sin luz, sombra ni materiales | Ana, Decidís, 03:12 | Mundo modelado e iluminado (o fotografía/imagen generada de calidad equivalente) |
+| Productos dibujados con formas simples (tazas vectoriales) | Ana | Fotos reales o imágenes de producto de calidad fotográfica |
+| Tarjetas de interfaz flotando sobre un fondo liso | 03:12, Decidís | Interfaz completa sobre un dispositivo o superficie física, con contexto |
+| Un solo encuadre por escena, cámara quieta; se animan elementos en el lugar | todos | 5-8 planos con lente, altura y movimiento distintos |
+| Fundidos y cortes sin motivo | todos | Transiciones donde algo del plano saliente se vuelve el entrante |
+| Fondo de color liso como «escenario» | Decidís, 03:12 | Escenario con profundidad (set, ciclorama, interior, exterior) |
+| Ritmo de producción alto (5 piezas en ~2 h) | todos | ~1 pieza por día de trabajo, con style frames revisados |
+| Sin comparación contra la referencia antes de entregar | todos | QC con `scripts/estudio/comparar.sh` obligatorio |
+
+La causa de fondo fue **optimizar por cantidad y por facilidad técnica** (todo en Remotion 2D, renders de minutos)
+en lugar de por el resultado.
+
+---
+
+## 3. Requisitos mínimos de cada video
+
+Un video no se entrega como definitivo si falla cualquiera de estos puntos:
+
+1. **Escenario con profundidad y materiales creíbles.** Nada de fondos lisos como escenario principal.
+2. **Iluminación cinematográfica** con fuente motivada, clave y recorte; contraste y sombras de contacto.
+3. **Objetos y productos de calidad fotográfica**: fotos reales con licencia, imágenes de Nano Banana revisadas, o
+   modelos 3D detallados. **Prohibido** representar productos, personas u objetos con círculos, cuadrados,
+   triángulos, siluetas o placeholders.
+4. **Interfaces completas y convincentes** (navegación, contenido real, estados, microinteracciones) mostradas
+   sobre un dispositivo o superficie física, con datos de demostración marcados como tales.
+5. **Al menos 5 planos distintos** en 15 s, combinando general, medio y detalle, con al menos 3 lentes distintas
+   y movimiento de cámara en cada plano.
+6. **Composiciones diferenciadas**: ningún plano repite el encuadre de otro.
+7. **Continuidad narrativa**: un hilo (tiempo, objeto, luz, recorrido) que conecta las escenas.
+8. **Transiciones motivadas** en todos los cambios de escena. Sin fundidos genéricos.
+9. **Tipografía**: titular + remate, legible en celular (titular ≥ 88 px), siempre sobre velo, dentro de la zona
+   segura, sin palabras pegadas ni cortadas.
+10. **Identidad Ítera**: violetas #663ADA / #382078 / lavanda #F4F0FC como acentos (no como fondo obligatorio),
+    DM Sans + Instrument Serif, isotipo real.
+11. **Cierre publicitario**: composición propia, isotipo + «Ítera», servicio concreto y CTA.
+12. **Sonido sincronizado** con licencia comercial (sintetizado o con licencia verificada) y **voz en off por
+    defecto** (pedido de Lucas, 21/12/2026: «llaman mucho más la atención con voz»). Voz gratis de Gemini TTS
+    (acento rioplatense) con `locucion/<nombre>.json` → workflow `locucion.yml`; medir pausas con `silencedetect` y
+    sincronizar los textos con lo que se dice. Sin voz solo si Lucas lo pide para una pieza puntual.
+13. **Técnico**: 1080×1920, H.264 + AAC, 24-60 fps, sin artefactos, sin elementos que atraviesen otros, sin bordes
+    que sobresalgan (ej.: pantalla fuera del marco del teléfono).
+
+---
+
+## 4. Variedad obligatoria (no copiar la referencia)
+
+Se reutiliza **la infraestructura y el nivel**, nunca el diseño. Prohibido convertir la vidriera en plantilla:
+
+- No repetir teléfono + comercio + persiana + fondo violeta + estructura «problema de noche → solución».
+- Cada servicio tiene su propio universo visual. Ideas de partida (no obligatorias):
+  - **Automatización**: maquinaria de precisión, una imprenta o un depósito que se mueve solo de madrugada,
+    procesos físicos encadenados (papel, sellos, cintas, cajas) filmados como un spot de producto.
+  - **Sistemas de gestión / ERP**: un taller u oficina real que pasa del caos al orden; macro de objetos de trabajo;
+    tablero en una notebook sobre un escritorio de madera con luz de ventana.
+  - **Integraciones**: piezas industriales que encajan (conectores, engranajes, tuberías), arquitectura, cables de
+    estudio; cámaras que siguen el «flujo» de un objeto a otro.
+  - **Desarrollo web**: estudio de diseño, impresión editorial, maqueta física de un sitio, papel y tipografía
+    corpórea; o un mundo 3D abstracto con materiales nobles.
+- Alternar estilos: motion graphics tecnológico premium · publicidad editorial · 3D abstracto conceptual · cine de
+  producto · live action generado (Nano Banana) compuesto con 3D. Registrar cada uno en `historial-videos.md` y no
+  repetir el estilo principal de los dos videos anteriores.
+- Paletas: la marca aporta los acentos; el ambiente puede ser cálido, neutro, claro, nocturno, de día, exterior.
+
+---
+
+## 5. Proceso obligatorio por video
+
+1. **Concepto publicitario original**: una idea, una metáfora visual, un servicio, un público. Revisar el historial.
+2. **Storyboard**: 5-8 planos con tamaño, lente, movimiento, luz, texto, sonido y transición de cada uno.
+3. **4 a 6 style frames** a 1080×1920 (Blender 48 muestras) con la tipografía final encima
+   (`fondo` fija el cuadro en la composición).
+4. **Inspección visual** de cada style frame a tamaño completo. Cada uno debe funcionar como **pieza gráfica
+   independiente** (un anuncio estático publicable).
+5. **Comparación con la referencia**: ponerlos al lado de `referencia/cuadros/`. Si alguno se ve más plano, vacío,
+   peor iluminado o menos terminado, **se rediseña** (no se ajusta el texto: se rediseña el plano).
+6. **Recursos definitivos**: fotos con licencia, imágenes de Nano Banana revisadas, UIs completas, modelos.
+7. **Animación**: animatic a 360×640 con sonido para ritmo y legibilidad; corregir.
+8. **Render completo** (810×1440, 20 muestras, escalado en Remotion; un solo render a la vez).
+9. **Control de calidad final**: `bash scripts/estudio/comparar.sh <video.mp4>` y revisar la hoja completa;
+   revisar 6-8 cuadros a resolución completa (bordes, textos, reflejos, cortes); escuchar el sonido; ffprobe.
+10. **Entrega**: MP4, portada, texto de Instagram, LEEME con referencias y licencias, proyecto editable;
+    registrar en `historial-videos.md`.
+
+Si una técnica resulta demasiado básica para el concepto, se busca una mejor alternativa. No se baja la calidad por
+comodidad técnica ni por tiempo de render.
+
+---
+
+## 6. Biblioteca de producción
+
+**3D — `scripts/estudio/itera3d/`** (Blender 5, `from itera3d import *` desde `scripts/estudio/`):
+
+| Módulo | Contenido |
+|---|---|
+| `base` | curvas (`eio`, `eout`, `eback`, `smooth`, `p01`), `srgb`, `aim`, `link`, sets por escena |
+| `materiales` | `principled`, `noise_rough`, `image_mat`, `ceramica`, `vidrio`, `metal`, `yeso`, `ladrillo`, `madera`, `tela`, `emisivo`, `pantalla_secuencia` |
+| `geometria` | `box` y `cyl` biselados, `rounded_rect_curve`, `text_obj`, `ciclorama`, `podio`, `plano_foto`, `tubo` |
+| `luces` | `rig_estudio` + `set_rig` (clave/recorte/relleno/luna por plano), `practica`, `cielo_degradado`, `cielo_color` |
+| `camara` | `camara`, `encuadrar` (foco y f/), `grua`, `dolly`, `orbita`, `cenital`, `Plano`/`plano_en` |
+| `mockups` | `telefono`, `laptop`, `vitrina_foto`, `set_pantalla` (pantalla = secuencia de Remotion) |
+| `render` | `setup_render` (Cycles + AgX), `args_render` (CLI estándar), `render_cuadros` (reanudable) |
+| `sonido` | `Mezcla` con recetas de foley, pulso, pads, campanas, tictac y normalización (python3 sin Blender) |
+
+Ejemplo mínimo que no usa teléfono ni comercio: `scripts/estudio/prueba_biblioteca.py` (notebook con un sistema de
+gestión demo en un escritorio, luz de ventana) + `src/estudio/lib/demo/TableroDemo.tsx` (UI de la pantalla).
+
+**Edición — `src/estudio/lib/`** (`import {...} from '../lib'`):
+`tw`, `E`, `destelloCorte`, `relojEn` · `Rise`, `Etiqueta`, `Subrayado`, `titular`, `remate` · `Secuencia`, `Grano`,
+`Vineta`, `Velo` · `RanuraDeLuz`, `Barrido`, `Iris` · `CierreItera`.
+
+**Render y QC**: `scripts/estudio/frames.mjs` (stills; `PROPS`, `SCALE`), `scripts/estudio/render.mjs`
+(`AUDIO=1` para incluir sonido, `PROPS`), `scripts/estudio/comparar.sh` (hoja contra la referencia).
+
+**Entorno**: Blender por `uv venv -p 3.11 /opt/bpyenv && /opt/bpyenv/bin/pip install bpy==5.0.1` (se pierde con el
+container). Chrome de Remotion: `BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
+
+**Tiempos (4 núcleos, CPU)**: style frame 1080×1920×48 ≈ 1,5-3 min; animatic 360×640×8 ≈ 3-15 s por cuadro;
+final 810×1440×20 ≈ 10-50 s por cuadro (un video de 15 s ≈ 2-3 h). Presupuestarlo: es el costo de la calidad.
+
+---
+
+## 7. Recursos generados con Nano Banana (Gemini)
+
+Cuando el concepto necesita algo que el código no logra con calidad suficiente (personas, ambientes reales
+complejos, comida, texturas orgánicas, fotografía de producto específica), se generan imágenes con **Nano Banana**
+usando la cuenta Google AI Pro de Lucas, con el flujo **semiautomático** de `estudio-ia/` (ver su `LEEME.md`):
+Claude escribe los pedidos y arma la hoja de pedido; Lucas pega los prompts en gemini.google.com y sube las
+descargas al hilo; el resto (caché, evaluación, capas, composición) es automático.
+
+Por qué no es automático: gemini.google.com prohíbe en su robots.txt el acceso automatizado a `/app/` y `/chat/`,
+los términos de Google prohíben medios automatizados que lo violen, y la API de imágenes no tiene nivel gratuito.
+Si en el futuro hay una clave de API habilitada para imágenes, el proveedor se cambia en
+`estudio-ia/lib/proveedores/`.
+
+Reglas: mismas exigencias de calidad que la referencia; sin marcas, logos ni personas reales reconocibles;
+la marca de agua visible se apaga desde la configuración de Gemini (no se borra por otros medios); toda imagen
+se integra con luz, grano y color del video (no pegada encima).
+
+---
+
+## 8. Criterio definitivo
+
+- La referencia es el **piso**. Cada video nuevo debe igualarla o superarla en terminación y sumar algo nuevo
+  (una técnica, un material, un tipo de plano, un recurso).
+- Ante la duda entre entregar hoy o rediseñar un plano, se rediseña.
+- Si un video no llega al estándar, se informa con honestidad qué falta y no se presenta como definitivo.
