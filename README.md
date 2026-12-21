@@ -1,3 +1,10 @@
+## Cómo entran los Reels desde el 21/12 (IMPORTANTE)
+- Solo se publican videos YA PRODUCIDOS con el estándar audiovisual (estandares/ESTANDAR_AUDIOVISUAL.md):
+  `queue/AAAA-MM-DD/reel.mp4` + `reel.txt` → 12:00 (video completo, junto con la imagen `post`)
+  `queue/AAAA-MM-DD/reel2.mp4` + `reel2.txt` → 19:00 (versión corta; si no hay reel2.txt usa reel.txt)
+- Cargarlos con al menos un día de adelanto (commit en main). Si falta el mp4, ese turno no publica Reel (la imagen sale igual).
+- La plantilla vieja (reel.json renderizado) está apagada; se reactiva solo con la variable PLANTILLA=true.
+
 # Ítera · Instagram automático
 
 Todos los días este repositorio arma y publica en **@iteraconsultora**:

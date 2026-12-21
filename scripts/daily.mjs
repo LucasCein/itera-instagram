@@ -63,8 +63,20 @@ else if (slot === 'mediodia' && existsSync(`${dir}/post.json`)) {
 
 // 2. Reel
 async function reel(name, idx) {
-  if (!existsSync(`${dir}/${name}.json`)) return;
   if (already(name)) { console.log(`${name} de hoy ya estaba publicado.`); return; }
+  // Video ya producido (estándar audiovisual): queue/DIA/reel.mp4 (12:00, completo) y reel2.mp4 (19:00, versión corta),
+  // cada uno con su .txt. Se publica tal cual, sin renderizar.
+  if (existsSync(`${dir}/${name}.mp4`)) {
+    const txt = existsSync(`${dir}/${name}.txt`) ? `${dir}/${name}.txt` : `${dir}/reel.txt`;
+    console.log(`Publicando video producido: ${dir}/${name}.mp4`);
+    run('node', ['scripts/publish.mjs', 'reel', `${dir}/${name}.mp4`, txt, ...yes]);
+    record(`- ${day} ${name}`);
+    return;
+  }
+  // La plantilla vieja (JSON renderizado acá) quedó apagada desde el 21/12: Lucas quiere solo videos con el estándar nuevo.
+  // Para volver a usarla: variable PLANTILLA=true.
+  if (process.env.PLANTILLA !== 'true') { console.log(`No hay ${name}.mp4 producido para ${day}: no publico Reel en este turno.`); return; }
+  if (!existsSync(`${dir}/${name}.json`)) return;
   let props = `${dir}/${name}.json`;
   if (process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || process.env.ELEVENLABS_API_KEY || process.env.AZURE_SPEECH_KEY) {
     run('node', ['scripts/voice.mjs', props]);
