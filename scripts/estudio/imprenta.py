@@ -638,7 +638,7 @@ RIG = [  # por plano: (key, rim, rimc, rimpos, target, fill)
     (30, 30, '#FFD7A8', (0.9, 0.6, 1.2), (PRENSA.x, PRENSA.y, PRENSA.z), 4),
     (40, 35, '#FFD7A8', (1.2, 0.8, 1.6), (PRENSA.x, PRENSA.y, PRENSA.z), 4),
     (25, 30, '#FFD7A8', (0.6, 0.9, 1.3), (PRENSA.x, PRENSA.y, PRENSA.z), 3),
-    (30, 35, '#B9A4FF', (1.8, 0.8, 1.4), (NOTE.x, NOTE.y, NOTE.z), 4),
+    (30, 35, '#FFD7A8', (1.8, 0.8, 1.4), (NOTE.x, NOTE.y, NOTE.z), 4),
     (25, 40, '#FFD7A8', (2.0, 1.0, 2.2), (0, 0.2, 1.0), 6),
 ]
 

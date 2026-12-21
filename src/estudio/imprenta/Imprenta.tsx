@@ -75,13 +75,13 @@ export const Imprenta: React.FC<P> = ({withAudio = true, fondo, dir = 'estudio/i
   const cierre = tw(t, CIERRE - 0.1, CIERRE + 0.5, 0, 1, E.io);
   return (
     <AbsoluteFill style={{background: '#120C08'}}>
-      <Secuencia dir={dir} f={Math.min(f, 404)} />
+      <Secuencia dir={dir} f={fondo ?? Math.min(frame, 404)} />
       <Velo lado="arriba" fuerza={0.75} alto={34} color="24,12,6" />
       <Velo lado="abajo" fuerza={0.6} alto={24} color="24,12,6" />
       <Vineta fuerza={0.35} color="24,12,6" />
 
       {/* 1 · caja de tipos */}
-      <Impreso t={t} a={0.55} b={3.45} lineas={[['Las mejores cosas', 'sans'], ['no salen de una plantilla.', 'serif']]} size={96} />
+      <Impreso t={t} a={0.55} b={3.45} lineas={[['Las mejores cosas', 'sans'], ['no salen de una', 'serif'], ['plantilla.', 'serif']]} size={96} />
       <Ticket t={t} a={0.4} b={3.5} n="01" texto="CAJA DE TIPOS" />
       {/* 2 · componedor */}
       <Impreso t={t} a={3.95} b={6.15} lineas={[['Se eligen', 'sans'], ['letra por letra.', 'serif']]} />
@@ -96,8 +96,8 @@ export const Imprenta: React.FC<P> = ({withAudio = true, fondo, dir = 'estudio/i
       <Impreso t={t} a={9.35} b={11.4} lineas={[['Así hacemos', 'sans'], ['tu web.', 'serif']]} size={118} />
       <Ticket t={t} a={9.5} b={11.4} n="05" texto="BRASA · INICIO" />
       {/* 6 · la web viva */}
-      <Impreso t={t} a={11.2} b={14.2} lineas={[['A medida.', 'sans'], ['Pensada para tu marca.', 'serif']]} size={104} />
-      <Ticket t={t} a={11.7} b={14.2} n="06" texto="EN VIVO · BRASA.COM.AR" />
+      <Impreso t={t} a={11.2} b={14.2} lineas={[['A medida.', 'sans'], ['Pensada para', 'serif'], ['tu marca.', 'serif']]} size={104} />
+      <Ticket t={t} a={11.7} b={14.2} n="06" texto="EN VIVO · BRASA (DEMO)" />
       {/* 7 · taller */}
       <Impreso t={t} a={14.45} b={CIERRE - 0.1} lineas={[['Que se note', 'sans'], ['que es tuya.', 'serif']]} size={118} />
 
