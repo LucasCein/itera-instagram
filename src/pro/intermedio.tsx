@@ -70,7 +70,7 @@ export const SetFondo: React.FC<{d: number; mode: string; z: number}> = ({d, mod
   return (
     <>
       <AbsoluteFill style={{transform: `scale(${push * z}) translateX(${drift}px)`, transformOrigin: '50% 60%'}}>
-        <Img src={staticFile(`sets/${set}.png`)} style={{width: 1080, height: 1920}} />
+        <Img src={staticFile(`sets/${set}.jpg`)} style={{width: 1080, height: 1920}} />
         {info?.quad && kind !== 'fondo' && <div ref={registrar} style={{position: 'absolute', inset: 0}} />}
       </AbsoluteFill>
       {/* velo superior para el título y suavizado del borde inferior */}

@@ -77,7 +77,7 @@ async function reel(name, idx) {
   }
   // La plantilla vieja (JSON renderizado acá) quedó apagada desde el 21/12: Lucas quiere solo videos con el estándar nuevo.
   // Para volver a usarla: variable PLANTILLA=true.
-  // Excepción (Lucas, 21/12): el Reel de las 19:00 (reel2) usa la plantilla mientras no haya versión intermedia producida.
+  // Excepción (Lucas, 21/12): el Reel de las 19:00 (reel2) sin mp4 producido se renderiza en el nivel intermedio (ver abajo).
   if (process.env.PLANTILLA !== 'true' && name !== 'reel2') { console.log(`No hay ${name}.mp4 producido para ${day}: no publico Reel en este turno.`); return; }
   if (!existsSync(`${dir}/${name}.json`)) return;
   let props = `${dir}/${name}.json`;
@@ -96,6 +96,9 @@ async function reel(name, idx) {
     // Formato (rota para que los Reels no se vean iguales): solo Loop, sin personajes, solo presentador, Loop + presentador.
     // Loop y el presentador son personajes 3D (src/loop). Con FORMAT=... se fuerza uno (vistas previas).
     pr.format = process.env.FORMAT || ['loop', 'pantalla', 'presentador', 'duo', 'pantalla', 'loop'][n % 6];
+    // Nivel intermedio (Lucas, 21/12): el Reel de las 19:00 usa sets fotorrealistas de Blender (public/sets) con la
+    // interfaz proyectada sobre el teléfono o la laptop del set. NIVEL=plantilla vuelve a la plantilla anterior.
+    if (name === 'reel2' && process.env.NIVEL !== 'plantilla') pr.nivel = 'intermedio';
     // Banda sonora original (música + efectos sincronizados, baja sola cuando habla la voz).
     const bed = `audio/${day}-${name}-bed.wav`;
     const tmp = props.replace(/\.json$/, '.pro.json');

@@ -114,7 +114,7 @@ def _(args):
     t['root'].rotation_euler = (math.radians(84), 0, math.radians(-8))
     luces_noche(sc)
     cam, cd = camara(sc)
-    encuadrar(cam, (0.55, -3.3, 1.35), (0.02, 0.1, 0.98), lens=50, fstop=3.2, foco=(0, 0.1, 1.1))
+    encuadrar(cam, (0.55, -3.3, 1.35), (0.02, 0.1, 1.30), lens=43, fstop=3.2, foco=(0, 0.1, 1.1))
     return sc, cam, t, 'telefono'
 
 
@@ -129,7 +129,7 @@ def _(args):
     t['root'].rotation_euler = (math.radians(84), 0, math.radians(10))
     luces_dia(sc)
     cam, cd = camara(sc)
-    encuadrar(cam, (-0.5, -3.3, 1.3), (0.0, 0.1, 0.98), lens=50, fstop=3.2, foco=(0, 0.1, 1.1))
+    encuadrar(cam, (-0.5, -3.3, 1.3), (0.0, 0.1, 1.30), lens=43, fstop=3.2, foco=(0, 0.1, 1.1))
     return sc, cam, t, 'telefono'
 
 
@@ -142,7 +142,7 @@ def _(args):
     t['root'].rotation_euler = (0, 0, math.radians(-6))
     luces_dia(sc)
     cam, cd = camara(sc)
-    encuadrar(cam, (0.1, -1.35, 2.15), (0.02, 0.12, 0.0), lens=44, fstop=4.0, foco=(0.02, 0.0, 0.0))
+    encuadrar(cam, (0.1, -1.35, 2.15), (0.02, 0.40, 0.0), lens=34, fstop=4.0, foco=(0.02, 0.0, 0.0))
     return sc, cam, t, 'telefono'
 
 
@@ -155,7 +155,7 @@ def _(args):
     t['root'].rotation_euler = (0, 0, math.radians(7))
     luces_noche(sc, practica_lampara=True)
     cam, cd = camara(sc)
-    encuadrar(cam, (-0.15, -1.35, 2.15), (0.02, 0.12, 0.0), lens=44, fstop=4.0, foco=(0.02, 0.0, 0.0))
+    encuadrar(cam, (-0.15, -1.35, 2.15), (0.02, 0.40, 0.0), lens=34, fstop=4.0, foco=(0.02, 0.0, 0.0))
     return sc, cam, t, 'telefono'
 
 
@@ -210,6 +210,10 @@ for _n, _noche, _mesa in (('fondo-estudio-noche', True, False), ('fondo-estudio-
     SETS[_n] = fondo(_n, _noche, _mesa)
 
 
+POST_SHIFT = {'telefono-podio-noche': -0.2, 'telefono-podio-dia': -0.2, 'telefono-escritorio-dia': -0.17,
+              'telefono-escritorio-noche': -0.17, 'laptop-oficina-dia': 0.0, 'laptop-oficina-noche': 0.0}
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser()
@@ -218,6 +222,7 @@ def main():
     ap.add_argument('--samples', type=int, default=48)
     ap.add_argument('--solo', default='')
     ap.add_argument('--out', default=OUT)
+    ap.add_argument('--post', action='store_true', help='versión 1080×1350 para la imagen diaria (post-<set>.png, equipo corrido a la derecha)')
     args = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
     os.makedirs(args.out, exist_ok=True)
     meta_path = os.path.join(args.out, 'sets.json')
@@ -226,6 +231,9 @@ def main():
     for n in nombres:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         sc, cam, disp, tipo = SETS[n](args)
+        if args.post:
+            # mismo encuadre vertical; el desplazamiento de óptica corre el equipo a la derecha y deja aire para el texto
+            cam.data.shift_x = POST_SHIFT.get(n, 0.0)
         move_loose_objects(sc)
         bpy.context.window_manager  # noqa
         info = {'tipo': tipo, 'w': args.w, 'h': args.h}
@@ -245,9 +253,13 @@ def main():
                 sh = sw * 10 / 16
                 info['quad'] = quad(sc, cam, scr, sw, sh, 0)
                 info['aspecto'] = sh / sw
-        sc.render.filepath = os.path.join(args.out, n + '.png')
+        salida = ('post-' if args.post else '') + n
+        # JPEG 92: ~10 veces más liviano que PNG y sin diferencia visible (se commitean al repo)
+        sc.render.image_settings.file_format = 'JPEG'
+        sc.render.image_settings.quality = 92
+        sc.render.filepath = os.path.join(args.out, salida + '.jpg')
         bpy.ops.render.render(write_still=True, scene=sc.name)
-        meta[n] = info
+        meta[salida] = info
         json.dump(meta, open(meta_path, 'w'), indent=1)
         print('set', n, info.get('quad'), flush=True)
 
