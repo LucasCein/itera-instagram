@@ -7,6 +7,7 @@ import {ReelPro, ReelProProps, reelProDuration} from './pro/ReelPro';
 import {LoopPreview, LOOP_PREVIEW_ACTIONS} from './loop/LoopPreview';
 import {Maquina, MAQUINA_DURATION} from './maquina/Maquina';
 import {EstiloMuestra} from './estilos/Estilos';
+import {Tipografico, TIPO_DURATION} from './tipo/Tipografico';
 
 const samplePost: PostProps = {
   kicker: 'Automatización',
@@ -50,6 +51,8 @@ export const Root = () => (
       defaultProps={{actions: LOOP_PREVIEW_ACTIONS, dark: false}} />
     <Composition id="LaMaquina" component={Maquina} width={1080} height={1920} fps={60} durationInFrames={MAQUINA_DURATION}
       defaultProps={{withAudio: true, showSafeZone: false}} />
+    <Composition id="Tipografico" component={Tipografico} width={1080} height={1920} fps={60} durationInFrames={TIPO_DURATION}
+      defaultProps={{withAudio: true}} />
     <Still id="EstiloMuestra" component={EstiloMuestra} width={1080} height={1920} defaultProps={{estilo: 'diario', label: true}} />
     <Still id="Post" component={Post} width={1080} height={1350} defaultProps={samplePost} />
   </>
