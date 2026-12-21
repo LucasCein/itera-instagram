@@ -15,7 +15,7 @@ def paper_border(alpha, px=18):
     a = alpha.filter(ImageFilter.MaxFilter(px * 2 + 1))
     # borde irregular: ruido de baja frecuencia sobre el contorno
     w, h = a.size
-    n = Image.fromarray((rng.random((h // 24 + 2, w // 24 + 2)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
+    n = Image.fromarray((rng.random((h // 70 + 2, w // 70 + 2)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
     a = Image.fromarray(np.where(np.array(n) > 96, np.array(a), np.array(alpha.filter(ImageFilter.MaxFilter(px + 1)))).astype(np.uint8))
     return a.filter(ImageFilter.GaussianBlur(1.2)).point(lambda v: 255 if v > 128 else 0)
 
@@ -44,6 +44,8 @@ def main(src, dst, modo='semitono', tinta='#141414', cell=9):
     alpha = base.getchannel('A')
     rgb = Image.new('RGB', base.size, 'white'); rgb.paste(base, (0, 0), base)
     gray = ImageOps.autocontrast(rgb.convert('L'), cutoff=2)
+    if modo == 'semitono':
+        gray = gray.point(lambda v: int(255 * (v / 255) ** 0.55))
     ink = Image.new('RGB', base.size, tinta)
     paper = Image.new('RGB', base.size, (250, 247, 240))
     if modo == 'semitono':
