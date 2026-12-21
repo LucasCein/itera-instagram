@@ -1,0 +1,18 @@
+{
+  "producciones": [
+    {"fecha": "2026-12-21", "titulo": "Tu vidriera no cierra (v2)", "estilo": "motion-tech", "concepto": "La persiana baja; la última ranura de luz se vuelve el canto de un teléfono con la tienda abierta que sigue vendiendo de noche", "servicio": "tienda online", "publico": "comercio de barrio", "cta": "Escribinos por DM", "composicion": "VidrieraV2", "referencias": ["Ordinary Folk", "FutureDeluxe", "BUCK"]},
+    {"fecha": "2026-12-21", "titulo": "Una vez.", "estilo": "editorial", "concepto": "La tarea repetida es un bucle; Ítera lo corta en una línea recta que se ramifica sola", "servicio": "automatización de tareas", "publico": "pyme industrial", "cta": "Contanos qué tarea querés sacarte de encima", "composicion": "UnaVez", "referencias": ["Studio Dumbar", "BUCK"]},
+    {"fecha": "2026-12-21", "titulo": "El nudo", "estilo": "3d-abstracto", "concepto": "Dos hebras enredadas (la operación) se desenredan y forman el isotipo", "servicio": "sistema de gestión a medida", "publico": "mayorista o distribuidora", "cta": "Escribinos por DM", "composicion": "Nudo", "referencias": ["ManvsMachine", "FutureDeluxe"]},
+    {"fecha": "2026-12-21", "titulo": "Beto", "estilo": "personajes", "concepto": "Almacenero tapado de WhatsApp, planillas y papelitos; Ítera ordena", "servicio": "integraciones entre sistemas (stock, ventas, facturación)", "publico": "comercio de barrio", "cta": "Escribinos por DM", "composicion": "Beto"}
+  ],
+  "conceptosUsados": [
+    "La máquina: Rube Goldberg / plano secuencia vertical (Tu negocio puede trabajar mientras dormís)",
+    "Cinta de papel con marcador",
+    "Zambullida por la ventana",
+    "Copiar y pegar con teclas",
+    "Cinta métrica: Tu negocio no es talle único",
+    "Collage a mano: ¿Seguís haciendo todo a mano?",
+    "Mecanismos sueltos que se conectan: Cuando todo funciona en conjunto",
+    "Tipográfico suizo: Tu negocio cambió / evolucionó"
+  ]
+}

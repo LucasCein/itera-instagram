@@ -1,0 +1,9 @@
+{
+  "name": "itera-estudio-ia",
+  "private": true,
+  "type": "module",
+  "description": "Recursos de imagen hechos con Nano Banana (Gemini) para los Reels de Ítera",
+  "bin": {"estudio-ia": "cli.mjs"},
+  "scripts": {"ia": "node cli.mjs"},
+  "dependencies": {"sharp": "^0.34.5"}
+}

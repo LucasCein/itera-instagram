@@ -5,6 +5,7 @@ import sample from '../content/sample.json';
 import {CopyPasteAd, COPY_PASTE_DURATION} from './campaign/CopyPasteAd';
 import {ReelPro, ReelProProps, reelProDuration} from './pro/ReelPro';
 import {LoopPreview, LOOP_PREVIEW_ACTIONS} from './loop/LoopPreview';
+import {PruebaEstudioIA, PRUEBA_IA_DURACION} from './ia/PruebaEstudioIA';
 
 const samplePost: PostProps = {
   kicker: 'Automatización',
@@ -46,6 +47,7 @@ export const Root = () => (
     />
     <Composition id="LoopPreview" component={LoopPreview} width={1080} height={1920} fps={60} durationInFrames={60 * 19}
       defaultProps={{actions: LOOP_PREVIEW_ACTIONS, dark: false}} />
+    <Composition id="PruebaEstudioIA" component={PruebaEstudioIA} width={1080} height={1920} fps={60} durationInFrames={PRUEBA_IA_DURACION} />
     <Still id="Post" component={Post} width={1080} height={1350} defaultProps={samplePost} />
   </>
 );

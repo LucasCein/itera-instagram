@@ -74,3 +74,9 @@ Remotion se usa con licencia gratuita (equipo de 3 personas o menos).
 Cada Reel que se publica en Instagram queda también en la release
 [`tiktok`](https://github.com/LucasCein/itera-instagram/releases/tag/tiktok) (`AAAA-MM-DD-reel.mp4`, `-reel2`, `-reel3`).
 El texto está en `queue/AAAA-MM-DD/<reel>.txt`. Claude los pasa al hilo del proyecto y Lucas los sube a TikTok desde el celular.
+
+## Estudio IA (imágenes de Nano Banana / Gemini)
+
+Para sumar imágenes de calidad publicitaria generadas con la cuenta de Google AI Pro a los Reels: ver
+[`estudio-ia/LEEME.md`](estudio-ia/LEEME.md) (pedidos, caché, evaluación, recorte de capas, historial y el proceso
+de «Creá el video de hoy»). Instalar con `cd estudio-ia && npm ci`.
