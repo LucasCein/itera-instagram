@@ -51,7 +51,6 @@ export const VidrieraV2: React.FC<{dir?: string; withAudio?: boolean; fondo?: nu
   // pequeño destello en cada corte de plano
   const cuts = [6.0, 7.4, 8.5, 9.5, 11.0];
   const cutFlash = cuts.reduce((m, c) => Math.max(m, t >= c ? 1 - tw(t, c, c + 0.18) : 0), 0);
-  const dark = t < 11 ? 1 : 0;
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <Img src={src} style={{width: 1080, height: 1920, filter: `brightness(${1 + cutFlash * 0.25})`}} />
@@ -154,7 +153,6 @@ export const VidrieraV2: React.FC<{dir?: string; withAudio?: boolean; fondo?: nu
         </>
       )}
       {withAudio && <Audio src={staticFile('estudio/vidriera2-sonido.wav')} />}
-      {dark === 2 && null}
     </AbsoluteFill>
   );
 };
