@@ -14,3 +14,6 @@ estudio-ia/.originales/
 public/estudio/
 __pycache__/
 >>>>>>> origin/claude/project-thread-xmtz9v
+
+public/estudio/manos/frames/
+public/estudio/manos/test/

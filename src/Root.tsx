@@ -5,6 +5,8 @@ import sample from '../content/sample.json';
 import {CopyPasteAd, COPY_PASTE_DURATION} from './campaign/CopyPasteAd';
 import {ReelPro, ReelProProps, reelProDuration} from './pro/ReelPro';
 import {LoopPreview, LOOP_PREVIEW_ACTIONS} from './loop/LoopPreview';
+import {Manos, MANOS_FPS, MANOS_DUR} from './estudio/manos/Manos';
+import {PantallaManos, PM_W, PM_H, PM_FPS, PM_DUR} from './estudio/manos/PantallaManos';
 import {PruebaEstudioIA, PRUEBA_IA_DURACION} from './ia/PruebaEstudioIA';
 import {Maquina, MAQUINA_DURATION} from './maquina/Maquina';
 import {EstiloMuestra} from './estilos/Estilos';
@@ -62,6 +64,8 @@ export const Root = () => (
     />
     <Composition id="LoopPreview" component={LoopPreview} width={1080} height={1920} fps={60} durationInFrames={60 * 19}
       defaultProps={{actions: LOOP_PREVIEW_ACTIONS, dark: false}} />
+    <Composition id="Manos" component={Manos} width={1080} height={1920} fps={MANOS_FPS} durationInFrames={MANOS_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="PantallaManos" component={PantallaManos} width={PM_W} height={PM_H} fps={PM_FPS} durationInFrames={PM_DUR} />
     <Composition id="PruebaEstudioIA" component={PruebaEstudioIA} width={1080} height={1920} fps={60} durationInFrames={PRUEBA_IA_DURACION} />
     <Composition id="LaMaquina" component={Maquina} width={1080} height={1920} fps={60} durationInFrames={MAQUINA_DURATION}
       defaultProps={{withAudio: true, showSafeZone: false}} />
