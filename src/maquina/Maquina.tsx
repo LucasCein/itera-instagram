@@ -378,11 +378,11 @@ export const Maquina: React.FC<{withAudio?: boolean; showSafeZone?: boolean}> = 
       </div>
 
       {/* textos en pantalla */}
-      <Note tt={tt} at={-0.12} out={1.85} y={250}>
+      <Note tt={tt} at={-0.12} out={2.55} y={250}>
         <div style={{fontFamily: FONT.serif, fontStyle: 'italic', fontSize: 92, lineHeight: 1, color: P.violetDark}}>3:12 AM.</div>
         <div style={{fontSize: 58, fontWeight: 800, letterSpacing: -1.5, marginTop: 8}}>Entra un pedido.</div>
       </Note>
-      <Note tt={tt} at={2.0} out={3.1} y={250} rot={1.5}>
+      <Note tt={tt} at={2.7} out={4.3} y={250} rot={1.5}>
         <div style={{fontSize: 54, fontWeight: 800, letterSpacing: -1.5}}>
           Y no hay <span style={{fontFamily: FONT.serif, fontStyle: 'italic', fontWeight: 400, fontSize: 70, color: P.violetDark}}>nadie</span> despierto.
         </div>

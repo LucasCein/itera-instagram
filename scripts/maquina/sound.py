@@ -18,6 +18,7 @@ import numpy as np
 
 SR = 48000
 ev_path, out_path = sys.argv[1], sys.argv[2]
+voice_path = sys.argv[3] if len(sys.argv) > 3 else None  # opcional: src/maquina/voz.json
 D = json.load(open(ev_path))
 EV, TL, FPS = D['ev'], D['tl'], D['fps']
 DUR = D['duration'] + 0.2
@@ -334,11 +335,37 @@ add(r2, e + 2.0, 0.35)
 add(pop, e + 2.75, 0.4)
 add(whoosh(0.4, 2000, 8000), e + 2.78, 0.1)
 
+# ---------------- voz en off ----------------
+VOICE = np.zeros(N)
+if voice_path:
+    import subprocess
+    V = json.load(open(voice_path))
+    for ln in V['lines']:
+        src = f"{V['dir']}/{ln['id']}.wav"
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-af', f"atempo={V.get('tempo', 1.0)},highpass=f=90",
+                              '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+        v = np.frombuffer(raw, dtype=np.int16).astype(np.float64) / 32768
+        v = v / (np.abs(v).max() + 1e-9)
+        i = int(ln['at'] * SR)
+        v = v[: max(0, N - i)]
+        VOICE[i : i + len(v)] += v
+    # ducking: la música y los efectos bajan ~7 dB mientras se habla
+    envv = lp_fast(np.abs(VOICE), 6)
+    envv = np.clip(envv / (envv.max() + 1e-9) * 4, 0, 1)
+    duck = 1 - 0.55 * envv
+    L *= duck
+    Rr *= duck
+
 # ---------------- mezcla ----------------
 mix = np.stack([L, Rr], axis=1)
 # compresión suave + limitador
 peak_ref = np.percentile(np.abs(mix), 99.9)
 mix = np.tanh(mix / (peak_ref * 0.9)) * 0.9
+if voice_path:
+    vrms = np.sqrt(np.mean(VOICE[np.abs(VOICE) > 0.02] ** 2))
+    mrms = np.sqrt(np.mean(mix ** 2))
+    vs = np.tanh(VOICE * 1.6) / 1.6  # compresión suave de la voz
+    mix = mix * 0.55 + vs[:, None] * (mrms * 3.2 / (vrms + 1e-9))
 # loudness aproximado: RMS de -16 dBFS
 rms = np.sqrt(np.mean(mix ** 2))
 mix *= 10 ** (-16 / 20) / rms
