@@ -19,5 +19,6 @@ get pan-hero 33735154      # Artisan Sourdough Bread Freshly Baked
 get pan-semillas 6605337   # Delicious loaves of sourdough bread on table
 get pan-hogaza 36370202    # Rustic Artisan Sourdough Bread Loaf
 get pan-miga 33988128      # Close-up of Rustic Sourdough Bread Slice
+get patio 40524233          # Tranquil Garden Scene with Sunlit Trees (ventana del taller)
 python3 scripts/estudio/semitono.py "$D" pan-hero pan-semillas pan-hogaza pan-miga
 echo ok

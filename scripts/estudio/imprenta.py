@@ -127,19 +127,25 @@ def clise_mat():
     mul.operation = 'MULTIPLY'
     nt.links.new(rel.outputs[0], mul.inputs[0])
     nt.links.new(lt.outputs[0], mul.inputs[1])
+    # magnesio: el fondo grabado queda oscuro y mate, el relieve brilla; la tinta cubre el relieve
+    base = nt.nodes.new('ShaderNodeMix')
+    base.data_type = 'RGBA'
+    base.inputs['A'].default_value = srgb('#45424A')
+    base.inputs['B'].default_value = srgb('#C4C1C8')
+    nt.links.new(rel.outputs[0], base.inputs['Factor'])
     mix = nt.nodes.new('ShaderNodeMix')
     mix.data_type = 'RGBA'
-    mix.inputs['A'].default_value = srgb('#8E8C93')
+    nt.links.new(base.outputs['Result'], mix.inputs['A'])
     mix.inputs['B'].default_value = srgb('#4A25C4')
     nt.links.new(mul.outputs[0], mix.inputs['Factor'])
     nt.links.new(mix.outputs['Result'], b.inputs['Base Color'])
     mr = nt.nodes.new('ShaderNodeMapRange')
-    mr.inputs['To Min'].default_value = 0.38
+    mr.inputs['To Min'].default_value = 0.55
     mr.inputs['To Max'].default_value = 0.1
     nt.links.new(mul.outputs[0], mr.inputs['Value'])
     nt.links.new(mr.outputs['Result'], b.inputs['Roughness'])
     mm = nt.nodes.new('ShaderNodeMapRange')
-    mm.inputs['To Min'].default_value = 0.6
+    mm.inputs['To Min'].default_value = 0.25
     mm.inputs['To Max'].default_value = 0.0
     nt.links.new(mul.outputs[0], mm.inputs['Value'])
     nt.links.new(mm.outputs['Result'], b.inputs['Metallic'])
@@ -297,11 +303,13 @@ def rodillo(sc, madera_m, tinta):
         b.parent = root
     t = box(sc, 'horq_t', (0.164, 0.012, 0.004), (0, 0, 0.064), ac, bevel=0.001)
     t.parent = root
-    m = cyl('mango', 0.012, 0.13, (0, -0.06, 0.1), madera_m, verts=32, bevel=0.004, rot=(math.radians(-55), 0, 0))
-    m.parent = root
-    v = box(sc, 'vastago', (0.006, 0.006, 0.05), (0, -0.015, 0.078), ac)
-    v.rotation_euler = (math.radians(-55), 0, 0)
+    # vástago de acero que sale del travesaño y mango de madera en el mismo eje (inclinado hacia atrás)
+    d = Vector((0, -math.sin(math.radians(55)), math.cos(math.radians(55))))
+    base = Vector((0, 0, 0.066))
+    v = cyl('vastago', 0.004, 0.04, base + d * 0.02, ac, verts=16, rot=(math.radians(55), 0, 0))
     v.parent = root
+    m = cyl('mango', 0.012, 0.12, base + d * 0.1, madera_m, verts=32, bevel=0.004, rot=(math.radians(55), 0, 0))
+    m.parent = root
     return root, goma
 
 
@@ -416,7 +424,7 @@ def construir(args):
     sc = bpy.context.scene
     sc.name = 'TALLER'
     setup_render(sc, args.w, args.h, args.samples, FPS)
-    sc.view_settings.exposure = 0.55
+    sc.view_settings.exposure = 0.35
     bg = cielo_degradado(sc, abajo='#F6C79A', arriba='#9BB2D6', fuerza=0.35)
     o = {'bg': bg}
     rng = random.Random(7)
@@ -444,8 +452,9 @@ def construir(args):
     vv.visible_shadow = False
     box(sc, 'alfeizar', (vx1 - vx0 + 0.1, 0.32, 0.05), ((vx0 + vx1) / 2, wy - 0.1, vz0 - 0.025), principled('alf', '#B9B2A6', rough=0.6))
     # exterior: patio con medianera y árbol (planos lejanos, sin sombra)
-    ext = principled('medianera', '#E7CBA6', rough=0.9, emit='#F6D9B0', emit_str=0.6)
-    e = box(sc, 'medianera', (8, 0.2, 6), (0, 4.5, 3), ext)
+    foto = os.path.join(ROOT, 'public', 'estudio', 'productos', 'patio.jpg')
+    ext, _ = image_mat('patio', foto, emit=1.4, rough=1.0)
+    e = plano_foto('patio', ext, 7.0, 4.67, (-0.2, 4.2, 2.0), (math.radians(90), 0, 0))
     e.visible_shadow = False
     # sol de la tarde por la ventana: dibuja la carpintería en la mesa
     l = bpy.data.lights.new('sol', 'SUN')
@@ -516,7 +525,8 @@ def construir(args):
     o['pliego'].hide_render = True
 
     # --- notebook con la web viva y el pliego terminado al lado
-    lap = laptop(sc, os.path.join(TEX, 'web.png'), ancho=0.34, apertura=110)
+    lap = laptop(sc, os.path.join(TEX, 'web.png'), ancho=1.1, apertura=110)   # se arma grande y se escala (biseles y teclas en proporción)
+    lap['root'].scale = (0.31, 0.31, 0.31)
     lap['root'].location = (NOTE.x + 0.12, NOTE.y + 0.05, MESA_Z)
     lap['root'].rotation_euler = (0, 0, math.radians(-14))
     hecho = plano_foto('pliego_hecho', imagen('pliego_hecho', 'pliego.png', rough=0.85), PAPEL[0], PAPEL[1], (NOTE.x - 0.24, NOTE.y - 0.08, MESA_Z + 0.0008), (0, 0, math.radians(7)))
@@ -558,7 +568,7 @@ def objetos(o, t):
     # rodillo: en la losa hasta 6.3; cruza el clisé de izq. a der. entre 6.45 y 7.6
     rod, zc = o['rod'], o['zclise']
     r = 0.028
-    if t < 6.3:
+    if t < 6.3 or t >= 7.8:   # en la losa (antes de entintar y después, ya apoyado)
         rod.location = (LOSA.x + 0.02, LOSA.y + 0.02, LOSA.z + 0.0128 + r)
         rod.rotation_euler = (0, 0, math.radians(-90))
         ang = 0
@@ -573,9 +583,13 @@ def objetos(o, t):
     o['goma'].rotation_euler = (0, math.radians(90), ang)   # Z primero: gira sobre su propio eje
     if t < 6.3:
         o['avance'].outputs[0].default_value = 0.0
+    elif t >= 7.8:
+        o['avance'].outputs[0].default_value = 1.0
     # pliego: aparece apoyado en 7.8, pasa el cilindro (7.95-9.15), se levanta desde 9.5
     pl = o['pliego']
     pl.hide_render = t < 7.8
+    for ch in pl.children:
+        ch.hide_render = t < 7.8
     carro = o['carro']
     BL = 0.62
     k = eio(p01(t, 7.95, 1.2))
@@ -600,28 +614,31 @@ def camara_en(o, t):
         x = lerp(C.x - 0.16, C.x + 0.04, eio(k))
         encuadrar(cam, (x, C.y - 0.3, C.z + 0.2), (x + 0.02, C.y - 0.04, C.z), lens=70, fstop=2.4, foco=(x + 0.02, C.y - 0.09, C.z + 0.024))
     elif i == 1:  # cenital sobre el componedor que se llena
-        c = (COMP.x - 0.088, COMP.y + 0.004, COMP.z)
-        cenital(cam, c, COMP.z + lerp(0.19, 0.16, eio(k)), giro=lerp(22, 30, eio(k)), lens=60, fstop=5.6)
+        tgt = (COMP.x - 0.104, COMP.y + 0.002, COMP.z + 0.023)
+        d = lerp(1.0, 0.88, eio(k))
+        encuadrar(cam, (COMP.x - 0.104, COMP.y - 0.1 * d, COMP.z + 0.023 + 0.2 * d), tgt, lens=70, fstop=5, roll=lerp(-4, 0, eio(k)))
     elif i == 2:  # rodillo cruzando el clisé, bajo y lateral
-        tgt = (lerp(P.x - 0.12, P.x + 0.12, eio(k)), P.y, P.z + 0.07)
-        encuadrar(cam, (lerp(P.x - 0.22, P.x + 0.04, eio(k)), P.y - 0.62, P.z + 0.34), tgt, lens=50, fstop=3.2)
+        xr = o['rod'].location.x
+        tgt = (xr - 0.06, P.y + 0.01, P.z + 0.06)
+        encuadrar(cam, (xr + 0.03, P.y - 0.5, P.z + 0.5), tgt, lens=38, fstop=4.5)
     elif i == 3:  # la prensa pasa: dolly lateral amplio
         dolly(cam, k, (P.x - 0.55, P.y - 0.95, P.z + 0.42), (P.x - 0.2, P.y - 0.95, P.z + 0.38), (P.x, P.y, P.z + 0.06), lens=40, fstop=4)
     elif i == 4:  # el pliego se levanta hacia la cámara
         grua(cam, k, (P.x + 0.02, P.y - 0.62, P.z + 0.5), (P.x, P.y - 0.55, P.z + 0.38), (P.x, P.y + 0.05, P.z + 0.1), (P.x, P.y + 0.1, P.z + 0.16), lens=45, fstop=4)
     elif i == 5:  # pliego impreso junto a la web viva
-        dolly(cam, k, (N.x - 0.42, N.y - 0.62, N.z + 0.34), (N.x - 0.12, N.y - 0.6, N.z + 0.3), (N.x - 0.05, N.y + 0.0, N.z + 0.06), lens=38, fstop=3.2)
+        dolly(cam, k, (N.x - 0.5, N.y - 0.66, N.z + 0.4), (N.x - 0.22, N.y - 0.64, N.z + 0.36), (N.x - 0.08, N.y - 0.02, N.z + 0.06), lens=36, fstop=3.5)
     else:         # grúa hacia atrás: el taller entero, luz de tarde
-        grua(cam, k, (0.0, -1.0, MESA_Z + 0.45), (0.1, -2.6, MESA_Z + 0.85), (0.0, 0.2, MESA_Z + 0.05), (0.0, 0.4, MESA_Z + 0.25), lens=32, fstop=5.6)
+        grua(cam, k, (1.45, -0.75, MESA_Z + 0.32), (1.75, -1.25, MESA_Z + 0.55), (0.2, 0.25, MESA_Z + 0.08), (-0.1, 0.35, MESA_Z + 0.2), lens=30, fstop=4,
+             foco=(PRENSA.x, PRENSA.y, PRENSA.z + 0.1))
 
 
 RIG = [  # por plano: (key, rim, rimc, rimpos, target, fill)
     (0, 25, '#FFD7A8', (-0.6, 0.7, 1.05), (CAJA.x, CAJA.y, CAJA.z), 3),
-    (30, 35, '#B9A4FF', (COMP.x + 0.5, COMP.y + 0.6, COMP.z + 0.5), (COMP.x, COMP.y, COMP.z), 4),
-    (0, 30, '#B9A4FF', (0.9, 0.5, 1.1), (PRENSA.x, PRENSA.y, PRENSA.z), 4),
-    (60, 30, '#FFD7A8', (1.2, 0.8, 1.6), (PRENSA.x, PRENSA.y, PRENSA.z), 10),
-    (60, 20, '#B9A4FF', (0.6, 0.9, 1.3), (PRENSA.x, PRENSA.y, PRENSA.z), 12),
-    (50, 25, '#FFD7A8', (1.8, 0.8, 1.4), (NOTE.x, NOTE.y, NOTE.z), 10),
+    (20, 45, '#FFD7A8', (COMP.x + 0.4, COMP.y + 0.6, COMP.z + 0.3), (COMP.x, COMP.y, COMP.z), 3),
+    (30, 30, '#FFD7A8', (0.9, 0.6, 1.2), (PRENSA.x, PRENSA.y, PRENSA.z), 4),
+    (40, 35, '#FFD7A8', (1.2, 0.8, 1.6), (PRENSA.x, PRENSA.y, PRENSA.z), 4),
+    (25, 30, '#FFD7A8', (0.6, 0.9, 1.3), (PRENSA.x, PRENSA.y, PRENSA.z), 3),
+    (30, 35, '#B9A4FF', (1.8, 0.8, 1.4), (NOTE.x, NOTE.y, NOTE.z), 4),
     (25, 40, '#FFD7A8', (2.0, 1.0, 2.2), (0, 0.2, 1.0), 6),
 ]
 
