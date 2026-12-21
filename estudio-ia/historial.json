@@ -1,9 +1,88 @@
 {
   "producciones": [
-    {"fecha": "2026-12-21", "titulo": "Tu vidriera no cierra (v2)", "estilo": "motion-tech", "concepto": "La persiana baja; la última ranura de luz se vuelve el canto de un teléfono con la tienda abierta que sigue vendiendo de noche", "servicio": "tienda online", "publico": "comercio de barrio", "cta": "Escribinos por DM", "composicion": "VidrieraV2", "referencias": ["Ordinary Folk", "FutureDeluxe", "BUCK"]},
-    {"fecha": "2026-12-21", "titulo": "Una vez.", "estilo": "editorial", "concepto": "La tarea repetida es un bucle; Ítera lo corta en una línea recta que se ramifica sola", "servicio": "automatización de tareas", "publico": "pyme industrial", "cta": "Contanos qué tarea querés sacarte de encima", "composicion": "UnaVez", "referencias": ["Studio Dumbar", "BUCK"]},
-    {"fecha": "2026-12-21", "titulo": "El nudo", "estilo": "3d-abstracto", "concepto": "Dos hebras enredadas (la operación) se desenredan y forman el isotipo", "servicio": "sistema de gestión a medida", "publico": "mayorista o distribuidora", "cta": "Escribinos por DM", "composicion": "Nudo", "referencias": ["ManvsMachine", "FutureDeluxe"]},
-    {"fecha": "2026-12-21", "titulo": "Beto", "estilo": "personajes", "concepto": "Almacenero tapado de WhatsApp, planillas y papelitos; Ítera ordena", "servicio": "integraciones entre sistemas (stock, ventas, facturación)", "publico": "comercio de barrio", "cta": "Escribinos por DM", "composicion": "Beto"}
+    {
+      "fecha": "2026-12-21",
+      "titulo": "03:12",
+      "estilo": "motion-tech",
+      "concepto": "Un pedido de madrugada recorre solo factura, stock, aviso y envío; a las 9 ya está todo hecho",
+      "servicio": "automatización de procesos",
+      "publico": "distribuidoras y comercios con pedidos online",
+      "cta": "Escribinos por DM",
+      "composicion": "Tres"
+    },
+    {
+      "fecha": "2026-12-21",
+      "titulo": "Ana",
+      "estilo": "personajes",
+      "concepto": "Ceramista tapada de «¿precio?» en Instagram; la tienda online contesta sola",
+      "servicio": "tienda online",
+      "publico": "emprendedores que venden por Instagram",
+      "cta": "Escribinos por DM",
+      "composicion": "Ana"
+    },
+    {
+      "fecha": "2026-12-21",
+      "titulo": "Mirás. Entendés. Decidís.",
+      "estilo": "editorial",
+      "concepto": "Planillas que tapan la decisión; el tablero en vivo la deja a la vista",
+      "servicio": "tableros de control",
+      "publico": "comercio con varias sucursales",
+      "cta": "Escribinos por DM",
+      "composicion": "Decidis"
+    },
+    {
+      "fecha": "2026-12-21",
+      "titulo": "Tu vidriera no cierra (v2)",
+      "estilo": "motion-tech",
+      "concepto": "La persiana baja; la última ranura de luz se vuelve el canto de un teléfono con la tienda abierta que sigue vendiendo de noche",
+      "servicio": "tienda online",
+      "publico": "comercio de barrio",
+      "cta": "Escribinos por DM",
+      "composicion": "VidrieraV2",
+      "referencias": [
+        "Ordinary Folk",
+        "FutureDeluxe",
+        "BUCK"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "titulo": "Una vez.",
+      "estilo": "editorial",
+      "concepto": "La tarea repetida es un bucle; Ítera lo corta en una línea recta que se ramifica sola",
+      "servicio": "automatización de tareas",
+      "publico": "pyme industrial",
+      "cta": "Contanos qué tarea querés sacarte de encima",
+      "composicion": "UnaVez",
+      "referencias": [
+        "Studio Dumbar",
+        "BUCK"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "titulo": "El nudo",
+      "estilo": "3d-abstracto",
+      "concepto": "Dos hebras enredadas (la operación) se desenredan y forman el isotipo",
+      "servicio": "sistema de gestión a medida",
+      "publico": "mayorista o distribuidora",
+      "cta": "Escribinos por DM",
+      "composicion": "Nudo",
+      "referencias": [
+        "ManvsMachine",
+        "FutureDeluxe"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "titulo": "Beto",
+      "estilo": "personajes",
+      "concepto": "Almacenero tapado de WhatsApp, planillas y papelitos; Ítera ordena",
+      "servicio": "integraciones entre sistemas (stock, ventas, facturación)",
+      "publico": "comercio de barrio",
+      "cta": "Escribinos por DM",
+      "composicion": "Beto"
+    }
   ],
   "conceptosUsados": [
     "La máquina: Rube Goldberg / plano secuencia vertical (Tu negocio puede trabajar mientras dormís)",
