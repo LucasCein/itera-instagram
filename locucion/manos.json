@@ -1,0 +1,10 @@
+{
+  "voice": "Puck",
+  "style": "Locutor de publicidad cinematográfica argentina: voz cálida, pausada y cercana, español rioplatense con voseo y acento porteño natural. Calmo, con pausas cortas entre frases, como contando algo íntimo.",
+  "lines": [
+    {"id": "m1", "text": "Suena. Y vuelve a sonar. Es alguien que quiere un turno… y vos tenés las manos ocupadas."},
+    {"id": "m2", "text": "Con Ítera, tu WhatsApp responde solo, ofrece horarios y confirma el turno."},
+    {"id": "m3", "text": "Tu agenda se llena mientras trabajás."},
+    {"id": "m4", "text": "Tenés las manos ocupadas. Tu agenda, no. Escribinos por DM."}
+  ]
+}
