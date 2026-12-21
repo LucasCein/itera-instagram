@@ -3,7 +3,7 @@
   `queue/AAAA-MM-DD/reel.mp4` + `reel.txt` → 12:00 (video completo, junto con la imagen `post`)
   `queue/AAAA-MM-DD/reel2.mp4` + `reel2.txt` → 19:00 (versión corta; si no hay reel2.txt usa reel.txt)
 - Cargarlos con al menos un día de adelanto (commit en main). Si falta el mp4, ese turno no publica Reel (la imagen sale igual).
-- La plantilla vieja (reel.json renderizado) está apagada; se reactiva solo con la variable PLANTILLA=true.
+- 12:00 (reel): solo mp4 producido con el estándar completo. 19:00 (reel2): si hay reel2.mp4 (nivel intermedio, más liviano) sale ese; si no, se renderiza reel2.json con la plantilla actual, para no dejar el turno vacío.
 
 # Ítera · Instagram automático
 

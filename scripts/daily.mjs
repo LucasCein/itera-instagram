@@ -77,7 +77,8 @@ async function reel(name, idx) {
   }
   // La plantilla vieja (JSON renderizado acá) quedó apagada desde el 21/12: Lucas quiere solo videos con el estándar nuevo.
   // Para volver a usarla: variable PLANTILLA=true.
-  if (process.env.PLANTILLA !== 'true') { console.log(`No hay ${name}.mp4 producido para ${day}: no publico Reel en este turno.`); return; }
+  // Excepción (Lucas, 21/12): el Reel de las 19:00 (reel2) usa la plantilla mientras no haya versión intermedia producida.
+  if (process.env.PLANTILLA !== 'true' && name !== 'reel2') { console.log(`No hay ${name}.mp4 producido para ${day}: no publico Reel en este turno.`); return; }
   if (!existsSync(`${dir}/${name}.json`)) return;
   let props = `${dir}/${name}.json`;
   if (process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || process.env.ELEVENLABS_API_KEY || process.env.AZURE_SPEECH_KEY) {
