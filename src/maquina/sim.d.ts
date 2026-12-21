@@ -1,0 +1,14 @@
+export const FPS: number;
+export const R: number;
+export const RAMPS: Record<string, number[][]>;
+export const DOMINO_SHELF: {x0: number; x1: number; y: number};
+export const FUNNEL: {x: number; top: number; bottom: number; rTop: number; rBottom: number};
+export const MATE: {x: number; y: number};
+export const FLAP_X: number;
+export const T: {pop: number};
+export type BallFrame = {x: number; y: number; a: number; mode: 'phys' | 'spin' | 'drop' | 'in'; c: boolean} | null;
+export const SIM: {frames: BallFrame[]; events: Record<string, number>};
+export const EV: Record<string, number>;
+export const ballAt: (frame: number) => BallFrame;
+export const TL: {pull: number; pullDur: number; sunrise: number; sunDur: number; wake: number; dive: number; diveDur: number; end: number};
+export const DURATION: number;

@@ -1,0 +1,73 @@
+{
+ "beat": 0.5,
+ "tempo": 1.06,
+ "end": 24.5,
+ "lines": [
+  {
+   "id": "t1",
+   "text": "Tu negocio cambió.",
+   "at": 0.5,
+   "dur": 0.989
+  },
+  {
+   "id": "t2",
+   "text": "Vendés por Instagram.",
+   "at": 2.25,
+   "dur": 1.186
+  },
+  {
+   "id": "t3",
+   "text": "Cobrás por transferencia.",
+   "at": 3.75,
+   "dur": 1.165
+  },
+  {
+   "id": "t4",
+   "text": "Respondés a las once de la noche.",
+   "at": 5.25,
+   "dur": 1.938
+  },
+  {
+   "id": "t5",
+   "text": "Pero tus herramientas siguen igual.",
+   "at": 7.75,
+   "dur": 1.761
+  },
+  {
+   "id": "t6",
+   "text": "¿Tu tecnología también cambió?",
+   "at": 10.25,
+   "dur": 1.827
+  },
+  {
+   "id": "t7",
+   "text": "Páginas web.",
+   "at": 12.75,
+   "dur": 0.723
+  },
+  {
+   "id": "t8",
+   "text": "Sistemas a medida.",
+   "at": 13.75,
+   "dur": 1.18
+  },
+  {
+   "id": "t9",
+   "text": "Automatización.",
+   "at": 15.25,
+   "dur": 1.205
+  },
+  {
+   "id": "t10",
+   "text": "Tecnología a la medida de cómo trabajás hoy.",
+   "at": 17.25,
+   "dur": 2.464
+  },
+  {
+   "id": "t11",
+   "text": "Ítera. Escribinos.",
+   "at": 20.5,
+   "dur": 1.895
+  }
+ ]
+}

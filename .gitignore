@@ -8,4 +8,9 @@ queue/**/*.music.json
 queue/**/*.look.json
 queue/**/*.fmt.json
 queue/**/*.char.json
+<<<<<<< HEAD
 estudio-ia/.originales/
+=======
+public/estudio/
+__pycache__/
+>>>>>>> origin/claude/project-thread-xmtz9v

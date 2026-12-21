@@ -1,0 +1,16 @@
+{
+  "voice": "Puck",
+  "style": "Locutor de spot publicitario argentino enérgico y canchero, ritmo rápido y punchy, como un tráiler; español rioplatense con voseo y acento porteño natural. Golpes secos en cada palabra clave.",
+  "lines": [
+    {"id": "c1", "text": "¿Seguís haciendo todo a mano?"},
+    {"id": "c2", "text": "Contestar mensajes."},
+    {"id": "c3", "text": "Cambiar precios."},
+    {"id": "c4", "text": "Anotar ventas."},
+    {"id": "c5", "text": "Contar el stock."},
+    {"id": "c6", "text": "Armar pedidos."},
+    {"id": "c7", "text": "Todos los días. Todo el día. ¡A mano!"},
+    {"id": "c8", "text": "Ítera lo automatiza."},
+    {"id": "c9", "text": "Automatizá lo repetitivo. Enfocate en lo importante."},
+    {"id": "c10", "text": "Ítera. Escribinos."}
+  ]
+}

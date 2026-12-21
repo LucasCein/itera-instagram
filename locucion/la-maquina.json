@@ -1,0 +1,16 @@
+{
+  "voice": "Puck",
+  "style": "Locutor de publicidad argentina, español rioplatense con voseo y acento porteño natural. Voz cálida, cercana, un poco cómplice y con humor sutil, como contando un secreto de noche. Frases cortas, sin sonar leído.",
+  "lines": [
+    {"id": "l1", "text": "Tres y doce de la mañana. Entra un pedido."},
+    {"id": "l2", "text": "Y no hay nadie despierto."},
+    {"id": "l3", "text": "Igual, se anota."},
+    {"id": "l4", "text": "Se descuenta del stock."},
+    {"id": "l5", "text": "Se factura."},
+    {"id": "l6", "text": "Le avisa al cliente."},
+    {"id": "l7", "text": "Y se cobra."},
+    {"id": "l8", "text": "¿Y vos? Vos dormías."},
+    {"id": "l9", "text": "Tu negocio puede trabajar mientras dormís."},
+    {"id": "l10", "text": "Ítera. Escribinos."}
+  ]
+}

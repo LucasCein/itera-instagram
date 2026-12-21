@@ -6,6 +6,21 @@ import {CopyPasteAd, COPY_PASTE_DURATION} from './campaign/CopyPasteAd';
 import {ReelPro, ReelProProps, reelProDuration} from './pro/ReelPro';
 import {LoopPreview, LOOP_PREVIEW_ACTIONS} from './loop/LoopPreview';
 import {PruebaEstudioIA, PRUEBA_IA_DURACION} from './ia/PruebaEstudioIA';
+import {Maquina, MAQUINA_DURATION} from './maquina/Maquina';
+import {EstiloMuestra} from './estilos/Estilos';
+import {Tipografico, TIPO_DURATION} from './tipo/Tipografico';
+import {HojaBeto} from './personajes/HojaBeto';
+import {Corto, CORTO_DURATION} from './beto/Corto';
+import {ObjetoCollage} from './collage/Objetos';
+import {Collage, COLLAGE_DURATION} from './collage/Collage';
+import {Conjunto, CONJUNTO_DURATION} from './conjunto/Conjunto';
+import {Medida, MEDIDA_DURATION, MEDIDA_FPS} from './medida/Medida';
+import {Evoluciono, EVO_DURATION, EVO_FPS} from './evoluciono/Evoluciono';
+import {UnaVez, UNAVEZ_DURATION, UNAVEZ_FPS} from './estudio/UnaVez';
+import {Vidriera, VIDRIERA_DURATION, VIDRIERA_FPS} from './estudio/Vidriera';
+import {Nudo, NUDO_DURATION, NUDO_FPS} from './estudio/Nudo';
+import {Pantalla, PANTALLA_W, PANTALLA_H} from './estudio/vidriera2/Pantalla';
+import {VidrieraV2, V2_DURATION, V2_FPS} from './estudio/vidriera2/VidrieraV2';
 
 const samplePost: PostProps = {
   kicker: 'Automatización',
@@ -48,6 +63,28 @@ export const Root = () => (
     <Composition id="LoopPreview" component={LoopPreview} width={1080} height={1920} fps={60} durationInFrames={60 * 19}
       defaultProps={{actions: LOOP_PREVIEW_ACTIONS, dark: false}} />
     <Composition id="PruebaEstudioIA" component={PruebaEstudioIA} width={1080} height={1920} fps={60} durationInFrames={PRUEBA_IA_DURACION} />
+    <Composition id="LaMaquina" component={Maquina} width={1080} height={1920} fps={60} durationInFrames={MAQUINA_DURATION}
+      defaultProps={{withAudio: true, showSafeZone: false}} />
+    <Composition id="Tipografico" component={Tipografico} width={1080} height={1920} fps={60} durationInFrames={TIPO_DURATION}
+      defaultProps={{withAudio: true}} />
+    <Still id="HojaBeto" component={HojaBeto} width={1080} height={1920} />
+    <Composition id="CortoBeto" component={Corto} width={1080} height={1920} fps={30} durationInFrames={CORTO_DURATION}
+      defaultProps={{withAudio: false}} />
+    <Composition id="Collage" component={Collage} width={1080} height={1920} fps={30} durationInFrames={COLLAGE_DURATION}
+      defaultProps={{withAudio: false}} />
+    <Composition id="Conjunto" component={Conjunto} width={1080} height={1920} fps={30} durationInFrames={CONJUNTO_DURATION}
+      defaultProps={{withAudio: false}} />
+    <Composition id="Medida" component={Medida} width={1080} height={1920} fps={MEDIDA_FPS} durationInFrames={MEDIDA_DURATION}
+      defaultProps={{withAudio: false}} />
+    <Composition id="Evoluciono" component={Evoluciono} width={1080} height={1920} fps={EVO_FPS} durationInFrames={EVO_DURATION}
+      defaultProps={{withAudio: false}} />
+    <Composition id="UnaVez" component={UnaVez} width={1080} height={1920} fps={UNAVEZ_FPS} durationInFrames={UNAVEZ_DURATION} />
+    <Composition id="Vidriera" component={Vidriera} width={1080} height={1920} fps={VIDRIERA_FPS} durationInFrames={VIDRIERA_DURATION} />
+    <Composition id="Nudo" component={Nudo} width={1080} height={1920} fps={NUDO_FPS} durationInFrames={NUDO_DURATION} />
+    <Composition id="VidrieraPantalla" component={Pantalla} width={PANTALLA_W} height={PANTALLA_H} fps={24} durationInFrames={360} />
+    <Composition id="VidrieraV2" component={VidrieraV2} width={1080} height={1920} fps={V2_FPS} durationInFrames={V2_DURATION} defaultProps={{dir: "estudio/vidriera2", withAudio: true}} />
+    <Still id="ObjetoCollage" component={ObjetoCollage} width={1000} height={1000} defaultProps={{name: 'mano'}} />
+    <Still id="EstiloMuestra" component={EstiloMuestra} width={1080} height={1920} defaultProps={{estilo: 'diario', label: true}} />
     <Still id="Post" component={Post} width={1080} height={1350} defaultProps={samplePost} />
   </>
 );
