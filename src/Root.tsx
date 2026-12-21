@@ -14,6 +14,7 @@ import {ObjetoCollage} from './collage/Objetos';
 import {Collage, COLLAGE_DURATION} from './collage/Collage';
 import {Conjunto, CONJUNTO_DURATION} from './conjunto/Conjunto';
 import {Medida, MEDIDA_DURATION, MEDIDA_FPS} from './medida/Medida';
+import {Evoluciono, EVO_DURATION, EVO_FPS} from './evoluciono/Evoluciono';
 
 const samplePost: PostProps = {
   kicker: 'Automatización',
@@ -67,6 +68,8 @@ export const Root = () => (
     <Composition id="Conjunto" component={Conjunto} width={1080} height={1920} fps={30} durationInFrames={CONJUNTO_DURATION}
       defaultProps={{withAudio: false}} />
     <Composition id="Medida" component={Medida} width={1080} height={1920} fps={MEDIDA_FPS} durationInFrames={MEDIDA_DURATION}
+      defaultProps={{withAudio: false}} />
+    <Composition id="Evoluciono" component={Evoluciono} width={1080} height={1920} fps={EVO_FPS} durationInFrames={EVO_DURATION}
       defaultProps={{withAudio: false}} />
     <Still id="ObjetoCollage" component={ObjetoCollage} width={1000} height={1000} defaultProps={{name: 'mano'}} />
     <Still id="EstiloMuestra" component={EstiloMuestra} width={1080} height={1920} defaultProps={{estilo: 'diario', label: true}} />
