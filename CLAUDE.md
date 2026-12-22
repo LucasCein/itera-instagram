@@ -114,6 +114,13 @@ El control automático compara campos y textos; que dos storyboards no se parezc
 Mantener siempre una planificación móvil de 30 días en `planificacion.json`, con conceptos, estilos, servicios y
 públicos distintos. Es una guía: si aparece una idea mejor, se cambia.
 
+### 7 bis. Fechas festivas e historias (Lucas, 22/12/2026)
+
+- Lucas quiere que se juegue con las fechas festivas: Reel, imagen e historias del día tienen que hablar de la fecha.
+  La imagen festiva se hace con escenas propias (`Festiva` + `historias/festivas.json`) y va en `queue/DIA/post.jpg`.
+- Dos historias por día (`historias/DIA.json` + `node scripts/historias.mjs DIA`), que Lucas sube a mano: una
+  interactiva con lugar para el sticker y otra útil, de marca o de la fecha. No repetir idea ni fondo de los días previos.
+
 ### 8. Libertad creativa y herramientas
 
 Usar Nano Banana (solo con el flujo de `estudio-ia/`), Blender, Remotion, Three.js y lo que haga falta. Investigar

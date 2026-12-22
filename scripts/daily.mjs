@@ -1,6 +1,7 @@
 // Tarea diaria: arma y publica el Reel y la publicación del día que estén en queue/AAAA-MM-DD/.
 //   queue/AAAA-MM-DD/reel.json + reel.txt   (escenas del Reel + texto de la publicación)
 //   queue/AAAA-MM-DD/post.json + post.txt   (diseño de la imagen + texto)
+//   queue/AAAA-MM-DD/post.jpg              (opcional: imagen ya hecha, por ejemplo de una fecha festiva; se usa en vez del diseño)
 //   queue/AAAA-MM-DD/reel2.json + reel2.txt (segundo Reel, se publica a la noche)
 //   queue/AAAA-MM-DD/reel3.json + reel3.txt (tercer Reel, se publica a la tarde, 16:00)
 // SLOT=mediodia publica la imagen y reel.json; SLOT=tarde publica reel3.json; SLOT=noche publica reel2.json.
@@ -46,13 +47,16 @@ if (process.env.GITHUB_EVENT_NAME === 'schedule' && !(hourAR >= 12 && hourAR < 1
 
 // 1. Publicación de imagen
 if (slot === 'mediodia' && already('imagen')) console.log('La imagen de hoy ya estaba publicada.');
-else if (slot === 'mediodia' && existsSync(`${dir}/post.json`)) {
+else if (slot === 'mediodia' && (existsSync(`${dir}/post.json`) || existsSync(`${dir}/post.jpg`))) {
   const jpg = `media/${day}/post.jpg`;
-  // La imagen rota de estilo por día (Lucas, 21/12): se le pasa la fecha a la plantilla.
-  mkdirSync('out', {recursive: true});
-  const postProps = `out/${day}-post.props.json`;
-  writeFileSync(postProps, JSON.stringify({...JSON.parse(readFileSync(`${dir}/post.json`, 'utf8')), dia: day}));
-  run('npx', ['remotion', 'still', 'src/index.ts', 'Post', jpg, `--props=${postProps}`, '--image-format=jpeg', '--jpeg-quality=92', ...chrome]);
+  if (existsSync(`${dir}/post.jpg`)) copyFileSync(`${dir}/post.jpg`, jpg);
+  else {
+    // La imagen rota de estilo por día (Lucas, 21/12): se le pasa la fecha a la plantilla.
+    mkdirSync('out', {recursive: true});
+    const postProps = `out/${day}-post.props.json`;
+    writeFileSync(postProps, JSON.stringify({...JSON.parse(readFileSync(`${dir}/post.json`, 'utf8')), dia: day}));
+    run('npx', ['remotion', 'still', 'src/index.ts', 'Post', jpg, `--props=${postProps}`, '--image-format=jpeg', '--jpeg-quality=92', ...chrome]);
+  }
   if (publish) {
     // Instagram necesita la imagen en una URL pública: la subimos al repo.
     run('git', ['add', jpg]);
