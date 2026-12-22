@@ -73,33 +73,36 @@ export const Imprenta: React.FC<P> = ({withAudio = true, fondo, dir = 'estudio/i
   const f = fondo ?? frame;
   const t = f / fps;
   const cierre = tw(t, CIERRE - 0.1, CIERRE + 0.5, 0, 1, E.io);
+  // Los planos con papel claro ya vienen expuestos; el resto se levanta un poco.
+  const componedor = t >= 3.7 && t < 6.3;
+  const luz = componedor ? 0.95 : t >= 9.3 && t < 11.6 ? 1.04 : t >= 11.6 && t < 14.4 ? 1.08 : 1.16;
   return (
     <AbsoluteFill style={{background: '#120C08'}}>
-      <Secuencia dir={dir} f={f} />
-      <Velo lado="arriba" fuerza={0.75} alto={34} color="24,12,6" />
-      <Velo lado="abajo" fuerza={0.6} alto={24} color="24,12,6" />
-      <Vineta fuerza={0.35} color="24,12,6" />
+      <AbsoluteFill style={{filter: `brightness(${luz}) contrast(1.03)`}}><Secuencia dir={dir} f={f} /></AbsoluteFill>
+      <Velo lado="arriba" fuerza={componedor ? 0.82 : 0.6} alto={componedor ? 36 : 32} color="24,12,6" />
+      <Velo lado="abajo" fuerza={componedor ? 0.7 : 0.45} alto={componedor ? 26 : 22} color="24,12,6" />
+      <Vineta fuerza={0.22} color="24,12,6" />
 
       {/* 1 · caja de tipos */}
       <Impreso t={t} a={0.55} b={3.45} lineas={[['Las mejores cosas', 'sans'], ['no salen de una', 'serif'], ['plantilla.', 'serif']]} size={96} />
       <Ticket t={t} a={0.4} b={3.5} n="01" texto="CAJA DE TIPOS" />
       {/* 2 · componedor */}
-      <Impreso t={t} a={3.95} b={6.15} lineas={[['Se eligen', 'sans'], ['letra por letra.', 'serif']]} />
+      <Impreso t={t} a={3.95} b={6.0} lineas={[['Se eligen', 'sans'], ['letra por letra.', 'serif']]} />
       <Ticket t={t} a={3.85} b={6.15} n="02" texto="COMPOSICIÓN" />
       {/* 3 · rodillo */}
       <Impreso t={t} a={6.55} b={7.6} lineas={[['Se entintan.', 'sans']]} />
       <Ticket t={t} a={6.45} b={7.6} n="03" texto="ENTINTADO" />
       {/* 4 · prensa */}
-      <Impreso t={t} a={8.0} b={9.1} lineas={[['Se prueban.', 'sans']]} />
+      <Impreso t={t} a={8.0} b={8.98} lineas={[['Se prueban.', 'sans']]} />
       <Ticket t={t} a={7.95} b={9.1} n="04" texto="PRUEBA DE IMPRENTA" />
       {/* 5 · el pliego: es una web */}
-      <Impreso t={t} a={9.35} b={11.4} lineas={[['Así hacemos', 'sans'], ['tu web.', 'serif']]} size={118} />
+      <Impreso t={t} a={9.35} b={11.25} lineas={[['Así hacemos', 'sans'], ['tu web.', 'serif']]} size={118} />
       <Ticket t={t} a={9.5} b={11.4} n="05" texto="BRASA · INICIO" />
       {/* 6 · la web viva */}
-      <Impreso t={t} a={11.2} b={14.2} lineas={[['A medida.', 'sans'], ['Pensada para', 'serif'], ['tu marca.', 'serif']]} size={104} />
+      <Impreso t={t} a={11.6} b={14.15} lineas={[['A medida.', 'sans'], ['Pensada para tu marca.', 'serif']]} size={90} />
       <Ticket t={t} a={11.7} b={14.2} n="06" texto="EN VIVO · BRASA (DEMO)" />
       {/* 7 · taller */}
-      <Impreso t={t} a={14.45} b={CIERRE - 0.1} lineas={[['Que se note', 'sans'], ['que es tuya.', 'serif']]} size={118} />
+      <Impreso t={t} a={14.45} b={99} lineas={[['Que se note', 'sans'], ['que es tuya.', 'serif']]} size={118} />
 
       {[6.3, 7.8].map((c) => <PasadaTinta key={c} t={t} a={c} />)}
       {[3.7, 9.3, 11.6, 14.4].map((c) => {
