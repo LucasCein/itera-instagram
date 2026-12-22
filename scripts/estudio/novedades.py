@@ -98,6 +98,9 @@ def armar():
          'vid': vidrio('copa', '#FBFFFC', 0.01), 'oro': metal('oro', '#D9A441', 0.25), 'corcho': noise_rough(principled('corcho', '#C79A68', rough=0.9), 0.9, 0.1, 12, 0.5)}
     PAP = [principled(f'pap{i}', c, rough=0.6) for i, c in enumerate(CINCO)]
 
+    M['papel'], M['acero'] = principled('papel', '#F4EEDF', rough=0.8), metal('acero', '#C9C6C0', 0.3)
+    COL = [noise_rough(principled(f'col{i}', c, rough=0.55), 0.55, 0.12, 20, 0.08) for i, c in enumerate(('#D9583B', '#2F8C8A', '#F0DDB8', '#E9A93A', '#7C3F58', '#4C6FA8', '#3F7A55'))]
+
     # ---- mostrador y fondo desenfocado: estante con cajas y tarros de colores
     box(sc, 'mostrador', (30, 24, 0.5), (0, -6.5, -0.25), M['mesa'], 0.06)
     box(sc, 'pared', (60, 0.4, 30), (0, 13.5, 8), M['pared'])
@@ -105,14 +108,34 @@ def armar():
     for z in (1.4, 5.2, 9.0):
         box(sc, 'estante', (26, 2.4, 0.22), (0, 12.0, z), M['est'], 0.03)
         x = -11.5
-        while x < 11.5:
-            w, h = r.uniform(0.7, 1.7), r.uniform(1.2, 2.8)
-            m = principled('caja', r.choice(('#D9583B', '#2F8C8A', '#F3E7CE', '#E9A93A', '#7C3F58', '#4C6FA8', '#EFD9B4', '#3F7A55')), rough=0.5)
-            if r.random() < 0.35:
-                cyl('tarro', w / 2, h, (x + w / 2, 11.9, z + 0.11 + h / 2), m, 32, 0.05)
+        while x < 11.5:                                # biblioratos, cajas de archivo con tapa y latas con etiqueta
+            m = COL[r.randrange(len(COL))]
+            q, z0, y = r.random(), z + 0.11, 11.9
+            if q < 0.55:
+                for _ in range(r.randint(2, 5)):
+                    w, h = r.uniform(0.62, 0.74), 2.55
+                    c = COL[r.randrange(len(COL))]
+                    box(sc, 'bibliorato', (w - 0.03, 1.9, h), (x + w / 2, y, z0 + h / 2), c, 0.035)
+                    box(sc, 'lomo_et', (w * 0.70, 0.02, 0.95), (x + w / 2, y - 0.955, z0 + 1.62), M['papel'], 0.004)
+                    for k in range(3):
+                        box(sc, 'renglon', (w * 0.46, 0.01, 0.045), (x + w / 2, y - 0.968, z0 + 1.88 - k * 0.2), M['negro'])
+                    bpy.ops.mesh.primitive_torus_add(major_radius=0.13, minor_radius=0.028, location=(x + w / 2, y - 0.955, z0 + 0.55), rotation=(math.pi / 2, 0, 0))
+                    bpy.context.active_object.data.materials.append(M['acero'])
+                    x += w
+            elif q < 0.8:
+                w, h = r.uniform(1.7, 2.2), r.uniform(1.1, 1.5)
+                box(sc, 'archivo', (w, 1.8, h), (x + w / 2, y, z0 + h / 2), m, 0.03)
+                box(sc, 'tapa', (w + 0.08, 1.88, 0.34), (x + w / 2, y, z0 + h - 0.02), m, 0.03)
+                box(sc, 'porta', (0.66, 0.03, 0.36), (x + w / 2, y - 0.91, z0 + h * 0.42), M['acero'], 0.01)
+                box(sc, 'porta_et', (0.56, 0.02, 0.26), (x + w / 2, y - 0.93, z0 + h * 0.42), M['papel'])
+                x += w + 0.08
             else:
-                box(sc, 'caja', (w, 1.2, h), (x + w / 2, 11.9, z + 0.11 + h / 2), m, 0.03)
-            x += w + r.uniform(0.05, 0.5)
+                w, h = r.uniform(0.95, 1.15), r.uniform(1.2, 1.6)
+                cyl('lata', w / 2, h, (x + w / 2, y - 0.2, z0 + h / 2), M['acero'], 48, 0.03)
+                cyl('lata_et', w / 2 + 0.008, h * 0.80, (x + w / 2, y - 0.2, z0 + h / 2), m, 48)
+                cyl('lata_fr', w / 2 + 0.014, h * 0.26, (x + w / 2, y - 0.2, z0 + h * 0.52), M['papel'], 48)
+                x += w
+            x += r.uniform(0.08, 0.45)
 
     # ---- monitor: un solo cuerpo, desde la panza de atrás hasta el marco de la pantalla
     mon = link(sc, bpy.data.objects.new('monitor', None))
@@ -351,7 +374,7 @@ def armar():
     def cam_en(t):
         if t < CORTE_BOTON:
             k = eout(p01(t, 0, CORTE_BOTON), 2)
-            encuadrar(cam, (lerp(2.6, 1.7, k), lerp(-13.5, -11.2, k), lerp(3.9, 3.5, k)), (0.1, 0, lerp(2.75, 2.65, k)), lens=lerp(50, 54, k), fstop=1.1, foco=(0, -0.1, 2.6))
+            encuadrar(cam, (lerp(2.2, 1.1, k), lerp(-10.6, -8.5, k), lerp(3.7, 3.1, k)), (0.05, 0, lerp(2.95, 2.85, k)), lens=lerp(50, 54, k), fstop=0.7, foco=(0, -0.1, 2.6))
         elif t < DOM:
             k = p01(t, CORTE_BOTON, DOM - CORTE_BOTON)
             mac((300, 262), (244, 262), eout(k, 2), lerp(3.6, 2.9, k), -0.9, 0.35)
@@ -384,11 +407,11 @@ def armar():
             mac((320, 222), (320, 222), k, lerp(7.4, 7.0, k), 0.0, 0.1, 62, 1.0)
         else:
             k = eout(p01(t, POP - 0.05, DUR - POP), 3)
-            encuadrar(cam, (lerp(0.4, -1.2, k), lerp(-10.5, -14.6, k), lerp(2.6, 3.7, k)), (0, 0, lerp(3.0, 2.55, k)), lens=46, fstop=1.3, foco=(0, -0.1, 2.6))
+            encuadrar(cam, (lerp(0.4, -1.2, k), lerp(-10.5, -14.6, k), lerp(2.6, 3.7, k)), (0, 0, lerp(3.0, 2.55, k)), lens=46, fstop=0.8, foco=(0, -0.1, 2.6))
     return sc, pose, cam_en
 
 
-CORTE_BOTON = 1.62
+CORTE_BOTON = 2.2
 CORTE_LIBRE, CORTE_BORRA, CORTE_DOS, CORTE_SOLOS = DOM + 1.05, ARCH + 2.32, STOCK + 1.75, PRECIO + 2.36
 
 if __name__ == '__main__':

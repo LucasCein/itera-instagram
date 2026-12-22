@@ -17,7 +17,7 @@ FONDO, BARRA, BARRA2 = (38, 132, 132), (232, 92, 62), (246, 160, 70)
 VERDE, ROJO, AMAR = (34, 140, 84), (206, 48, 42), (250, 214, 92)
 
 # Marcas (s). novedades.py, novedades_sound.py y Novedades.tsx usan las mismas.
-AVISO, CLIC, DOM, ARCH, STOCK, PRECIO, LISTO, DUR = 0.45, 2.55, 3.0, 6.2, 9.6, 12.8, 16.0, 21.5
+AVISO, CLIC, DOM, ARCH, STOCK, PRECIO, LISTO, DUR = 0.45, 3.4, 4.05, 7.15, 10.9, 14.5, 17.75, 24.5
 
 
 @lru_cache(None)
@@ -160,7 +160,7 @@ def pantalla(t):
             ap = CLIC <= t < CLIC + 0.16
             q.boton(150, 270, 160, 44, 'Instalar', ap, t > CLIC - 0.5, 20)
             q.boton(330, 270, 160, 44, 'Más tarde', False, False, 20)
-        u = suave((t - 1.0) / 1.25)
+        u = suave((t - 1.55) / 1.45)
         q.cursor(560 + (236 - 560) * u, 420 + (292 - 420) * u + 26 * math.sin(math.pi * u))
     elif t < ARCH:                                     # 1. los domingos
         novedad(q, 1, t, DOM)
