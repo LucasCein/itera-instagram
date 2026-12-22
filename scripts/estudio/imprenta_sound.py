@@ -44,8 +44,7 @@ def tintineo(f0=3300, d=0.12):
 
 t = Mezcla.t(DUR)
 # ambiente: aire de sala cálido + calle lejana + pájaros de tarde espaciados
-fx.add(Mezcla.lp(fx.ruido(DUR), 380) * 0.22, 0)
-fx.add(Mezcla.bp(fx.ruido(DUR), 900, 0.7) * 0.03, 0, pan=0.4)
+fx.add(Mezcla.lp(fx.ruido(DUR), 220) * 0.05, 0)   # sala apenas perceptible (sin soplido de fondo: pedido de Lucas 22/12)
 for i, a in enumerate(np.arange(1.0, DUR - 1, 2.3)):
     for j in range(2 + i % 2):
         d = 0.08
