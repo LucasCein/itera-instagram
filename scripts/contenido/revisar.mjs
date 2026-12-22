@@ -1,0 +1,88 @@
+// Control de repetición de contenidos (reglas en CLAUDE.md, «Reglas contra la repetición»).
+//   node scripts/contenido/revisar.mjs            revisa historial + plan y regenera PLAN-30-DIAS.md
+//   node scripts/contenido/revisar.mjs --ultimas  muestra las últimas 20 producciones
+import {readFileSync, writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+
+const raiz = fileURLToPath(new URL('../../', import.meta.url));
+const leer = (f) => JSON.parse(readFileSync(raiz + f, 'utf8'));
+const historial = leer('historial-contenidos.json').producciones;
+const plan = leer('planificacion.json').plan;
+
+const ESTILOS = ['motion-tech', 'editorial', '3d-conceptual', 'cine', 'personajes', 'experimental', 'showcase'];
+const CAMPOS = ['fecha', 'turno', 'titulo', 'estilo', 'servicio', 'publico', 'objetivo', 'concepto', 'gancho', 'mensaje',
+  'narrativa', 'direccionArtistica', 'musica', 'cta', 'referencias'];
+// El control entró en vigencia con este pedido; lo publicado antes queda solo como antecedente.
+const DESDE = '2026-12-22';
+
+if (process.argv.includes('--ultimas')) {
+  for (const p of historial.slice(-20)) {
+    console.log(`${p.fecha} ${p.turno.padEnd(5)} ${p.estilo.padEnd(13)} ${p.titulo}\n    ${p.servicio} · ${p.publico} · ${p.objetivo} · ${p.narrativa}\n    Gancho: ${p.gancho}\n    Mensaje: ${p.mensaje}`);
+  }
+  process.exit(0);
+}
+
+const VACIAS = new Set('para como esta este esto pero cuando donde desde sobre entre tiene hace solo sola todo toda todos cada quien negocio tu'.split(' '));
+const palabras = (t) => new Set(
+  t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !VACIAS.has(w)),
+);
+const parecido = (a, b) => {
+  const [x, y] = [palabras(a), palabras(b)];
+  if (!x.size || !y.size) return 0;
+  const comunes = [...x].filter((w) => y.has(w)).length;
+  // Piso de 5: dos palabras en común en una frase muy corta no son una repetición.
+  return comunes / Math.max(5, Math.min(x.size, y.size));
+};
+
+const errores = [];
+const avisos = [];
+const todas = [...historial, ...plan].sort((a, b) => (a.fecha + a.turno).localeCompare(b.fecha + b.turno));
+const nombre = (p) => `${p.fecha} ${p.turno} «${p.titulo}»`;
+
+const vistas = new Set();
+todas.forEach((p, i) => {
+  for (const c of CAMPOS) if (p[c] === undefined || p[c] === '') errores.push(`${nombre(p)}: falta «${c}»`);
+  if (!ESTILOS.includes(p.estilo)) errores.push(`${nombre(p)}: estilo desconocido «${p.estilo}»`);
+  const clave = p.fecha + p.turno;
+  if (vistas.has(clave)) errores.push(`${nombre(p)}: fecha y turno repetidos`);
+  vistas.add(clave);
+  if (p.fecha < DESDE || p.excepcion) return;
+
+  const previas = todas.slice(0, i);
+  // Los turnos se controlan juntos: es el orden en que los ve quien sigue la cuenta.
+  if (previas.length >= 2 && previas.slice(-2).every((q) => q.estilo === p.estilo)) {
+    errores.push(`${nombre(p)}: tercer «${p.estilo}» consecutivo`);
+  }
+  for (const q of previas.slice(-10)) {
+    if (parecido(p.mensaje, q.mensaje) >= 0.6) errores.push(`${nombre(p)}: mensaje muy parecido a ${nombre(q)}`);
+    if (p.servicio === q.servicio) avisos.push(`${nombre(p)}: mismo servicio que ${nombre(q)}`);
+  }
+  for (const q of previas.slice(-20)) {
+    if (parecido(p.gancho, q.gancho) >= 0.6) errores.push(`${nombre(p)}: gancho muy parecido a ${nombre(q)}`);
+    if (parecido(p.concepto, q.concepto) >= 0.6) errores.push(`${nombre(p)}: concepto muy parecido a ${nombre(q)}`);
+  }
+  // Música, narrativa y área se miran dentro del mismo turno (el de las 19:00 rota sus propias pistas).
+  const turno = previas.filter((q) => q.turno === p.turno);
+  if (p.turno === 'reel' && turno.slice(-3).some((q) => q.musica === p.musica)) avisos.push(`${nombre(p)}: misma música que una de las tres anteriores`);
+  if (turno.length >= 2 && turno.slice(-2).every((q) => q.narrativa === p.narrativa)) avisos.push(`${nombre(p)}: tercera narrativa «${p.narrativa}» seguida`);
+  const area = (q) => q.servicio.split(':')[0];
+  if (turno.length >= 2 && turno.slice(-2).every((q) => area(q) === area(p))) avisos.push(`${nombre(p)}: tercer video seguido de ${area(p)}`);
+});
+
+if (plan.length < 30) avisos.push(`El plan tiene ${plan.length} días: completalo hasta 30`);
+
+const NOMBRES = {'motion-tech': 'Motion tecnológico', editorial: 'Editorial', '3d-conceptual': '3D conceptual', cine: 'Cinematográfico', personajes: 'Personajes', experimental: 'Experimental', showcase: 'Proyecto real'};
+const dia = (f) => new Date(f + 'T12:00:00Z').toLocaleDateString('es-AR', {weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC'});
+const cuenta = Object.entries(plan.reduce((a, p) => ({...a, [p.estilo]: (a[p.estilo] ?? 0) + 1}), {})).map(([e, n]) => `${NOMBRES[e]} ${n}`).join(' · ');
+writeFileSync(raiz + 'PLAN-30-DIAS.md', [
+  '# Plan de Reels de las 12:00', '',
+  '<!-- Generado por scripts/contenido/revisar.mjs a partir de planificacion.json. No editar a mano. -->', '',
+  'Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.', '', cuenta, '',
+  '| Día | Video | Estilo | Tema · público | Idea | Objetivo |', '|---|---|---|---|---|---|',
+  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${NOMBRES[p.estilo]} | ${p.servicio} · ${p.publico} | ${p.concepto} | ${p.objetivo} |`), '',
+].join('\n'));
+
+avisos.forEach((a) => console.log('aviso: ' + a));
+errores.forEach((e) => console.log('ERROR: ' + e));
+console.log(`${historial.length} producciones, ${plan.length} planificadas: ${errores.length} errores, ${avisos.length} avisos`);
+process.exit(errores.length ? 1 : 0);
