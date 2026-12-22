@@ -2,73 +2,6 @@
   "_leer": "Plan móvil de 30 días del Reel de las 12:00. Es una guía: se elige entre tres propuestas antes de producir. Resumen legible: PLAN-30-DIAS.md (se genera solo).",
   "plan": [
     {
-      "fecha": "2026-12-27",
-      "turno": "reel",
-      "titulo": "La misma palabra",
-      "estilo": "editorial",
-      "servicio": "web: primera impresión",
-      "publico": "profesionales independientes",
-      "objetivo": "alcance orgánico",
-      "concepto": "La palabra CONFIANZA, idéntica, en cartón mojado, chapa oxidada, plástico, mármol y bronce: cambia el material y cambia lo que creés",
-      "gancho": "CONFIANZA en cartón mojado que se dobla",
-      "mensaje": "Tu web dice lo mismo que las otras; lo que convence es cómo está hecha",
-      "narrativa": "pregunta provocadora",
-      "direccionArtistica": "Letras físicas gigantes en estudio, un material por plano",
-      "musica": "Contrabajo pizzicato aislado",
-      "cta": "Seguinos",
-      "referencias": [
-        "Studio Dumbar",
-        "ManvsMachine"
-      ],
-      "archivo": null,
-      "tecnica": "3d",
-      "guion": "pausado"
-    },
-    {
-      "fecha": "2026-12-28",
-      "turno": "reel",
-      "titulo": "La cuarta gorra",
-      "estilo": "showcase",
-      "servicio": "ecommerce: catálogo mayorista",
-      "publico": "mayoristas",
-      "objetivo": "portfolio",
-      "concepto": "Caen tres gorras; con la cuarta se dan vuelta todas las etiquetas: la función real de la tienda de KHAM contada como un truco",
-      "gancho": "Una gorra cae sobre la mesa y rebota: una, dos, tres",
-      "mensaje": "Combinás cuatro o más y pasás sin preguntar a precio mayorista",
-      "narrativa": "demostración de funcionalidad",
-      "direccionArtistica": "Mesa y pared de tienda mayorista a pleno día, gorras lisas con peso real, web real en cartel de local",
-      "musica": "Rhodes cálido, muy suelto",
-      "cta": "TIENDA",
-      "referencias": [
-        "Ordinary Folk"
-      ],
-      "archivo": null,
-      "tecnica": "3d",
-      "guion": "dinamico"
-    },
-    {
-      "fecha": "2026-12-30",
-      "turno": "reel",
-      "titulo": "Obra de papel",
-      "estilo": "experimental",
-      "servicio": "software: compras y proveedores",
-      "publico": "constructoras",
-      "objetivo": "conseguir clientes",
-      "concepto": "Un edificio se levanta en stop motion con remitos y facturas; falta uno y la obra se frena",
-      "gancho": "Una grúa de cartón levanta un remito",
-      "mensaje": "Si se pierde un papel, se frena la obra",
-      "narrativa": "metáfora visual",
-      "direccionArtistica": "Maqueta de papel y cartón animada a 12 cuadros por segundo",
-      "musica": "Marimba suave",
-      "cta": "SISTEMA",
-      "referencias": [
-        "BUCK · stop motion"
-      ],
-      "archivo": null,
-      "tecnica": "papel-stop-motion",
-      "guion": "pausado"
-    },
-    {
       "fecha": "2026-12-31",
       "turno": "reel",
       "titulo": "Última hoja",
@@ -672,6 +605,73 @@
       "archivo": null,
       "tecnica": "trazo",
       "guion": "dinamico"
+    },
+    {
+      "fecha": "2027-01-27",
+      "turno": "reel",
+      "titulo": "El turno de las diez",
+      "estilo": "personajes",
+      "servicio": "software: turnos",
+      "publico": "gimnasios y clubes",
+      "objetivo": "generar identificación",
+      "concepto": "Pongamos que Caro tiene un estudio de pilates: seis camillas, nueve anotadas en el cuaderno y una clase que se acomoda sola cuando los cupos se cuentan",
+      "gancho": "Nueve alumnas y seis camillas",
+      "mensaje": "Los cupos los cuida el sistema, no tu memoria",
+      "narrativa": "caso de ejemplo con nombre",
+      "direccionArtistica": "Estudio luminoso ilustrado, cuerpos articulados que se estiran como resortes",
+      "musica": "Ukelele tenue y suelto",
+      "cta": "CUPOS",
+      "referencias": [
+        "BUCK · personajes"
+      ],
+      "archivo": null,
+      "tecnica": "ilustracion-2d",
+      "guion": "dinamico",
+      "caso": "Caro, estudio de pilates"
+    },
+    {
+      "fecha": "2027-01-28",
+      "turno": "reel",
+      "titulo": "¿Cuánto sale una web?",
+      "estilo": "editorial",
+      "servicio": "web: preguntas frecuentes",
+      "publico": "profesionales independientes",
+      "objetivo": "resolver dudas frecuentes",
+      "concepto": "Una frase que se arma y se desarma según lo que la web tiene que hacer: cada verbo que se agrega cambia el tamaño del texto",
+      "gancho": "La pregunta que todos hacen primero, gigante",
+      "mensaje": "Depende de lo que tenga que hacer: preguntá qué incluye",
+      "narrativa": "pregunta y respuesta",
+      "direccionArtistica": "Tipografía suiza en rojo y crudo que empuja, dobla y pesa",
+      "musica": "Fagot suave en notas cortas",
+      "cta": "PRECIO",
+      "referencias": [
+        "Studio Dumbar"
+      ],
+      "archivo": null,
+      "tecnica": "tipografia",
+      "guion": "dinamico"
+    },
+    {
+      "fecha": "2027-01-29",
+      "turno": "reel",
+      "titulo": "La planta de la entrada",
+      "estilo": "cine",
+      "servicio": "web: mantenimiento",
+      "publico": "comercios minoristas",
+      "objetivo": "generar confianza",
+      "concepto": "La planta de un local se seca y revive en un mes de cámara fija mientras alguien se ocupa de ella; una web también necesita que la rieguen",
+      "gancho": "Una planta seca en un local lindo",
+      "mensaje": "Una web no se termina: se cuida",
+      "narrativa": "metáfora visual",
+      "direccionArtistica": "Time lapse macro con luz que gira por la vidriera, hojas y tierra reales",
+      "musica": "Arpa sola, muy espaciada",
+      "cta": "Seguinos",
+      "referencias": [
+        "FutureDeluxe"
+      ],
+      "archivo": null,
+      "tecnica": "3d",
+      "guion": "pausado"
     }
   ]
 }

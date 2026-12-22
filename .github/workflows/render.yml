@@ -45,7 +45,7 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 8   # con dos renders a la vez quedan lugares libres para la publicación diaria
       matrix:
         p: ${{ fromJSON(needs.lista.outputs.partes) }}
     steps:
