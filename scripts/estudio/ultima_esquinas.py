@@ -14,9 +14,10 @@ U.setup_render(sc, 1080, 1920, 1, U.FPS)
 a, b = U.HW / 2, U.HH / 2
 esq = [Vector((U.AX + x, -0.0095, U.AZ + z)) for x, z in ((-a, b), (a, b), (a, -b), (-a, -b))]
 res = {}
-for f in range(int(U.BLANCA * U.FPS), int(U.FINAL * U.FPS) + 1):
+for f in range(int(U.BLANCA * U.FPS), round(U.FINAL * U.FPS)):
     cam_en(f / U.FPS)
     sc.frame_set(f)
+    sc.view_layers[0].update()
     res[f] = [[round(p.x * 1080, 1), round((1 - p.y) * 1920, 1)] for p in (world_to_camera_view(sc, sc.camera, v) for v in esq)]
 json.dump(res, open(os.path.join(os.path.dirname(__file__), '..', '..', 'src', 'estudio', 'ultima', 'esquinas.json'), 'w'))
 print(len(res), 'cuadros', res[max(res)])

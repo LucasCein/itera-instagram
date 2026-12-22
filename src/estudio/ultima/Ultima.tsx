@@ -48,8 +48,8 @@ export const Ultima: React.FC<{withAudio?: boolean; fondo?: number; dir?: string
       <Nota t={t} a={T.blanco} b={T.final} texto="la que viene está en blanco" top={1500} size={112} />
       {q && t >= T.escribis && t < T.final && (
         <div style={{position: 'absolute', left: 0, top: 0, width: 900, height: 1020, transformOrigin: '0 0', transform: matrizEsquinas(900, 1020, q), mixBlendMode: 'multiply'}}>
-          <Nota t={t} a={T.escribis} b={99} texto="y la" top={270} size={200} color="#3B3B45" dur={0.3} rot={-3} lapiz />
-          <Nota t={t} a={T.escribis + 0.28} b={99} texto="escribís vos" top={450} size={220} color="#3B3B45" rot={-3} lapiz />
+          <Nota t={t} a={T.escribis} b={99} texto="y la" top={270} size={186} color="#3B3B45" dur={0.3} rot={-3} lapiz />
+          <Nota t={t} a={T.escribis + 0.28} b={99} texto="escribís vos" top={450} size={196} color="#3B3B45" rot={-3} lapiz />
         </div>
       )}
       <Nota t={t} a={T.gracias} b={T.feliz} texto="gracias por este año" top={215} size={132} />
