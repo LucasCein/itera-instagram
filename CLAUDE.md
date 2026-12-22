@@ -118,8 +118,9 @@ públicos distintos. Es una guía: si aparece una idea mejor, se cambia.
 
 - Lucas quiere que se juegue con las fechas festivas: Reel, imagen e historias del día tienen que hablar de la fecha.
   La imagen festiva se hace con escenas propias (`Festiva` + `historias/festivas.json`) y va en `queue/DIA/post.jpg`.
-- Dos historias por día (`historias/DIA.json` + `node scripts/historias.mjs DIA --foto`), como imágenes (Lucas no las quiere en video), que él sube a mano: una
-  interactiva con lugar para el sticker y otra útil, de marca o de la fecha. No repetir idea ni fondo de los días previos.
+- Dos historias por día (`historias/DIA.json` + `node scripts/historias.mjs DIA --foto`), como imágenes (Lucas no las quiere en video).
+  Se publican solas, sin stickers (Lucas, 22/12): `queue/DIA/historia1.jpg` a las 12:00 y `historia2.jpg` a las 19:00.
+  Cada una se ve completa sin sticker ni hueco vacío; una puede invitar a responder por mensaje y la otra es útil, de marca o de la fecha. No repetir idea ni fondo de los días previos.
 
 ### 8. Libertad creativa y herramientas
 
