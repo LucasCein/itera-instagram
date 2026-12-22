@@ -1,7 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import '../../brand';
-import {CierreItera, E, Etiqueta, Rise, Secuencia, Velo, Vineta, destelloCorte, remate, titular, tw} from '../lib';
+import {CierreItera, E, Etiqueta, PantallaPegada, Rise, Secuencia, Velo, Vineta, destelloCorte, remate, titular, tw} from '../lib';
+import ESQ_JSON from './esquinas.json';
+const ESQ = ESQ_JSON as unknown as Record<string, [number, number][]>;
 
 // «03:12 · Madrugada» — automatización. Capa de edición sobre el depósito de Blender (scripts/estudio/madrugada.py).
 // Cuadros: public/estudio/madrugada/frames (final) · public/estudio/madrugada/sf (style frames, con `fondo`).
@@ -30,9 +32,12 @@ export const Madrugada: React.FC<P> = ({withAudio = true, fondo, dir = 'estudio/
   ];
   return (
     <AbsoluteFill style={{background: '#06070D'}}>
-      <AbsoluteFill style={{filter: (t >= 2.0 && t < 3.5) || (t >= 6.0 && t < 7.6) ? 'contrast(1.14) brightness(0.97)' : undefined}}>
-        <Secuencia dir={dir} f={f} />
-      </AbsoluteFill>
+      <Secuencia dir={dir} f={f} />
+      {/* planos de pantalla: la UI nítida pegada sobre la pantalla 3D (esquinas medidas en Blender), con el brillo del render debajo */}
+      {ESQ[String(f)] && (
+        <PantallaPegada src={`estudio/madrugada/pantalla/${String(f).padStart(4, '0')}.png`} w={1200} h={750}
+          q={ESQ[String(f)]} style={{opacity: 0.94, filter: 'brightness(0.9) blur(0.6px)'}} />
+      )}
       <Velo lado="abajo" fuerza={0.85} alto={36} />
       <Velo lado="arriba" fuerza={0.55} alto={18} />
       <Vineta fuerza={0.4} />
