@@ -1,0 +1,60 @@
+{
+ "h1": {
+  "cuando": "12:00",
+  "props": {
+   "dir": "estudio/regalo/frames",
+   "desde": 125,
+   "hasta": 125,
+   "tono": "oscuro",
+   "velo": "10,20,15",
+   "top": 366,
+   "alinear": "centro",
+   "lineas": [
+    {
+     "texto": "Si hoy te toca trabajar,",
+     "size": 88
+    },
+    {
+     "texto": "este brindis",
+     "size": 168,
+     "serif": true,
+     "color": "#FFD79A"
+    },
+    {
+     "texto": "es para vos.",
+     "size": 168,
+     "serif": true,
+     "color": "#FFD79A"
+    }
+   ]
+  }
+ },
+ "h2": {
+  "cuando": "19:00",
+  "props": {
+   "dir": "estudio/regalo/frames",
+   "desde": 20,
+   "hasta": 20,
+   "tono": "oscuro",
+   "velo": "9,18,13",
+   "top": 366,
+   "lineas": [
+    {
+     "texto": "Feliz",
+     "size": 190
+    },
+    {
+     "texto": "Nochebuena.",
+     "size": 186,
+     "serif": true,
+     "color": "#FFD79A"
+    },
+    {
+     "texto": "Gracias por acompañarnos este año.",
+     "size": 54,
+     "aire": 30
+    }
+   ]
+  }
+ }
+}
