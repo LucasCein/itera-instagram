@@ -75,7 +75,7 @@ export const Imprenta: React.FC<P> = ({withAudio = true, fondo, dir = 'estudio/i
   const cierre = tw(t, CIERRE - 0.1, CIERRE + 0.5, 0, 1, E.io);
   return (
     <AbsoluteFill style={{background: '#120C08'}}>
-      <Secuencia dir={dir} f={fondo ?? Math.min(frame, 404)} />
+      <Secuencia dir={dir} f={f} />
       <Velo lado="arriba" fuerza={0.75} alto={34} color="24,12,6" />
       <Velo lado="abajo" fuerza={0.6} alto={24} color="24,12,6" />
       <Vineta fuerza={0.35} color="24,12,6" />

@@ -8,7 +8,7 @@ Escala: 1 unidad = 1 m. Mesa de trabajo con tapa en z=0.9. La ventana está detr
 
   Style frames: /opt/bpyenv/bin/python scripts/estudio/imprenta.py --out out/imprenta/sf --list 40,120,170,205,250,310,370 --w 1080 --h 1920 --samples 48
   Animatic:     ... --out out/imprenta/anim --w 270 --h 480 --samples 6 --step 3
-  Final:        ... --out out/imprenta/frames --w 720 --h 1280 --samples 16 --frames 0-404
+  Final:        ... --out out/imprenta/frames --w 720 --h 1280 --samples 16
 """
 import os
 import random
@@ -346,6 +346,8 @@ def prensa(sc, centro, hierro, acero, madera_m):
     cl.data.materials.append(cm)
     # carro: dos laterales que corren por los rieles + cilindro forrado de fieltro + manivela
     carro = link(sc, bpy.data.objects.new('carro', None))
+    giro = link(sc, bpy.data.objects.new('giro', None))   # engranajes y manivela giran con el avance
+    giro.parent = carro
     R = 0.075
     cil = cyl('cilindro', R, BA + 0.02, (0, 0, 0), noise_rough(principled('fieltro', '#2D2A33', rough=0.85), 0.85, 0.05, 400, bump=0.05), verts=96, bevel=0.004, rot=(math.radians(90), 0, 0))
     cil.parent = carro
@@ -360,12 +362,12 @@ def prensa(sc, centro, hierro, acero, madera_m):
             h = cyl('aliv', 0.022, 0.024, (hx, sy * (BA / 2 + 0.025), 0.095), principled('aliv', '#141716', rough=0.6), verts=32, rot=(math.radians(90), 0, 0))
             h.parent = carro
         g = cyl('engranaje', 0.062, 0.012, (0, sy * (BA / 2 + 0.04), 0), acero, verts=64, bevel=0.001, rot=(math.radians(90), 0, 0))
-        g.parent = carro
+        g.parent = giro
         for d in range(28):
             a = d / 28 * math.tau
             t_ = box(sc, 'diente', (0.007, 0.012, 0.01), (0.066 * math.cos(a), sy * (BA / 2 + 0.04), 0.066 * math.sin(a)), acero)
             t_.rotation_euler = (0, -a, 0)
-            t_.parent = g if False else carro
+            t_.parent = giro
         for bx in (-0.07, 0.07):
             for bz in (-0.07, 0.13):
                 bo = cyl('bulon', 0.006, 0.006, (bx, sy * (BA / 2 + 0.036), bz), acero, verts=6, rot=(math.radians(90), 0, 0))
@@ -374,12 +376,12 @@ def prensa(sc, centro, hierro, acero, madera_m):
         e.parent = carro
     pu = box(sc, 'puente', (0.05, BA + 0.07, 0.03), (0, 0, 0.14), hierro, bevel=0.004)
     pu.parent = carro
-    mani = cyl('manivela', 0.012, 0.16, (0, -(BA / 2 + 0.06), 0.09), acero, verts=24, bevel=0.002, rot=(0, 0, 0))
-    mani.parent = carro
-    pomo = cyl('pomo', 0.016, 0.06, (0, -(BA / 2 + 0.1), 0.17), madera_m, verts=32, bevel=0.006, rot=(math.radians(90), 0, 0))
-    pomo.parent = carro
+    mani = cyl('manivela', 0.009, 0.1, (0, -(BA / 2 + 0.06), 0.05), acero, verts=24, bevel=0.002, rot=(0, 0, 0))
+    mani.parent = giro
+    pomo = cyl('pomo', 0.016, 0.06, (0, -(BA / 2 + 0.095), 0.095), madera_m, verts=32, bevel=0.006, rot=(math.radians(90), 0, 0))
+    pomo.parent = giro
     carro.location = (centro.x - BL / 2 - 0.1, centro.y, z + 0.0185 + 0.0004 + R)
-    return carro, cil, avance, z + 0.0185
+    return carro, cil, giro, avance, z + 0.0185
 
 
 def pliego_obj(sc, nombre, impreso):
@@ -431,7 +433,30 @@ def construir(args):
 
     # --- arquitectura: piso de pinotea, pared de ladrillo a la vista con ventana grande, revoque a la izquierda
     box(sc, 'piso', (12, 12, 0.1), (0, 0, -0.05), madera('pinotea', '#8B5E3B', '#5E3C24', escala=1.4, rough=0.55))
-    lad = ladrillo('ladrillo', '#9A5B43', '#7B4532', '#C8BBAA', escala=3.2)
+    lad = ladrillo('ladrillo', '#8F5742', '#64392B', '#94887A', escala=3.2)
+    # los ladrillos se dibujan en XY: se pasa la pared (XZ) a ese plano
+    nt = lad.node_tree
+    br = next(n for n in nt.nodes if n.type == 'TEX_BRICK')
+    tc, sp, cb = (nt.nodes.new(k) for k in ('ShaderNodeNewGeometry', 'ShaderNodeSeparateXYZ', 'ShaderNodeCombineXYZ'))
+    nt.links.new(tc.outputs['Position'], sp.inputs[0])
+    nt.links.new(sp.outputs['X'], cb.inputs['X'])
+    nt.links.new(sp.outputs['Z'], cb.inputs['Y'])
+    nt.links.new(cb.outputs[0], br.inputs['Vector'])
+    br.inputs['Mortar Size'].default_value = 0.011
+    br.inputs['Mortar Smooth'].default_value = 0.3
+    br.inputs['Brick Width'].default_value = 0.7
+    br.inputs['Row Height'].default_value = 0.21
+    # manchas y desgaste: ruido que oscurece por zonas
+    ru, mz = nt.nodes.new('ShaderNodeTexNoise'), nt.nodes.new('ShaderNodeMix')
+    ru.inputs['Scale'].default_value = 5
+    ru.inputs['Detail'].default_value = 8
+    mz.data_type = 'RGBA'
+    mz.blend_type = 'MULTIPLY'
+    mz.inputs['Factor'].default_value = 0.75
+    nt.links.new(tc.outputs['Position'], ru.inputs['Vector'])
+    nt.links.new(br.outputs['Color'], mz.inputs['A'])
+    nt.links.new(ru.outputs['Fac'], mz.inputs['B'])
+    nt.links.new(mz.outputs['Result'], nt.nodes['Principled BSDF'].inputs['Base Color'])
     wy = 1.35
     vx0, vx1, vz0, vz1 = -1.3, 0.9, 1.05, 2.75
     box(sc, 'pared_izq_f', (3.2, 0.25, 3.6), (vx0 - 1.6, wy, 1.8), lad)
@@ -476,26 +501,49 @@ def construir(args):
             box(sc, 'pata_mesa', (0.08, 0.08, MESA_Z - 0.17), (sx, sy, (MESA_Z - 0.17) / 2), mad, bevel=0.004)
     box(sc, 'estante_mesa', (3.2, 0.8, 0.03), (0.2, 0.15, 0.18), mad, bevel=0.003)
     # resmas y cajas de papel en el estante de abajo
-    for k in range(4):
-        box(sc, 'resma', (0.42, 0.3, 0.06 + 0.02 * k), (-1.1 + k * 0.5, 0.2, 0.195 + (0.06 + 0.02 * k) / 2), papel_algodon('resma', '#EFE6D6'), bevel=0.002)
+    kraft = noise_rough(principled('kraft', '#A67C4E', rough=0.8), 0.8, 0.1, 90, bump=0.1)
+    eti_r = papel_algodon('etiqueta_resma', '#F1EADC')
+    for k in range(6):
+        for n in range(1 + (k * 7) % 3):
+            w = 0.36 + 0.03 * ((k + n) % 3)
+            x, z = -1.2 + k * 0.52 + rng.uniform(-0.03, 0.03), 0.195 + n * 0.082 + 0.04
+            box(sc, 'resma', (w, 0.3, 0.078), (x, 0.1, z), kraft, bevel=0.004)
+            box(sc, 'resma_etq', (0.12, 0.002, 0.045), (x + 0.06, -0.051, z), eti_r)
+            box(sc, 'resma_banda', (0.02, 0.304, 0.08), (x - 0.1, 0.1, z), principled('banda', '#5B3FC0', rough=0.5))
 
     bronce = noise_rough(principled('bronce', '#B08A4E', rough=0.3, metal=1.0), 0.3, 0.12, 200)
     chibalete(sc, -2.3, 0.85, madera('chib', '#6E4A30', '#4A311F', escala=2.5), bronce, principled('etq', '#EDE3CF', rough=0.8))
     chibalete(sc, 2.55, 0.85, madera('chib2', '#6E4A30', '#4A311F', escala=2.5), bronce, principled('etq2', '#EDE3CF', rough=0.8))
 
     # --- tipos
-    mats = (plomo(), plomo('cara_tipo', '#3E3A48'))
+    mats = (plomo('plomo', '#77747C'), noise_rough(principled('cara_tipo', '#D2CFD8', rough=0.24, metal=1.0), 0.24, 0.1, 500))
     caja_de_tipos(sc, CAJA, mats, madera('caja', '#B08559', '#86603D', escala=18), rng)
     acero = noise_rough(principled('acero', '#A7A4AA', rough=0.22, metal=1.0), 0.22, 0.1, 300)
     componedor(sc, COMP, acero)
     o['comp'] = []
-    palabra = 'ASARB'   # «BRASA» espejado: así se lee en la prueba
-    x = COMP.x - 0.118
-    for i, letra in enumerate(palabra):
-        ob, aw, ap = tipo(sc, letra, (0, 0, 0), mats=mats)
-        # en el componedor el tipo va acostado: pie contra el fondo, ojo hacia la cámara cenital
-        o['comp'].append((ob, Vector((x + aw / 2, COMP.y, COMP.z + 0.003))))
-        x += aw + 0.0002
+    # dos líneas ya compuestas (el titular de la web) contra el fondo, con interlíneas de plomo; «BRASA» entra delante
+    def linea(texto, dy):
+        xs, piezas = COMP.x - 0.118, []
+        for ch in reversed(texto):   # espejado: así se lee en la prueba
+            if ch == ' ':
+                b = box(sc, 'espacio', (F * 0.35, F * 1.02, ALTO_TIPO * 0.8), (xs + F * 0.175, COMP.y + dy, COMP.z + 0.003 + ALTO_TIPO * 0.4), mats[0], bevel=0.0002)
+                xs += F * 0.35 + 0.0002
+                continue
+            ob, aw, ap = tipo(sc, ch, (0, 0, 0), mats=mats)
+            dest = Vector((xs + aw / 2, COMP.y + dy, COMP.z + 0.003 + rng.uniform(0, 0.0002)))
+            ob.location = dest
+            piezas.append((ob, dest))
+            xs += aw + 0.0002
+        return piezas
+    paso = F * 1.02 + 0.0016
+    y0 = 0.025 - 0.0015 - F * 0.51
+    linea('PAN DE VERDAD', y0)
+    linea('HECHO DESPACIO', y0 - paso)
+    for k in range(2):
+        box(sc, 'interlinea', (0.19, 0.0013, ALTO_TIPO * 0.82), (COMP.x - 0.022, COMP.y + y0 - paso * (k + 0.5), COMP.z + 0.003 + ALTO_TIPO * 0.41), mats[0])
+    o['comp'] = linea('BRASA', y0 - 2 * paso)
+    # prueba anterior debajo del componedor (color y contexto)
+    plano_foto('prueba_debajo', imagen('prueba_debajo', 'pliego.png', rough=0.85), PAPEL[0], PAPEL[1], (COMP.x - 0.03, COMP.y - 0.01, MESA_Z + 0.0004), (0, 0, math.radians(-12)))
     # tipos sueltos sobre la mesa (detalle)
     for k, letra in enumerate('ITERA'):
         ob, aw, ap = tipo(sc, letra, (COMP.x - 0.02 + k * 0.026, COMP.y - 0.09 + rng.uniform(-0.01, 0.01), MESA_Z), mats=mats)
@@ -517,7 +565,7 @@ def construir(args):
 
     # --- prensa de pruebas con el clisé y el pliego
     hierro = noise_rough(principled('hierro', '#2F3A36', rough=0.45, metal=0.7), 0.45, 0.12, 60, bump=0.03)
-    o['carro'], o['cilindro'], o['avance'], zc = prensa(sc, PRENSA, hierro, acero, mad)
+    o['carro'], o['cilindro'], o['giro'], o['avance'], zc = prensa(sc, PRENSA, hierro, acero, mad)
     o['zclise'] = zc
     impreso = imagen('pliego_impreso', 'pliego.png', rough=0.85)
     o['pliego'] = pliego_obj(sc, 'pliego', impreso)
@@ -533,6 +581,15 @@ def construir(args):
     # taza y lápiz junto a la notebook
     cyl('taza', 0.04, 0.09, (NOTE.x + 0.36, NOTE.y - 0.2, MESA_Z + 0.045), ceramica('taza', '#EDE6DA'), verts=64, bevel=0.004)
     lapiz = cyl('lapiz', 0.004, 0.17, (NOTE.x - 0.02, NOTE.y - 0.24, MESA_Z + 0.004), principled('lapiz', '#E0B33C', rough=0.4), verts=6, rot=(0, math.radians(90), math.radians(-30)))
+
+    # tipos sueltos y lata de tinta abierta en primer plano
+    for k, ch in enumerate('BRASAWEB'):
+        ob, aw, ap = tipo(sc, ch, (NOTE.x - 0.2 + k * 0.03 + rng.uniform(-0.01, 0.01), NOTE.y - 0.32 + rng.uniform(-0.03, 0.03), MESA_Z), (0, 0, rng.uniform(-1, 1)), mats=mats)
+        if k % 3 == 1:
+            ob.rotation_euler = (math.radians(90), 0, rng.uniform(0, 6))
+            ob.location.z += ap / 2
+    cyl('lata2', 0.045, 0.045, (NOTE.x + 0.2, NOTE.y - 0.3, MESA_Z + 0.0225), metal('lata2', '#B8B4AE', rough=0.3), verts=64, bevel=0.003)
+    cyl('lata2_tinta', 0.04, 0.002, (NOTE.x + 0.2, NOTE.y - 0.3, MESA_Z + 0.0455), tinta, verts=64)
 
     # --- pliegos colgados secándose (fondo)
     hilo = principled('hilo', '#E8E0D2', rough=0.8)
@@ -580,7 +637,8 @@ def objetos(o, t):
         rod.rotation_euler = (0, 0, math.radians(-90))
         ang = (x - xa) / r
         o['avance'].outputs[0].default_value = clamp((x - (PRENSA.x - CLISE[0] / 2)) / CLISE[0], 0, 1)
-    o['goma'].rotation_euler = (0, math.radians(90), ang)   # Z primero: gira sobre su propio eje
+    o['goma'].rotation_mode = 'ZYX'   # X al final: gira sobre su propio eje
+    o['goma'].rotation_euler = (ang, math.radians(90), 0)
     if t < 6.3:
         o['avance'].outputs[0].default_value = 0.0
     elif t >= 7.8:
@@ -596,6 +654,7 @@ def objetos(o, t):
     xa, xb = PRENSA.x - BL / 2 - 0.1, PRENSA.x + BL / 2 - 0.04   # termina sobre la cama (no invade el plano de la notebook)
     carro.location.x = lerp(xa, xb, k) if t < 9.3 else xb
     o['cilindro'].rotation_euler = (math.radians(90), (carro.location.x - xa) / 0.075, 0)
+    o['giro'].rotation_euler = (0, (carro.location.x - xa) / 0.075, 0)
     kl = eio(p01(t, 9.5, 1.4))
     pl.rotation_euler = (math.radians(-118) * kl, 0, 0)
     for ch in pl.children:
@@ -614,9 +673,9 @@ def camara_en(o, t):
         x = lerp(C.x - 0.2, C.x + 0.1, k)
         encuadrar(cam, (x, C.y - 0.3, C.z + 0.2), (x + 0.02, C.y - 0.04, C.z), lens=70, fstop=2.4, foco=(x + 0.02, C.y - 0.09, C.z + 0.024))
     elif i == 1:  # cenital sobre el componedor que se llena
-        tgt = (COMP.x - 0.104, COMP.y + 0.002, COMP.z + 0.023)
-        d = lerp(1.0, 0.88, eio(k))
-        encuadrar(cam, (COMP.x - 0.104, COMP.y - 0.1 * d, COMP.z + 0.023 + 0.2 * d), tgt, lens=70, fstop=5, roll=lerp(-4, 0, eio(k)))
+        tgt = (COMP.x - 0.094, COMP.y - 0.003, COMP.z + 0.022)
+        d = lerp(1.0, 0.86, eio(k))
+        encuadrar(cam, (COMP.x - 0.094 + lerp(0.05, 0.02, eio(k)), COMP.y - 0.15 * d, COMP.z + 0.022 + 0.17 * d), tgt, lens=62, fstop=4, roll=lerp(-10, -5, eio(k)))
     elif i == 2:  # rodillo cruzando el clisé, bajo y lateral
         xr = o['rod'].location.x
         tgt = (xr - 0.06, P.y + 0.01, P.z + 0.06)
@@ -626,7 +685,7 @@ def camara_en(o, t):
     elif i == 4:  # el pliego se levanta hacia la cámara
         grua(cam, k, (P.x + 0.02, P.y - 0.62, P.z + 0.5), (P.x, P.y - 0.55, P.z + 0.38), (P.x, P.y + 0.05, P.z + 0.1), (P.x, P.y + 0.1, P.z + 0.16), lens=45, fstop=4)
     elif i == 5:  # pliego impreso junto a la web viva
-        dolly(cam, k, (N.x - 0.5, N.y - 0.66, N.z + 0.4), (N.x - 0.22, N.y - 0.64, N.z + 0.36), (N.x - 0.08, N.y - 0.02, N.z + 0.06), lens=36, fstop=3.5)
+        dolly(cam, k, (N.x - 0.42, N.y - 0.72, N.z + 0.42), (N.x - 0.24, N.y - 0.7, N.z + 0.37), (N.x + 0.0, N.y - 0.03, N.z + 0.07), lens=36, fstop=3.5)
     else:         # grúa hacia atrás: el taller entero, luz de tarde
         grua(cam, k, (1.45, -0.75, MESA_Z + 0.32), (1.75, -1.25, MESA_Z + 0.55), (0.2, 0.25, MESA_Z + 0.08), (-0.1, 0.35, MESA_Z + 0.2), lens=30, fstop=4,
              foco=(PRENSA.x, PRENSA.y, PRENSA.z + 0.1))
@@ -634,7 +693,7 @@ def camara_en(o, t):
 
 RIG = [  # por plano: (key, rim, rimc, rimpos, target, fill)
     (0, 25, '#FFD7A8', (-0.6, 0.7, 1.05), (CAJA.x, CAJA.y, CAJA.z), 3),
-    (20, 45, '#FFD7A8', (COMP.x + 0.4, COMP.y + 0.6, COMP.z + 0.3), (COMP.x, COMP.y, COMP.z), 3),
+    (7, 46, '#FFDDB4', (COMP.x - 0.5, COMP.y + 0.75, COMP.z + 0.7), (COMP.x - 0.08, COMP.y, COMP.z), 6),
     (30, 30, '#FFD7A8', (0.9, 0.6, 1.2), (PRENSA.x, PRENSA.y, PRENSA.z), 4),
     (40, 35, '#FFD7A8', (1.2, 0.8, 1.6), (PRENSA.x, PRENSA.y, PRENSA.z), 4),
     (25, 30, '#FFD7A8', (0.6, 0.9, 1.3), (PRENSA.x, PRENSA.y, PRENSA.z), 3),
