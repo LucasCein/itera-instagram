@@ -12,6 +12,7 @@ import {Regalo, REG_FPS, REG_DUR} from './estudio/regalo/Regalo';
 import {Festiva} from './historias/Festiva';
 import {Historia} from './historias/Historia';
 import {Cuarta, CUA_DUR} from './estudio/cuarta/Cuarta';
+import {Carrito, CARRITO_DUR} from './estudio/carrito/Carrito';
 import {Palabra, PAL_DUR} from './estudio/palabra/Palabra';
 import {Estacion, EST_DUR} from './estudio/estacion/Estacion';
 import {ImpWeb, ImpPliego} from './estudio/imprenta/Texturas';
@@ -93,6 +94,7 @@ export const Root = () => (
     <Still id="Festiva" component={Festiva} width={1080} height={1350} defaultProps={{img: 'estudio/regalo/sf/0146.png', corrimiento: -250, velo: '10,22,16', arriba: 'Felices', abajo: 'fiestas.', pie: 'Ítera', acento: '#FFD79A'}} />
     <Composition id="Historia" component={Historia} width={1080} height={1920} fps={24} durationInFrames={168} defaultProps={{dir: 'estudio/regalo/frames', desde: 300, hasta: 467, tono: 'oscuro' as const, top: 360, lineas: [{texto: 'Historia', size: 120}]}} />
     <Composition id="Cuarta" component={Cuarta} width={1080} height={1920} fps={24} durationInFrames={CUA_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Carrito" component={Carrito} width={1080} height={1920} fps={24} durationInFrames={CARRITO_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Palabra" component={Palabra} width={1080} height={1920} fps={24} durationInFrames={PAL_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Estacion" component={Estacion} width={1080} height={1920} fps={24} durationInFrames={EST_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Imprenta" component={Imprenta} width={1080} height={1920} fps={IMP_FPS} durationInFrames={IMP_DUR} defaultProps={{withAudio: true}} />
