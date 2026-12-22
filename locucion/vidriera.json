@@ -1,0 +1,10 @@
+{
+  "voice": "Puck",
+  "style": "Locutor de publicidad premium argentina, voz cálida, cercana y tranquila, tono de fin de día que se vuelve seguro y optimista; español rioplatense con voseo y acento porteño natural. Ritmo pausado pero sin arrastrar.",
+  "lines": [
+    {"id": "v1", "text": "Bajás la persiana."},
+    {"id": "v2", "text": "Pero tu tienda online sigue abierta."},
+    {"id": "v3", "text": "Eligen, compran y te llegan los pedidos. Incluso cuando no estás."},
+    {"id": "v4", "text": "Con Ítera, tu vidriera no cierra."}
+  ]
+}
