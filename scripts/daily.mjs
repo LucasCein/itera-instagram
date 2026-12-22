@@ -48,7 +48,11 @@ if (process.env.GITHUB_EVENT_NAME === 'schedule' && !(hourAR >= 12 && hourAR < 1
 if (slot === 'mediodia' && already('imagen')) console.log('La imagen de hoy ya estaba publicada.');
 else if (slot === 'mediodia' && existsSync(`${dir}/post.json`)) {
   const jpg = `media/${day}/post.jpg`;
-  run('npx', ['remotion', 'still', 'src/index.ts', 'Post', jpg, `--props=${dir}/post.json`, '--image-format=jpeg', '--jpeg-quality=92', ...chrome]);
+  // La imagen rota de estilo por día (Lucas, 21/12): se le pasa la fecha a la plantilla.
+  mkdirSync('out', {recursive: true});
+  const postProps = `out/${day}-post.props.json`;
+  writeFileSync(postProps, JSON.stringify({...JSON.parse(readFileSync(`${dir}/post.json`, 'utf8')), dia: day}));
+  run('npx', ['remotion', 'still', 'src/index.ts', 'Post', jpg, `--props=${postProps}`, '--image-format=jpeg', '--jpeg-quality=92', ...chrome]);
   if (publish) {
     // Instagram necesita la imagen en una URL pública: la subimos al repo.
     run('git', ['add', jpg]);
