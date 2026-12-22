@@ -12,7 +12,7 @@ export const Festiva: React.FC<FestivaProps> = ({img, corrimiento, velo, arriba,
     <Img src={staticFile(img)} style={{position: 'absolute', left: 0, top: corrimiento, width: 1080, height: 1920}} />
     <AbsoluteFill style={{background: `linear-gradient(to bottom, rgba(${velo},0.96) 0%, rgba(${velo},0.86) 24%, rgba(${velo},0) 44%, rgba(${velo},0) 80%, rgba(${velo},0.85) 100%)`}} />
     <div style={{position: 'absolute', left: 72, right: 60, top: 78, color: '#FFF8EC', whiteSpace: 'nowrap'}}>
-      <div style={{fontFamily: SANS, fontWeight: 750, fontSize: arriba.length > 22 ? 88 : 102, letterSpacing: -4, lineHeight: 1.05}}>{arriba}</div>
+      <div style={{fontFamily: SANS, fontWeight: 750, fontSize: arriba.length > 20 ? 88 : 102, letterSpacing: -4, lineHeight: 1.05}}>{arriba}</div>
       <div style={{fontFamily: SERIF, fontStyle: 'italic', fontSize: 142, letterSpacing: -1.5, lineHeight: 1.02, color: acento}}>{abajo}</div>
     </div>
     <div style={{position: 'absolute', left: 72, right: 72, bottom: 62, display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#FFF8EC', fontFamily: SANS}}>
