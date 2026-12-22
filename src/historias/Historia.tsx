@@ -15,6 +15,8 @@ export type HistoriaProps = {
   lista?: string[]; topLista?: number;
   pie?: string; topPie?: number;
   alinear?: 'izq' | 'centro';
+  lado?: 'arriba' | 'abajo'; // dónde está el texto (y el velo)
+  mensaje?: {titulo: string; texto: string; hora: string}; topMensaje?: number; // globo de chat listo para copiar
 };
 
 const Firma: React.FC<{tinta: string; oscuro: boolean}> = ({tinta, oscuro}) => (
@@ -29,7 +31,7 @@ const Firma: React.FC<{tinta: string; oscuro: boolean}> = ({tinta, oscuro}) => (
   </div>
 );
 
-export const Historia: React.FC<HistoriaProps> = ({dir, desde, hasta, cada = 1, tono, velo, lineas, top, lista, topLista = 1000, pie, topPie = 1480, alinear = 'izq'}) => {
+export const Historia: React.FC<HistoriaProps> = ({dir, desde, hasta, cada = 1, tono, velo, lineas, top, lista, topLista = 1000, pie, topPie = 1480, alinear = 'izq', lado = 'arriba', mensaje, topMensaje = 760}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -41,7 +43,9 @@ export const Historia: React.FC<HistoriaProps> = ({dir, desde, hasta, cada = 1, 
   return (
     <AbsoluteFill style={{background: `rgb(${v})`}}>
       <Img src={staticFile(`${dir}/${String(f).padStart(4, '0')}.png`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-      <AbsoluteFill style={{background: `linear-gradient(to bottom, rgba(${v},0.92) 0%, rgba(${v},0.8) 34%, rgba(${v},0) 60%)`}} />
+      {lado === 'arriba'
+        ? <AbsoluteFill style={{background: `linear-gradient(to bottom, rgba(${v},0.92) 0%, rgba(${v},0.8) 34%, rgba(${v},0) 60%)`}} />
+        : <AbsoluteFill style={{background: `linear-gradient(to top, rgba(${v},0.95) 0%, rgba(${v},0.84) 40%, rgba(${v},0) 66%), linear-gradient(to bottom, rgba(${v},0.75) 0%, rgba(${v},0) 26%)`}} />}
       {lista && <AbsoluteFill style={{background: `linear-gradient(to top, rgba(${v},0.94) 0%, rgba(${v},0.86) ${100 - (topLista / 19.2)}%, rgba(${v},0) ${116 - topLista / 19.2}%)`}} />}
       <Firma tinta={tinta} oscuro={oscuro} />
       <div style={{position: 'absolute', left: 76, right: 76, top, textAlign: centro ? 'center' : 'left'}}>
@@ -55,6 +59,13 @@ export const Historia: React.FC<HistoriaProps> = ({dir, desde, hasta, cada = 1, 
           );
         })}
       </div>
+      {mensaje && (
+        <div style={{position: 'absolute', left: 76, right: 76, top: topMensaje, opacity: tw(t, 0.9, 1.3), background: '#FFFDF8', borderRadius: '44px 44px 44px 10px', padding: '46px 52px 34px', boxShadow: '0 40px 90px rgba(20,10,4,.38)', fontFamily: SANS, color: '#1B1226'}}>
+          <div style={{fontWeight: 700, fontSize: 38, letterSpacing: -0.8, color: '#663ADA', marginBottom: 18}}>{mensaje.titulo}</div>
+          <div style={{fontWeight: 500, fontSize: 56, lineHeight: 1.24, letterSpacing: -1.4, whiteSpace: 'pre-line'}}>{mensaje.texto}</div>
+          <div style={{textAlign: 'right', fontWeight: 500, fontSize: 32, color: '#7A7287', marginTop: 10}}>{mensaje.hora}</div>
+        </div>
+      )}
       {lista && (
         <div style={{position: 'absolute', left: 76, right: 76, top: topLista}}>
           {lista.map((x, i) => {

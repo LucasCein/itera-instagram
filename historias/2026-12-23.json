@@ -1,0 +1,63 @@
+{
+ "h1": {
+  "cuando": "12:00",
+  "props": {
+   "dir": "estudio/imprenta/frames",
+   "desde": 56,
+   "hasta": 56,
+   "tono": "oscuro",
+   "velo": "20,13,8",
+   "lado": "abajo",
+   "top": 1010,
+   "lineas": [
+    {
+     "texto": "¿Qué tiene",
+     "size": 128
+    },
+    {
+     "texto": "tu negocio que",
+     "size": 128
+    },
+    {
+     "texto": "no tiene otro?",
+     "size": 176,
+     "serif": true,
+     "color": "#FFC98F"
+    }
+   ],
+   "pie": "Contanos por mensaje. Te leemos.",
+   "topPie": 1500
+  }
+ },
+ "h2": {
+  "cuando": "19:00",
+  "props": {
+   "dir": "estudio/imprenta/frames",
+   "desde": 394,
+   "hasta": 394,
+   "tono": "oscuro",
+   "velo": "24,14,9",
+   "top": 372,
+   "lineas": [
+    {
+     "texto": "¿Cerrás por las fiestas?",
+     "size": 88
+    },
+    {
+     "texto": "Dejá este mensaje.",
+     "size": 128,
+     "serif": true,
+     "color": "#FFC98F"
+    }
+   ],
+   "mensaje": {
+    "titulo": "Mensaje de ausencia",
+    "texto": "¡Hola! Gracias por escribir.\nEl 24 y el 25 descansamos.\nDejanos qué necesitás\ny el lunes 28 te respondemos.\n¡Felices fiestas!",
+    "hora": "9:00 ✓✓"
+   },
+   "topMensaje": 730,
+   "pie": "Sacale captura y adaptalo a tu negocio.",
+   "topPie": 1470
+  }
+ }
+}
