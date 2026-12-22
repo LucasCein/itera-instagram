@@ -106,6 +106,90 @@ def follaje(nombre, centro, radio, n, mat, hoja=0.022, aplaste=0.8, padre=None):
     return ob
 
 
+def pino(sc, base, ang, largo, mat, tallo, n=420):
+    """Rama de pino apoyada en la mesa: tallo curvo, ramitas laterales y agujas finas."""
+    v, f = [], []
+    d0 = Vector((math.cos(ang), math.sin(ang), 0))
+    lado = Vector((-d0.y, d0.x, 0))
+
+    def eje(u):
+        return Vector(base) + d0 * largo * u + lado * largo * 0.12 * math.sin(u * 2.4) + Vector((0, 0, 0.035 + 0.05 * math.sin(u * math.pi)))
+    ejes = [[eje(i / 8) for i in range(9)]]
+    for k in range(7):
+        u = 0.12 + k * 0.12
+        q, sg = eje(u), 1 if k % 2 else -1
+        l2 = largo * 0.42 * (1 - u * 0.65)
+        dd = (d0 * 0.8 + lado * sg * 0.75).normalized()
+        ejes.append([q + dd * l2 * j / 5 + Vector((0, 0, 0.02 * math.sin(j / 5 * math.pi))) for j in range(6)])
+    for pts in ejes:
+        tubo(sc, 'tallo', [tuple(x) for x in pts], 0.0045, tallo, resol=6)
+        m = int(n * (1.0 if pts is ejes[0] else 0.45))
+        for _ in range(m):
+            w = rng.uniform(0.03, 0.999) * (len(pts) - 1)
+            i = int(w)
+            q = pts[i].lerp(pts[i + 1], w - i)
+            t = (pts[i + 1] - pts[i]).normalized()
+            rad = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0.25, 0.8)))
+            rad = (rad - t * rad.dot(t)).normalized()
+            dire = (t * 0.75 + rad).normalized()
+            h = rng.uniform(0.045, 0.075)
+            an = dire.cross(t).normalized() * 0.0021
+            pt = q + dire * h
+            pt.z = max(pt.z, 0.004)
+            j = len(v)
+            v += [q - an, q + an, pt + an * 0.3, pt - an * 0.3]
+            f.append((j, j + 1, j + 2, j + 3))
+    me = bpy.data.meshes.new('agujas')
+    me.from_pydata([tuple(x) for x in v], [], f)
+    me.materials.append(mat)
+    return link(sc, bpy.data.objects.new('agujas', me))
+
+
+def cinta_plana(sc, puntos, ancho, mat, n=160, rulo=0):
+    """Cinta de raso apoyada en la mesa; `rulo` = vueltas del bucle final."""
+    P = [Vector(q) for q in puntos]
+    L = []
+    for i in range(n + 1):     # Catmull-Rom por los puntos de control
+        w = i / n * (len(P) - 1)
+        k = min(int(w), len(P) - 2)
+        u = w - k
+        a, b, c, d = P[max(k - 1, 0)], P[k], P[k + 1], P[min(k + 2, len(P) - 1)]
+        L.append(0.5 * ((2 * b) + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3))
+    v, f = [], []
+    for i, q in enumerate(L):
+        t = (L[min(i + 1, n)] - L[max(i - 1, 0)]).normalized()
+        an = t.cross(Vector((0, 0, 1))).normalized()
+        g = math.radians(38) * math.sin(i / n * 9.0)      # la cinta se tuerce y agarra luz
+        an = an * math.cos(g) + Vector((0, 0, 1)) * math.sin(g)
+        alza = ancho * 0.5 * abs(math.sin(g)) + 0.004
+        for sg in (-1, 1):
+            v.append(tuple(q + an * sg * ancho / 2 + Vector((0, 0, alza))))
+        if i:
+            j = 2 * i
+            f.append((j - 2, j - 1, j + 1, j))
+    q = L[-1]
+    t = (L[-1] - L[-2]).normalized()
+    m0 = len(v) // 2 - 1
+    for i in range(1, int(rulo * 28) + 1):   # bucle en espiral, de canto
+        a = i / 28 * math.tau
+        rr = 0.075 * (1 - 0.4 * i / (rulo * 28))
+        c = q + t * (rr * math.sin(a)) + Vector((0, 0, rr * (1 - math.cos(a)) + 0.004))
+        an = t.cross(Vector((0, 0, 1))).normalized()
+        c = c + an * 0.055 * i / 28
+        v += [tuple(c - an * ancho / 2), tuple(c + an * ancho / 2)]
+        j = 2 * (m0 + i)
+        f.append((j - 2, j - 1, j + 1, j))
+    me = bpy.data.meshes.new('cinta')
+    me.from_pydata(v, [], f)
+    me.materials.append(mat)
+    for p in me.polygons:
+        p.use_smooth = True
+    ob = link(sc, bpy.data.objects.new('cinta', me))
+    md = ob.modifiers.new('esp', 'SOLIDIFY')
+    md.thickness = 0.003
+    return ob
+
+
 def mono(sc, mat, padre, r=0.17):
     """Moño: seis lazos de cinta ancha + nudo + dos colas."""
     raiz = link(sc, bpy.data.objects.new('mono', None))
@@ -144,7 +228,7 @@ def caja(sc, nombre, papel, cinta, interior):
     raiz = link(sc, bpy.data.objects.new('caja_' + nombre, None))
     raiz.location = (x, y, 0)
     e = 0.022
-    piezas = [box(sc, 'fondo', (1, 1, e), (0, 0, e / 2), papel)]
+    piezas = [box(sc, 'fondo', (0.97, 0.97, e), (0, 0, e / 2 + 0.002), papel)]
     for s in (-1, 1):
         piezas.append(box(sc, 'par', (e, 1, ALTO), (s * (0.5 - e / 2), 0, ALTO / 2), papel, bevel=0.004))
         piezas.append(box(sc, 'par', (1 - 2 * e, e, ALTO), (0, s * (0.5 - e / 2), ALTO / 2), papel, bevel=0.004))
@@ -481,7 +565,7 @@ def construir(args):
         bronce=metal('bronce', '#C49A55', 0.28), vidrio_calido=pr('vc', '#FFD9A0', 0.2, emit='#FFC27A', emit_str=1.6), madera=madera('m1', '#6E4529', '#472B19', 1.6), madera_c=madera('m2', '#B98654', '#8F6239', 1.8),
         hoja1=hoja_mat('hoja1', '#6BA84A'), hoja2=hoja_mat('hoja2', '#438A45'), flor1=hoja_mat('flor1', '#D9418B'), flor2=hoja_mat('flor2', '#F2B632'), uva=pr('uva', '#4A2463', 0.25, coat=0.5),
         lona=(tela('lona1', '#F5EEDF'), tela('lona2', '#663ADA')), mate=noise_rough(pr('mate', '#6B3F22', 0.35), 0.35, 0.1, 30), yerba=pr('yerba', '#5E7A2E', 0.95), termo=metal('termo', '#3E6E62', 0.3), negro=pr('negro', '#15131A', 0.3),
-        foquito=pr('foquito', '#FFE3B0', 0.3, emit='#FFC673', emit_str=14), mantel=tela('mantel', '#F6F1E8'), camino=tela('camino', '#B23A3F'), loza=ceramica('loza', '#F7F3EA'), plato2=ceramica('plato2', '#D9A25C'),
+        foquito=pr('foquito', '#FFE3B0', 0.3, emit='#FFB450', emit_str=7), mantel=tela('mantel', '#F6F1E8'), camino=tela('camino', '#B23A3F'), loza=ceramica('loza', '#F7F3EA'), plato2=ceramica('plato2', '#D9A25C'),
         cristal=vidrio('cristal', rough=0.03), vino=pr('vino', '#6E1530', 0.1, coat=1.0), cera=pr('cera', '#F8EBD0', 0.5), llama=pr('llama', '#FFD27A', 0.4, emit='#FFB347', emit_str=18), pan=noise_rough(pr('pan', '#A8622B', 0.6), 0.6, 0.15, 50, bump=0.15),
         botella=pr('botella', '#1F4A2E', 0.08, coat=1.0), oro=metal('oro', '#E2B65A', 0.22), arena=pr('arena', '#CBB286', 0.95), agua=agua, pasto=noise_rough(pr('pasto', '#5C8A3C', 0.9), 0.9, 0.1, 120, bump=0.4), carpa=tela('carpa', '#E8A23D'),
         piedra=pr('piedra', '#7D7A78', 0.85), bote=pr('bote', '#C8443A', 0.3, coat=0.5), vereda=noise_rough(pr('vereda', '#BDB6AB', 0.8), 0.8, 0.1, 60, bump=0.08), pared_v=yeso('pared_v', '#EFE6F7', 70, 0.12), puerta=pr('puerta', '#382078', 0.3, coat=0.4),
@@ -490,12 +574,12 @@ def construir(args):
     # mesa y fondo: roble oscuro + pared verde inglés con guirnalda desenfocada
     box(sc, 'mesa', (18, 14, 0.2), (0, -2.0, -0.1), madera('mesa', '#5E3823', '#3A2114', 1.1, 0.35), bevel=0.02)
     box(sc, 'pared', (16, 0.2, 8), (0, 5.2, 3), yeso('pared', '#1F3D35', 20, 0.1))
-    bok = [pr('bk0', '#FFD08A', emit='#FFBE68', emit_str=22), pr('bk1', '#B79BFF', emit='#8E62FF', emit_str=16)]
+    bok = [pr('bk0', '#FFD08A', emit='#FFA63E', emit_str=7), pr('bk1', '#B79BFF', emit='#7A48FF', emit_str=7)]
     for k in range(70):
         x = -4.6 + (k % 24) * 0.4
         fila = k // 24
         z = 1.2 + fila * 1.15 - 0.45 * math.sin((k % 8) / 8 * math.pi) + rng.uniform(-0.05, 0.05)
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.035, segments=12, ring_count=8, location=(x + fila * 0.17, 4.7, z))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.035, segments=32, ring_count=20, location=(x + fila * 0.17, 4.7, z))
         bpy.context.active_object.data.materials.append(bok[0] if k % 5 else bok[1])
 
     papeles = dict(patio=papel_regalo('p1', '#F1E6D2', 'rayas', '#C9493F'), cena=papel_regalo('p2', '#1F5243', 'lunares', '#EBC777'),
@@ -523,20 +607,28 @@ def construir(args):
         for d in (-1, 1):
             a = math.radians(35 if x < 0 else -30)
             cyl('disco', 0.16, 0.012, (x - d * 0.056 * math.sin(-a), y - d * 0.056 * math.cos(a), 0.16), M['kraft'], verts=64, bevel=0.003, rot=(math.radians(90), 0, a))
-    tubo(sc, 'cinta_suelta', [(-1.05, -1.38, 0.02), (-0.7, -1.75, 0.03), (-0.2, -1.62, 0.015), (0.3, -1.85, 0.03), (0.85, -1.6, 0.02)], 0.012, cintas['laguna'])
+    cinta_plana(sc, [(-1.05, -1.4, 0), (-0.75, -1.85, 0), (-0.25, -1.72, 0), (0.15, -2.0, 0), (0.62, -1.88, 0)], 0.075, cintas['laguna'], rulo=2.4)
+    cinta_plana(sc, [(1.35, -1.35, 0), (1.15, -1.75, 0), (0.98, -2.15, 0), (1.25, -2.5, 0)], 0.075, cintas['cena'], rulo=1.6)
     for x, y, r, m in ((-0.72, -0.72, 0.085, 'oro'), (0.78, -0.62, 0.1, 'violeta'), (0.95, -0.8, 0.07, 'oro'), (-0.86, 0.75, 0.1, 'bote'), (0.8, 0.95, 0.09, 'oro'), (2.3, -0.6, 0.09, 'violeta'), (-2.3, -0.65, 0.09, 'oro')):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=r, segments=48, ring_count=32, location=(x, y, r))
         b = bpy.context.active_object
         bpy.ops.object.shade_smooth()
         b.data.materials.append(M[m])
         cyl('capuchon', r * 0.22, r * 0.25, (x, y + r * 0.25, r * 1.98), M['oro'], verts=24)
-    for x, y in ((-0.62, 0.85), (0.6, 0.85), (-0.7, -0.95), (2.15, 0.6), (-2.2, 0.55)):
-        for k in range(3):
-            follaje('rama', (x + rng.uniform(-0.12, 0.12), y + rng.uniform(-0.1, 0.1), 0.05), 0.13, 260, M['hoja2'], hoja=0.04, aplaste=0.35)
+    aguja, tallo = hoja_mat('aguja', '#2F7A48'), pr('tallo', '#5B3A22', 0.8)
+    baya = pr('baya', '#D22B2B', 0.18, coat=0.8)
+    for x, y, a, l in ((-0.55, -1.3, 2.75, 0.62), (-0.6, -1.12, 2.2, 0.5), (0.6, -1.25, 0.25, 0.6), (0.62, -1.1, 0.85, 0.48),
+                       (-0.62, 0.8, 1.6, 0.5), (0.62, 0.8, 1.5, 0.5), (2.05, 0.5, 0.2, 0.5), (-2.05, 0.5, 2.9, 0.5)):
+        pino(sc, (x, y, 0), a, l, aguja, tallo)
+        for k in range(4):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.021, segments=24, ring_count=16, location=(x + 0.13 * math.cos(a) + rng.uniform(-0.05, 0.05), y + 0.13 * math.sin(a) + rng.uniform(-0.05, 0.05), 0.07 + rng.uniform(0, 0.03)))
+            bpy.ops.object.shade_smooth()
+            bpy.context.active_object.data.materials.append(baya)
 
     o['clave'] = area(sc, 'clave', 2.6, 210, '#FFE2BC', (-3.0, -2.2, 4.2), (0, 0, 0.3), sy=1.6)[0]
     o['relleno'] = area(sc, 'relleno', 4.0, 45, '#BBA6FF', (4.0, -2.0, 2.2), (0, 0, 0.3))[0]
     o['contra'] = area(sc, 'contra', 3.0, 230, '#FFC387', (1.8, 3.8, 3.2), (0, 0, 0.3), sy=1.0)[0]
+    o['frente'] = area(sc, 'frente', 2.2, 70, '#FFD9AE', (-1.6, -5.2, 2.2), (0, -1.0, 0.3), sy=1.2)[0]
     cam, cd = camara(sc, 50)
     cd.clip_start = 0.01
     o['cam'] = cam
@@ -582,7 +674,7 @@ def camara_en(o, t):
         x, y, _ = CAJAS[n]
         return (x + v[0], y + v[1], v[2])
     if i == 0:    # rasante entre los regalos cerrados
-        grua(cam, k, (-1.0, -4.3, 0.75), (0.15, -4.7, 1.25), (-0.3, 0.0, 0.5), (0.0, 0.1, 0.5), lens=42, fstop=1.2, foco=(0, -1.0, 0.4))
+        grua(cam, k, (-0.75, -3.3, 0.72), (0.12, -4.55, 1.3), (-0.12, -0.6, 0.62), (0.0, 0.0, 0.6), lens=42, fstop=0.8, foco=(0, -1.45, 0.4))
     elif i == 1:
         grua(cam, k, rel('patio', (0.75, -1.9, 1.5)), rel('patio', (0.45, -1.6, 1.32)), rel('patio', (0, 0, 0.62)), rel('patio', (0, 0.02, 0.66)), lens=48, fstop=0.8, foco=rel('patio', (0, -0.15, 0.55)))
     elif i == 2:
