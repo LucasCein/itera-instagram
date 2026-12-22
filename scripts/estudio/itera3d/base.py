@@ -72,8 +72,11 @@ def move_loose_objects(sc):
     src = bpy.context.scene
     if src == sc:
         return
-    for ob in list(src.collection.objects):
-        src.collection.objects.unlink(ob)
+    for ob in list(src.objects):             # incluye la colección «Collection» que trae el archivo por defecto
+        if ob.name in ('Cube', 'Light', 'Camera'):
+            continue
+        for c in list(ob.users_collection):
+            c.objects.unlink(ob)
         if ob.name not in sc.collection.objects:
             sc.collection.objects.link(ob)
 

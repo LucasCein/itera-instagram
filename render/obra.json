@@ -8,5 +8,6 @@
  "partes": 8,
  "w": 720,
  "h": 1280,
- "samples": 16
+ "samples": 16,
+ "version": 2
 }

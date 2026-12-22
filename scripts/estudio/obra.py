@@ -344,7 +344,7 @@ def armar():
     for s in (-1, 1):
         o = tubo(sc, 'oreja', [(-0.055, s * 0.006, -b), (-0.05, s * 0.055, -0.04), (-0.022, s * 0.035, 0.075), (0, s * 0.028, 0.095), (0.022, s * 0.035, 0.075), (0.05, s * 0.055, -0.04), (0.055, s * 0.006, -b)], 0.006, M['acero'], 12)
         o.parent = clip
-    hilo = cyl('hilo', 0.007, 1.0, (0, 0, 0), M['hilo'], 10)
+    hilo = cyl('hilo', 0.0038, 1.0, (0, 0, 0), M['hilo'], 10)
     carro = carton(sc, 'carro', 0.16, 0.16, 0.06, M)
 
     # camión playo de cartón con terrones de azúcar como ladrillos
@@ -374,6 +374,7 @@ def armar():
 
     remito1 = hoja(sc, 'remito1', PW, PH, docs[(1 * 5 + 2 * 3) % 12], (), 0.02)
     perdido = Bollo(sc, papel_mat('perdido', 'perdido.jpg', trasluz=0.30, bump=0.05))
+    move_loose_objects(sc)
     cam, _ = camara(sc)
     cielo_color(sc, '#DCE9F2', 0.5)
     w = sc.world.node_tree.nodes['Background']
