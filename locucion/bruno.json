@@ -1,6 +1,6 @@
 {
   "voice": "Puck",
-  "style": "Creador de contenido argentino contándole un caso a un amigo: rápido, simpático, con energía y cambios de tono; imita apenas a los clientes cuando preguntan; sin pausas largas. Español rioplatense con voseo y acento porteño natural.",
+  "style": "Creador de contenido argentino contándole un caso a un amigo: rápido, simpático, con energía y cambios de tono; imita apenas a los clientes cuando preguntan; sin pausas largas; español rioplatense con voseo y acento porteño natural.",
   "lines": [
     {"id": "b1", "text": "Pongamos que Bruno tiene una panadería. Cuatro de la mañana, ya está amasando. Ocho de la mañana, el celular explota: ¿Me guardás dos docenas? ¿Hacés tortas para el sábado? ¿Hasta qué hora estás?"},
     {"id": "b2", "text": "¿Y quién contesta con las manos llenas de harina? Nadie. O peor: contesta Bruno, y se le quema el pan."},
@@ -8,3 +8,4 @@
     {"id": "b4", "text": "¿Te suena? Escribinos «encargos» y armamos la tuya."}
   ]
 }
+

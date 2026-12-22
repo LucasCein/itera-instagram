@@ -4,13 +4,12 @@
 
 Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.
 
-Editorial 5 · Proyecto real 4 · Personajes 5 · Experimental 4 · Cinematográfico 5 · Motion tecnológico 4 · 3D conceptual 4
+Editorial 5 · Proyecto real 4 · Experimental 4 · Cinematográfico 5 · Motion tecnológico 4 · Personajes 4 · 3D conceptual 4
 
 | Día | Video | Estilo | Técnica | Tema · público | Idea | Objetivo |
 |---|---|---|---|---|---|---|
 | dom 27-12 | **La misma palabra** | Editorial | 3d | web: primera impresión · profesionales independientes | La palabra CONFIANZA, idéntica, en cartón mojado, chapa oxidada, plástico, mármol y bronce: cambia el material y cambia lo que creés | alcance orgánico |
 | lun 28-12 | **La cuarta gorra** | Proyecto real | 3d | ecommerce: catálogo mayorista · mayoristas | Caen tres gorras; con la cuarta se dan vuelta todas las etiquetas: la función real de la tienda de KHAM contada como un truco | portfolio |
-| mar 29-12 | **Bruno tiene una panadería** | Personajes | collage-foto | ecommerce: pedidos anticipados · restaurantes y panaderías | Un panadero de ejemplo hornea de madrugada y contesta pedidos con las manos llenas de harina; con una página de encargos, el pan ya sale con nombre | generar identificación |
 | mié 30-12 | **Obra de papel** | Experimental | papel-stop-motion | software: compras y proveedores · constructoras | Un edificio se levanta en stop motion con remitos y facturas; falta uno y la obra se frena | conseguir clientes |
 | jue 31-12 | **Última hoja** | Cinematográfico | 3d | marca: fin de año · comercios minoristas | El dueño apaga las luces del local y arranca la última hoja del almanaque; atrás hay una hoja en blanco | reconocimiento de marca |
 | vie 01-01 | **Novedades de la versión 2027** | Motion tecnológico | pantallas | software: evolución de un sistema · pymes en crecimiento | El negocio publica sus notas de versión como una app: «Se corrigió un error por el que trabajabas los domingos» | alcance orgánico |

@@ -19,7 +19,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Instalar ffmpeg (si el espejo de Ubuntu se cuelga, usa el binario de npm)
+        timeout-minutes: 6
+        run: |
+          command -v ffmpeg && exit 0
+          sudo timeout -k 5 150 sh -c 'apt-get update && apt-get install -y --no-install-recommends ffmpeg' || true
+          command -v ffmpeg && exit 0
+          mkdir -p /tmp/ff && cd /tmp/ff && npm init -y >/dev/null && npm i ffmpeg-static
+          sudo cp node_modules/ffmpeg-static/ffmpeg /usr/local/bin/ffmpeg && ffmpeg -version | head -1
       - name: Generar voces
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -29,4 +36,4 @@ jobs:
           git config user.name "itera-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/locucion
-          git diff --cached --quiet || (git commit -m "Locuciones generadas" && git push)
+          git diff --cached --quiet || (git commit -m "Locuciones generadas" && git pull --rebase --quiet && git push)

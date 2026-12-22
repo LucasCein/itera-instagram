@@ -47,29 +47,6 @@
       "guion": "dinamico"
     },
     {
-      "fecha": "2026-12-29",
-      "turno": "reel",
-      "titulo": "Bruno tiene una panadería",
-      "estilo": "personajes",
-      "servicio": "ecommerce: pedidos anticipados",
-      "publico": "restaurantes y panaderías",
-      "objetivo": "generar identificación",
-      "concepto": "Un panadero de ejemplo hornea de madrugada y contesta pedidos con las manos llenas de harina; con una página de encargos, el pan ya sale con nombre",
-      "gancho": "Bruno se levanta a las cuatro de la mañana",
-      "mensaje": "Los encargos llegan ordenados y vos seguís horneando",
-      "narrativa": "caso de ejemplo con nombre",
-      "direccionArtistica": "Collage de fotos reales recortadas con tijera, papeles de color, marcador y harina, a 12 cuadros por segundo",
-      "musica": "Guitarra nylon suelta",
-      "cta": "ENCARGOS",
-      "referencias": [
-        "BUCK · stop motion"
-      ],
-      "archivo": null,
-      "tecnica": "collage-foto",
-      "guion": "dinamico",
-      "caso": "Bruno, panadero"
-    },
-    {
       "fecha": "2026-12-30",
       "turno": "reel",
       "titulo": "Obra de papel",
