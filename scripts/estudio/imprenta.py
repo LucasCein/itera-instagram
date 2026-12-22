@@ -427,6 +427,7 @@ def construir(args):
     sc.name = 'TALLER'
     setup_render(sc, args.w, args.h, args.samples, FPS)
     sc.view_settings.exposure = 0.35
+    sc.render.use_persistent_data = True   # no rearma la escena en cada cuadro
     bg = cielo_degradado(sc, abajo='#F6C79A', arriba='#9BB2D6', fuerza=0.35)
     o = {'bg': bg}
     rng = random.Random(7)
