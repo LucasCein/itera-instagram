@@ -48,8 +48,8 @@ export const Cuarta: React.FC<{withAudio?: boolean; fondo?: number; dir?: string
       )}
       {(t < 4.75 || (t >= C4 - 0.24 && t < 7.85) || t >= 18.05) && <Velo lado="arriba" fuerza={0.92} alto={34} color="246,240,230" />}
       {t >= 4.75 && t < C4 - 0.24 && <Velo lado="abajo" fuerza={0.9} alto={36} color="246,240,230" />}
-      {t >= 9.75 && t < 13.45 && <Velo lado="abajo" fuerza={0.95} alto={32} color="246,240,230" />}
-      {t >= 13.45 && t < 18.05 && <Velo lado="abajo" fuerza={0.95} alto={42} color="246,240,230" />}
+      {t >= 7.85 && t < 13.45 && <Velo lado="abajo" fuerza={0.95} alto={32} color="246,240,230" />}
+      {t >= 13.45 && t < 18.05 && <Velo lado="abajo" fuerza={1} alto={50} color="246,240,230" />}
       <Vineta fuerza={0.18} color="30,22,12" />
 
       <Sello t={t} a={0} b={2.05} texto="Una." size={250} top={150} color={TINTA} />

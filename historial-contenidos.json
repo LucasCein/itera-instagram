@@ -414,6 +414,73 @@
    "tecnica": "collage-foto",
    "guion": "dinamico",
    "caso": "Bruno, panadero"
+  },
+  {
+   "fecha": "2026-12-27",
+   "turno": "reel",
+   "titulo": "La misma palabra",
+   "estilo": "editorial",
+   "servicio": "web: primera impresión",
+   "publico": "profesionales independientes",
+   "objetivo": "alcance orgánico",
+   "concepto": "La palabra CONFIANZA, idéntica, en cartón mojado, chapa oxidada, plástico, mármol y bronce: cambia el material y cambia lo que creés",
+   "gancho": "CONFIANZA en cartón mojado que se dobla",
+   "mensaje": "Tu web dice lo mismo que las otras; lo que convence es cómo está hecha",
+   "narrativa": "pregunta provocadora",
+   "direccionArtistica": "Letras físicas gigantes en estudio, un material por plano",
+   "musica": "Contrabajo pizzicato aislado",
+   "cta": "Contanos de qué material es tu web",
+   "referencias": [
+    "Studio Dumbar",
+    "ManvsMachine"
+   ],
+   "archivo": "queue/2026-12-27/reel.mp4",
+   "tecnica": "3d",
+   "guion": "pausado"
+  },
+  {
+   "fecha": "2026-12-28",
+   "turno": "reel",
+   "titulo": "La cuarta gorra",
+   "estilo": "showcase",
+   "servicio": "ecommerce: catálogo mayorista",
+   "publico": "mayoristas",
+   "objetivo": "portfolio",
+   "concepto": "Caen tres gorras; con la cuarta se dan vuelta todas las etiquetas: la función real de la tienda de KHAM contada como un truco",
+   "gancho": "Una gorra cae sobre la mesa y rebota: una, dos, tres",
+   "mensaje": "Combinás cuatro o más y pasás sin preguntar a precio mayorista",
+   "narrativa": "demostración de funcionalidad",
+   "direccionArtistica": "Mesa y pared de tienda mayorista a pleno día, gorras lisas con peso real, web real en cartel de local",
+   "musica": "Rhodes cálido, muy suelto",
+   "cta": "MAYORISTA",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": "queue/2026-12-28/reel.mp4",
+   "tecnica": "3d",
+   "guion": "dinamico"
+  },
+  {
+   "fecha": "2026-12-30",
+   "turno": "reel",
+   "titulo": "Obra de papel",
+   "estilo": "experimental",
+   "servicio": "software: compras y proveedores",
+   "publico": "constructoras",
+   "objetivo": "conseguir clientes",
+   "concepto": "Un edificio se levanta en stop motion con remitos y facturas; falta uno y la obra se frena",
+   "gancho": "Una grúa de cartón levanta un remito",
+   "mensaje": "Si se pierde un papel, se frena la obra",
+   "narrativa": "metáfora visual",
+   "direccionArtistica": "Maqueta de papel y cartón animada a 12 cuadros por segundo",
+   "musica": "Marimba suave",
+   "cta": "OBRA",
+   "referencias": [
+    "BUCK · stop motion"
+   ],
+   "archivo": "queue/2026-12-30/reel.mp4",
+   "tecnica": "papel-stop-motion",
+   "guion": "pausado"
   }
  ]
 }

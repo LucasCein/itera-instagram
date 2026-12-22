@@ -1,0 +1,1 @@
+{"nombre": "carrito", "script": "scripts/estudio/carrito.py", "antes": ["bash scripts/estudio/productos.sh", "python scripts/estudio/carrito_tex.py"], "total": 552, "partes": 10, "w": 720, "h": 1280, "samples": 20}

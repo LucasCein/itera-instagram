@@ -10,10 +10,14 @@ import {TallerAna, ANA_FPS, ANA_DUR} from './estudio/ana/TallerAna';
 import {Tres, TRES_FPS, TRES_DUR} from './estudio/tres/Tres';
 import {Regalo, REG_FPS, REG_DUR} from './estudio/regalo/Regalo';
 import {Festiva} from './historias/Festiva';
+import {FestivaCollage} from './historias/FestivaCollage';
 import {Historia} from './historias/Historia';
 import {Cuarta, CUA_DUR} from './estudio/cuarta/Cuarta';
 import {Carrito, CARRITO_DUR} from './estudio/carrito/Carrito';
 import {Bruno, BRUNO_DUR} from './estudio/bruno/Bruno';
+import {Novedades, NOVEDADES_DUR} from './estudio/novedades/Novedades';
+import {Ultima, ULTIMA_DUR} from './estudio/ultima/Ultima';
+import {Obra, OBRA_DUR} from './estudio/obra/Obra';
 import {Palabra, PAL_DUR} from './estudio/palabra/Palabra';
 import {Estacion, EST_DUR} from './estudio/estacion/Estacion';
 import {ImpWeb, ImpPliego} from './estudio/imprenta/Texturas';
@@ -93,10 +97,14 @@ export const Root = () => (
     <Composition id="MadPantallaSeq" component={MadPantallaSeq} width={1600} height={1000} fps={24} durationInFrames={456} />
     <Composition id="Regalo" component={Regalo} width={1080} height={1920} fps={REG_FPS} durationInFrames={REG_DUR} defaultProps={{withAudio: true}} />
     <Still id="Festiva" component={Festiva} width={1080} height={1350} defaultProps={{img: 'estudio/regalo/sf/0146.png', corrimiento: -250, velo: '10,22,16', arriba: 'Felices', abajo: 'fiestas.', pie: 'Ítera', acento: '#FFD79A'}} />
+    <Still id="FestivaCollage" component={FestivaCollage} width={1080} height={1350} defaultProps={{dia: 'fin' as const}} />
     <Composition id="Historia" component={Historia} width={1080} height={1920} fps={24} durationInFrames={168} defaultProps={{dir: 'estudio/regalo/frames', desde: 300, hasta: 467, tono: 'oscuro' as const, top: 360, lineas: [{texto: 'Historia', size: 120}]}} />
     <Composition id="Cuarta" component={Cuarta} width={1080} height={1920} fps={24} durationInFrames={CUA_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Carrito" component={Carrito} width={1080} height={1920} fps={24} durationInFrames={CARRITO_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Bruno" component={Bruno} width={1080} height={1920} fps={24} durationInFrames={BRUNO_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Novedades" component={Novedades} width={1080} height={1920} fps={24} durationInFrames={NOVEDADES_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Ultima" component={Ultima} width={1080} height={1920} fps={24} durationInFrames={ULTIMA_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Obra" component={Obra} width={1080} height={1920} fps={24} durationInFrames={OBRA_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Palabra" component={Palabra} width={1080} height={1920} fps={24} durationInFrames={PAL_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Estacion" component={Estacion} width={1080} height={1920} fps={24} durationInFrames={EST_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Imprenta" component={Imprenta} width={1080} height={1920} fps={IMP_FPS} durationInFrames={IMP_DUR} defaultProps={{withAudio: true}} />

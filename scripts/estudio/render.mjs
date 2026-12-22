@@ -2,11 +2,13 @@
 // SCALE=0.5 para un animatic rápido. AUDIO=1 incluye el sonido (AAC). PROPS='{...}' para inputProps. BROWSER=/ruta/a/chrome-headless-shell si remotion.media está bloqueado.
 import {bundle} from '@remotion/bundler';
 import {renderMedia, selectComposition} from '@remotion/renderer';
+import fs from 'node:fs';
 import path from 'node:path';
 const [id, out] = process.argv.slice(2);
 const output = path.resolve(out ?? `out/estudio/${id}.mp4`);
 const browserExecutable = process.env.BROWSER || undefined;
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
+process.on("exit", () => fs.rmSync(serveUrl, {recursive: true, force: true})); // cada bundle copia todo public/ (varios GB)
 const inputProps = JSON.parse(process.env.PROPS || '{}');
 const composition = await selectComposition({serveUrl, id, inputProps, browserExecutable});
 let last = -1;

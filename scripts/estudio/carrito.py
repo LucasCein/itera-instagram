@@ -435,8 +435,8 @@ def armar():
         for k in range(14):
             cyl('luz', 0.07, 0.10, (rng.uniform(-26, 26), y - lado * rng.uniform(4, 9), rng.uniform(1.6, 4.5)), rng.choice(vent[:2] + [M['baliza']]), verts=12)
     cielo_degradado(sc, abajo='#1E3A47', arriba='#050C12', fuerza=0.42)
-    area(sc, 'cielo', 14, 240, '#6FA8C4', (-7, -6, 11), (0, 3, 0), sy=14)
-    area(sc, 'contra', 2.2, 95, '#8FCBE6', (-3.4, 2.6, 2.6), (0, 0, 0.7), sy=1.4)
+    area(sc, 'cielo', 14, 620, '#6FA8C4', (-7, -6, 11), (0, 3, 0), sy=14)
+    area(sc, 'contra', 2.2, 190, '#8FCBE6', (-3.4, 2.6, 2.6), (0, 0, 0.7), sy=1.4)
 
     raiz, cuerpo, ruedas, horq, bufanda = chango(sc, M)
 
@@ -570,6 +570,7 @@ if __name__ == '__main__':
     args = args_render(TOTAL, 'out/carrito/frames')
     sc, pose, cam_en = armar()
     setup_render(sc, args.w, args.h, args.samples, FPS)
+    sc.view_settings.exposure = 0.35
     sc.cycles.transparent_max_bounces = 24
 
     def elegir(t, f):

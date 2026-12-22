@@ -1,0 +1,11 @@
+{
+  "voice": "Puck",
+  "style": "Argentino cercano y emotivo, hablando bajito al final de una jornada, con una sonrisa; ritmo tranquilo, sin solemnidad y sin pausas largas; español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {"id": "u1", "text": "Última hoja del año."},
+    {"id": "u2", "text": "Atrás quedaron el día que abriste con lluvia, la noche que cerraste tardísimo, y ese sábado que salió todo bien."},
+    {"id": "u3", "text": "Ahora sí. Apagá las luces y arrancala."},
+    {"id": "u4", "text": "La que viene está en blanco. Y la escribís vos."},
+    {"id": "u5", "text": "Gracias por este año. Feliz 2027, de parte de Ítera."}
+  ]
+}

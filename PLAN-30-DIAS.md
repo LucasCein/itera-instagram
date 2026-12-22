@@ -4,13 +4,10 @@
 
 Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.
 
-Editorial 5 · Proyecto real 4 · Experimental 4 · Cinematográfico 5 · Motion tecnológico 4 · Personajes 4 · 3D conceptual 4
+Cinematográfico 6 · Motion tecnológico 4 · Personajes 5 · Editorial 5 · Proyecto real 3 · 3D conceptual 4 · Experimental 3
 
 | Día | Video | Estilo | Técnica | Tema · público | Idea | Objetivo |
 |---|---|---|---|---|---|---|
-| dom 27-12 | **La misma palabra** | Editorial | 3d | web: primera impresión · profesionales independientes | La palabra CONFIANZA, idéntica, en cartón mojado, chapa oxidada, plástico, mármol y bronce: cambia el material y cambia lo que creés | alcance orgánico |
-| lun 28-12 | **La cuarta gorra** | Proyecto real | 3d | ecommerce: catálogo mayorista · mayoristas | Caen tres gorras; con la cuarta se dan vuelta todas las etiquetas: la función real de la tienda de KHAM contada como un truco | portfolio |
-| mié 30-12 | **Obra de papel** | Experimental | papel-stop-motion | software: compras y proveedores · constructoras | Un edificio se levanta en stop motion con remitos y facturas; falta uno y la obra se frena | conseguir clientes |
 | jue 31-12 | **Última hoja** | Cinematográfico | 3d | marca: fin de año · comercios minoristas | El dueño apaga las luces del local y arranca la última hoja del almanaque; atrás hay una hoja en blanco | reconocimiento de marca |
 | vie 01-01 | **Novedades de la versión 2027** | Motion tecnológico | pantallas | software: evolución de un sistema · pymes en crecimiento | El negocio publica sus notas de versión como una app: «Se corrigió un error por el que trabajabas los domingos» | alcance orgánico |
 | sáb 02-01 | **El carrito** | Personajes | 3d | ecommerce: abandono del carrito · tiendas de ropa | Un chango solo en un estacionamiento bajo la lluvia espera al cliente que lo dejó lleno | generar identificación |
@@ -38,6 +35,9 @@ Editorial 5 · Proyecto real 4 · Experimental 4 · Cinematográfico 5 · Motion
 | dom 24-01 | **Probador** | Experimental | collage-foto | ecommerce: experiencia de compra · tiendas de ropa | Letras de tela se prueban en un probador hasta que una cae perfecta: COMPRAR | consultas comerciales |
 | lun 25-01 | **Dos sillas** | Cinematográfico | 3d | confianza: equipo tecnológico · pymes | Una mesa, dos sillas y un mate: de un lado vos, del otro quien hace tu proyecto | generar confianza |
 | mar 26-01 | **Una llave, una cerradura** | 3D conceptual | trazo | software: genérico vs. a medida · empresas de servicios | Cien llaves iguales no abren; una se talla mirando la cerradura por dentro y gira | educar |
+| mié 27-01 | **El turno de las diez** | Personajes | ilustracion-2d | software: turnos · gimnasios y clubes | Pongamos que Caro tiene un estudio de pilates: seis camillas, nueve anotadas en el cuaderno y una clase que se acomoda sola cuando los cupos se cuentan | generar identificación |
+| jue 28-01 | **¿Cuánto sale una web?** | Editorial | tipografia | web: preguntas frecuentes · profesionales independientes | Una frase que se arma y se desarma según lo que la web tiene que hacer: cada verbo que se agrega cambia el tamaño del texto | resolver dudas frecuentes |
+| vie 29-01 | **La planta de la entrada** | Cinematográfico | 3d | web: mantenimiento · comercios minoristas | La planta de un local se seca y revive en un mes de cámara fija mientras alguien se ocupa de ella; una web también necesita que la rieguen | generar confianza |
 
 ## Reel de las 19:00 (nivel intermedio)
 

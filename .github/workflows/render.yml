@@ -1,0 +1,76 @@
+name: Render de estudio (Blender)
+
+# Al pushear un render/<nombre>.json en una rama de trabajo, reparte los cuadros entre varias máquinas gratuitas
+# y sube cada parte (.tar) a la release «render-<nombre>». Se arma el video después con scripts/estudio/render.mjs.
+# render/<nombre>.json: {"nombre","script","antes":[comandos],"total","partes","w","h","samples"}
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['render/*.json']
+
+permissions:
+  contents: write
+
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    outputs:
+      partes: ${{ steps.p.outputs.partes }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, subprocess
+          fs = subprocess.run(['git', 'diff', '--name-only', '--diff-filter=AM', 'HEAD~1', 'HEAD', '--', 'render/*.json'], capture_output=True, text=True).stdout.split()
+          r = []
+          for f in fs:
+              c = json.load(open(f))
+              n, a = c['partes'], c.get('desde', 0)
+              for i in range(n):          # intercaladas: todas las máquinas tardan parecido
+                  r.append({'nombre': c['nombre'], 'archivo': f, 'parte': i, 'lista': ','.join(map(str, range(a + i, c['total'], n)))})
+          print('partes=' + json.dumps(r))
+          PY
+          for n in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'render/*.json' | xargs -n1 basename | sed 's/.json//'); do
+            gh release view "render-$n" >/dev/null 2>&1 || gh release create "render-$n" --prerelease --title "Cuadros de $n" --notes "Cuadros intermedios de un render. Se puede borrar."
+          done
+
+  cuadros:
+    needs: lista
+    if: needs.lista.outputs.partes != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 8   # con dos renders a la vez quedan lugares libres para la publicación diaria
+      matrix:
+        p: ${{ fromJSON(needs.lista.outputs.partes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Fuentes y bibliotecas
+        run: |
+          for i in 1 2 3; do
+            sudo timeout -k 5 150 sh -c 'apt-get update && apt-get install -y --no-install-recommends fonts-inter fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1' && break
+          done
+          ls /usr/share/fonts/opentype/inter/InterDisplay-Black.otf
+      - run: pip install -q bpy==5.0.1 numpy==1.26.4 pillow fonttools brotli scipy scikit-image
+      - name: Render
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          c = json.load(open('${{ matrix.p.archivo }}'))
+          for a in c.get('antes', []):
+              subprocess.run(a, shell=True, check=True)
+          subprocess.run(['python', c['script'], '--out', 'cuadros', '--w', str(c['w']), '--h', str(c['h']), '--samples', str(c['samples']), '--list', '${{ matrix.p.lista }}'], check=True)
+          PY
+      - name: Subir
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar cf "parte-${{ matrix.p.parte }}.tar" -C cuadros .
+          for i in 1 2 3; do gh release upload "render-${{ matrix.p.nombre }}" "parte-${{ matrix.p.parte }}.tar" --clobber && break; sleep 10; done

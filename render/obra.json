@@ -1,0 +1,13 @@
+{
+ "nombre": "obra",
+ "script": "scripts/estudio/obra.py",
+ "antes": [
+  "python scripts/estudio/obra_tex.py"
+ ],
+ "total": 360,
+ "partes": 8,
+ "w": 720,
+ "h": 1280,
+ "samples": 16,
+ "version": 2
+}
