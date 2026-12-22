@@ -204,7 +204,7 @@ def mono(sc, mat, padre, r=0.17):
         for i, (x, z) in enumerate(pts):
             w = 0.018 + 0.03 * math.sin(i / n * math.pi)
             for s in (-w, w):
-                v.append((x * math.cos(a) - s * math.sin(a), x * math.sin(a) + s * math.cos(a), z + 0.05 + 0.03 * (k % 2)))
+                v.append((x * math.cos(a) - s * math.sin(a), x * math.sin(a) + s * math.cos(a), z + 0.079 + 0.03 * (k % 2)))
             if i:
                 j = 2 * i
                 f.append((j - 2, j - 1, j + 1, j))
@@ -217,7 +217,7 @@ def mono(sc, mat, padre, r=0.17):
         md = ob.modifiers.new('esp', 'SOLIDIFY')
         md.thickness = 0.004
         ob.parent = raiz
-    nudo = box(sc, 'nudo', (0.05, 0.05, 0.05), (0, 0, 0.055), mat, bevel=0.02)
+    nudo = box(sc, 'nudo', (0.05, 0.05, 0.065), (0, 0, 0.062), mat, bevel=0.02)
     nudo.parent = raiz
     return raiz
 
