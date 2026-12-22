@@ -17,15 +17,18 @@ from itera3d import *  # noqa: F401,F403
 from itera3d.base import bpy, clamp, lerp, eio, eout, p01, srgb, link
 from mathutils import Vector
 
-FPS, DUR = 24, 20.0
+FPS, DUR = 24, 22.5
 TOTAL = int(FPS * DUR)
 PASO = 0.235                                     # separación entre gorras apiladas
-CAIDAS = [0.42, 1.12, 1.72, 4.05]                # instante en que cada gorra toca la pila
+CAIDAS = [0.45, 1.80, 2.88, 5.62]                # instante en que cada gorra toca la pila
 COLORES = ['#B8332A', '#E9E2D2', '#1F4F8F', '#1F7A5A']
 AX, AY = 0.5, 0.57                               # semiejes de la boca
 ALTO = 0.46                                      # alto de la copa
 LARGO = 0.52                                     # largo de la visera
 BASE = 0.30                                      # alto del exhibidor redondo
+
+
+TOT, PANT = (2.35, 0.75, 1.55), (1.50, 1.50 * 1090 / 780)   # tótem: centro y tamaño de la pantalla
 
 
 # ------------------------------------------------------------------ gorra
@@ -225,6 +228,19 @@ def armar():
                 g.location, g.rotation_euler = (x + rng.uniform(-.04, .04), 2.62, z + 0.10 + k * 0.17), (0, 0, rng.uniform(-.22, .22))
     for x in (-4.4, 4.4):
         box(sc, 'lat', (0.06, 0.95, 7), (x, 2.6, 2.4), M['metal'], bevel=0.006)
+    # tótem con la web real de KHAM (la imagen nítida se pega en Remotion con las esquinas de cuarta_esquinas.py)
+    box(sc, 'totem', (PANT[0] + 0.14, 0.10, PANT[1] + 0.14), (TOT[0], TOT[1] + 0.055, TOT[2]), M['metal'], bevel=0.03)
+    for dx in (-0.55, 0.55):         # cuelga del techo con dos varillas
+        cyl('varilla', 0.012, 4.0, (TOT[0] + dx, TOT[1] + 0.055, TOT[2] + PANT[1] / 2 + 2.05), M['metal'], verts=16)
+    pant, _ = image_mat('web', f'{tex}/web.png', rough=0.25, emit=0.9)
+    me = bpy.data.meshes.new('pantalla')
+    a, b = PANT[0] / 2, PANT[1] / 2
+    me.from_pydata([(-a, 0, -b), (a, 0, -b), (a, 0, b), (-a, 0, b)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+        uv.data[i].uv = c
+    me.materials.append(pant)
+    link(sc, bpy.data.objects.new('pantalla', me)).location = TOT
     pila = []
     for i, c in enumerate(COLORES):
         g = G.nueva(c)
@@ -244,7 +260,7 @@ def armar():
             golpe = sum(0.028 * math.exp(-(t - q) * 9) * math.sin(min(math.pi, (t - q) * 16)) * (i + 1) / 4 for q in CAIDAS[i + 1:] if t > q)
             if t < tc:
                 if i == 3:       # la cuarta queda flotando en cámara lenta y después cae
-                    k = p01(t, 2.6, tc - 0.24 - 2.6)
+                    k = p01(t, 3.4, tc - 0.24 - 3.4)
                     alto = lerp(1.35, 0.98, eout(k)) if t < tc - 0.24 else 0.98 * (1 - ((t - tc + 0.24) / 0.24) ** 2)
                 else:
                     alto = 9.0 * (tc - t) ** 2 + 1.2 * (tc - t)
@@ -264,18 +280,29 @@ def armar():
         return apr
 
     def cam_en(t):
-        if t < 2.55:                     # golpes: cada gorra empuja un poco la cámara hacia arriba
+        c4 = CAIDAS[3]
+        if t < 3.6:                      # golpes: cada gorra empuja un poco la cámara hacia arriba
             n = sum(eout(p01(t, q - 0.1, 0.5)) for q in CAIDAS[:3])
             encuadrar(cam, (1.25 - 0.15 * n, -4.1 - 0.12 * n, 1.25 + 0.12 * n), (0, -0.25, 0.55 + 0.10 * n), lens=52, fstop=2.0, foco=(0, -0.8, 0.5))
-        elif t < CAIDAS[3] - 0.24:       # la cuarta, desde abajo
-            k = p01(t, 2.55, CAIDAS[3] - 2.8)
-            encuadrar(cam, (lerp(-1.1, -0.85, k), -3.1, 0.75), (0, -0.1, 1.72), lens=42, fstop=2.0, foco=(0, -0.6, 2.0))
-        elif t < 6.9:                    # impacto y vuelta de las etiquetas
-            k = p01(t, CAIDAS[3] - 0.24, 3.1)
+        elif t < c4 - 0.24:              # la cuarta, desde abajo
+            k = p01(t, 3.6, c4 - 0.24 - 3.6)
+            encuadrar(cam, (lerp(-1.1, -0.8, k), -3.1, 0.75), (0, -0.1, 1.72), lens=42, fstop=2.0, foco=(0, -0.6, 2.0))
+        elif t < 7.65:                   # impacto y vuelta de las etiquetas
+            k = p01(t, c4 - 0.24, 7.65 - c4 + 0.24)
             encuadrar(cam, (lerp(0.1, 0.0, k), lerp(-5.0, -4.45, eio(k)), 1.0), (0, -0.4, 0.80), lens=52, fstop=2.4, foco=(0, -1.05, 0.8))
-        else:
-            k = p01(t, 6.9, DUR - 6.9)
-            encuadrar(cam, (0, lerp(-5.5, -7.5, eio(k)), 1.0), (0, 0, lerp(0.8, 0.55, k)), lens=45, fstop=4.0, foco=(0, -0.6, 0.6))
+        elif t < 10.25:                  # travelling de la pila a la web real
+            k = eio(p01(t, 7.65, 2.6))
+            encuadrar(cam, (lerp(-0.6, 1.75, k), lerp(-4.6, -4.4, k), 1.35), (lerp(0.75, 2.05, k), 0.0, lerp(1.1, 1.38, k)), lens=lerp(40, 44, k), fstop=2.8,
+                      foco=(lerp(0.0, 2.35, k), lerp(-0.8, 0.75, k), 1.3))
+        elif t < 14.5:                   # la web, de cerca
+            k = p01(t, 10.25, 4.25)
+            encuadrar(cam, (lerp(2.95, 2.75, k), lerp(-3.5, -3.0, eio(k)), 1.75), (2.35, 0.75, lerp(1.62, 1.72, k)), lens=52, fstop=4.0)
+        elif t < 17.75:                  # macro: etiqueta, pespunte y visera
+            k = p01(t, 14.5, 3.25)
+            encuadrar(cam, (lerp(-1.15, -0.75, k), -2.75, lerp(1.15, 1.0, k)), (lerp(-0.1, 0.03, k), -0.9, lerp(0.86, 0.74, k)), lens=80, fstop=2.0, foco=(0, -1.08, 0.75))
+        else:                            # cierre: la pared entera
+            k = p01(t, 17.75, DUR - 17.75)
+            encuadrar(cam, (lerp(0.9, 0.95, k), lerp(-6.6, -8.4, eout(k, 2)), 1.35), (0.95, 0, lerp(0.95, 0.55, k)), lens=45, fstop=4.0, foco=(0, -0.8, 0.7))
     return sc, pose, cam_en
 
 
