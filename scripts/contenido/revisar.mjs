@@ -1,13 +1,15 @@
 // Control de repetición de contenidos (reglas en CLAUDE.md, «Reglas contra la repetición»).
 //   node scripts/contenido/revisar.mjs            revisa historial + plan y regenera PLAN-30-DIAS.md
 //   node scripts/contenido/revisar.mjs --ultimas  muestra las últimas 20 producciones
-import {readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
 const raiz = fileURLToPath(new URL('../../', import.meta.url));
 const leer = (f) => JSON.parse(readFileSync(raiz + f, 'utf8'));
 const historial = leer('historial-contenidos.json').producciones;
 const plan = leer('planificacion.json').plan;
+// Plan propio del Reel de las 19:00 (nivel intermedio); se controla junto con el de las 12:00.
+const plan2 = existsSync(raiz + 'planificacion-reel2.json') ? leer('planificacion-reel2.json').plan : [];
 
 const ESTILOS = ['motion-tech', 'editorial', '3d-conceptual', 'cine', 'personajes', 'experimental', 'showcase'];
 const CAMPOS = ['fecha', 'turno', 'titulo', 'estilo', 'servicio', 'publico', 'objetivo', 'concepto', 'gancho', 'mensaje',
@@ -36,7 +38,7 @@ const parecido = (a, b) => {
 
 const errores = [];
 const avisos = [];
-const todas = [...historial, ...plan].sort((a, b) => (a.fecha + a.turno).localeCompare(b.fecha + b.turno));
+const todas = [...historial, ...plan, ...plan2].sort((a, b) => (a.fecha + a.turno).localeCompare(b.fecha + b.turno));
 const nombre = (p) => `${p.fecha} ${p.turno} «${p.titulo}»`;
 
 const vistas = new Set();
@@ -70,6 +72,7 @@ todas.forEach((p, i) => {
 });
 
 if (plan.length < 30) avisos.push(`El plan tiene ${plan.length} días: completalo hasta 30`);
+if (plan2.length && plan2.length < 30) avisos.push(`El plan de las 19:00 tiene ${plan2.length} días: completalo hasta 30`);
 
 const NOMBRES = {'motion-tech': 'Motion tecnológico', editorial: 'Editorial', '3d-conceptual': '3D conceptual', cine: 'Cinematográfico', personajes: 'Personajes', experimental: 'Experimental', showcase: 'Proyecto real'};
 const dia = (f) => new Date(f + 'T12:00:00Z').toLocaleDateString('es-AR', {weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC'});
@@ -80,9 +83,12 @@ writeFileSync(raiz + 'PLAN-30-DIAS.md', [
   'Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.', '', cuenta, '',
   '| Día | Video | Estilo | Tema · público | Idea | Objetivo |', '|---|---|---|---|---|---|',
   ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${NOMBRES[p.estilo]} | ${p.servicio} · ${p.publico} | ${p.concepto} | ${p.objetivo} |`), '',
+  ...(plan2.length ? ['## Reel de las 19:00 (nivel intermedio)', '', 'Plan aparte en planificacion-reel2.json; la tarea semanal escribe los reel2.json a partir de acá.', '',
+    '| Día | Video | Estilo | Tema · público | Idea | Objetivo |', '|---|---|---|---|---|---|',
+    ...plan2.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${NOMBRES[p.estilo]} | ${p.servicio} · ${p.publico} | ${p.concepto} | ${p.objetivo} |`), ''] : []),
 ].join('\n'));
 
 avisos.forEach((a) => console.log('aviso: ' + a));
 errores.forEach((e) => console.log('ERROR: ' + e));
-console.log(`${historial.length} producciones, ${plan.length} planificadas: ${errores.length} errores, ${avisos.length} avisos`);
+console.log(`${historial.length} producciones, ${plan.length} planificadas a las 12:00 y ${plan2.length} a las 19:00: ${errores.length} errores, ${avisos.length} avisos`);
 process.exit(errores.length ? 1 : 0);
