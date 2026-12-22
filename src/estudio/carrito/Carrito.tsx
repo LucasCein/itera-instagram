@@ -47,7 +47,7 @@ export const Carrito: React.FC<{withAudio?: boolean; fondo?: number; dir?: strin
       <Pensamiento t={t} a={14.85} b={16} texto="no es el precio." size={150} top={1505} />
       <Pensamiento t={t} a={16.62} b={18} texto="Son las vueltas." size={168} top={200} color={AMBAR} />
       <Pensamiento t={t} a={18.2} b={99} texto="Tiendas online donde" size={86} top={175} sans />
-      <Pensamiento t={t} a={19.3} b={99} texto="comprar es fácil." size={158} top={278} color={AMBAR} />
+      <Pensamiento t={t} a={19.3} b={99} texto="comprar es fácil." size={138} top={272} color={AMBAR} />
 
       {cierre > 0 && (
         <>
