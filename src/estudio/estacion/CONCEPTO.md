@@ -8,12 +8,12 @@ Diferencia con lo anterior: nada de miniaturas (24/12) ni taller (23/12): escala
 
 | Plano | t (s) | Lente y movimiento | Qué pasa |
 |---|---|---|---|
-| 1 | 0–3,2 | macro 85 mm, deriva lateral pegada a las paletas | giran y caen en DEMORADO |
-| 2 | 3,2–6,0 | 35 mm contrapicado, grúa que baja | cartel entero: DEMORADO / CANCELADO / NO VINO |
-| 3 | 6,0–9,2 | 60 mm rasante | ola de paletas de izquierda a derecha: RESERVAN SOLOS |
-| 4 | 9,2–11,8 | 85 mm, reloj de andén | la aguja cae justo en la hora |
-| 5 | 11,8–15,2 | 28 mm, grúa hacia atrás | todo el cartel en A HORARIO; entra el tren con el sol detrás |
-| 6 | 15,2–20 | sigue el mismo plano | cierre: «Tu negocio, a horario.» · Ítera · Turnos y reservas online |
+| 1 | 0–1,6 | macro 85 mm, deriva lateral pegada a las paletas | giran y caen en DEMORADO |
+| 2 | 1,6–4,5 y 4,5–7,1 | 35 mm contrapicado, grúa que baja | cartel entero: DEMORADO / CANCELADO / NO VINO |
+| 3 | 7,1–10,7 | 60 mm rasante | ola de paletas de izquierda a derecha: RESERVAN SOLOS |
+| 4 | 10,7–13 | 85 mm, reloj de andén | la aguja cae justo en la hora |
+| 5 | 13–17,2 | 28 mm, grúa hacia atrás | todo el cartel en A HORARIO; entra el tren con el sol detrás |
+| 6 | 17,2–21,5 | sigue el mismo plano | cierre: «Tu negocio, a horario.» · Ítera · Turnos y reservas online |
 
 Sonido: tableteo real de paletas (clics filtrados), campanita de andén de tres notas, contrabajo y escobillas. Sin
 ruido de ambiente constante.
