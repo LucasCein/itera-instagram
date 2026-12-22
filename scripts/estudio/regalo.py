@@ -543,6 +543,14 @@ def local(s, M):
         ad(s.c(0.045, 0.07, (x, y, 0.035), M['teja'], bevel=0.005), 1.5)
         ad(s.h((x, y, 0.14), 0.085, 420, M['hoja1'], hoja=0.018, aplaste=1.1), 1.58 + k * 0.08)
     ad(s.b((0.12, 0.006, 0.12), (-0.24, -0.33, 0.07), M['negro'], rot=(-12, 0, 8)), 1.65)
+    for k, (txt, tam) in enumerate((('HOY', 0.024), ('ABIERTO', 0.024))):   # pizarra de la vereda
+        tz = text_obj('pizarra', txt, tam, 0.0006, M['cal'], font='/usr/share/fonts/truetype/crosextra/Caladea-Bold.ttf')
+        link(s.sc, tz)
+        z = 0.022 - k * 0.036
+        tz.rotation_euler = (math.radians(78), 0, math.radians(8))
+        tz.location = (-0.24 + 0.0055 * math.sin(math.radians(8)), -0.33 - 0.0055 + z * math.sin(math.radians(12)), 0.07 + z)
+        tz.parent = s.p
+        ad(tz, 1.65)
     l = s.luz((-0.05, 0.08, 0.4), 0.0, '#FFC27A', 0.08)
     return A, l
 
@@ -562,7 +570,7 @@ def construir(args):
     M = dict(
         junta=pr('junta', '#B8A48C', 0.9), bald1=noise_rough(pr('bald1', '#C2694A', 0.5), 0.5, 0.15, 30), bald2=noise_rough(pr('bald2', '#E7D3B1', 0.5), 0.5, 0.15, 30),
         cal=yeso('cal', '#F3E8D6', 60, 0.15), teja=noise_rough(pr('teja', '#B4583A', 0.75), 0.75, 0.1, 40, bump=0.08), verde=pr('verde', '#2F6B57', 0.45), verde2=pr('verde2', '#3F8069', 0.45),
-        bronce=metal('bronce', '#C49A55', 0.28), vidrio_calido=pr('vc', '#FFD9A0', 0.2, emit='#FFC27A', emit_str=1.6), madera=madera('m1', '#6E4529', '#472B19', 1.6), madera_c=madera('m2', '#B98654', '#8F6239', 1.8),
+        bronce=metal('bronce', '#C49A55', 0.28), vidrio_calido=pr('vc', '#FFD9A0', 0.2, emit='#FFB765', emit_str=0.75), madera=madera('m1', '#6E4529', '#472B19', 1.6), madera_c=madera('m2', '#B98654', '#8F6239', 1.8),
         hoja1=hoja_mat('hoja1', '#6BA84A'), hoja2=hoja_mat('hoja2', '#438A45'), flor1=hoja_mat('flor1', '#D9418B'), flor2=hoja_mat('flor2', '#F2B632'), uva=pr('uva', '#4A2463', 0.25, coat=0.5),
         lona=(tela('lona1', '#F5EEDF'), tela('lona2', '#663ADA')), mate=noise_rough(pr('mate', '#6B3F22', 0.35), 0.35, 0.1, 30), yerba=pr('yerba', '#5E7A2E', 0.95), termo=metal('termo', '#3E6E62', 0.3), negro=pr('negro', '#15131A', 0.3),
         foquito=pr('foquito', '#FFE3B0', 0.3, emit='#FFB450', emit_str=7), mantel=tela('mantel', '#F6F1E8'), camino=tela('camino', '#B23A3F'), loza=ceramica('loza', '#F7F3EA'), plato2=ceramica('plato2', '#D9A25C'),
@@ -661,7 +669,7 @@ def objetos(o, t):
         k = p01(t, t0 + d * 0.95, 0.34)
         ob.hide_render = k <= 0
         ob.location = dest + Vector((0, 0, 0.55 * (1 - eout(k, 3))))
-    o['luz_local'].energy = 1.7 * eio(p01(t, t0 + 1.75, 0.35))
+    o['luz_local'].energy = 4.5 * eio(p01(t, t0 + 1.75, 0.35))
 
 
 def camara_en(o, t):
@@ -684,7 +692,7 @@ def camara_en(o, t):
     elif i == 4:  # el local se arma
         grua(cam, k, rel('local', (0.6, -1.95, 1.5)), rel('local', (-0.35, -2.0, 1.2)), rel('local', (0, 0, 0.55)), rel('local', (0, 0.05, 0.66)), lens=48, fstop=1.0, foco=rel('local', (0, -0.1, 0.62)))
     else:         # los cuatro mundos encendidos
-        kk = clamp((t - a) / 7.0)
+        kk = clamp((t - a) / (b - a))
         grua(cam, kk, (0.35, -4.4, 2.2), (0.0, -5.9, 2.9), (0, -0.3, 0.6), (0, -0.05, 0.45), lens=38, fstop=1.4, foco=(0, -0.7, 0.6))
 
 
