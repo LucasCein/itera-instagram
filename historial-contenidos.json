@@ -481,6 +481,72 @@
    "archivo": "queue/2026-12-30/reel.mp4",
    "tecnica": "papel-stop-motion",
    "guion": "pausado"
+  },
+  {
+   "fecha": "2026-12-31",
+   "turno": "reel",
+   "titulo": "Última hoja",
+   "estilo": "cine",
+   "servicio": "marca: fin de año",
+   "publico": "comercios minoristas",
+   "objetivo": "reconocimiento de marca",
+   "concepto": "El dueño apaga las luces del local y arranca la última hoja del almanaque; atrás hay una hoja en blanco",
+   "gancho": "Almanaque de pared con una sola hoja",
+   "mensaje": "Gracias por este año. El próximo se escribe con vos",
+   "narrativa": "publicidad emocional",
+   "direccionArtistica": "Local a última hora, luz de calle y fuegos lejanos",
+   "musica": "Piano solo",
+   "cta": "Contanos qué querés cambiar",
+   "referencias": [
+    "BUCK · Dunkin'"
+   ],
+   "archivo": "queue/2026-12-31/reel.mp4",
+   "tecnica": "3d",
+   "guion": "pausado"
+  },
+  {
+   "fecha": "2027-01-01",
+   "turno": "reel",
+   "titulo": "Novedades de la versión 2027",
+   "estilo": "motion-tech",
+   "servicio": "software: evolución de un sistema",
+   "publico": "pymes en crecimiento",
+   "objetivo": "alcance orgánico",
+   "concepto": "Una computadora vieja con gorrito de fiesta instala Tu negocio 2027: las novedades son del negocio («Se corrigió un error por el que trabajabas los domingos»)",
+   "gancho": "Actualización disponible: Tu negocio 2027",
+   "mensaje": "Tu negocio también se puede actualizar",
+   "narrativa": "situación humorística",
+   "direccionArtistica": "Monitor de tubo con interfaz propia estilo años 90 filmada de cerca, mostrador con papel picado y sol de mañana",
+   "musica": "Lámina suelta, sin ritmo",
+   "cta": "Comentá qué corregirías",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": "queue/2027-01-01/reel.mp4",
+   "tecnica": "pantallas",
+   "guion": "dinamico"
+  },
+  {
+   "fecha": "2027-01-02",
+   "turno": "reel",
+   "titulo": "El carrito",
+   "estilo": "personajes",
+   "servicio": "ecommerce: abandono del carrito",
+   "publico": "tiendas de ropa",
+   "objetivo": "generar identificación",
+   "concepto": "Un chango solo en un estacionamiento bajo la lluvia espera al cliente que lo dejó lleno",
+   "gancho": "Chango abandonado bajo un farol",
+   "mensaje": "Muchos carritos no se pierden por precio: se pierden por vueltas",
+   "narrativa": "situación humorística",
+   "direccionArtistica": "Estacionamiento nocturno mojado, el objeto actúa sin cara",
+   "musica": "Acordeón melancólico en chiste, tenue",
+   "cta": "DM",
+   "referencias": [
+    "BUCK · Asana Silos"
+   ],
+   "archivo": "queue/2027-01-02/reel.mp4",
+   "tecnica": "3d",
+   "guion": "pausado"
   }
  ]
 }

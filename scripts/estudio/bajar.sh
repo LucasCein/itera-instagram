@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 N=$1; TOTAL=$2; D=public/estudio/$N/frames; T=$(mktemp -d)
-gh api "repos/lucascein/itera-instagram/releases/tags/render-$N" --jq '.assets[]|.browser_download_url' | xargs -P 6 -I{} sh -c 'curl -sfL --retry 3 -o "'"$T"'/$(basename {})" {}'
+gh api "repos/lucascein/itera-instagram/releases/tags/render-$N" --jq '.assets[]|.browser_download_url' | xargs -P 6 -I{} sh -c 'curl -sfL --retry 5 --retry-all-errors -o "'"$T"'/$(basename {})" {}'
 rm -rf "$D"; mkdir -p "$D"
 for f in "$T"/*.tar; do tar xf "$f" -C "$D"; done
 rm -rf "$T"
