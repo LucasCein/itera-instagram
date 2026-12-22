@@ -1,0 +1,605 @@
+{
+ "_leer": "Plan móvil de 30 días del Reel de las 19:00 (nivel intermedio). Estilos posibles en ese nivel: motion-tech (equipos en sets), editorial (papel y tipografía) y showcase (proyectos reales). Se controla junto con planificacion.json (12:00) con scripts/contenido/revisar.mjs.",
+ "plan": [
+  {
+   "fecha": "2026-12-26",
+   "turno": "reel2",
+   "titulo": "3 preguntas antes de abrir tu tienda",
+   "estilo": "motion-tech",
+   "servicio": "ecommerce: experiencia de compra",
+   "publico": "comercios minoristas",
+   "objetivo": "educar",
+   "concepto": "Tres preguntas que se contestan mientras la tienda se arma sola en el celular: fotos, pagos, envíos",
+   "gancho": "3 preguntas antes de abrir tu tienda online",
+   "mensaje": "Una tienda online que vende empieza por fotos, pagos y envíos claros",
+   "narrativa": "explicación educativa",
+   "direccionArtistica": "Set de podio de día, celular con tienda demo",
+   "musica": "Pad suave",
+   "cta": "DM TIENDA",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2026-12-27",
+   "turno": "reel2",
+   "titulo": "Hablás con quien lo hace",
+   "estilo": "motion-tech",
+   "servicio": "confianza: equipo tecnológico",
+   "publico": "pymes",
+   "objetivo": "generar confianza",
+   "concepto": "Un chat en el que quien contesta es la misma persona que después programa tu sistema",
+   "gancho": "Hablás directo con quien lo hace",
+   "mensaje": "Sin intermediarios: quien te escucha es quien desarrolla",
+   "narrativa": "respuestas a preguntas frecuentes",
+   "direccionArtistica": "Escritorio de noche, chat proyectado en el celular",
+   "musica": "Pad cálido",
+   "cta": "DM HOLA",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2026-12-28",
+   "turno": "reel2",
+   "titulo": "Cerrado por inventario",
+   "estilo": "editorial",
+   "servicio": "software: control de stock",
+   "publico": "distribuidoras",
+   "objetivo": "educar",
+   "concepto": "El cartel CERRADO POR INVENTARIO se tacha letra por letra: cada venta ya descuenta stock",
+   "gancho": "¿Cerrás un día entero para contar stock?",
+   "mensaje": "Con el stock al día no hace falta cerrar para contar",
+   "narrativa": "pregunta provocadora",
+   "direccionArtistica": "Tipografía suiza en papel crema, tinta negra y un solo acento violeta",
+   "musica": "Piano suelto",
+   "cta": "DM STOCK",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2026-12-29",
+   "turno": "reel2",
+   "titulo": "23:40",
+   "estilo": "motion-tech",
+   "servicio": "automatización: consultas fuera de horario",
+   "publico": "gimnasios y clubes",
+   "objetivo": "conseguir clientes",
+   "concepto": "Una consulta por la cuota a las 23:40 recibe horarios, precio y link de inscripción en segundos",
+   "gancho": "23:40: «¿Cuánto sale la cuota?»",
+   "mensaje": "Las consultas de la noche también pueden terminar en inscripción",
+   "narrativa": "demostración de funcionalidad",
+   "direccionArtistica": "Escritorio de noche con lámpara, chat en el celular",
+   "musica": "Pad nocturno con campana lejana",
+   "cta": "DM SOCIOS",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2026-12-30",
+   "turno": "reel2",
+   "titulo": "Versión final final",
+   "estilo": "editorial",
+   "servicio": "automatización: organización de información",
+   "publico": "empresas de servicios",
+   "objetivo": "generar identificación",
+   "concepto": "Nombres de archivo que se apilan (presupuesto_final_FINAL_v7.xlsx) hasta que todo pasa a un solo lugar",
+   "gancho": "presupuesto_final_FINAL_v7.xlsx",
+   "mensaje": "Cuando la información vive en un solo lugar, no hay versiones que perseguir",
+   "narrativa": "situación humorística",
+   "direccionArtistica": "Tipografía monoespaciada sobre papel, pila de nombres que se ordena",
+   "musica": "Marimba suave",
+   "cta": "DM ORDEN",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2026-12-31",
+   "turno": "reel2",
+   "titulo": "La obra en una pantalla",
+   "estilo": "showcase",
+   "servicio": "software: gestión por obra",
+   "publico": "constructoras",
+   "objetivo": "mostrar portfolio",
+   "concepto": "Recorrido por el sistema real que hicimos para Ceyba, en la laptop de la oficina",
+   "gancho": "Así se ve una obra cuando todo está en un sistema",
+   "mensaje": "Un sistema hecho para cómo trabaja una constructora de verdad",
+   "narrativa": "recorrido de proyecto",
+   "direccionArtistica": "Oficina de noche, laptop con el sistema real de Ceyba (captura)",
+   "musica": "Pulso tranquilo",
+   "cta": "Mirá más en la web",
+   "referencias": [
+    "iteraconsultora.com.ar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-01",
+   "turno": "reel2",
+   "titulo": "Propósitos 2027",
+   "estilo": "editorial",
+   "servicio": "marca: año nuevo",
+   "publico": "pymes",
+   "objetivo": "generar reconocimiento de marca",
+   "concepto": "Una lista de propósitos del negocio escrita a mano en tipografía que se van cumpliendo uno por uno",
+   "gancho": "Propósito 2027: dejar de copiar y pegar",
+   "mensaje": "Este año, que el negocio trabaje para vos y no al revés",
+   "narrativa": "publicidad aspiracional",
+   "direccionArtistica": "Papel de libreta, tipografía editorial grande, tildes violetas",
+   "musica": "Piano luminoso",
+   "cta": "Feliz 2027",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-02",
+   "turno": "reel2",
+   "titulo": "Entró un pedido",
+   "estilo": "motion-tech",
+   "servicio": "ecommerce: gestión de pedidos",
+   "publico": "tiendas de ropa",
+   "objetivo": "demostrar capacidad técnica",
+   "concepto": "Un pedido web recorre solo: descuenta stock, confirma el pago, arma la etiqueta y avisa al cliente",
+   "gancho": "Entró un pedido. ¿Y ahora qué?",
+   "mensaje": "Cada pedido puede seguir su camino sin que lo empujes",
+   "narrativa": "demostración de funcionalidad",
+   "direccionArtistica": "Escritorio de día, flujo de pasos con la tienda en el celular",
+   "musica": "Pulsos de marimba",
+   "cta": "DM PEDIDOS",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-03",
+   "turno": "reel2",
+   "titulo": "Día 30",
+   "estilo": "motion-tech",
+   "servicio": "software: contabilidad",
+   "publico": "pymes",
+   "objetivo": "educar",
+   "concepto": "El cierre de mes como maratón de facturas sueltas contra un tablero que ya tiene todo sumado",
+   "gancho": "Día 30: la maratón de facturas",
+   "mensaje": "El cierre de mes puede ser un trámite, no una maratón",
+   "narrativa": "comparación antes y después",
+   "direccionArtistica": "Oficina de día, laptop con tablero demo",
+   "musica": "Reloj suave que se calma",
+   "cta": "DM CIERRE",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-04",
+   "turno": "reel2",
+   "titulo": "Lo primero no es programar",
+   "estilo": "editorial",
+   "servicio": "confianza: cómo desarrollamos",
+   "publico": "pymes en crecimiento",
+   "objetivo": "generar confianza",
+   "concepto": "Los cuatro pasos antes del código: escuchar, recorrer el negocio, dibujar y probar con vos",
+   "gancho": "Lo primero que hacemos no es programar",
+   "mensaje": "Antes de programar, entendemos cómo trabaja tu negocio",
+   "narrativa": "explicación educativa",
+   "direccionArtistica": "Composición suiza con números grandes 01-04",
+   "musica": "Piano y cuerdas suaves",
+   "cta": "DM CHARLEMOS",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-05",
+   "turno": "reel2",
+   "titulo": "Por mayor, desde el celular",
+   "estilo": "showcase",
+   "servicio": "ecommerce: catálogo mayorista",
+   "publico": "mayoristas",
+   "objetivo": "mostrar portfolio",
+   "concepto": "La tienda mayorista real de KHAM recorrida en el celular: catálogo, cantidades y pedido",
+   "gancho": "Así compra un cliente mayorista desde el celular",
+   "mensaje": "Un catálogo mayorista pensado para pedir rápido",
+   "narrativa": "recorrido de proyecto",
+   "direccionArtistica": "Podio de día, captura real de khammayorista.com",
+   "musica": "Ritmo liviano",
+   "cta": "Mirá más en la web",
+   "referencias": [
+    "iteraconsultora.com.ar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-06",
+   "turno": "reel2",
+   "titulo": "Un precio, todos lados",
+   "estilo": "motion-tech",
+   "servicio": "automatización: sincronización de datos",
+   "publico": "comercios minoristas",
+   "objetivo": "demostrar capacidad técnica",
+   "concepto": "Cambiás un precio una vez y se actualiza en la web, el local y la lista de WhatsApp",
+   "gancho": "¿En cuántos lugares cambiás un precio?",
+   "mensaje": "Cambiás el precio una vez y queda igual en todos lados",
+   "narrativa": "transformación sorprendente",
+   "direccionArtistica": "Set de estudio de noche, cifras que se reescriben en tres pantallas",
+   "musica": "Clicks y pad",
+   "cta": "DM PRECIOS",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-07",
+   "turno": "reel2",
+   "titulo": "¿Y si mañana no venís?",
+   "estilo": "editorial",
+   "servicio": "software: control administrativo",
+   "publico": "pymes en crecimiento",
+   "objetivo": "generar identificación",
+   "concepto": "Todo lo que solo sabe el dueño (claves, precios, deudas) escrito en tarjetas que pasan a un sistema",
+   "gancho": "¿Y si mañana no venís?",
+   "mensaje": "Un negocio ordenado no depende de que vos estés",
+   "narrativa": "pregunta provocadora",
+   "direccionArtistica": "Tipografía grande sobre papel oscuro, preguntas en serif itálica",
+   "musica": "Bajo sostenido suave",
+   "cta": "DM ORDEN",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-08",
+   "turno": "reel2",
+   "titulo": "El informe del lunes",
+   "estilo": "motion-tech",
+   "servicio": "software: reportes empresariales",
+   "publico": "empresas de servicios",
+   "objetivo": "conseguir clientes",
+   "concepto": "El lunes a las 9 el informe ya está armado: ventas, cobros y pendientes en una pantalla",
+   "gancho": "El informe del lunes, listo el lunes a las 9",
+   "mensaje": "Los números de la semana te esperan armados, no al revés",
+   "narrativa": "comparación antes y después",
+   "direccionArtistica": "Oficina de día, laptop con tablero demo",
+   "musica": "Tic-tac que se ordena",
+   "cta": "DM INFORMES",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-09",
+   "turno": "reel2",
+   "titulo": "Tu diseño, tu pedido",
+   "estilo": "showcase",
+   "servicio": "ecommerce: productos personalizados",
+   "publico": "marcas de producto",
+   "objetivo": "mostrar portfolio",
+   "concepto": "La web real de Curnuta mostrando cómo el cliente arma su producto antes de comprar",
+   "gancho": "El cliente arma su producto y lo compra",
+   "mensaje": "Vender productos personalizados sin ida y vuelta de mensajes",
+   "narrativa": "demostración de funcionalidad",
+   "direccionArtistica": "Escritorio de día, captura real de curnuta.com",
+   "musica": "Pop suave",
+   "cta": "Mirá más en la web",
+   "referencias": [
+    "iteraconsultora.com.ar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-10",
+   "turno": "reel2",
+   "titulo": "Recordatorio que llega solo",
+   "estilo": "motion-tech",
+   "servicio": "automatización: notificaciones automáticas",
+   "publico": "profesionales independientes",
+   "objetivo": "conseguir clientes",
+   "concepto": "Un recordatorio sale solo 24 horas antes y el cliente confirma con un toque",
+   "gancho": "Mañana 10:00. ¿Confirmás?",
+   "mensaje": "Menos ausencias cuando el recordatorio sale solo",
+   "narrativa": "demostración de funcionalidad",
+   "direccionArtistica": "Podio de noche, aviso en la pantalla bloqueada",
+   "musica": "Campanita y pad",
+   "cta": "DM AVISOS",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-11",
+   "turno": "reel2",
+   "titulo": "© 2019",
+   "estilo": "editorial",
+   "servicio": "web: páginas desactualizadas",
+   "publico": "comercios minoristas",
+   "objetivo": "educar",
+   "concepto": "El pie de página de una web dice © 2019 y el texto pregunta qué piensa el cliente al verlo",
+   "gancho": "Tu web todavía dice © 2019",
+   "mensaje": "Una web vieja hace dudar a quien no te conoce",
+   "narrativa": "pregunta provocadora",
+   "direccionArtistica": "Tipografía suiza, año gigante que se actualiza",
+   "musica": "Piano con un golpe seco",
+   "cta": "DM WEB",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-12",
+   "turno": "reel2",
+   "titulo": "¿Tiene en M?",
+   "estilo": "motion-tech",
+   "servicio": "ecommerce: organización de productos",
+   "publico": "tiendas de ropa",
+   "objetivo": "educar",
+   "concepto": "Filtros por talle, color y precio que encuentran la prenda en dos toques",
+   "gancho": "¿Tiene en M?",
+   "mensaje": "Si encontrar un producto es fácil, comprarlo también",
+   "narrativa": "explicación educativa",
+   "direccionArtistica": "Escritorio de día, tienda demo con filtros en el celular",
+   "musica": "Ritmo de percusión liviana",
+   "cta": "DM TIENDA",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-13",
+   "turno": "reel2",
+   "titulo": "Te googlearon",
+   "estilo": "editorial",
+   "servicio": "web: credibilidad del negocio",
+   "publico": "empresas de servicios",
+   "objetivo": "generar confianza",
+   "concepto": "Una recomendación, una búsqueda en Google y lo que encuentra la persona: la historia contada solo con tipografía",
+   "gancho": "Te recomendaron. Te googlearon.",
+   "mensaje": "La recomendación se confirma o se pierde en tu web",
+   "narrativa": "pequeña historia",
+   "direccionArtistica": "Editorial en papel oscuro, frases que aparecen como en una búsqueda",
+   "musica": "Teclas suaves",
+   "cta": "DM WEB",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-14",
+   "turno": "reel2",
+   "titulo": "Sin volver a tipear",
+   "estilo": "motion-tech",
+   "servicio": "automatización: documentos sin recarga",
+   "publico": "constructoras",
+   "objetivo": "conseguir clientes",
+   "concepto": "Presupuesto aprobado que se convierte en orden y en remito sin volver a escribir un dato",
+   "gancho": "¿Cuántas veces escribís el mismo dato?",
+   "mensaje": "El dato se carga una vez y viaja solo de un papel al siguiente",
+   "narrativa": "comparación antes y después",
+   "direccionArtistica": "Oficina de noche, laptop con documentos demo",
+   "musica": "Clicks ordenados",
+   "cta": "DM PAPELES",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-15",
+   "turno": "reel2",
+   "titulo": "Una web que se lee en el celular",
+   "estilo": "showcase",
+   "servicio": "ecommerce: compra desde el celular",
+   "publico": "marcas de producto",
+   "objetivo": "mostrar portfolio",
+   "concepto": "La web real de Curnuta recorrida en el celular, mostrando cómo se adapta cada sección",
+   "gancho": "Tu web, en la mano de tu cliente",
+   "mensaje": "Un diseño pensado primero para el celular",
+   "narrativa": "recorrido de proyecto",
+   "direccionArtistica": "Podio de noche, captura real de Curnuta en el celular",
+   "musica": "Pad brillante",
+   "cta": "Mirá más en la web",
+   "referencias": [
+    "iteraconsultora.com.ar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-16",
+   "turno": "reel2",
+   "titulo": "Del formulario al vendedor",
+   "estilo": "motion-tech",
+   "servicio": "web: captación de clientes",
+   "publico": "inmobiliarias",
+   "objetivo": "conseguir clientes",
+   "concepto": "Una consulta desde la web llega ordenada y se asigna a un vendedor con aviso inmediato",
+   "gancho": "Alguien preguntó por la casa. ¿Quién le contesta?",
+   "mensaje": "Cada consulta de la web llega a alguien que la contesta",
+   "narrativa": "demostración de funcionalidad",
+   "direccionArtistica": "Escritorio de día, flujo de la consulta",
+   "musica": "Pulso medio",
+   "cta": "DM CONSULTAS",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-17",
+   "turno": "reel2",
+   "titulo": "Lo que nos preguntan",
+   "estilo": "editorial",
+   "servicio": "confianza: preguntas frecuentes",
+   "publico": "pymes",
+   "objetivo": "resolver dudas",
+   "concepto": "Tres preguntas reales antes de empezar: cuánto tarda, de quién es el sistema, qué pasa si algo falla",
+   "gancho": "¿De quién es el sistema cuando lo terminamos?",
+   "mensaje": "Antes de empezar, todas las respuestas sobre la mesa",
+   "narrativa": "respuestas a preguntas frecuentes",
+   "direccionArtistica": "Composición tipográfica en tres columnas, signos de pregunta gigantes",
+   "musica": "Piano conversado",
+   "cta": "DM PREGUNTAS",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-18",
+   "turno": "reel2",
+   "titulo": "Reservá con seña",
+   "estilo": "motion-tech",
+   "servicio": "software: sistemas de turnos",
+   "publico": "profesionales independientes",
+   "objetivo": "conseguir clientes",
+   "concepto": "El cliente elige horario y deja una seña online: el turno queda firme",
+   "gancho": "¿Te faltaron sin avisar?",
+   "mensaje": "Un turno con seña es un turno que se respeta",
+   "narrativa": "demostración de funcionalidad",
+   "direccionArtistica": "Podio de día, reserva y pago en el celular",
+   "musica": "Pad con campana",
+   "cta": "DM TURNOS",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-19",
+   "turno": "reel2",
+   "titulo": "Ordenamos negocios",
+   "estilo": "editorial",
+   "servicio": "marca: manifiesto",
+   "publico": "pymes",
+   "objetivo": "generar reconocimiento de marca",
+   "concepto": "Manifiesto tipográfico de Ítera: no vendemos software, ordenamos negocios",
+   "gancho": "No vendemos software.",
+   "mensaje": "Ordenamos negocios para que puedan crecer",
+   "narrativa": "publicidad aspiracional",
+   "direccionArtistica": "Tipografía enorme en papel crema, una línea por plano",
+   "musica": "Cuerdas que crecen",
+   "cta": "Ítera",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-20",
+   "turno": "reel2",
+   "titulo": "Stock bajo, aviso alto",
+   "estilo": "motion-tech",
+   "servicio": "automatización: alertas de stock",
+   "publico": "distribuidoras",
+   "objetivo": "demostrar capacidad técnica",
+   "concepto": "Cuando un producto baja del mínimo, llega el aviso y el pedido al proveedor queda armado",
+   "gancho": "Quedan 3. Ya te avisamos.",
+   "mensaje": "El faltante se avisa antes de que te pregunten",
+   "narrativa": "demostración de funcionalidad",
+   "direccionArtistica": "Set de estudio de día, aviso y pedido en pantalla",
+   "musica": "Marimba con alerta suave",
+   "cta": "DM STOCK",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-21",
+   "turno": "reel2",
+   "titulo": "Pedidos que llegan ordenados",
+   "estilo": "showcase",
+   "servicio": "ecommerce: gestión de pedidos mayoristas",
+   "publico": "mayoristas",
+   "objetivo": "mostrar portfolio",
+   "concepto": "Recorrido por la tienda real de KHAM en la laptop: cómo se arma un pedido grande",
+   "gancho": "Un pedido de 40 productos, en un minuto",
+   "mensaje": "Un mayorista vende más cuando pedir es fácil",
+   "narrativa": "recorrido de proyecto",
+   "direccionArtistica": "Oficina de día, captura real de khammayorista.com",
+   "musica": "Ritmo liviano",
+   "cta": "Mirá más en la web",
+   "referencias": [
+    "iteraconsultora.com.ar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-22",
+   "turno": "reel2",
+   "titulo": "¿A qué hora cierra tu web?",
+   "estilo": "editorial",
+   "servicio": "ecommerce: pedidos online",
+   "publico": "restaurantes",
+   "objetivo": "conseguir clientes",
+   "concepto": "Un cartel de horario de atención cuyos números se borran hasta quedar: SIEMPRE",
+   "gancho": "¿A qué hora cierra tu web?",
+   "mensaje": "Los pedidos para llevar pueden entrar aunque estés cocinando",
+   "narrativa": "pregunta provocadora",
+   "direccionArtistica": "Cartel tipográfico de vidriera reinterpretado en papel",
+   "musica": "Guitarra suave",
+   "cta": "DM PEDIDOS",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-23",
+   "turno": "reel2",
+   "titulo": "Pip",
+   "estilo": "motion-tech",
+   "servicio": "software: gestión de inventarios",
+   "publico": "comercios minoristas",
+   "objetivo": "demostrar capacidad técnica",
+   "concepto": "Cada código que pasa por el lector descuenta stock y actualiza el tablero al instante",
+   "gancho": "Pip. Uno menos en stock.",
+   "mensaje": "El inventario se actualiza en cada venta, sin contar a mano",
+   "narrativa": "demostración de funcionalidad",
+   "direccionArtistica": "Escritorio de noche, tablero demo en la laptop",
+   "musica": "Beeps convertidos en ritmo",
+   "cta": "DM INVENTARIO",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-24",
+   "turno": "reel2",
+   "titulo": "Antes de firmar",
+   "estilo": "editorial",
+   "servicio": "confianza: errores al contratar software",
+   "publico": "pymes en crecimiento",
+   "objetivo": "educar",
+   "concepto": "Las cuatro preguntas para hacerle a cualquiera antes de contratar un desarrollo, en tarjetas tipográficas",
+   "gancho": "Antes de contratar un sistema, preguntá esto",
+   "mensaje": "Contratar bien un desarrollo empieza por preguntar bien",
+   "narrativa": "explicación educativa",
+   "direccionArtistica": "Composición suiza en papel oscuro, numeración grande",
+   "musica": "Piano seco",
+   "cta": "DM CONSEJOS",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  }
+ ]
+}

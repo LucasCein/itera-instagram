@@ -17,7 +17,7 @@ type SetInfo = {tipo: string; w: number; h: number; quad?: Quad; aspecto?: numbe
 const sets = SETS as unknown as Record<string, SetInfo>;
 
 export type Kind = 'telefono' | 'laptop' | 'fondo';
-type Ctx = {on: boolean; kind: Kind; set: string; node: HTMLDivElement | null; registrar: (n: HTMLDivElement | null) => void};
+type Ctx = {on: boolean; kind: Kind; set: string; node: HTMLDivElement | null; registrar: (n: HTMLDivElement | null) => void; papel?: boolean};
 const IntermedioCtx = createContext<Ctx>({on: false, kind: 'fondo', set: '', node: null, registrar: () => undefined});
 
 // Qué tipo de set usa cada escena.
@@ -46,13 +46,15 @@ export const matrixFor = (W: number, H: number, q: Quad) => {
 };
 
 // Envuelve cada escena: decide el set y prepara el nodo donde se proyecta la pantalla.
-export const EscenaIntermedia: React.FC<{s: any; mode: string; index: number; children: React.ReactNode}> = ({s, mode, index, children}) => {
+// estilo 'editorial' (estrategia de diversidad, Lucas 22/12): las escenas sin equipo van sobre papel y grilla tipográfica
+// en lugar del set fotorrealista; las que muestran un teléfono o una laptop siguen usando el set.
+export const EscenaIntermedia: React.FC<{s: any; mode: string; index: number; estilo?: string; children: React.ReactNode}> = ({s, mode, index, estilo, children}) => {
   const [node, setNode] = useState<HTMLDivElement | null>(null);
   const kind = kindOf(s);
   const set = s.set && sets[s.set] ? s.set : pick(kind, mode, index);
   return (
     // el nodo de proyección lo crea SetFondo dentro del Stage (misma capa y mismo empuje que la foto del set)
-    <IntermedioCtx.Provider value={{on: true, kind, set, node, registrar: setNode}}>{children}</IntermedioCtx.Provider>
+    <IntermedioCtx.Provider value={{on: true, kind, set, node, registrar: setNode, papel: estilo === 'editorial' && kind === 'fondo'}}>{children}</IntermedioCtx.Provider>
   );
 };
 
@@ -61,9 +63,10 @@ export const useIntermedio = () => useContext(IntermedioCtx);
 // Fondo del Stage en nivel intermedio: foto del set + empuje de cámara + pantalla proyectada + velos.
 export const SetFondo: React.FC<{d: number; mode: string; z: number}> = ({d, mode, z}) => {
   const f = useCurrentFrame();
-  const {set, kind, registrar} = useIntermedio();
+  const {set, kind, registrar, papel} = useIntermedio();
   const info = sets[set];
   const noche = mode === 'noche';
+  if (papel) return <Papel d={d} noche={noche} />;
   // el set se mueve un poco más que el texto: parallax
   const push = interpolate(f, [0, d], [1.0, 1.06]);
   const drift = interpolate(f, [0, d], [-10, 10]);
@@ -122,4 +125,21 @@ export const Laptop: React.FC<{w?: number; children?: React.ReactNode; glare?: n
   const W = w * 0.88;
   const H = W * (sets[set]?.aspecto ?? 0.625);
   return <Proyectada W={W} H={H} radius={6} bg="#fff">{p.children}</Proyectada>;
+};
+
+// Fondo editorial: papel con grilla de columnas y una regla que se dibuja; nada de dispositivos ni degradés violetas.
+const Papel: React.FC<{d: number; noche: boolean}> = ({d, noche}) => {
+  const f = useCurrentFrame();
+  const tinta = noche ? 'rgba(243,239,230,' : 'rgba(23,18,43,';
+  const regla = interpolate(f, [0, Math.min(40, d)], [0, 1], {extrapolateRight: 'clamp'});
+  const deriva = interpolate(f, [0, d], [0, -24]);
+  return (
+    <AbsoluteFill style={{background: noche ? '#16112A' : '#F3EFE6'}}>
+      <AbsoluteFill style={{transform: `translateX(${deriva}px)`}}>
+        {[0, 1, 2, 3, 4].map((i) => <div key={i} style={{position: 'absolute', top: 0, bottom: 0, left: 90 + i * 225, width: 1.5, background: tinta + '0.09)'}} />)}
+      </AbsoluteFill>
+      <div style={{position: 'absolute', left: 90, top: 210, height: 4, width: 900 * regla, background: tinta + '0.9)'}} />
+      <div style={{position: 'absolute', left: 90, right: 90, bottom: 150, height: 2, background: tinta + '0.25)'}} />
+    </AbsoluteFill>
+  );
 };

@@ -8,14 +8,14 @@ import {Project, Chat, PhoneNotifs, Search, Ecommerce, Loading, Calendar, Dashbo
 import {LoopCameo} from '../loop/LoopCameo';
 import {EscenaIntermedia} from './intermedio';
 
-const Nivel: React.FC<{on: boolean; s: ProScene; mode: string; index: number; children: React.ReactNode}> = ({on, children, ...p}) =>
+const Nivel: React.FC<{on: boolean; s: ProScene; mode: string; index: number; estilo?: string; children: React.ReactNode}> = ({on, children, ...p}) =>
   on ? <EscenaIntermedia {...p}>{children}</EscenaIntermedia> : <>{children}</>;
 import {Flow, Automation, Steps, Problem, Storm, Sheet, Boxes, Compare, Slider, Clock, Stat} from './scenes/SystemScenes';
 
 // Reel premium automático (1080x1920, 60 fps). Usa los MISMOS guiones JSON de queue/ (mismos tipos de escena),
 // pero cada escena está rediseñada con la calidad de la campaña "Copiar y pegar".
 export type ProScene = {type: string; say?: string; seconds?: number; audio?: string; mode?: Mode; [k: string]: any};
-export type ReelProProps = {scenes: ProScene[]; bed?: string; format?: string; subtitles?: boolean; music?: string; nivel?: 'intermedio'};
+export type ReelProProps = {scenes: ProScene[]; bed?: string; format?: string; subtitles?: boolean; music?: string; nivel?: 'intermedio'; estilo?: string};
 
 const SCENES: Record<string, React.FC<SceneProps>> = {
   hook: Hook, bigtext: BigText, cta: CTA, project: Project, chat: Chat, phone: PhoneNotifs, search: Search, ecommerce: Ecommerce,
@@ -51,7 +51,7 @@ const WithTalk: React.FC<{audio: string; offset: number; render: (talk: number) 
 const Talk: React.FC<{audio?: string; offset: number; render: (talk: number) => React.ReactNode}> = (p) =>
   p.audio ? <WithTalk audio={p.audio} offset={p.offset} render={p.render} /> : <>{p.render(0)}</>;
 
-export const ReelPro: React.FC<ReelProProps> = ({scenes, bed, format, subtitles, nivel}) => {
+export const ReelPro: React.FC<ReelProProps> = ({scenes, bed, format, subtitles, nivel, estilo}) => {
   const lay = layout(scenes);
   // Formatos: 'presentador' (solo presentador), 'loop' (solo Loop), 'duo' (los dos), 'pantalla' (sin personajes).
   const cast = format === 'loop' ? 'loop' : format === 'duo' ? 'duo' : format === 'presentador' || format === 'guia' || format === 'podcast' ? 'host' : undefined;
@@ -71,7 +71,7 @@ export const ReelPro: React.FC<ReelProProps> = ({scenes, bed, format, subtitles,
         return (
           <Sequence key={i} from={l.from} durationInFrames={l.dur} name={`${i} ${s.type}`}>
             <Enter i={i} change={change}>
-              <Nivel on={nivel === 'intermedio'} s={s} mode={mode} index={i}>
+              <Nivel on={nivel === 'intermedio'} s={s} mode={mode} index={i} estilo={estilo}>
               {withHost ? (
                 <Talk audio={s.audio} offset={voiceOffset} render={(talk) => <Scene s={s} d={l.dur} mode={mode} index={i} total={scenes.length} presenter cast={cast} talk={talk} />} />
               ) : (
