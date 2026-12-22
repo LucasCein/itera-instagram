@@ -1,0 +1,1 @@
+{"nombre": "palabra", "script": "scripts/estudio/palabra.py", "antes": ["python scripts/estudio/palabra_mallas.py"], "total": 480, "partes": 10, "w": 720, "h": 1280, "samples": 16}
