@@ -137,21 +137,17 @@ for (let bar = 0; bar * 4 < endBeat; bar++) {
   for (let b = 0; b < 4 && b0 + b < endBeat; b++) {
     const bb = b0 + b;
     if (bar === 0 && b < 2) { place(L, R, bass(root - 12 + key, BEAT * 0.9, 220, 0.35), bb * BEAT); continue; } // entrada suave
-    place(L, R, kick(bright ? 0.8 : 0.72), bb * BEAT);
-    if (bright && (b === 1 || b === 3)) place(L, R, clap(), bb * BEAT, 0.75);
-    for (const s16 of bright ? [0.25, 0.5, 0.75] : [0.5]) place(L, R, hat(s16 === 0.5 && bright), (bb + s16) * BEAT, s16 === 0.5 ? 0.7 : 0.5, 0.25);
-    for (const e of [0, 0.5]) place(L, R, bass(root - 12 + key + (bright && e && b % 2 ? 12 : 0), BEAT * 0.45, bright ? 650 : 380, 0.38), (bb + e) * BEAT);
+    // Música tranquila (Lucas, 22/12: la anterior era invasiva): sin batería, bajo suave solo en el primer tiempo.
+    if (b === 0) place(L, R, bass(root - 12 + key, BEAT * 3.5, 300, 0.3), bb * BEAT);
     if (bright) {
       const arp = ch.slice(-3).map((m) => m + 12 + key);
-      place(L, R, pluck(arp[b % arp.length], 0.09), bb * BEAT, 1, 0.3);
-      place(L, R, pluck(arp[(b + 1) % arp.length], 0.07), (bb + 0.5) * BEAT, 1, -0.3);
+      if (b % 2 === 0) place(L, R, pluck(arp[(bar + b / 2) % arp.length], 0.05), bb * BEAT, 1, b ? -0.3 : 0.3);
     }
   }
 }
 const fin = BRIGHT[0][1].map((m) => m + key);
 place(L, R, pad([36 + key + 12, ...fin, fin[1] + 12], BEAT * 7, 3000, 0.15), endBeat * BEAT);
-place(L, R, kick(0.9), endBeat * BEAT);
-place(L, R, gain(fx('impact'), 0.3), endBeat * BEAT);
+place(L, R, gain(fx('impact'), 0.12), endBeat * BEAT);
 
 // ---------- voz: envolvente para bajar la música cuando se habla ----------
 const voice = new Float32Array(N);
@@ -175,7 +171,7 @@ let peak = 0;
 const mixL = new Float32Array(N), mixR = new Float32Array(N);
 for (let i = 0; i < N; i++) {
   const duck = (1 - Math.min(0.55, vEnv[i] * 4)) * (1 - Math.min(0.3, fEnv[i] * 0.6));
-  const musicLevel = hasVoice ? 0.55 : 0.9; // con voz, la música va de fondo
+  const musicLevel = hasVoice ? 0.35 : 0.7; // con voz, la música va de fondo
   const fxLevel = hasVoice ? 0.6 : 0.85;
   let l = L[i] * duck * musicLevel + SL[i] * fxLevel, r = R[i] * duck * musicLevel + SRr[i] * fxLevel;
   const fo = Math.min(1, (N - i) / (0.8 * SR));
