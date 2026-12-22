@@ -593,7 +593,7 @@ def objetos(o, t):
     carro = o['carro']
     BL = 0.62
     k = eio(p01(t, 7.95, 1.2))
-    xa, xb = PRENSA.x - BL / 2 - 0.1, PRENSA.x + BL / 2 + 0.1
+    xa, xb = PRENSA.x - BL / 2 - 0.1, PRENSA.x + BL / 2 - 0.04   # termina sobre la cama (no invade el plano de la notebook)
     carro.location.x = lerp(xa, xb, k) if t < 9.3 else xb
     o['cilindro'].rotation_euler = (math.radians(90), (carro.location.x - xa) / 0.075, 0)
     kl = eio(p01(t, 9.5, 1.4))
@@ -611,7 +611,7 @@ def camara_en(o, t):
     k = (t - a) / (b - a)
     C, P, N = CAJA, PRENSA, NOTE
     if i == 0:    # macro rasante sobre la caja de tipos
-        x = lerp(C.x - 0.16, C.x + 0.04, eio(k))
+        x = lerp(C.x - 0.2, C.x + 0.1, k)
         encuadrar(cam, (x, C.y - 0.3, C.z + 0.2), (x + 0.02, C.y - 0.04, C.z), lens=70, fstop=2.4, foco=(x + 0.02, C.y - 0.09, C.z + 0.024))
     elif i == 1:  # cenital sobre el componedor que se llena
         tgt = (COMP.x - 0.104, COMP.y + 0.002, COMP.z + 0.023)
