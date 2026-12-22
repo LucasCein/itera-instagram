@@ -10,7 +10,7 @@ Es una guía móvil: antes de producir cada video se comparan tres propuestas y 
 |---|---|---|---|---|---|
 | sáb 26-12 | **A horario** | 3D conceptual | software: turnos · centros de estética | La agenda es un cartel de estación: DEMORADO, CANCELADO, NO VINO; con un sistema pasa a A HORARIO y entra el tren | demostrar capacidad técnica |
 | dom 27-12 | **La misma palabra** | Editorial | web: primera impresión · profesionales independientes | La palabra CONFIANZA, idéntica, en cartón mojado, chapa oxidada, plástico, mármol y bronce: cambia el material y cambia lo que creés | alcance orgánico |
-| lun 28-12 | **El depósito de gorras** | Proyecto real | ecommerce: catálogo mayorista · mayoristas | Recorrido por la tienda real de KHAM montada como un depósito: cada pasillo es una función | portfolio |
+| lun 28-12 | **El depósito de gorras** | Proyecto real | ecommerce: catálogo mayorista · mayoristas | KHAM por dentro: un depósito luminoso donde cada pasillo es una función del catálogo y se recorre de punta a punta | portfolio |
 | mar 29-12 | **El carrito** | Personajes | ecommerce: abandono del carrito · tiendas de ropa | Un chango solo en un estacionamiento bajo la lluvia espera al cliente que lo dejó lleno | generar identificación |
 | mié 30-12 | **Obra de papel** | Experimental | software: compras y proveedores · constructoras | Un edificio se levanta en stop motion con remitos y facturas; falta uno y la obra se frena | conseguir clientes |
 | jue 31-12 | **Última hoja** | Cinematográfico | marca: fin de año · comercios minoristas | El dueño apaga las luces del local y arranca la última hoja del almanaque; atrás hay una hoja en blanco | reconocimiento de marca |
