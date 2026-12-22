@@ -371,6 +371,26 @@
    "cta": "WEB",
    "referencias": [],
    "archivo": "queue/2026-12-25/reel2.json"
+  },
+  {
+   "fecha": "2026-12-26",
+   "turno": "reel",
+   "titulo": "A horario",
+   "estilo": "3d-conceptual",
+   "servicio": "software: turnos",
+   "publico": "centros de estética",
+   "objetivo": "demostrar capacidad técnica",
+   "concepto": "La agenda es un cartel de estación: DEMORADO, CANCELADO, NO VINO; con un sistema pasa a A HORARIO y entra el tren",
+   "gancho": "Paletas que giran y caen en DEMORADO",
+   "mensaje": "Tu agenda puede salir siempre a horario",
+   "narrativa": "metáfora visual",
+   "direccionArtistica": "Terminal de hierro y vidrio, cartel mecánico",
+   "musica": "Vibráfono espaciado",
+   "cta": "DM",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": "queue/2026-12-26/reel.mp4"
   }
  ]
 }

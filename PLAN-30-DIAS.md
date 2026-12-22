@@ -4,11 +4,10 @@
 
 Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.
 
-3D conceptual 5 · Editorial 5 · Proyecto real 4 · Personajes 4 · Experimental 4 · Cinematográfico 5 · Motion tecnológico 4
+Editorial 5 · Proyecto real 4 · Personajes 4 · Experimental 4 · Cinematográfico 5 · Motion tecnológico 4 · 3D conceptual 4
 
 | Día | Video | Estilo | Tema · público | Idea | Objetivo |
 |---|---|---|---|---|---|
-| sáb 26-12 | **A horario** | 3D conceptual | software: turnos · centros de estética | La agenda es un cartel de estación: DEMORADO, CANCELADO, NO VINO; con un sistema pasa a A HORARIO y entra el tren | demostrar capacidad técnica |
 | dom 27-12 | **La misma palabra** | Editorial | web: primera impresión · profesionales independientes | La palabra CONFIANZA, idéntica, en cartón mojado, chapa oxidada, plástico, mármol y bronce: cambia el material y cambia lo que creés | alcance orgánico |
 | lun 28-12 | **La cuarta gorra** | Proyecto real | ecommerce: catálogo mayorista · mayoristas | Caen tres gorras; con la cuarta se dan vuelta todas las etiquetas: la función real de la tienda de KHAM contada como un truco | portfolio |
 | mar 29-12 | **El carrito** | Personajes | ecommerce: abandono del carrito · tiendas de ropa | Un chango solo en un estacionamiento bajo la lluvia espera al cliente que lo dejó lleno | generar identificación |
