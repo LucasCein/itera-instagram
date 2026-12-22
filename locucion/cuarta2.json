@@ -1,0 +1,10 @@
+{
+  "voice": "Puck",
+  "style": "Creador de contenido argentino mostrando un truco: rápido, pícaro, con energía y ritmo; acelera al contar las gorras y remata la cuarta con sorpresa; sin pausas largas. Español rioplatense con voseo y acento porteño natural. KHAM se pronuncia «cam».",
+  "lines": [
+    {"id": "k1", "text": "Una gorra: precio minorista. Dos: lo mismo. Tres: lo mismo. ¿Y con la cuarta? ¡Cambia el precio de todas!"},
+    {"id": "k2", "text": "Así funciona la tienda que hicimos para KHAM. Combinás modelos y colores, y desde cuatro pasás solo a precio mayorista."},
+    {"id": "k3", "text": "Nadie manda una lista, nadie saca la cuenta: el carrito lo calcula en el momento."},
+    {"id": "k4", "text": "¿Vendés por mayor y seguís pasando precios por mensaje? Escribinos «mayorista» y armamos la tuya."}
+  ]
+}

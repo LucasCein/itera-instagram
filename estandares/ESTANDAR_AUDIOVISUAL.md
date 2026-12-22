@@ -238,3 +238,138 @@ se integra con luz, grano y color del video (no pegada encima).
 - Sin zumbidos, aire ni ruido de ambiente constante. Los efectos acompañan una acción concreta y van bajos.
 - Mezcla final con `scripts/estudio/mezclar.py` (voz -15, efectos -29, música -32 LUFS). No pasar `loudnorm` a la
   mezcla: en una sola pasada levanta la música en cada pausa de la voz.
+
+## 9. Diversidad creativa y de contenido (Lucas, 22/12/2026: «agregalo al estándar»)
+
+Tiene el mismo peso que los requisitos de calidad: un video impecable que se siente igual al anterior tampoco cumple.
+Este texto es copia de `CLAUDE.md`; si se cambia uno, se cambia el otro.
+
+Los requisitos de la sección 3 pensados para sets 3D (lentes, materiales, luz) se traducen a cada técnica: en collage, papel,
+trazo o ilustración se exige profundidad por capas, sombras de contacto, textura real, detalle fino y movimiento con peso.
+
+Complementa los estándares de arriba, no los reemplaza ni los modifica. La originalidad, la diversidad y la
+renovación creativa son obligatorias, pero nunca a costa de la calidad: todo mantiene o supera
+`itera-vidriera-v2.mp4`. Los videos no pueden convertirse en variaciones de una misma plantilla: cada publicación
+tiene personalidad propia, un concepto original y un motivo comercial para existir.
+
+#### Antes de cada video (obligatorio)
+
+1. Leé las últimas 20 producciones: `node scripts/contenido/revisar.mjs --ultimas`.
+2. Mirá la fila del día en `planificacion.json` (legible en `PLAN-30-DIAS.md`).
+3. Desarrollá **tres propuestas creativas internas** (la del plan puede ser una) y elegí la de mayor potencial
+   publicitario, originalidad y diferencia con lo reciente. Anotá las descartadas en el `CONCEPTO.md` del video.
+4. Al terminar: agregá la pieza a `historial-contenidos.json` (y a `historial-videos.md`), sacala del plan, completá
+   el plan hasta tener 30 días por delante y corré `node scripts/contenido/revisar.mjs`. Tiene que dar sin errores.
+
+Lucas no aprueba cada concepto: hay autonomía creativa dentro de los estándares.
+
+#### 1. Estilos (campo `estilo`)
+
+- `motion-tech`: motion graphics tecnológico premium; software, interfaces, dispositivos, webs y sistemas reales.
+- `editorial`: tipografía cinética, composiciones gráficas sofisticadas, mensajes contundentes, contrastes.
+- `3d-conceptual`: metáforas visuales, mecanismos, objetos, materiales realistas, transformaciones, física.
+- `cine`: escenarios realistas, situaciones comerciales, iluminación cuidada, narrativa emocional.
+- `personajes`: situaciones cotidianas, humor inteligente, personajes expresivos (el presentador y Loop, muy de vez en cuando).
+- `experimental`: técnicas mixtas, composiciones originales, recursos inesperados.
+- `showcase`: proyectos reales desarrollados por Ítera.
+
+No usar siempre teléfonos flotantes, notebooks, dashboards, tarjetas, fondos violetas ni las mismas transiciones.
+El estilo se elige por lo que mejor comunica el mensaje.
+
+#### 1 bis. Técnica de animación (Lucas, 22/12/2026: «el estilo me refiero a la animación en sí»)
+
+El `estilo` dice de qué va el video; la `tecnica` dice cómo está hecho lo que se mueve. Cambiar el tema y volver a filmar un
+set 3D con cámara lenta se ve igual. Desde el 29/12 el Reel de las 12:00 **no repite técnica dos días seguidos**, usa al menos
+4 técnicas en 7 días y como mucho 3 veces 3D (lo controla `revisar.mjs`):
+
+- `3d`: escenas de Blender. · `collage-foto`: fotos reales recortadas, papel, marcador. · `ilustracion-2d`: dibujo animado con
+  personajes articulados, luz, textura y fondos ilustrados (nunca vectores planos sobre un fondo liso).
+- `tipografia`: letras que actúan, ritmo rápido. · `papel-stop-motion`: papel y cartón a 12 cuadros por segundo.
+- `pantallas`: productos y sistemas reales o demo, filmados de cerca. · `trazo`: una línea dibujada a mano que se transforma.
+
+Cambian también el ritmo de cortes, la cámara, la tipografía y la forma de presentar el logo. El piso de calidad es el mismo.
+
+#### 1 ter. Guiones (Lucas, 22/12/2026)
+
+- **Dinámicos** (`guion: dinamico`, al menos la mitad): como los primeros Reels, con la calidad nueva. Pregunta o dato en los
+  primeros dos segundos, frases cortas, cosas concretas («precio, horarios, dirección»), sin silencios largos, 55 a 75 palabras
+  en 20 a 25 segundos y cierre con palabra clave («Escribinos *encargos*»). Corte o cambio visual cada 1 a 2 segundos.
+- **Pausados** para piezas emocionales o de marca.
+- **Casos con nombre** (`caso`): 2 o 3 por semana, «Bruno tiene una panadería…». Son ejemplos inventados: se dice («pongamos
+  que», «imaginate a») o se ve en pantalla «Caso de ejemplo», y nunca se presentan como clientes ni con resultados.
+
+#### 2. Temas (punto de partida, no lista cerrada; investigar y proponer ideas nuevas todo el tiempo)
+
+No todo puede hablar de ahorrar tiempo, automatizar o digitalizar de manera genérica.
+
+- **Desarrollo web:** primera impresión, credibilidad, experiencia de usuario, páginas desactualizadas, captación de clientes, visibilidad en Google, adaptación a celulares.
+- **Ecommerce:** ventas fuera de horario, organización de productos, experiencia de compra, catálogos mayoristas, gestión de pedidos, integraciones de pagos, control de stock, abandono del carrito.
+- **Software personalizado:** necesidades específicas, varias sucursales, control administrativo, compras y proveedores, contabilidad, reportes, inventarios, turnos.
+- **Automatizaciones e integraciones:** tareas repetitivas, comunicación entre sistemas, reportes automáticos, organización de información, consultas, notificaciones, sincronización de datos.
+- **Experiencia y confianza:** proyectos reales, cómo desarrollamos, proceso de trabajo, errores al contratar software, genérico vs. personalizado, preguntas frecuentes, beneficios de trabajar con un equipo tecnológico.
+
+#### 3. Públicos
+
+Tiendas de ropa, mayoristas, constructoras, inmobiliarias, restaurantes, profesionales independientes, centros de
+estética, gimnasios y clubes, comercios minoristas, distribuidoras, empresas de servicios y pymes en crecimiento.
+Mostrar problemas particulares de cada sector y cómo Ítera podría resolverlos.
+
+**No inventar clientes, testimonios ni resultados.** Las demostraciones conceptuales se distinguen con claridad de
+los proyectos reales (los reales están en `proyectos.json`; el sistema de Ceyba se muestra como demo con datos ficticios).
+
+#### 4. Narrativa
+
+No repetir siempre problema → solución → logo. Alternar pequeñas historias, antes y después, demostraciones,
+metáforas visuales, preguntas provocadoras, humor, transformaciones sorprendentes, explicaciones educativas,
+publicidad emocional, videos aspiracionales, recorridos por proyectos reales e historias desde la perspectiva de un
+comerciante. Experimentar con ganchos, ritmos, duraciones, encuadres, tipografías, sonido y formas de presentar la marca.
+
+#### 5. Objetivos de marketing
+
+No todos venden directamente. Alternar: conseguir clientes, reconocimiento de marca, demostrar capacidad técnica,
+educar, generar confianza, mostrar portfolio, alcance orgánico, resolver dudas frecuentes, generar identificación e
+incentivar consultas comerciales. Algunos emocionales, otros comerciales, otros educativos, otros puramente visuales.
+
+#### 6. Reglas contra la repetición
+
+`historial-contenidos.json` registra de cada pieza: fecha, estilo audiovisual, servicio, público objetivo, objetivo de
+marketing, concepto creativo, gancho, mensaje principal, estructura narrativa, dirección artística, música, llamada a
+la acción, referencias utilizadas y archivo final.
+
+- No usar el mismo estilo principal más de dos veces consecutivas.
+- No repetir el mismo mensaje comercial dentro de las últimas diez publicaciones.
+- No repetir ganchos ni composiciones recientes.
+- No reutilizar el mismo storyboard cambiando solo el texto.
+- No usar siempre el mismo tipo de música (siempre tranquila y muy por debajo de la voz: ver «Música y mezcla» en el estándar).
+- No promocionar constantemente el mismo servicio.
+
+Solo se exceptúa una campaña deliberada de varias piezas relacionadas, con el motivo escrito en el campo `excepcion`.
+El control automático compara campos y textos; que dos storyboards no se parezcan se juzga mirando los videos.
+
+#### 7. Planificación
+
+Mantener siempre una planificación móvil de 30 días en `planificacion.json`, con conceptos, estilos, servicios y
+públicos distintos. Es una guía: si aparece una idea mejor, se cambia.
+
+#### 7 bis. Fechas festivas e historias (Lucas, 22/12/2026)
+
+- Lucas quiere que se juegue con las fechas festivas: Reel, imagen e historias del día tienen que hablar de la fecha.
+  La imagen festiva se hace con escenas propias (`Festiva` + `historias/festivas.json`) y va en `queue/DIA/post.jpg`.
+- Dos historias por día (`historias/DIA.json` + `node scripts/historias.mjs DIA --foto`), como imágenes (Lucas no las quiere en video).
+  Se publican solas, sin stickers (Lucas, 22/12): `queue/DIA/historia1.jpg` a las 12:00 y `historia2.jpg` a las 19:00.
+  Cada una se ve completa sin sticker ni hueco vacío; una puede invitar a responder por mensaje y la otra es útil, de marca o de la fecha. No repetir idea ni fondo de los días previos.
+
+#### 8. Libertad creativa y herramientas
+
+Usar Nano Banana (solo con el flujo de `estudio-ia/`), Blender, Remotion, Three.js y lo que haga falta. Investigar
+referencias nuevas de Ordinary Folk, BUCK, Studio Dumbar, FutureDeluxe y otros estudios, y sumarlas a
+`referencias-creativas.md`. No limitarse a las técnicas ya dominadas: experimentar y ampliar la capacidad
+audiovisual, **sin generar gastos no autorizados**.
+
+#### 9. Identidad
+
+Aunque cambien contenido y estilo, se mantienen la identidad, el logotipo original, la personalidad, la calidad
+profesional y el tono de Ítera, en español argentino natural. Cada video sorprende, pero todos se reconocen como de Ítera.
+
+> «No somos una fábrica de videos repetitivos. Somos una marca tecnológica que necesita campañas publicitarias
+> originales, memorables y profesionales.» — Lucas

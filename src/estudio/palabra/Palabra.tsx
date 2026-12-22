@@ -62,8 +62,8 @@ export const Palabra: React.FC<{withAudio?: boolean; fondo?: number; dir?: strin
       <Linea t={t} a={11.8} b={15.1} texto="Antes de leerte," size={122} top={196} color={TINTA} />
       <Linea t={t} a={12.75} b={15.1} texto="ya se hicieron" size={148} top={322} color="#5A2FD0" serif />
       <Linea t={t} a={13.3} b={15.1} texto="una idea de vos." size={148} top={466} color="#5A2FD0" serif />
-      <Linea t={t} a={15.4} b={99} texto="Que sea" size={122} top={176} color={TINTA} />
-      <Linea t={t} a={15.7} b={99} texto="la correcta." size={176} top={290} color="#5A2FD0" serif />
+      <Linea t={t} a={15.4} b={99} texto="Que sea" size={122} top={150} color={TINTA} />
+      <Linea t={t} a={15.7} b={99} texto="la correcta." size={168} top={258} color="#5A2FD0" serif />
 
       {cierre > 0 && (
         <>
