@@ -1,3 +1,10 @@
+## Cómo entran los Reels desde el 21/12 (IMPORTANTE)
+- Solo se publican videos YA PRODUCIDOS con el estándar audiovisual (estandares/ESTANDAR_AUDIOVISUAL.md):
+  `queue/AAAA-MM-DD/reel.mp4` + `reel.txt` → 12:00 (video completo, junto con la imagen `post`)
+  `queue/AAAA-MM-DD/reel2.mp4` + `reel2.txt` → 19:00 (versión corta; si no hay reel2.txt usa reel.txt)
+- Cargarlos con al menos un día de adelanto (commit en main). Si falta el mp4, ese turno no publica Reel (la imagen sale igual).
+- 12:00 (reel): solo mp4 producido con el estándar completo. 19:00 (reel2): si hay reel2.mp4 (nivel intermedio, más liviano) sale ese; si no, se renderiza reel2.json con la plantilla actual, para no dejar el turno vacío.
+
 # Ítera · Instagram automático
 
 Todos los días este repositorio arma y publica en **@iteraconsultora**:
@@ -61,10 +68,13 @@ Por eso `scripts/daily.mjs` ahora arma cada Reel con la composición **`ReelPro`
     `clock` (horas que se van), `loading` (web que no carga), `bigtext` (frase grande),
     `storm` (lluvia de mensajes), `flow` (un pedido que recorre los pasos, con íconos), `boxes` (cajas de stock que se venden), `slider` (deslizador antes/después),
     y las de siempre: `hook`, `problem`, `steps`, `automation`, `ecommerce`, `dashboard`, `stat`, `cta`.
+- **Diversidad (pedido de Lucas del 22/12, para todo Reel de las 12:00 o las 19:00)**: antes de escribir, leé «Estrategia permanente de diversidad creativa y de contenido» en `CLAUDE.md`, corré `node scripts/contenido/revisar.mjs --ultimas`, mirá `PLAN-30-DIAS.md` para no pisar el tema de las 12:00, anotá cada Reel nuevo en `historial-contenidos.json` y terminá con `node scripts/contenido/revisar.mjs` sin errores.
 - **Para la tarea semanal (IMPORTANTE, manda sobre su texto)**: 2 Reels por día (reel 12:00 y reel2 19:00) + imagen; NO crear reel3 (Lucas eligió 2 por día el 14/12). Mezcla semanal de los 14 Reels (pedido de Lucas: MUCHA variedad): unos 4 de proyectos reales (cada vez con otro ángulo: un proyecto, recorrido de varios, antes/después del problema, web vs celular), unos 6 de venta directa (problema del cliente → solución → palabra clave), y el resto educativos o de marca (mitos, errores comunes, cómo trabajamos, preguntas frecuentes). Variar ganchos, escenas, formato con/sin personaje y largo. Hay Reels de reserva listos en queue-backlog/: se pueden reusar (revisar que no se repitan con published.md). No usar formatos podcast ni guia. Desde el 15/12 todos los Reels salen con la plantilla premium (ver "Reels premium"): mantener las mismas ideas y el mismo calendario, con títulos cortos y listas de 3-4 ítems.
 - El código soporta un turno `tarde` (reel3, 16:00) pero está apagado: no hay cron ni archivos reel3.
 - **Videos de proyectos reales (casos de éxito)**: escena `project` muestra la página real en un navegador (`device: web`) o celular (`device: movil`) que se desplaza sola. Campos: `image` (`projects/{id}-web.jpg` o `-movil.jpg`), `url`, `title`, `tag`, `points`, `scroll` (cuánto baja, en %; páginas largas en celular: 5-12). Las capturas se sacan solas: editá `proyectos.json` y pusheá (workflow shots). Usar `"format": "pantalla"`. Al menos 1 Reel de proyecto por semana, rotando proyectos; textos SOLO con lo que dice el portfolio de iteraconsultora.com.ar (no inventar números). PulsePadel bloquea robots: no hay captura.
   - Regla: no repetir la misma combinación de escenas en el mismo día, y que cada escena tenga que ver con su `say`.
+  - **Variedad de contenido (Lucas, 21/12)**: hay demasiados Reels con planillas y temas parecidos. Antes de escribir, leer `published.md` de las últimas 4 semanas y no repetir tema, problema ni gancho. La escena `sheet` (planilla) como mucho 1 vez por semana. No repetir el mismo tipo de escena central (chat, ecommerce, calendar, dashboard, flow, compare…) en Reels de días seguidos. Rotar rubros (comercio, gastronomía, salud, servicios profesionales, oficios, educación, industria, logística) y ángulos (historia de un cliente, dato curioso, mito, error común, antes/después, detrás de escena de cómo trabajamos, pregunta frecuente). Todos con voz (`say` en cada escena).
+  - El reel2 (19:00) se renderiza en el nivel intermedio (sets fotorrealistas, ver `src/pro/intermedio.tsx`); el reel de las 12:00 lo produce aparte el hilo de producción con el estándar completo (`reel.mp4`).
 
 Plantillas: `src/Reel.tsx` (escenas), `src/Character.tsx` (presentador), `src/Post.tsx` (imagen), `src/brand.ts` (colores y fuentes).
 Remotion se usa con licencia gratuita (equipo de 3 personas o menos).

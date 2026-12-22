@@ -5,7 +5,7 @@
 //   queue/AAAA-MM-DD/reel3.json + reel3.txt (tercer Reel, se publica a la tarde, 16:00)
 // SLOT=mediodia publica la imagen y reel.json; SLOT=tarde publica reel3.json; SLOT=noche publica reel2.json.
 // Publica solo si AUTO_PUBLISH=true. Si no, arma todo y no sube nada (modo prueba).
-import {existsSync, mkdirSync, appendFileSync, readFileSync, writeFileSync, readdirSync, rmSync} from 'node:fs';
+import {existsSync, mkdirSync, copyFileSync, appendFileSync, readFileSync, writeFileSync, readdirSync, rmSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 
 const run = (cmd, args, env = {}) => execFileSync(cmd, args, {stdio: 'inherit', env: {...process.env, ...env}});
@@ -48,7 +48,11 @@ if (process.env.GITHUB_EVENT_NAME === 'schedule' && !(hourAR >= 12 && hourAR < 1
 if (slot === 'mediodia' && already('imagen')) console.log('La imagen de hoy ya estaba publicada.');
 else if (slot === 'mediodia' && existsSync(`${dir}/post.json`)) {
   const jpg = `media/${day}/post.jpg`;
-  run('npx', ['remotion', 'still', 'src/index.ts', 'Post', jpg, `--props=${dir}/post.json`, '--image-format=jpeg', '--jpeg-quality=92', ...chrome]);
+  // La imagen rota de estilo por día (Lucas, 21/12): se le pasa la fecha a la plantilla.
+  mkdirSync('out', {recursive: true});
+  const postProps = `out/${day}-post.props.json`;
+  writeFileSync(postProps, JSON.stringify({...JSON.parse(readFileSync(`${dir}/post.json`, 'utf8')), dia: day}));
+  run('npx', ['remotion', 'still', 'src/index.ts', 'Post', jpg, `--props=${postProps}`, '--image-format=jpeg', '--jpeg-quality=92', ...chrome]);
   if (publish) {
     // Instagram necesita la imagen en una URL pública: la subimos al repo.
     run('git', ['add', jpg]);
@@ -63,8 +67,23 @@ else if (slot === 'mediodia' && existsSync(`${dir}/post.json`)) {
 
 // 2. Reel
 async function reel(name, idx) {
-  if (!existsSync(`${dir}/${name}.json`)) return;
   if (already(name)) { console.log(`${name} de hoy ya estaba publicado.`); return; }
+  // Video ya producido (estándar audiovisual): queue/DIA/reel.mp4 (12:00, completo) y reel2.mp4 (19:00, versión corta),
+  // cada uno con su .txt. Se publica tal cual, sin renderizar.
+  if (existsSync(`${dir}/${name}.mp4`)) {
+    const txt = existsSync(`${dir}/${name}.txt`) ? `${dir}/${name}.txt` : `${dir}/reel.txt`;
+    console.log(`Publicando video producido: ${dir}/${name}.mp4`);
+    mkdirSync('out', {recursive: true});
+    copyFileSync(`${dir}/${name}.mp4`, `out/${day}-${name}.mp4`); // así también queda para TikTok
+    run('node', ['scripts/publish.mjs', 'reel', `${dir}/${name}.mp4`, txt, ...yes]);
+    record(`- ${day} ${name}`);
+    return;
+  }
+  // La plantilla vieja (JSON renderizado acá) quedó apagada desde el 21/12: Lucas quiere solo videos con el estándar nuevo.
+  // Para volver a usarla: variable PLANTILLA=true.
+  // Excepción (Lucas, 21/12): el Reel de las 19:00 (reel2) sin mp4 producido se renderiza en el nivel intermedio (ver abajo).
+  if (process.env.PLANTILLA !== 'true' && name !== 'reel2') { console.log(`No hay ${name}.mp4 producido para ${day}: no publico Reel en este turno.`); return; }
+  if (!existsSync(`${dir}/${name}.json`)) return;
   let props = `${dir}/${name}.json`;
   if (process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || process.env.ELEVENLABS_API_KEY || process.env.AZURE_SPEECH_KEY) {
     run('node', ['scripts/voice.mjs', props]);
@@ -80,7 +99,13 @@ async function reel(name, idx) {
     // Reel premium (plantilla de calidad agencia, 60 fps): mismos guiones, escenas rediseñadas.
     // Formato (rota para que los Reels no se vean iguales): solo Loop, sin personajes, solo presentador, Loop + presentador.
     // Loop y el presentador son personajes 3D (src/loop). Con FORMAT=... se fuerza uno (vistas previas).
-    pr.format = process.env.FORMAT || ['loop', 'pantalla', 'presentador', 'duo', 'pantalla', 'loop'][n % 6];
+    // Lucas (21/12): el presentador y Loop aparecen muy de vez en cuando; la mayoría sale sin personajes.
+    // n avanza 3 por día: en 14 días hay 1 Reel con presentador, 1 con Loop y 1 con los dos.
+    const rueda = Array(14).fill('pantalla'); rueda[0] = 'presentador'; rueda[5] = 'loop'; rueda[10] = 'duo';
+    pr.format = process.env.FORMAT || rueda[n % 14];
+    // Nivel intermedio (Lucas, 21/12): el Reel de las 19:00 usa sets fotorrealistas de Blender (public/sets) con la
+    // interfaz proyectada sobre el teléfono o la laptop del set. NIVEL=plantilla vuelve a la plantilla anterior.
+    if (name === 'reel2' && process.env.NIVEL !== 'plantilla') pr.nivel = 'intermedio';
     // Banda sonora original (música + efectos sincronizados, baja sola cuando habla la voz).
     const bed = `audio/${day}-${name}-bed.wav`;
     const tmp = props.replace(/\.json$/, '.pro.json');

@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {brand} from './brand';
+import {PostEstudio} from './PostEstudio';
 
 // Publicación de imagen 1080x1350. En "title", lo que va después de "|" sale en serif violeta.
 export type PostProps = {
@@ -9,6 +10,8 @@ export type PostProps = {
   points?: string[];        // hasta 4 puntos
   footer?: string;          // llamado a la acción
   variant?: 'light' | 'dark';
+  plantilla?: boolean;      // true = diseño plano anterior; por defecto, imagen con el estándar nuevo (PostEstudio)
+  layout?: string;          // fuerza una composición de PostEstudio
 };
 
 const Logo: React.FC<{size: number; light?: boolean}> = ({size, light}) => (
@@ -20,7 +23,9 @@ const Logo: React.FC<{size: number; light?: boolean}> = ({size, light}) => (
   </svg>
 );
 
-export const Post: React.FC<PostProps> = ({kicker, title, points = [], footer, variant = 'light'}) => {
+export const Post: React.FC<PostProps> = (p) => (p.plantilla ? <PostPlano {...p} /> : <PostEstudio {...p} />);
+
+const PostPlano: React.FC<PostProps> = ({kicker, title, points = [], footer, variant = 'light'}) => {
   const dark = variant === 'dark';
   const fg = dark ? '#FFFFFF' : brand.text;
   const [main, accent] = title.split('|');
