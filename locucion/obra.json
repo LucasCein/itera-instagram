@@ -1,0 +1,12 @@
+{
+  "voice": "Puck",
+  "style": "Narrador argentino cálido y con complicidad, como quien cuenta una historia chiquita de una maqueta; ritmo tranquilo pero sin silencios largos; sube la intriga en las preguntas y se relaja al resolver; español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {"id": "o1", "text": "Una obra se levanta con ladrillos, con hierro… y con papeles."},
+    {"id": "o2", "text": "Hasta que falta uno. Y se frena todo."},
+    {"id": "o3", "text": "¿Quién tiene el remito? ¿El capataz? ¿La camioneta? ¿Quedó en un pantalón?"},
+    {"id": "o4", "text": "Con un sistema de compras, le sacan una foto y queda guardado: qué llegó, cuánto y de quién."},
+    {"id": "o5", "text": "No se pierde ninguno. Y la obra sigue."},
+    {"id": "o6", "text": "¿Tenés una constructora? Escribinos «obra» y lo pensamos juntos."}
+  ]
+}

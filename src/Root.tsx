@@ -10,6 +10,7 @@ import {TallerAna, ANA_FPS, ANA_DUR} from './estudio/ana/TallerAna';
 import {Tres, TRES_FPS, TRES_DUR} from './estudio/tres/Tres';
 import {Regalo, REG_FPS, REG_DUR} from './estudio/regalo/Regalo';
 import {Festiva} from './historias/Festiva';
+import {FestivaCollage} from './historias/FestivaCollage';
 import {Historia} from './historias/Historia';
 import {Cuarta, CUA_DUR} from './estudio/cuarta/Cuarta';
 import {Carrito, CARRITO_DUR} from './estudio/carrito/Carrito';
@@ -93,6 +94,7 @@ export const Root = () => (
     <Composition id="MadPantallaSeq" component={MadPantallaSeq} width={1600} height={1000} fps={24} durationInFrames={456} />
     <Composition id="Regalo" component={Regalo} width={1080} height={1920} fps={REG_FPS} durationInFrames={REG_DUR} defaultProps={{withAudio: true}} />
     <Still id="Festiva" component={Festiva} width={1080} height={1350} defaultProps={{img: 'estudio/regalo/sf/0146.png', corrimiento: -250, velo: '10,22,16', arriba: 'Felices', abajo: 'fiestas.', pie: 'Ítera', acento: '#FFD79A'}} />
+    <Still id="FestivaCollage" component={FestivaCollage} width={1080} height={1350} defaultProps={{dia: 'fin' as const}} />
     <Composition id="Historia" component={Historia} width={1080} height={1920} fps={24} durationInFrames={168} defaultProps={{dir: 'estudio/regalo/frames', desde: 300, hasta: 467, tono: 'oscuro' as const, top: 360, lineas: [{texto: 'Historia', size: 120}]}} />
     <Composition id="Cuarta" component={Cuarta} width={1080} height={1920} fps={24} durationInFrames={CUA_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Carrito" component={Carrito} width={1080} height={1920} fps={24} durationInFrames={CARRITO_DUR} defaultProps={{withAudio: true}} />

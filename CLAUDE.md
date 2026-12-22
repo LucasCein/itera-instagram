@@ -139,7 +139,8 @@ públicos distintos. Es una guía: si aparece una idea mejor, se cambia.
 ### 7 bis. Fechas festivas e historias (Lucas, 22/12/2026)
 
 - Lucas quiere que se juegue con las fechas festivas: Reel, imagen e historias del día tienen que hablar de la fecha.
-  La imagen festiva se hace con escenas propias (`Festiva` + `historias/festivas.json`) y va en `queue/DIA/post.jpg`.
+  La imagen festiva se hace con escenas propias (`Festiva` + `historias/festivas.json`) o en collage
+  (`FestivaCollage` + `scripts/estudio/festivas_recortes.py`) y va en `queue/DIA/post.jpg`.
 - Dos historias por día (`historias/DIA.json` + `node scripts/historias.mjs DIA --foto`), como imágenes (Lucas no las quiere en video).
   Se publican solas, sin stickers (Lucas, 22/12): `queue/DIA/historia1.jpg` a las 12:00 y `historia2.jpg` a las 19:00.
   Cada una se ve completa sin sticker ni hueco vacío; una puede invitar a responder por mensaje y la otra es útil, de marca o de la fecha. No repetir idea ni fondo de los días previos.
