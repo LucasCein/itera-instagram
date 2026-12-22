@@ -1,0 +1,631 @@
+{
+ "_leer": "Plan móvil de 30 días del Reel de las 12:00. Es una guía: se elige entre tres propuestas antes de producir. Resumen legible: PLAN-30-DIAS.md (se genera solo).",
+ "plan": [
+  {
+   "fecha": "2026-12-26",
+   "turno": "reel",
+   "titulo": "A horario",
+   "estilo": "3d-conceptual",
+   "servicio": "software: turnos",
+   "publico": "centros de estética",
+   "objetivo": "demostrar capacidad técnica",
+   "concepto": "La agenda es un cartel de estación: DEMORADO, CANCELADO, NO VINO; con un sistema pasa a A HORARIO y entra el tren",
+   "gancho": "Paletas que giran y caen en DEMORADO",
+   "mensaje": "Tu agenda puede salir siempre a horario",
+   "narrativa": "metáfora visual",
+   "direccionArtistica": "Terminal de hierro y vidrio, cartel mecánico",
+   "musica": "Vibráfono espaciado",
+   "cta": "DM",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2026-12-27",
+   "turno": "reel",
+   "titulo": "La misma palabra",
+   "estilo": "editorial",
+   "servicio": "web: primera impresión",
+   "publico": "profesionales independientes",
+   "objetivo": "alcance orgánico",
+   "concepto": "La palabra CONFIANZA, idéntica, en cartón mojado, chapa oxidada, plástico, mármol y bronce: cambia el material y cambia lo que creés",
+   "gancho": "CONFIANZA en cartón mojado que se dobla",
+   "mensaje": "Tu web dice lo mismo que las otras; lo que convence es cómo está hecha",
+   "narrativa": "pregunta provocadora",
+   "direccionArtistica": "Letras físicas gigantes en estudio, un material por plano",
+   "musica": "Contrabajo pizzicato aislado",
+   "cta": "Seguinos",
+   "referencias": [
+    "Studio Dumbar",
+    "ManvsMachine"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2026-12-28",
+   "turno": "reel",
+   "titulo": "La cuarta gorra",
+   "estilo": "showcase",
+   "servicio": "ecommerce: catálogo mayorista",
+   "publico": "mayoristas",
+   "objetivo": "portfolio",
+   "concepto": "Caen tres gorras; con la cuarta se dan vuelta todas las etiquetas: la función real de la tienda de KHAM contada como un truco",
+   "gancho": "Una gorra cae sobre la mesa y rebota: una, dos, tres",
+   "mensaje": "Combinás cuatro o más y pasás sin preguntar a precio mayorista",
+   "narrativa": "demostración de funcionalidad",
+   "direccionArtistica": "Mesa y pared de tienda mayorista a pleno día, gorras lisas con peso real, web real en cartel de local",
+   "musica": "Rhodes cálido, muy suelto",
+   "cta": "TIENDA",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2026-12-29",
+   "turno": "reel",
+   "titulo": "El carrito",
+   "estilo": "personajes",
+   "servicio": "ecommerce: abandono del carrito",
+   "publico": "tiendas de ropa",
+   "objetivo": "generar identificación",
+   "concepto": "Un chango solo en un estacionamiento bajo la lluvia espera al cliente que lo dejó lleno",
+   "gancho": "Chango abandonado bajo un farol",
+   "mensaje": "Muchos carritos no se pierden por precio: se pierden por vueltas",
+   "narrativa": "situación humorística",
+   "direccionArtistica": "Estacionamiento nocturno mojado, el objeto actúa sin cara",
+   "musica": "Acordeón melancólico en chiste, tenue",
+   "cta": "DM",
+   "referencias": [
+    "BUCK · Asana Silos"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2026-12-30",
+   "turno": "reel",
+   "titulo": "Obra de papel",
+   "estilo": "experimental",
+   "servicio": "software: compras y proveedores",
+   "publico": "constructoras",
+   "objetivo": "conseguir clientes",
+   "concepto": "Un edificio se levanta en stop motion con remitos y facturas; falta uno y la obra se frena",
+   "gancho": "Una grúa de cartón levanta un remito",
+   "mensaje": "Si se pierde un papel, se frena la obra",
+   "narrativa": "metáfora visual",
+   "direccionArtistica": "Maqueta de papel y cartón animada a 12 cuadros por segundo",
+   "musica": "Marimba suave",
+   "cta": "SISTEMA",
+   "referencias": [
+    "BUCK · stop motion"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2026-12-31",
+   "turno": "reel",
+   "titulo": "Última hoja",
+   "estilo": "cine",
+   "servicio": "marca: fin de año",
+   "publico": "comercios minoristas",
+   "objetivo": "reconocimiento de marca",
+   "concepto": "El dueño apaga las luces del local y arranca la última hoja del almanaque; atrás hay una hoja en blanco",
+   "gancho": "Almanaque de pared con una sola hoja",
+   "mensaje": "Gracias por este año. El próximo se escribe con vos",
+   "narrativa": "publicidad emocional",
+   "direccionArtistica": "Local a última hora, luz de calle y fuegos lejanos",
+   "musica": "Piano solo",
+   "cta": "Contanos qué querés cambiar",
+   "referencias": [
+    "BUCK · Dunkin'"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-01",
+   "turno": "reel",
+   "titulo": "Novedades de la versión 2027",
+   "estilo": "motion-tech",
+   "servicio": "software: evolución de un sistema",
+   "publico": "pymes en crecimiento",
+   "objetivo": "alcance orgánico",
+   "concepto": "El negocio publica sus notas de versión como una app: «Se corrigió un error por el que trabajabas los domingos»",
+   "gancho": "Pantalla de actualización: Tu negocio 2027",
+   "mensaje": "Tu negocio también se puede actualizar",
+   "narrativa": "situación humorística",
+   "direccionArtistica": "Interfaz sobria sobre vidrio esmerilado, sin violeta dominante",
+   "musica": "Pulsos electrónicos aislados, sin ritmo",
+   "cta": "Comentá qué corregirías",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-02",
+   "turno": "reel",
+   "titulo": "Una llave, una cerradura",
+   "estilo": "3d-conceptual",
+   "servicio": "software: genérico vs. a medida",
+   "publico": "empresas de servicios",
+   "objetivo": "educar",
+   "concepto": "Cien llaves iguales no abren; una se talla mirando la cerradura por dentro y gira",
+   "gancho": "Macro del interior de una cerradura",
+   "mensaje": "Lo genérico entra a medias; lo tuyo abre",
+   "narrativa": "comparación",
+   "direccionArtistica": "Corte de cerradura en bronce, viruta metálica, macro",
+   "musica": "Metales suaves tipo kalimba",
+   "cta": "Escribinos",
+   "referencias": [
+    "FutureDeluxe"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-03",
+   "turno": "reel",
+   "titulo": "Página dos",
+   "estilo": "editorial",
+   "servicio": "web: visibilidad en Google",
+   "publico": "profesionales independientes",
+   "objetivo": "educar",
+   "concepto": "Tu nombre está escrito detrás de la hoja: hay que darla vuelta para leerlo, y nadie la da vuelta",
+   "gancho": "Hoja en blanco con una sombra de texto del otro lado",
+   "mensaje": "Si no te encuentran, no importa lo bueno que seas",
+   "narrativa": "explicación educativa",
+   "direccionArtistica": "Papel translúcido a contraluz, tipografía que atraviesa la hoja",
+   "musica": "Clarinete solo, notas largas separadas",
+   "cta": "WEB",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-04",
+   "turno": "reel",
+   "titulo": "Tu cuaderno",
+   "estilo": "showcase",
+   "servicio": "ecommerce: productos personalizados",
+   "publico": "marcas de producto",
+   "objetivo": "portfolio",
+   "concepto": "Un cuaderno se arma físicamente mientras se elige cada parte en la tienda real de Curnuta",
+   "gancho": "Hojas sueltas que caen y se encuadernan",
+   "mensaje": "Tu cliente diseña; el pedido te llega listo",
+   "narrativa": "recorrido de proyecto",
+   "direccionArtistica": "Mesa de encuadernación diurna con capturas reales",
+   "musica": "Guitarra criolla suave",
+   "cta": "TIENDA",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-05",
+   "turno": "reel",
+   "titulo": "Mesa cuatro",
+   "estilo": "personajes",
+   "servicio": "software: comandas y pedidos",
+   "publico": "restaurantes",
+   "objetivo": "generar identificación",
+   "concepto": "El salero y el pimentero comentan la odisea de una comanda en papel que nunca llega a la cocina",
+   "gancho": "Dos saleros miran pasar a un mozo",
+   "mensaje": "Cuando el pedido va directo a la cocina, nadie se queda esperando",
+   "narrativa": "situación humorística",
+   "direccionArtistica": "Bodegón porteño a la altura de la mesa",
+   "musica": "Contrabajo y escobillas mínimas",
+   "cta": "Etiquetá a un gastronómico",
+   "referencias": [
+    "BUCK · Dunkin' Munchkins"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-06",
+   "turno": "reel",
+   "titulo": "Los zapatos",
+   "estilo": "cine",
+   "servicio": "software: necesidades específicas",
+   "publico": "pymes en crecimiento",
+   "objetivo": "generar identificación",
+   "concepto": "Noche de Reyes: borcegos de obra, zapatillas de profe, zuecos de cocina, cada par con su cartita de pedido",
+   "gancho": "Fila de zapatos de trabajo junto a la puerta",
+   "mensaje": "Cada oficio pide algo distinto",
+   "narrativa": "pequeña historia",
+   "direccionArtistica": "Zaguán de noche, pasto y agua, luz de luna cálida",
+   "musica": "Caja de música lejana",
+   "cta": "¿Qué pediría tu negocio?",
+   "referencias": [
+    "ManvsMachine"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-07",
+   "turno": "reel",
+   "titulo": "Cuatro locales",
+   "estilo": "motion-tech",
+   "servicio": "software: varias sucursales",
+   "publico": "tiendas de ropa",
+   "objetivo": "demostrar capacidad técnica",
+   "concepto": "Una campera viaja entre cuatro vidrieras y el stock se acomoda en todas a la vez",
+   "gancho": "La misma campera en cuatro vidrieras",
+   "mensaje": "Un solo stock para todos tus locales",
+   "narrativa": "demostración de funcionalidad",
+   "direccionArtistica": "Cuatro escaparates en corte, como casa de muñecas, datos demo",
+   "musica": "Piano eléctrico punteado",
+   "cta": "SISTEMA",
+   "referencias": [
+    "Ordinary Folk",
+    "BUCK"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-08",
+   "turno": "reel",
+   "titulo": "Adaptadores",
+   "estilo": "3d-conceptual",
+   "servicio": "integraciones: comunicación entre sistemas",
+   "publico": "distribuidoras",
+   "objetivo": "educar",
+   "concepto": "Una torre absurda de adaptadores para conectar dos aparatos; se cambia por un solo cable hecho a medida",
+   "gancho": "Torre de adaptadores que tambalea",
+   "mensaje": "Tus sistemas se pueden hablar sin parches",
+   "narrativa": "transformación",
+   "direccionArtistica": "Objetos eléctricos realistas sobre fondo de color pleno",
+   "musica": "Sintetizador tibio, notas aisladas",
+   "cta": "Escribinos",
+   "referencias": [
+    "FutureDeluxe",
+    "Builders Club"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-09",
+   "turno": "reel",
+   "titulo": "¿Cuánto sale?",
+   "estilo": "editorial",
+   "servicio": "confianza: preguntas frecuentes",
+   "publico": "pymes",
+   "objetivo": "resolver dudas",
+   "concepto": "La pregunta que todos hacen crece hasta ocupar la pantalla; se responde de qué depende, sin vueltas ni precios inventados",
+   "gancho": "«¿Y cuánto sale?» repetido por todos lados",
+   "mensaje": "Depende de tres cosas, y te las decimos antes de empezar",
+   "narrativa": "explicación educativa",
+   "direccionArtistica": "Carteles tipográficos pegados en una medianera",
+   "musica": "Silencio y palmas sueltas",
+   "cta": "PRECIO",
+   "referencias": [
+    "BUCK",
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-10",
+   "turno": "reel",
+   "titulo": "Lo pesado",
+   "estilo": "experimental",
+   "servicio": "software: cuotas y socios",
+   "publico": "gimnasios y clubes",
+   "objetivo": "conseguir clientes",
+   "concepto": "Una barra se carga con discos que dicen cuotas, altas, asistencias; al sacarlos se levanta con un dedo",
+   "gancho": "Disco que cae con la palabra CUOTAS",
+   "mensaje": "Lo pesado tiene que estar en la barra, no en la administración",
+   "narrativa": "metáfora visual",
+   "direccionArtistica": "Gimnasio con tiza animada a mano sobre 3D",
+   "musica": "Aire y tiza, notas graves aisladas",
+   "cta": "CLUB",
+   "referencias": [
+    "BUCK"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-11",
+   "turno": "reel",
+   "titulo": "Casa abierta",
+   "estilo": "cine",
+   "servicio": "web: experiencia de usuario",
+   "publico": "inmobiliarias",
+   "objetivo": "conseguir clientes",
+   "concepto": "Se visita una casa y cada puerta es un filtro de búsqueda: dos ambientes, balcón, luz de mañana",
+   "gancho": "Una llave entra en una puerta que da a otra puerta",
+   "mensaje": "Que encuentren su casa sin perderse en tu web",
+   "narrativa": "publicidad aspiracional",
+   "direccionArtistica": "Casa argentina con luz de mañana, travelling continuo",
+   "musica": "Arpa suave",
+   "cta": "WEB",
+   "referencias": [
+    "ManvsMachine"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-12",
+   "turno": "reel",
+   "titulo": "Escala real",
+   "estilo": "showcase",
+   "servicio": "web: presentación institucional",
+   "publico": "constructoras",
+   "objetivo": "portfolio",
+   "concepto": "La web real de Ceyba proyectada a escala de obra, sobre hormigón y tierra",
+   "gancho": "Una pantalla del tamaño de un edificio",
+   "mensaje": "Una empresa que hace cosas grandes necesita una web que lo muestre",
+   "narrativa": "recorrido de proyecto",
+   "direccionArtistica": "Obra al amanecer, capturas reales a gran escala",
+   "musica": "Piano grave espaciado",
+   "cta": "WEB",
+   "referencias": [
+    "FutureDeluxe"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-13",
+   "turno": "reel",
+   "titulo": "Qué pasa cuando tocás «Pagar»",
+   "estilo": "motion-tech",
+   "servicio": "ecommerce: integraciones de pagos",
+   "publico": "comercios minoristas",
+   "objetivo": "educar",
+   "concepto": "Zoom hacia adentro del botón: el recorrido de un pago contado como un viaje en miniatura",
+   "gancho": "Un dedo toca Pagar y el tiempo se frena",
+   "mensaje": "Un segundo para el cliente, mucho trabajo bien conectado atrás",
+   "narrativa": "explicación educativa",
+   "direccionArtistica": "Interior del botón como maqueta mecánica translúcida",
+   "musica": "Gotas de vibráfono",
+   "cta": "TIENDA",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-14",
+   "turno": "reel",
+   "titulo": "No puedo atender",
+   "estilo": "personajes",
+   "servicio": "automatización: consultas",
+   "publico": "centros de estética",
+   "objetivo": "generar identificación",
+   "concepto": "El teléfono del salón vibra, camina por la mesada, pide ayuda y termina en remojo",
+   "gancho": "Un teléfono que camina solo entre esmaltes",
+   "mensaje": "Con las manos ocupadas, que conteste otro",
+   "narrativa": "situación humorística",
+   "direccionArtistica": "Salón de uñas color pastel, el teléfono fijo actúa",
+   "musica": "Clarinete cómico muy bajo",
+   "cta": "TURNOS",
+   "referencias": [
+    "BUCK · Dunkin' Munchkins"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-15",
+   "turno": "reel",
+   "titulo": "El lugar vacío",
+   "estilo": "3d-conceptual",
+   "servicio": "software: reposición e inventario",
+   "publico": "comercios minoristas",
+   "objetivo": "conseguir clientes",
+   "concepto": "Una góndola perfecta con un solo hueco: todo el mundo mira el hueco",
+   "gancho": "Góndola infinita con un faltante",
+   "mensaje": "Lo que falta es lo que el cliente recuerda",
+   "narrativa": "metáfora visual",
+   "direccionArtistica": "Góndola escultórica monocroma, el hueco tiene luz propia",
+   "musica": "Copas de cristal sueltas",
+   "cta": "STOCK",
+   "referencias": [
+    "Builders Club"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-16",
+   "turno": "reel",
+   "titulo": "Letra chica",
+   "estilo": "editorial",
+   "servicio": "confianza: errores al contratar software",
+   "publico": "pymes en crecimiento",
+   "objetivo": "educar",
+   "concepto": "Un contrato se lee con marcador: cinco cosas para preguntar antes de firmar, también con nosotros",
+   "gancho": "Lupa sobre una letra diminuta",
+   "mensaje": "Preguntá esto antes de contratar a cualquiera",
+   "narrativa": "explicación educativa",
+   "direccionArtistica": "Documento impreso, marcador fluorescente, notas al margen",
+   "musica": "Lápiz y papel, piano mínimo",
+   "cta": "Guardalo",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-17",
+   "turno": "reel",
+   "titulo": "Traé la lupa",
+   "estilo": "experimental",
+   "servicio": "web: adaptación a celulares",
+   "publico": "comercios minoristas",
+   "objetivo": "alcance orgánico",
+   "concepto": "El video entero se ve chiquito y torcido, como una web vieja en un celular, hasta que se acomoda",
+   "gancho": "Video diminuto en el centro de la pantalla",
+   "mensaje": "Si hay que hacer zoom, ya se fueron",
+   "narrativa": "transformación",
+   "direccionArtistica": "Lupa de vidrio real deformando una página en papel",
+   "musica": "Casi en silencio, una celesta",
+   "cta": "WEB",
+   "referencias": [
+    "BUCK · Nothing Playground"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-18",
+   "turno": "reel",
+   "titulo": "De la servilleta",
+   "estilo": "cine",
+   "servicio": "confianza: proceso de trabajo",
+   "publico": "pymes",
+   "objetivo": "generar confianza",
+   "concepto": "El dibujo de una servilleta de café crece hasta volverse el sistema construido",
+   "gancho": "Birome que dibuja sobre una servilleta",
+   "mensaje": "Todo arranca con una charla y un dibujo",
+   "narrativa": "pequeña historia",
+   "direccionArtistica": "Bar notable, luz lateral, tinta que toma volumen",
+   "musica": "Bandoneón lejano, notas sueltas",
+   "cta": "Contanos tu idea",
+   "referencias": [
+    "BUCK · J.P. Morgan"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-19",
+   "turno": "reel",
+   "titulo": "Sala de control",
+   "estilo": "showcase",
+   "servicio": "software: gestión por obra",
+   "publico": "constructoras",
+   "objetivo": "demostrar capacidad técnica",
+   "concepto": "El sistema que hicimos para Ceyba (demo con datos ficticios) seguido desde un pedido de materiales hasta la obra",
+   "gancho": "Un bulto de cemento con número propio",
+   "mensaje": "De la orden de compra a la obra, sin perder el hilo",
+   "narrativa": "recorrido de proyecto",
+   "direccionArtistica": "Plano técnico que se vuelve obra; capturas reales de la demo",
+   "musica": "Percusión de madera aislada",
+   "cta": "SISTEMA",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-20",
+   "turno": "reel",
+   "titulo": "Museo de la web",
+   "estilo": "3d-conceptual",
+   "servicio": "web: páginas desactualizadas",
+   "publico": "profesionales independientes",
+   "objetivo": "alcance orgánico",
+   "concepto": "Visita guiada a un museo donde se exhiben contadores de visitas, «en construcción» y letras que titilan",
+   "gancho": "Una vitrina con un cartel «En construcción»",
+   "mensaje": "Si tu web parece de museo, ya sabés",
+   "narrativa": "situación humorística",
+   "direccionArtistica": "Sala de museo con cuerda de terciopelo y fichas técnicas",
+   "musica": "Clave barroco tenue",
+   "cta": "Mandanos tu web",
+   "referencias": [
+    "FutureDeluxe"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-21",
+   "turno": "reel",
+   "titulo": "Edición de las 8",
+   "estilo": "editorial",
+   "servicio": "automatización: reportes",
+   "publico": "distribuidoras",
+   "objetivo": "conseguir clientes",
+   "concepto": "Cada mañana sale un diario impreso sobre tu propio negocio: tapa, clima de caja y clasificados de stock",
+   "gancho": "Rotativa que imprime «Se vendió todo lo de verano»",
+   "mensaje": "Las noticias de tu negocio, listas con el café",
+   "narrativa": "metáfora visual",
+   "direccionArtistica": "Diario impreso, rotativa, mesa de desayuno",
+   "musica": "Cuerdas pulsadas alegres, muy bajas",
+   "cta": "REPORTE",
+   "referencias": [
+    "Studio Dumbar",
+    "BUCK"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-22",
+   "turno": "reel",
+   "titulo": "Memorias de una caja",
+   "estilo": "personajes",
+   "servicio": "automatización: notificaciones de envío",
+   "publico": "distribuidoras",
+   "objetivo": "reconocimiento de marca",
+   "concepto": "Una caja narra en primera persona su viaje mal despachado y el que salió bien",
+   "gancho": "Vista desde adentro de una caja que se cierra",
+   "mensaje": "Que tu cliente sepa dónde está su pedido sin preguntar",
+   "narrativa": "pequeña historia",
+   "direccionArtistica": "Cámara subjetiva de caja: camión, ruta, timbre",
+   "musica": "Guitarra de ruta, espaciada",
+   "cta": "ENVÍOS",
+   "referencias": [
+    "BUCK · Dunkin'"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-23",
+   "turno": "reel",
+   "titulo": "Cotizá mientras hablás",
+   "estilo": "motion-tech",
+   "servicio": "software: presupuestador",
+   "publico": "empresas de servicios",
+   "objetivo": "conseguir clientes",
+   "concepto": "Un ambiente se mide, se despieza y se presupuesta en el aire mientras el cliente habla",
+   "gancho": "Cinta láser que mide una pared vacía",
+   "mensaje": "El que contesta primero arranca con ventaja",
+   "narrativa": "demostración de funcionalidad",
+   "direccionArtistica": "Ambiente real en vista explotada, datos demo",
+   "musica": "Synth cálido sin ritmo",
+   "cta": "PRESUPUESTO",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-24",
+   "turno": "reel",
+   "titulo": "Probador",
+   "estilo": "experimental",
+   "servicio": "ecommerce: experiencia de compra",
+   "publico": "tiendas de ropa",
+   "objetivo": "consultas comerciales",
+   "concepto": "Letras de tela se prueban en un probador hasta que una cae perfecta: COMPRAR",
+   "gancho": "Cortina de probador que se corre y hay una letra",
+   "mensaje": "Comprar tiene que calzar bien",
+   "narrativa": "metáfora visual",
+   "direccionArtistica": "Tipografía de tela con simulación física, espejos",
+   "musica": "Bossa mínima, solo guitarra",
+   "cta": "TIENDA",
+   "referencias": [
+    "Studio Dumbar",
+    "ManvsMachine"
+   ],
+   "archivo": null
+  },
+  {
+   "fecha": "2027-01-25",
+   "turno": "reel",
+   "titulo": "Dos sillas",
+   "estilo": "cine",
+   "servicio": "confianza: equipo tecnológico",
+   "publico": "pymes",
+   "objetivo": "generar confianza",
+   "concepto": "Una mesa, dos sillas y un mate: de un lado vos, del otro quien hace tu proyecto",
+   "gancho": "Dos sillas vacías frente a frente",
+   "mensaje": "Hablás con quien lo hace",
+   "narrativa": "publicidad emocional",
+   "direccionArtistica": "Patio de trabajo a la tarde, objetos que cuentan a las personas",
+   "musica": "Criolla y silencio",
+   "cta": "Escribinos",
+   "referencias": [
+    "BUCK"
+   ],
+   "archivo": null
+  }
+ ]
+}

@@ -79,3 +79,25 @@ Pendiente: ver completos los videos de Vimeo (Dumbar, FutureDeluxe, MvsM) desde 
 - La pantalla del teléfono es una imagen por cuadro renderizada en Remotion (`VidrieraPantalla`) y aplicada como
   emisión en Blender; bajar el brillo del reflejo (Layer Weight 0,07) evita que se lave con fondos claros.
 - La tipografía de la marca (DM Sans) es variable de 100 a 1000: animar el peso es un recurso propio.
+
+## Referencias sumadas el 22/12/2026 (estrategia de diversidad)
+
+Vistas en 12 cuadros por pieza, sin sonido, salvo la nota de stop motion, que se leyó.
+
+- **BUCK · Asana Silos** (https://buck.co/work/asana-silos): seis silos reales y deteriorados, filmados como
+  retratos, son el chiste de las áreas que no se hablan; el producto aparece recién en el último tercio. Lección:
+  un objeto real y feo, encuadrado con seriedad, hace humor sin personajes dibujados. Sirve para `personajes` y `cine`.
+- **BUCK · Dunkin' Munchkins** (https://buck.co/work/dunkin-munchkin-holiday): objetos con cara en un local
+  completo, cámara a la altura del objeto, materiales de tejido y masa, paleta rosa y naranja, y cierre oscuro con
+  una sola frase. Lección: el personaje es el producto y todo el set responde a su escala.
+- **BUCK · Alinta True Power** (https://buck.co/work/alinta-true-power): una misma construcción escultórica quieta
+  mientras cambia el paisaje entero (desierto, playa, ciudad al atardecer). Lección: un objeto fijo y un mundo que
+  cambia dan variedad y continuidad a la vez.
+- **BUCK · Bluevine** (https://buck.co/work/bluevine), marca para pequeñas empresas: del plano técnico del logo a
+  formas llenas, con fondos plenos de color distinto en cada plano. Lección: color pleno y formas grandes para `editorial`.
+- **BUCK · The return of stop motion** (https://pencilsdown.buck.co/p/the-return-of-stop-motion): la gente valora
+  lo que se nota hecho a mano; el detrás de cámara valida el truco. Lección para `experimental`: papel, tiza y
+  maquetas con textura visible, y mostrar a veces cómo se hizo.
+
+Pendientes de mirar: Ordinary Folk (Techless «Less is more», Introducing Spline, Minima Manifesto), Studio Dumbar
+(Google Sans Flex, DEMO 2025), FutureDeluxe (Reel 2026, Arc'teryx S25).

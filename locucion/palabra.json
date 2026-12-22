@@ -1,0 +1,11 @@
+{
+  "voice": "Puck",
+  "style": "Locutor de publicidad premium argentina, tono íntimo, curioso y seguro, casi conversado; español rioplatense con voseo y acento porteño natural. Pausas claras. En las preguntas, una duda sincera, sin exagerar.",
+  "lines": [
+    {"id": "p1", "text": "Confianza."},
+    {"id": "p2", "text": "¿Le creés? ¿Y a esta?"},
+    {"id": "p3", "text": "Es la misma palabra. Lo que cambia es cómo está hecha."},
+    {"id": "p4", "text": "Con tu página web pasa igual. Antes de leerte, ya se hicieron una idea de vos."},
+    {"id": "p5", "text": "Que sea la correcta. Ítera."}
+  ]
+}

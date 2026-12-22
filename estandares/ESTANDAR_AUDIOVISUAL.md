@@ -231,3 +231,10 @@ se integra con luz, grano y color del video (no pegada encima).
   (una técnica, un material, un tipo de plano, un recurso).
 - Ante la duda entre entregar hoy o rediseñar un plano, se rediseña.
 - Si un video no llega al estándar, se informa con honestidad qué falta y no se presenta como definitivo.
+
+## Música y mezcla (Lucas, 22/12/2026: «la música de fondo es muy invasiva, tiene que ser algo más tranquilo»)
+
+- Música con `itera3d/calma.py`: notas sueltas y suaves. Sin batería, bajo marcado, pulsos ni colchones sostenidos.
+- Sin zumbidos, aire ni ruido de ambiente constante. Los efectos acompañan una acción concreta y van bajos.
+- Mezcla final con `scripts/estudio/mezclar.py` (voz -15, efectos -29, música -32 LUFS). No pasar `loudnorm` a la
+  mezcla: en una sola pasada levanta la música en cada pausa de la voz.

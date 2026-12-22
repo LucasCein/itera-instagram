@@ -1,0 +1,29 @@
+{
+  "produccion": "prueba-nano-banana",
+  "estilo": "cinematografico",
+  "destino": "public/ia/prueba-nano-banana",
+  "recursos": [
+    {
+      "nombre": "fondo-local",
+      "descripcion": "interior de un pequeño comercio de barrio en Buenos Aires al atardecer, mostrador de madera vacío en primer plano, estanterías ordenadas desenfocadas al fondo, persiana metálica a medio bajar por donde entra luz dorada, ambiente tranquilo, sin personas",
+      "formato": "9:16",
+      "etiquetas": ["fondo", "comercio", "atardecer", "mostrador"]
+    },
+    {
+      "nombre": "celular",
+      "descripcion": "un teléfono celular moderno genérico, sin marca ni logos, visto de frente con una leve inclinación de tres cuartos, pantalla apagada negra brillante, carcasa color lavanda mate, fotografía de producto de estudio",
+      "formato": "1:1",
+      "capa": "verde",
+      "estilo": "motion-tech",
+      "etiquetas": ["celular", "producto", "capa"]
+    },
+    {
+      "nombre": "bolsa",
+      "descripcion": "una bolsa de compras de papel color violeta (#663ADA) con manijas de cordón, lisa y sin ningún texto ni logo, levemente girada, fotografía de producto de estudio con luz suave",
+      "formato": "1:1",
+      "capa": "verde",
+      "estilo": "motion-tech",
+      "etiquetas": ["bolsa", "compras", "producto", "capa"]
+    }
+  ]
+}

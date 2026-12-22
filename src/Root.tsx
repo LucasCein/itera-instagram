@@ -5,6 +5,21 @@ import sample from '../content/sample.json';
 import {CopyPasteAd, COPY_PASTE_DURATION} from './campaign/CopyPasteAd';
 import {ReelPro, ReelProProps, reelProDuration} from './pro/ReelPro';
 import {LoopPreview, LOOP_PREVIEW_ACTIONS} from './loop/LoopPreview';
+import {Equilibrio, EQ_FPS, EQ_DUR} from './estudio/equilibrio/Equilibrio';
+import {TallerAna, ANA_FPS, ANA_DUR} from './estudio/ana/TallerAna';
+import {Tres, TRES_FPS, TRES_DUR} from './estudio/tres/Tres';
+import {Regalo, REG_FPS, REG_DUR} from './estudio/regalo/Regalo';
+import {Cuarta, CUA_DUR} from './estudio/cuarta/Cuarta';
+import {Palabra, PAL_DUR} from './estudio/palabra/Palabra';
+import {Estacion, EST_DUR} from './estudio/estacion/Estacion';
+import {ImpWeb, ImpPliego} from './estudio/imprenta/Texturas';
+import {Imprenta, IMP_FPS, IMP_DUR} from './estudio/imprenta/Imprenta';
+import {Madrugada, MAD_FPS, MAD_DUR} from './estudio/madrugada/Madrugada';
+import {MadPantalla, MadFactura, MadEtiqueta, MadRotulo, MadReloj, MadPizarra, MadLed, MadPantallaSeq} from './estudio/madrugada/Texturas';
+import {Decidis, DEC_FPS, DEC_DUR} from './estudio/decidis/Decidis';
+import {Manos, MANOS_FPS, MANOS_DUR} from './estudio/manos/Manos';
+import {PantallaManos, PM_W, PM_H, PM_FPS, PM_DUR} from './estudio/manos/PantallaManos';
+import {PruebaEstudioIA, PRUEBA_IA_DURACION} from './ia/PruebaEstudioIA';
 import {Maquina, MAQUINA_DURATION} from './maquina/Maquina';
 import {EstiloMuestra} from './estilos/Estilos';
 import {Tipografico, TIPO_DURATION} from './tipo/Tipografico';
@@ -62,6 +77,29 @@ export const Root = () => (
     />
     <Composition id="LoopPreview" component={LoopPreview} width={1080} height={1920} fps={60} durationInFrames={60 * 19}
       defaultProps={{actions: LOOP_PREVIEW_ACTIONS, dark: false}} />
+    <Composition id="Equilibrio" component={Equilibrio} width={1080} height={1920} fps={EQ_FPS} durationInFrames={EQ_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Ana" component={TallerAna} width={1080} height={1920} fps={ANA_FPS} durationInFrames={ANA_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Tres" component={Tres} width={1080} height={1920} fps={TRES_FPS} durationInFrames={TRES_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Madrugada" component={Madrugada} width={1080} height={1920} fps={MAD_FPS} durationInFrames={MAD_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="MadPantalla" component={MadPantalla} width={1600} height={1000} fps={24} durationInFrames={240} defaultProps={{modo: 'pedidos' as const}} />
+    <Composition id="MadFactura" component={MadFactura} width={1240} height={1754} fps={24} durationInFrames={1} />
+    <Composition id="MadEtiqueta" component={MadEtiqueta} width={600} height={300} fps={24} durationInFrames={1} defaultProps={{n: 340}} />
+    <Composition id="MadRotulo" component={MadRotulo} width={800} height={500} fps={24} durationInFrames={1} />
+    <Composition id="MadPizarra" component={MadPizarra} width={1400} height={900} fps={24} durationInFrames={1} />
+    <Composition id="MadPantallaSeq" component={MadPantallaSeq} width={1600} height={1000} fps={24} durationInFrames={456} />
+    <Composition id="Regalo" component={Regalo} width={1080} height={1920} fps={REG_FPS} durationInFrames={REG_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Cuarta" component={Cuarta} width={1080} height={1920} fps={24} durationInFrames={CUA_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Palabra" component={Palabra} width={1080} height={1920} fps={24} durationInFrames={PAL_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Estacion" component={Estacion} width={1080} height={1920} fps={24} durationInFrames={EST_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Imprenta" component={Imprenta} width={1080} height={1920} fps={IMP_FPS} durationInFrames={IMP_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="ImpWeb" component={ImpWeb} width={1600} height={1000} fps={24} durationInFrames={1} />
+    <Composition id="ImpPliego" component={ImpPliego} width={1780} height={1140} fps={24} durationInFrames={1} />
+    <Composition id="MadLed" component={MadLed} width={800} height={300} fps={24} durationInFrames={1} defaultProps={{hm: '03:12'}} />
+    <Composition id="MadReloj" component={MadReloj} width={1000} height={1000} fps={24} durationInFrames={1} />
+    <Composition id="Decidis" component={Decidis} width={1080} height={1920} fps={DEC_FPS} durationInFrames={DEC_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Manos" component={Manos} width={1080} height={1920} fps={MANOS_FPS} durationInFrames={MANOS_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="PantallaManos" component={PantallaManos} width={PM_W} height={PM_H} fps={PM_FPS} durationInFrames={PM_DUR} />
+    <Composition id="PruebaEstudioIA" component={PruebaEstudioIA} width={1080} height={1920} fps={60} durationInFrames={PRUEBA_IA_DURACION} />
     <Composition id="LaMaquina" component={Maquina} width={1080} height={1920} fps={60} durationInFrames={MAQUINA_DURATION}
       defaultProps={{withAudio: true, showSafeZone: false}} />
     <Composition id="Tipografico" component={Tipografico} width={1080} height={1920} fps={60} durationInFrames={TIPO_DURATION}

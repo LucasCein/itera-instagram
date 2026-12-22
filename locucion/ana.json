@@ -1,0 +1,10 @@
+{
+  "voice": "Puck",
+  "style": "Narrador de corto animado publicitario argentino: cálido, simpático y con humor suave, español rioplatense con voseo y acento porteño natural. En las preguntas de clientes, tono cada vez más insistente y gracioso. Remate confiado y amable.",
+  "lines": [
+    {"id": "a1", "text": "Ana hace tazas. Bueno... eso intenta."},
+    {"id": "a2", "text": "Porque cada cinco minutos: ¿Precio? ¿Tenés stock? ¿Hacés envíos? ¿Precio?"},
+    {"id": "a3", "text": "Con una tienda online, el catálogo contesta solo: precios, stock, envíos y pagos."},
+    {"id": "a4", "text": "Vos hacé lo tuyo. Tu tienda vende. Escribinos por DM."}
+  ]
+}

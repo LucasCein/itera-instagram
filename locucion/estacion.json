@@ -1,0 +1,11 @@
+{
+  "voice": "Puck",
+  "style": "Locutor de publicidad premium argentina, voz segura y cercana con un toque de humor seco al principio y alivio al final; español rioplatense con voseo y acento porteño natural. Ritmo ágil, pausa clara entre cada estado.",
+  "lines": [
+    {"id": "e1", "text": "Demorado. Cancelado. No vino."},
+    {"id": "e2", "text": "¿Así está tu agenda de turnos?"},
+    {"id": "e3", "text": "Con un sistema a medida, tus clientes reservan solos y reciben el recordatorio."},
+    {"id": "e4", "text": "Y vos, atendés a horario."},
+    {"id": "e5", "text": "Tu negocio, a horario. Ítera."}
+  ]
+}

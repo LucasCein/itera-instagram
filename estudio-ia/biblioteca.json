@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "recursos": {
+    "prueba-nano-banana/fondo-local": {
+      "clave": "prueba-nano-banana/fondo-local",
+      "nombre": "fondo-local",
+      "produccion": "prueba-nano-banana",
+      "descripcion": "interior de un pequeño comercio de barrio en Buenos Aires al atardecer, mostrador de madera vacío en primer plano, estanterías ordenadas desenfocadas al fondo, persiana metálica a medio bajar por donde entra luz dorada, ambiente tranquilo, sin personas",
+      "prompt": "Generá una imagen: interior de un pequeño comercio de barrio en Buenos Aires al atardecer, mostrador de madera vacío en primer plano, estanterías ordenadas desenfocadas al fondo, persiana metálica a medio bajar por donde entra luz dorada, ambiente tranquilo, sin personas. Dirección de arte: Fotograma cinematográfico, lente anamórfica 35 mm, luz natural motivada, gradación de color cálida con sombras violeta, grano fino de película, composición con primer plano, plano medio y fondo bien separados. Sin texto, sin letras, sin números legibles, sin logotipos ni marcas comerciales. Sin marcas de agua ni firmas. Calidad publicitaria: iluminación cuidada, materiales realistas, composición limpia con aire. Imagen en formato vertical 9:16, máxima resolución.",
+      "refs": [],
+      "formato": "9:16",
+      "capa": null,
+      "estilo": "cinematografico",
+      "destino": "public/ia/prueba-nano-banana",
+      "etiquetas": [
+        "fondo",
+        "comercio",
+        "atardecer",
+        "mostrador"
+      ],
+      "huella": "be1fb335a839b7d6",
+      "estado": "pendiente",
+      "pedido": "2026-12-21-prueba-nano-banana",
+      "version": 1,
+      "historial": [],
+      "correccion": null
+    },
+    "prueba-nano-banana/celular": {
+      "clave": "prueba-nano-banana/celular",
+      "nombre": "celular",
+      "produccion": "prueba-nano-banana",
+      "descripcion": "un teléfono celular moderno genérico, sin marca ni logos, visto de frente con una leve inclinación de tres cuartos, pantalla apagada negra brillante, carcasa color lavanda mate, fotografía de producto de estudio",
+      "prompt": "Generá una imagen: un teléfono celular moderno genérico, sin marca ni logos, visto de frente con una leve inclinación de tres cuartos, pantalla apagada negra brillante, carcasa color lavanda mate, fotografía de producto de estudio. Dirección de arte: Fotografía de producto de estudio premium, luz suave lateral con contraluz fino que recorta el borde, materiales realistas, acentos violeta (#663ADA), estética minimalista. Recurso para animar por separado: aislado sobre fondo verde croma plano y uniforme (#00B140), sin sombras en el fondo, bordes nítidos. El objeto entero dentro del cuadro, con margen. Sin texto, sin letras, sin números legibles, sin logotipos ni marcas comerciales. Sin marcas de agua ni firmas. Calidad publicitaria: iluminación cuidada, materiales realistas, composición limpia con aire. Imagen en formato cuadrado 1:1, máxima resolución.",
+      "refs": [],
+      "formato": "1:1",
+      "capa": "verde",
+      "estilo": "motion-tech",
+      "destino": "public/ia/prueba-nano-banana",
+      "etiquetas": [
+        "celular",
+        "producto",
+        "capa"
+      ],
+      "huella": "14c428a99157b565",
+      "estado": "pendiente",
+      "pedido": "2026-12-21-prueba-nano-banana",
+      "version": 1,
+      "historial": [],
+      "correccion": null
+    },
+    "prueba-nano-banana/bolsa": {
+      "clave": "prueba-nano-banana/bolsa",
+      "nombre": "bolsa",
+      "produccion": "prueba-nano-banana",
+      "descripcion": "una bolsa de compras de papel color violeta (#663ADA) con manijas de cordón, lisa y sin ningún texto ni logo, levemente girada, fotografía de producto de estudio con luz suave",
+      "prompt": "Generá una imagen: una bolsa de compras de papel color violeta (#663ADA) con manijas de cordón, lisa y sin ningún texto ni logo, levemente girada, fotografía de producto de estudio con luz suave. Dirección de arte: Fotografía de producto de estudio premium, luz suave lateral con contraluz fino que recorta el borde, materiales realistas, acentos violeta (#663ADA), estética minimalista. Recurso para animar por separado: aislado sobre fondo verde croma plano y uniforme (#00B140), sin sombras en el fondo, bordes nítidos. El objeto entero dentro del cuadro, con margen. Sin texto, sin letras, sin números legibles, sin logotipos ni marcas comerciales. Sin marcas de agua ni firmas. Calidad publicitaria: iluminación cuidada, materiales realistas, composición limpia con aire. Imagen en formato cuadrado 1:1, máxima resolución.",
+      "refs": [],
+      "formato": "1:1",
+      "capa": "verde",
+      "estilo": "motion-tech",
+      "destino": "public/ia/prueba-nano-banana",
+      "etiquetas": [
+        "bolsa",
+        "compras",
+        "producto",
+        "capa"
+      ],
+      "huella": "a335fd63cd9d325c",
+      "estado": "pendiente",
+      "pedido": "2026-12-21-prueba-nano-banana",
+      "version": 1,
+      "historial": [],
+      "correccion": null
+    }
+  },
+  "pedidos": {
+    "2026-12-21-prueba-nano-banana": {
+      "id": "2026-12-21-prueba-nano-banana",
+      "produccion": "prueba-nano-banana",
+      "creado": "2026-12-21T16:31:12.447Z",
+      "items": [
+        "prueba-nano-banana/fondo-local",
+        "prueba-nano-banana/celular",
+        "prueba-nano-banana/bolsa"
+      ]
+    }
+  }
+}

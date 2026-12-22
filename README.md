@@ -68,6 +68,7 @@ Por eso `scripts/daily.mjs` ahora arma cada Reel con la composición **`ReelPro`
     `clock` (horas que se van), `loading` (web que no carga), `bigtext` (frase grande),
     `storm` (lluvia de mensajes), `flow` (un pedido que recorre los pasos, con íconos), `boxes` (cajas de stock que se venden), `slider` (deslizador antes/después),
     y las de siempre: `hook`, `problem`, `steps`, `automation`, `ecommerce`, `dashboard`, `stat`, `cta`.
+- **Diversidad (pedido de Lucas del 22/12, para todo Reel de las 12:00 o las 19:00)**: antes de escribir, leé «Estrategia permanente de diversidad creativa y de contenido» en `CLAUDE.md`, corré `node scripts/contenido/revisar.mjs --ultimas`, mirá `PLAN-30-DIAS.md` para no pisar el tema de las 12:00, anotá cada Reel nuevo en `historial-contenidos.json` y terminá con `node scripts/contenido/revisar.mjs` sin errores.
 - **Para la tarea semanal (IMPORTANTE, manda sobre su texto)**: 2 Reels por día (reel 12:00 y reel2 19:00) + imagen; NO crear reel3 (Lucas eligió 2 por día el 14/12). Mezcla semanal de los 14 Reels (pedido de Lucas: MUCHA variedad): unos 4 de proyectos reales (cada vez con otro ángulo: un proyecto, recorrido de varios, antes/después del problema, web vs celular), unos 6 de venta directa (problema del cliente → solución → palabra clave), y el resto educativos o de marca (mitos, errores comunes, cómo trabajamos, preguntas frecuentes). Variar ganchos, escenas, formato con/sin personaje y largo. Hay Reels de reserva listos en queue-backlog/: se pueden reusar (revisar que no se repitan con published.md). No usar formatos podcast ni guia. Desde el 15/12 todos los Reels salen con la plantilla premium (ver "Reels premium"): mantener las mismas ideas y el mismo calendario, con títulos cortos y listas de 3-4 ítems.
 - El código soporta un turno `tarde` (reel3, 16:00) pero está apagado: no hay cron ni archivos reel3.
 - **Videos de proyectos reales (casos de éxito)**: escena `project` muestra la página real en un navegador (`device: web`) o celular (`device: movil`) que se desplaza sola. Campos: `image` (`projects/{id}-web.jpg` o `-movil.jpg`), `url`, `title`, `tag`, `points`, `scroll` (cuánto baja, en %; páginas largas en celular: 5-12). Las capturas se sacan solas: editá `proyectos.json` y pusheá (workflow shots). Usar `"format": "pantalla"`. Al menos 1 Reel de proyecto por semana, rotando proyectos; textos SOLO con lo que dice el portfolio de iteraconsultora.com.ar (no inventar números). PulsePadel bloquea robots: no hay captura.
@@ -83,3 +84,9 @@ Remotion se usa con licencia gratuita (equipo de 3 personas o menos).
 Cada Reel que se publica en Instagram queda también en la release
 [`tiktok`](https://github.com/LucasCein/itera-instagram/releases/tag/tiktok) (`AAAA-MM-DD-reel.mp4`, `-reel2`, `-reel3`).
 El texto está en `queue/AAAA-MM-DD/<reel>.txt`. Claude los pasa al hilo del proyecto y Lucas los sube a TikTok desde el celular.
+
+## Estudio IA (imágenes de Nano Banana / Gemini)
+
+Para sumar imágenes de calidad publicitaria generadas con la cuenta de Google AI Pro a los Reels: ver
+[`estudio-ia/LEEME.md`](estudio-ia/LEEME.md) (pedidos, caché, evaluación, recorte de capas, historial y el proceso
+de «Creá el video de hoy»). Instalar con `cd estudio-ia && npm ci`.

@@ -1,0 +1,10 @@
+{
+  "voice": "Puck",
+  "style": "Locutor de publicidad de marca premium argentina: voz serena, elegante y cálida, español rioplatense con voseo y acento porteño natural. Ritmo pausado, casi contemplativo, con un remate confiado.",
+  "lines": [
+    {"id": "e1", "text": "Tu negocio crece. Más ventas. Más stock. Más clientes."},
+    {"id": "e2", "text": "Y cada cosa nueva desacomoda todo lo demás."},
+    {"id": "e3", "text": "Ítera conecta cada pieza en un solo sistema, hecho para tu negocio."},
+    {"id": "e4", "text": "Para que crecer no te saque de equilibrio. Escribinos por DM."}
+  ]
+}
