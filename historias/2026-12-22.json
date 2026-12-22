@@ -1,0 +1,15 @@
+{
+ "h1": {
+  "cuando": "ahora o a la tarde",
+  "sticker": "Encuesta: «¿Tenés horario de corte?» con las opciones «Sí, corto» y «No, siempre estoy»",
+  "props": {"dir": "estudio/madrugada/frames", "desde": 232, "hasta": 330, "cada": 2, "tono": "oscuro", "top": 372,
+   "lineas": [{"texto": "¿Hasta qué hora", "size": 118}, {"texto": "contestás mensajes", "size": 100}, {"texto": "de clientes?", "size": 156, "serif": true, "color": "#C9B3FF"}]}
+ },
+ "h2": {
+  "cuando": "a la noche",
+  "sticker": "Sticker de enlace a tu web, o de pregunta: «¿Hasta qué hora abrís el 24?»",
+  "props": {"dir": "estudio/regalo/frames", "desde": 300, "hasta": 467, "tono": "oscuro", "velo": "12,18,15", "top": 366,
+   "lineas": [{"texto": "Faltan 2 días", "size": 128}, {"texto": "para Nochebuena.", "size": 138, "serif": true, "color": "#FFD79A"}, {"texto": "¿Ya avisaste tus horarios?", "size": 66, "aire": 34}],
+   "lista": ["En Google", "En Instagram", "En tu web"], "topLista": 1330}
+ }
+}

@@ -9,6 +9,7 @@ import {Equilibrio, EQ_FPS, EQ_DUR} from './estudio/equilibrio/Equilibrio';
 import {TallerAna, ANA_FPS, ANA_DUR} from './estudio/ana/TallerAna';
 import {Tres, TRES_FPS, TRES_DUR} from './estudio/tres/Tres';
 import {Regalo, REG_FPS, REG_DUR} from './estudio/regalo/Regalo';
+import {Historia} from './historias/Historia';
 import {Cuarta, CUA_DUR} from './estudio/cuarta/Cuarta';
 import {Palabra, PAL_DUR} from './estudio/palabra/Palabra';
 import {Estacion, EST_DUR} from './estudio/estacion/Estacion';
@@ -88,6 +89,7 @@ export const Root = () => (
     <Composition id="MadPizarra" component={MadPizarra} width={1400} height={900} fps={24} durationInFrames={1} />
     <Composition id="MadPantallaSeq" component={MadPantallaSeq} width={1600} height={1000} fps={24} durationInFrames={456} />
     <Composition id="Regalo" component={Regalo} width={1080} height={1920} fps={REG_FPS} durationInFrames={REG_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Historia" component={Historia} width={1080} height={1920} fps={24} durationInFrames={168} defaultProps={{dir: 'estudio/regalo/frames', desde: 300, hasta: 467, tono: 'oscuro' as const, top: 360, lineas: [{texto: 'Historia', size: 120}]}} />
     <Composition id="Cuarta" component={Cuarta} width={1080} height={1920} fps={24} durationInFrames={CUA_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Palabra" component={Palabra} width={1080} height={1920} fps={24} durationInFrames={PAL_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Estacion" component={Estacion} width={1080} height={1920} fps={24} durationInFrames={EST_DUR} defaultProps={{withAudio: true}} />
