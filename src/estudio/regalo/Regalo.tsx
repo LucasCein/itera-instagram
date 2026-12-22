@@ -59,6 +59,8 @@ export const Regalo: React.FC<{withAudio?: boolean; fondo?: number; dir?: string
     <AbsoluteFill style={{background: '#140E16'}}>
       <Secuencia dir={dir} f={f} />
       <Velo lado="arriba" fuerza={0.5} alto={32} color="12,20,16" />
+      {/* apaga las lamparitas justo detrás de las frases */}
+      <AbsoluteFill style={{background: 'radial-gradient(62% 13% at 50% 20.5%, rgba(12,18,15,0.82) 0%, rgba(12,18,15,0.7) 55%, rgba(12,18,15,0) 100%)', opacity: t < 3 ? 1 - tw(t, 2.65, 2.95, 0, 1, E.io) : tw(t, 11.2, 11.7, 0, 1, E.io)}} />
       <Vineta fuerza={0.3} color="12,8,16" />
 
       <Frase t={t} a={0.45} b={2.65} texto="Este año, todos" size={112} top={270} />
