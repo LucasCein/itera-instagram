@@ -626,7 +626,7 @@ def construir(args):
     aguja, tallo = hoja_mat('aguja', '#2F7A48'), pr('tallo', '#5B3A22', 0.8)
     baya = pr('baya', '#D22B2B', 0.18, coat=0.8)
     for x, y, a, l in ((-0.55, -1.3, 2.75, 0.62), (-0.6, -1.12, 2.2, 0.5), (0.6, -1.25, 0.25, 0.6), (0.62, -1.1, 0.85, 0.48),
-                       (-0.62, 0.8, 1.6, 0.5), (0.62, 0.8, 1.5, 0.5), (2.05, 0.5, 0.2, 0.5), (-2.05, 0.5, 2.9, 0.5)):
+                       (2.05, 0.5, 0.2, 0.5), (-2.05, 0.5, 2.9, 0.5)):
         pino(sc, (x, y, 0), a, l, aguja, tallo)
         for k in range(4):
             bpy.ops.mesh.primitive_uv_sphere_add(radius=0.021, segments=24, ring_count=16, location=(x + 0.13 * math.cos(a) + rng.uniform(-0.05, 0.05), y + 0.13 * math.sin(a) + rng.uniform(-0.05, 0.05), 0.07 + rng.uniform(0, 0.03)))
