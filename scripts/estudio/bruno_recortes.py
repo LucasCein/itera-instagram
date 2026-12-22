@@ -11,8 +11,8 @@ from PIL import Image
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'public', 'estudio', 'bruno')
 FOTOS = {'bruno': 6605421, 'reloj': 18911015, 'celular': 30930310, 'manos': 11923993, 'tostada': 7696923, 'baguettes': 14459711,
-         'canasta': 2000498, 'masa': 29609010, 'bandeja': 7965947}
-BORDE = {'bruno': 16, 'reloj': 13, 'celular': 0, 'manos': 14, 'tostada': 16, 'baguettes': 15, 'canasta': 15, 'masa': 16, 'bandeja': 9}
+         'canasta': 2000498, 'masa': 29609010, 'bandeja': 7965947, 'hogaza': 5920963, 'medialunas': 7140434}
+BORDE = {'bruno': 16, 'reloj': 13, 'celular': 0, 'manos': 14, 'tostada': 16, 'baguettes': 15, 'canasta': 15, 'masa': 16, 'bandeja': 9, 'hogaza': 15}
 os.makedirs(f'{D}/src', exist_ok=True)
 if '--bajar' in sys.argv:
     for n, i in FOTOS.items():
@@ -20,7 +20,7 @@ if '--bajar' in sys.argv:
         open(f'{D}/src/{n}.jpg', 'wb').write(urllib.request.urlopen(rq).read())
     from rembg import new_session, remove
     s = new_session('isnet-general-use')
-    for n in FOTOS:
+    for n in BORDE:
         im = Image.open(f'{D}/src/{n}.jpg').convert('RGB')
         im.thumbnail((1700, 1700))
         remove(im, session=s).save(f'{D}/src/{n}.png')
@@ -62,3 +62,15 @@ for _ in range(1500):
     x, y, q, L = rng.uniform(0, 1080), rng.uniform(0, 1920), rng.uniform(0, 3.14), rng.uniform(8, 34)
     cv2.line(f, (int(x), int(y)), (int(x + L * np.cos(q)), int(y + L * np.sin(q))), float(rng.choice([-1, 1])), 1, cv2.LINE_AA)
 Image.fromarray(np.clip(238 + 5 * t + 9 * f, 0, 255).astype(np.uint8)).save(f'{D}/papel.png')
+# reloj sin agujas: se borran para dibujar unas de cartulina que giran
+im = np.array(Image.open(f'{D}/reloj.png'))
+rgb = im[..., :3].copy()
+g, sat = rgb.max(-1).astype(int), rgb.max(-1).astype(int) - rgb.min(-1)
+yy, xx = np.mgrid[:rgb.shape[0], :rgb.shape[1]]
+r, ang = np.hypot(xx - 302, yy - 441), np.degrees(np.arctan2(441 - yy, xx - 302))
+osc = (g < 205) | (sat > 40)
+recta = np.abs((xx - 302) * (341 - 441) - (yy - 441) * (443 - 302)) / np.hypot(100, 141)     # distancia al minutero
+m = (osc & (r < 112)) | (osc & (r < 146) & (ang > 22) & (ang < 50)) | (osc & (r < 130) & (ang > 130) & (ang < 172)) | (osc & (r < 172) & (recta < 5) & (ang > 0) & (ang < 90))
+m = cv2.dilate(m.astype(np.uint8) * 255, np.ones((6, 6), np.uint8))
+im[..., :3] = cv2.inpaint(rgb[..., ::-1].copy(), m, 6, cv2.INPAINT_TELEA)[..., ::-1]
+Image.fromarray(im).save(f'{D}/reloj-vacio.png')
