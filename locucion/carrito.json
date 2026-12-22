@@ -1,0 +1,11 @@
+{
+  "voice": "Puck",
+  "style": "Actor argentino que le pone voz a un chango de supermercado abandonado: melancólico en chiste, contenido, sin exagerar, casi en confidencia; español rioplatense con voseo y acento porteño natural. En las dos últimas líneas pasa a un tono de publicidad premium, cálido y seguro.",
+  "lines": [
+    {"id": "c1", "text": "Me dijo que volvía enseguida."},
+    {"id": "c2", "text": "Ya había elegido el talle. El color. Todo."},
+    {"id": "c3", "text": "Pero le pidieron crear una cuenta. Confirmar el mail. Y cargar todo de nuevo."},
+    {"id": "c4", "text": "Muchas veces no es el precio. Son las vueltas."},
+    {"id": "c5", "text": "Hacemos tiendas online donde comprar es fácil. Ítera."}
+  ]
+}
