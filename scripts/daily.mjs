@@ -4,6 +4,7 @@
 //   queue/AAAA-MM-DD/post.jpg              (opcional: imagen ya hecha, por ejemplo de una fecha festiva; se usa en vez del diseño)
 //   queue/AAAA-MM-DD/reel2.json + reel2.txt (segundo Reel, se publica a la noche)
 //   queue/AAAA-MM-DD/reel3.json + reel3.txt (tercer Reel, se publica a la tarde, 16:00)
+//   queue/AAAA-MM-DD/historia1.jpg y historia2.jpg (historias, 1080×1920, sin stickers: 12:00 y 19:00)
 // SLOT=mediodia publica la imagen y reel.json; SLOT=tarde publica reel3.json; SLOT=noche publica reel2.json.
 // Publica solo si AUTO_PUBLISH=true. Si no, arma todo y no sube nada (modo prueba).
 import {existsSync, mkdirSync, copyFileSync, appendFileSync, readFileSync, writeFileSync, readdirSync, rmSync} from 'node:fs';
@@ -69,7 +70,26 @@ else if (slot === 'mediodia' && (existsSync(`${dir}/post.json`) || existsSync(`$
   record(`- ${day} imagen: ${url}`);
 }
 
-// 2. Reel
+// 2. Historia: historia1.jpg a las 12:00 y historia2.jpg a las 19:00. Si falla, avisa pero no frena el Reel;
+// como no queda registrada, la corrida de respaldo la vuelve a intentar.
+const historia = {mediodia: 'historia1', noche: 'historia2'}[slot];
+if (historia && already(historia)) console.log(`${historia} de hoy ya estaba publicada.`);
+else if (historia && !existsSync(`${dir}/${historia}.jpg`)) console.log(`::warning::No hay ${historia}.jpg para ${day}: no publico historia en este turno.`);
+else if (historia) {
+  // El archivo ya está en el repo; con el commit exacto en la URL no hay caché vieja.
+  const url = `https://raw.githubusercontent.com/${repo}/${process.env.GITHUB_SHA || branch}/${dir}/${historia}.jpg`;
+  const modo = publish ? '--yes' : process.env.IG_ACCESS_TOKEN ? '--validar' : null;
+  let ok = false;
+  try {
+    run('node', ['scripts/publish.mjs', 'story', url, ...(modo ? [modo] : [])]);
+    ok = true;
+  } catch (e) {
+    console.log(`::error::Falló ${historia} del ${day}: ${e.message}`);
+  }
+  if (ok) record(`- ${day} ${historia}`);
+}
+
+// 3. Reel
 async function reel(name, idx) {
   if (already(name)) { console.log(`${name} de hoy ya estaba publicado.`); return; }
   // Video ya producido (estándar audiovisual): queue/DIA/reel.mp4 (12:00, completo) y reel2.mp4 (19:00, versión corta),

@@ -9,8 +9,8 @@
 
 Todos los días este repositorio arma y publica en **@iteraconsultora**:
 
-- **12:00**: 1 publicación de imagen + 1 Reel animado (`reel`).
-- **19:00**: un segundo Reel animado (`reel2`).
+- **12:00**: 1 publicación de imagen + 1 historia (`historia1.jpg`) + 1 Reel animado (`reel`).
+- **19:00**: 1 historia (`historia2.jpg`) + un segundo Reel animado (`reel2`).
 
 Los Reels llevan el presentador de Ítera, voz en off y música chill de fondo (rota entre las pistas de `public/music`).
 
@@ -19,6 +19,7 @@ Los Reels llevan el presentador de Ítera, voz en off y música chill de fondo (
    - `reel.json` (escenas del video) y `reel.txt` (texto de la publicación)
    - `post.json` (diseño de la imagen) y `post.txt` (texto)
    - `reel2.json` y `reel2.txt` (segundo Reel del día)
+   - `historia1.jpg` y `historia2.jpg` (JPEG de 1080×1920, sin stickers: la API de Meta no los admite). Si falta una, ese turno sale sin historia.
 2. GitHub Actions (`.github/workflows/daily.yml`) corre todos los días, arma el video y la imagen y los sube a Instagram con la API oficial de Meta.
 3. Claude carga el contenido de la semana siguiente en `queue/`.
 
