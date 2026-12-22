@@ -9,6 +9,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 from itera3d.sonido import Mezcla, SR  # noqa: E402
+from itera3d.calma import guardar_pistas, musica_calma  # noqa: E402
 from estacion_guion import CLIC_RELOJ, COLS, DUR, PASOS, PL  # noqa: E402
 
 VOZ = [(0.3, 3.88), (4.7, 2.04), (7.2, 5.2), (12.7, 3.82), (17.0, 3.2)]
@@ -57,50 +58,7 @@ while ta < 16.6:
 d = 0.7
 fx.add(Mezcla.bp(fx.ruido(d), 4200, 0.7) * Mezcla.env(d, 0.05, 0.6) * 0.06, 16.7, pan=0.45)
 
-# música: swing suave a 104 bpm
-b = 60 / 104
-
-
-def bajo(m, d=0.55):
-    t = Mezcla.t(d)
-    f = nota(m)
-    s = sum(np.sin(2 * np.pi * f * h * t) * np.exp(-t * (3.2 + 2.2 * h)) / h ** 1.1 for h in (1, 2, 3, 4))
-    return s * np.minimum(1, t / 0.004)
-
-
-def vibra(m, d=1.8):
-    t = Mezcla.t(d)
-    f = nota(m)
-    return (np.sin(2 * np.pi * f * t) * (1 + 0.18 * np.sin(2 * np.pi * 5.2 * t)) * np.exp(-t * 2.0) + 0.12 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 14)) * np.minimum(1, t / 0.003)
-
-
-# menor y con dudas hasta el sistema (7,1 s); después, mayor
-menor = [((38, 41, 45, 44), (65, 69, 72, 76)), ((43, 47, 50, 49), (65, 69, 71, 76))]
-mayor = [((36, 40, 43, 45), (64, 67, 71, 74)), ((41, 45, 48, 47), (64, 69, 72, 76)), ((38, 41, 45, 44), (65, 69, 72, 76)), ((43, 47, 50, 47), (65, 69, 71, 76))]
-ta, k = 0.0, 0
-while ta < DUR - 1.4:
-    comp, p = k // 4, k % 4
-    ac = menor[comp % 2] if ta < 6.9 else mayor[comp % 4]
-    mu.add(bajo(ac[0][p]) * 0.42, ta)
-    if p in (1, 3):
-        d = 0.16
-        mu.add(Mezcla.bp(mu.ruido(d), 5200, 0.8) * Mezcla.env(d, 0.012, 0.12) * 0.075, ta, pan=0.2)
-    mu.add(Mezcla.bp(mu.ruido(0.05), 7600, 1.2) * Mezcla.env(0.05, 0.003, 0.04) * 0.03, ta + b * 0.66, pan=-0.25)
-    if p == 0 or (p == 2 and comp % 2):
-        for q, m in enumerate(ac[1]):
-            mu.add(vibra(m) * 0.055, ta + (b * 0.66 if p == 2 else 0) + 0.012 * q, pan=-0.35 + 0.22 * q)
-    ta += b
-    k += 1
-for q, m in enumerate((60, 64, 67, 71, 74, 79)):
-    mu.add(vibra(m, 3.0) * 0.08, DUR - 2.3 + 0.03 * q, pan=-0.4 + 0.16 * q)
-
-duck = np.ones(fx.n)
-for a, d in VOZ:
-    duck[int(max(0, a - 0.1) * SR):int(min(DUR, a + d + 0.15) * SR)] = 0.55
-kk = int(0.15 * SR)
-duck = np.convolve(duck, np.ones(kk) / kk, mode='same')
-out = Mezcla(DUR)
-out.L, out.R = fx.L * (0.4 + 0.6 * duck) + mu.L * duck, fx.R * (0.4 + 0.6 * duck) + mu.R * duck
-dest = os.path.join(os.path.dirname(__file__), '..', '..', 'public', 'estudio', 'estacion')
-os.makedirs(dest, exist_ok=True)
-print(out.guardar(os.path.join(dest, 'sonido.wav'), dbfs=-20))
+# música: notas sueltas y suaves, sin ritmo ni bajo (pedido de Lucas 22/12: la anterior era invasiva)
+ACORDES = [(48, 64, 67, 71), (45, 64, 67, 72), (50, 65, 69, 72), (43, 65, 69, 71)]
+musica = musica_calma(DUR, ACORDES, timbre='rhodes', paso=1.15, seed=32)
+print(guardar_pistas(fx, musica, os.path.join(os.path.dirname(__file__), '..', '..', 'public', 'estudio', 'estacion')))

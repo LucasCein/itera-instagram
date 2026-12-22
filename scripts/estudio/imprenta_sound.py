@@ -10,6 +10,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 from itera3d.sonido import Mezcla, SR  # noqa: E402
+from itera3d.calma import guardar_pistas, musica_calma  # noqa: E402
 
 DUR = 20.0
 VOZ = [(0.5, 3.03), (3.9, 4.79), (9.3, 4.45), (14.4, 2.86)]
@@ -44,7 +45,6 @@ def tintineo(f0=3300, d=0.12):
 
 t = Mezcla.t(DUR)
 # ambiente: aire de sala cálido + calle lejana + pájaros de tarde espaciados
-fx.add(Mezcla.lp(fx.ruido(DUR), 220) * 0.05, 0)   # sala apenas perceptible (sin soplido de fondo: pedido de Lucas 22/12)
 for i, a in enumerate(np.arange(1.0, DUR - 1, 2.3)):
     for j in range(2 + i % 2):
         d = 0.08
@@ -84,31 +84,7 @@ fx.add(fx.barrido(0.9, 1100), 11.45, 0.18)
 for c in CORTES:
     fx.add(fx.swish(0.22), c - 0.1, 0.12)
 
-# música: cuerdas pulsadas en fa mayor, 100 bpm. Arpegio solo → entra bajo en «Se prueban» → plenitud en la web.
-b = 60 / 100
-acordes = [(53, [65, 69, 72, 76]), (50, [65, 69, 72, 74]), (46, [62, 65, 70, 74]), (48, [64, 67, 72, 76])]   # F, Dm, Bb, C
-tb, k = 0.2, 0
-while tb < DUR - 1.2:
-    raiz, arp = acordes[(k // 8) % 4]
-    mu.add(pluck(nota(arp[k % 4] + (12 if tb > 11.6 and k % 8 >= 6 else 0)), 1.4, 0.45) * 0.16, tb + (0.012 if k % 2 else 0), pan=-0.25 + 0.5 * (k % 2))
-    if tb > 7.8 and k % 4 == 0:
-        mu.add(pluck(nota(raiz - 12), 2.2, 0.2) * 0.3, tb)
-    if tb > 11.6 and k % 4 == 2:
-        mu.add(fx.click(5200, q=5, dec=0.003), tb, 0.06)
-    tb += b / 2
-    k += 1
-pad = Mezcla.pad([nota(53), nota(60), nota(65), nota(69)], DUR - 11.4, 0.3)
-mu.add(pad * Mezcla.env(len(pad) / SR, 1.8, 1.2, 1.0) * 0.12, 11.4)
-mu.add(fx.campana((nota(77), nota(81), nota(84), nota(89)), 0.07), CIERRE + 0.1, 0.3)
-
-duck = np.ones(fx.n)
-for a, d in VOZ:
-    duck[int(max(0, a - 0.1) * SR):int(min(DUR, a + d + 0.15) * SR)] = 0.5
-kk = int(0.12 * SR)
-duck = np.convolve(duck, np.ones(kk) / kk, mode='same')
-out = Mezcla(DUR)
-out.L = fx.L + mu.L * duck
-out.R = fx.R + mu.R * duck
-dest = os.path.join(os.path.dirname(__file__), '..', '..', 'public', 'estudio', 'imprenta')
-os.makedirs(dest, exist_ok=True)
-print(out.guardar(os.path.join(dest, 'sonido.wav'), dbfs=-20))
+# música: notas sueltas y suaves, sin ritmo ni bajo (pedido de Lucas 22/12: la anterior era invasiva)
+ACORDES = [(53, 65, 69, 72), (50, 65, 69, 74), (46, 62, 65, 70), (48, 64, 67, 72)]
+musica = musica_calma(DUR, ACORDES, timbre='nylon', paso=1.05, seed=12)
+print(guardar_pistas(fx, musica, os.path.join(os.path.dirname(__file__), '..', '..', 'public', 'estudio', 'imprenta')))

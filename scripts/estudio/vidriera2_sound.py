@@ -4,7 +4,7 @@ uso comercial sin licencias). Sincronizado con los tiempos de scripts/estudio/vi
   python3 scripts/estudio/vidriera2_sound.py  →  public/estudio/vidriera2-sonido.wav
 """
 import os
-import wave
+import sys
 
 import numpy as np
 
@@ -86,8 +86,6 @@ def noise(d):
 # ---------------------------------------------------------- 0-3 s: calle al anochecer
 amb = onepole_lp(noise(3.3), 400) * 0.25 + onepole_lp(noise(3.3), 2500) * 0.03
 amb *= np.minimum(1, t_axis(3.3) / 0.3) * np.minimum(1, (3.3 - t_axis(3.3)) / 0.4)
-add(amb, 0.0, 0.9)
-add(pad([110, 164.8, 196, 246.9], 3.4, 0.1) * 0.35, 0.0)  # La menor 9, calmo
 
 # persiana: un «clac» metálico por cada tablilla que pasa por la guía, cada vez más rápido
 slat_times = []
@@ -117,27 +115,8 @@ sweep = bandpass(noise(d), 900, 0.7) * np.sin(np.pi * np.minimum(1, tw_ / d)) **
 add(sweep, 2.6, 0.9)
 shimmer = sum(sine(f, 1.4) * env(int(1.4 * SR), 0.01, 0.5) for f in (1318.5, 1760, 2637))
 add(shimmer * 0.12, 2.95)
-add(sine(41, 1.6) * env(int(1.6 * SR), 0.01, 0.5) * 0.9, 2.98)  # sub
 
-# ---------------------------------------------------------- 3-11 s: pulso suave (112 bpm)
-BPM = 112
-beat = 60 / BPM
-kick = sine(52, 0.35) * env(int(0.35 * SR), 0.001, 0.09) * 1.0
-kick[:2400] += sine(100, 0.05) * env(int(0.05 * SR), 0.0005, 0.01) * 0.3
-hat = bandpass(noise(0.06), 8000, 1.2) * env(int(0.06 * SR), 0.0005, 0.012)
-bt = 3.0
-k = 0
-while bt < 11.0:
-    add(kick, bt, 0.75)
-    add(hat, bt + beat / 2, 0.35, pan=0.3)
-    if k % 4 == 3:
-        add(hat, bt + beat * 0.75, 0.2, pan=-0.3)
-    bt += beat
-    k += 1
-add(pad([130.8, 196, 246.9, 329.6], 3.2, 0.25) * 0.32, 3.0)  # Do maj7
-add(pad([110, 164.8, 220, 261.6], 2.6, 0.25) * 0.3, 6.0)
-add(pad([146.8, 220, 261.6, 349.2], 2.8, 0.25) * 0.3, 8.4)
-
+# ---------------------------------------------------------- 3-11 s
 # interfaz: toques, deslizamientos y campanitas
 tap = sine(1800, 0.05) * env(int(0.05 * SR), 0.0005, 0.01) * 0.5 + bandpass(noise(0.05), 3000, 2) * env(int(0.05 * SR), 0.0003, 0.004)
 for at in (5.98, 6.95, 7.18, 8.18):
@@ -164,27 +143,15 @@ for c in (7.4, 8.5, 9.5):
 # ---------------------------------------------------------- 11-15 s: cierre luminoso
 whoosh = bandpass(noise(0.8), 1200, 0.6) * np.sin(np.linspace(0, np.pi, int(0.8 * SR))) ** 2
 add(whoosh, 10.6, 0.8)
-add(pad([174.6, 261.6, 329.6, 440, 523.3], 4.0, 0.4) * 0.42, 11.0)  # Fa maj9, abierto
-hit = sine(55, 2.0) * env(int(2.0 * SR), 0.002, 0.35) * 1.1 + sum(sine(f, 2.0) * env(int(2.0 * SR), 0.003, 0.7) * g for f, g in ((523.3, 0.18), (659.3, 0.14), (784, 0.12), (1046.5, 0.08)))
-add(hit, 12.7, 0.9)
 for i, f0 in enumerate((1568, 2093, 2637)):
     add(sine(f0, 0.8) * env(int(0.8 * SR), 0.002, 0.25) * 0.08, 13.4 + i * 0.08, pan=-0.4 + 0.4 * i)
 
-# ---------------------------------------------------------- mezcla
-mix = np.stack([L, R], 1)
-fade = np.ones(N)
-fade[-int(0.6 * SR):] = np.linspace(1, 0, int(0.6 * SR))
-mix *= fade[:, None]
-rms = np.sqrt(np.mean(mix ** 2))
-mix *= 10 ** (-16 / 20) / max(rms, 1e-9)
-peak = np.max(np.abs(mix))
-if peak > 0.95:
-    mix = np.tanh(mix / peak * 1.2) * 0.95
-out = os.path.join(os.path.dirname(__file__), '..', '..', 'public', 'estudio', 'vidriera2-sonido.wav')
-os.makedirs(os.path.dirname(out), exist_ok=True)
-with wave.open(out, 'wb') as w:
-    w.setnchannels(2)
-    w.setsampwidth(2)
-    w.setframerate(SR)
-    w.writeframes((mix * 32767).astype('<i2').tobytes())
-print(os.path.abspath(out))
+# ---------------------------------------------------------- pistas (versión con voz, 22/12: música tranquila y aparte)
+sys.path.insert(0, os.path.dirname(__file__))
+from itera3d.sonido import Mezcla  # noqa: E402
+from itera3d.calma import guardar_pistas, musica_calma  # noqa: E402
+
+fx = Mezcla(DUR)
+fx.L, fx.R = L, R
+musica = musica_calma(DUR, [(45, 60, 64, 71), (48, 64, 67, 71), (41, 60, 64, 69), (48, 62, 67, 72)], timbre='piano', paso=1.1, seed=8)
+print(guardar_pistas(fx, musica, os.path.join(os.path.dirname(__file__), '..', '..', 'public', 'estudio', 'vidriera2')))

@@ -9,6 +9,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 from itera3d.sonido import Mezcla, SR  # noqa: E402
+from itera3d.calma import guardar_pistas, musica_calma  # noqa: E402
 
 DUR = 21.0
 VOZ = [(0.4, 2.45), (3.1, 5.14), (8.7, 2.45), (11.5, 4.79), (16.7, 2.88)]
@@ -51,35 +52,7 @@ for k, r in enumerate([0.0, 0.15, 0.27, 0.45, 0.52, 0.66, 0.8, 0.95, 1.05, 1.2, 
 for k, m in enumerate((72, 76, 79, 84, 88)):
     fx.add(lamina(m, 1.8) * 0.12, t0 + 1.85 + k * 0.03)
 
-# música: vals lento de cajita (3/4, 108 bpm); se suma bajo en la segunda mitad
-b = 60 / 108
-ac = [(48, (72, 76, 79)), (45, (72, 76, 81)), (41, (72, 77, 81)), (43, (71, 74, 79))]
-mel = [84, 83, 79, 81, 79, 76, 77, 81, 84, 83, 79, 74]
-ta, k = 0.15, 0
-while ta < DUR - 1.6:
-    comp, puls = k // 3, k % 3
-    raiz, trio = ac[comp % 4]
-    mu.add(lamina(trio[puls]) * 0.13, ta, pan=-0.2)
-    if puls == 0:
-        mu.add(lamina(mel[(comp * 3) % 12], 2.2) * 0.17, ta, pan=0.25)
-        if ta > 8.5:
-            d = 1.3
-            mu.add(Mezcla.seno(nota(raiz), d) * Mezcla.env(d, 0.02, 1.1) * 0.24, ta)
-    elif comp % 2 == 1:
-        mu.add(lamina(mel[(comp * 3 + puls) % 12]) * 0.12, ta, pan=0.25)
-    ta += b
-    k += 1
-pad = Mezcla.pad([nota(m) for m in (60, 64, 67, 72)], DUR - 11.0, 0.2)
-mu.add(pad * Mezcla.env(len(pad) / SR, 2.0, 1.5, 1.0) * 0.07, 11.0)
-mu.add(fx.campana((nota(84), nota(88), nota(91), nota(96)), 0.08), 16.6, 0.25)
-
-duck = np.ones(fx.n)
-for a, d in VOZ:
-    duck[int(max(0, a - 0.1) * SR):int(min(DUR, a + d + 0.15) * SR)] = 0.55
-kk = int(0.15 * SR)
-duck = np.convolve(duck, np.ones(kk) / kk, mode='same')
-out = Mezcla(DUR)
-out.L, out.R = fx.L + mu.L * duck, fx.R + mu.R * duck
-dest = os.path.join(os.path.dirname(__file__), '..', '..', 'public', 'estudio', 'regalo')
-os.makedirs(dest, exist_ok=True)
-print(out.guardar(os.path.join(dest, 'sonido.wav'), dbfs=-20))
+# música: notas sueltas y suaves, sin ritmo ni bajo (pedido de Lucas 22/12: la anterior era invasiva)
+ACORDES = [(48, 72, 76, 79), (45, 72, 76, 81), (41, 72, 77, 81), (43, 71, 74, 79)]
+musica = musica_calma(DUR, ACORDES, timbre='lamina', paso=1.0, seed=22)
+print(guardar_pistas(fx, musica, os.path.join(os.path.dirname(__file__), '..', '..', 'public', 'estudio', 'regalo')))

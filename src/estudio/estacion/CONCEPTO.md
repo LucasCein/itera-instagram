@@ -1,4 +1,4 @@
-# «A horario» — sistemas de turnos y reservas · 25/12
+# «A horario» — sistemas de turnos y reservas · 26/12
 
 Idea: la agenda de un negocio que atiende con turno es un cartel de estación: DEMORADO, CANCELADO, NO VINO. Con un
 sistema a medida, el mismo cartel empieza a decir A HORARIO, y el tren entra.
