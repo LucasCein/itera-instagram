@@ -1,0 +1,12 @@
+{
+ "nombre": "cuarta",
+ "script": "scripts/estudio/cuarta.py",
+ "antes": [
+  "python scripts/estudio/cuarta_tex.py"
+ ],
+ "total": 588,
+ "partes": 8,
+ "w": 720,
+ "h": 1280,
+ "samples": 16
+}
