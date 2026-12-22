@@ -21,10 +21,10 @@ nota = lambda m: 440 * 2 ** ((m - 69) / 12)  # noqa: E731
 
 # ambiente: zumbido eléctrico 50 Hz + aire de depósito filtrado (se abre a pájaros al amanecer)
 t = Mezcla.t(DUR)
-hum = (np.sin(2 * np.pi * 50 * t) * 0.3 + np.sin(2 * np.pi * 100 * t) * 0.15) * 0.05
-aire = Mezcla.lp(fx.ruido(DUR), 500) * 0.25
+# (Lucas 22/12: el zumbido de 50 Hz y el soplido de fondo molestaban → sin zumbido y aire muy bajo, solo como «sala»)
+aire = Mezcla.lp(fx.ruido(DUR), 220) * 0.06
 noche = np.clip((T['nueve'] - t) / 2.5, 0, 1)
-fx.add((hum + aire) * (0.35 + 0.65 * noche), 0)
+fx.add(aire * (0.5 + 0.5 * noche), 0)
 # pájaros al amanecer: chirridos cortos con glissando
 for i, a in enumerate(np.arange(T['amanecer'] + 1.2, DUR - 0.5, 0.55)):
     d = 0.09
@@ -40,7 +40,7 @@ fx.add(fx.ding(2093), T['pedido'] + 0.09, 0.25)
 d = 1.1
 tt = Mezcla.t(d)
 motor = (np.sign(np.sin(2 * np.pi * 180 * tt)) * 0.3 + Mezcla.bp(fx.ruido(d), 1400, 2)) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 9 * tt)))
-fx.add(motor * Mezcla.env(d, 0.05, 0.4, 0.7) * 0.18, T['factura'] - 0.1, pan=0.3)
+fx.add(Mezcla.lp(motor, 900) * Mezcla.env(d, 0.05, 0.4, 0.7) * 0.12, T['factura'] - 0.1, pan=0.3)  # filtrado: sin zumbido áspero
 fx.add(fx.click(1800), T['factura'] + 1.0, 0.5)
 # e-ink: refresco (chasquido doble seco)
 fx.add(fx.click(3200), T['stock'] + 0.33, 0.6, pan=0.4)
@@ -59,7 +59,7 @@ for c in CORTES:
 fx.add(fx.sub(41, 1.6), T['nadie'], 0.5)
 # paso del tiempo: tictac que se acelera durante el amanecer
 for a in fx.tictac(T['amanecer'], T['nueve'], 0.35, 0.06):
-    fx.add(fx.click(4200, q=6, dec=0.004), a, 0.25)
+    fx.add(fx.click(4200, q=6, dec=0.004), a, 0.12)
 fx.add(fx.barrido(1.2, 700), T['nueve'] - 1.0, 0.3)
 
 # música: pulso nocturno en re menor (pad + bajo + clics), se vacía en «nadie», abre en mayor al amanecer
