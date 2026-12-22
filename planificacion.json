@@ -2,72 +2,6 @@
   "_leer": "Plan móvil de 30 días del Reel de las 12:00. Es una guía: se elige entre tres propuestas antes de producir. Resumen legible: PLAN-30-DIAS.md (se genera solo).",
   "plan": [
     {
-      "fecha": "2026-12-31",
-      "turno": "reel",
-      "titulo": "Última hoja",
-      "estilo": "cine",
-      "servicio": "marca: fin de año",
-      "publico": "comercios minoristas",
-      "objetivo": "reconocimiento de marca",
-      "concepto": "El dueño apaga las luces del local y arranca la última hoja del almanaque; atrás hay una hoja en blanco",
-      "gancho": "Almanaque de pared con una sola hoja",
-      "mensaje": "Gracias por este año. El próximo se escribe con vos",
-      "narrativa": "publicidad emocional",
-      "direccionArtistica": "Local a última hora, luz de calle y fuegos lejanos",
-      "musica": "Piano solo",
-      "cta": "Contanos qué querés cambiar",
-      "referencias": [
-        "BUCK · Dunkin'"
-      ],
-      "archivo": null,
-      "tecnica": "3d",
-      "guion": "pausado"
-    },
-    {
-      "fecha": "2027-01-01",
-      "turno": "reel",
-      "titulo": "Novedades de la versión 2027",
-      "estilo": "motion-tech",
-      "servicio": "software: evolución de un sistema",
-      "publico": "pymes en crecimiento",
-      "objetivo": "alcance orgánico",
-      "concepto": "El negocio publica sus notas de versión como una app: «Se corrigió un error por el que trabajabas los domingos»",
-      "gancho": "Pantalla de actualización: Tu negocio 2027",
-      "mensaje": "Tu negocio también se puede actualizar",
-      "narrativa": "situación humorística",
-      "direccionArtistica": "Interfaz sobria sobre vidrio esmerilado, sin violeta dominante",
-      "musica": "Pulsos electrónicos aislados, sin ritmo",
-      "cta": "Comentá qué corregirías",
-      "referencias": [
-        "Ordinary Folk"
-      ],
-      "archivo": null,
-      "tecnica": "pantallas",
-      "guion": "dinamico"
-    },
-    {
-      "fecha": "2027-01-02",
-      "turno": "reel",
-      "titulo": "El carrito",
-      "estilo": "personajes",
-      "servicio": "ecommerce: abandono del carrito",
-      "publico": "tiendas de ropa",
-      "objetivo": "generar identificación",
-      "concepto": "Un chango solo en un estacionamiento bajo la lluvia espera al cliente que lo dejó lleno",
-      "gancho": "Chango abandonado bajo un farol",
-      "mensaje": "Muchos carritos no se pierden por precio: se pierden por vueltas",
-      "narrativa": "situación humorística",
-      "direccionArtistica": "Estacionamiento nocturno mojado, el objeto actúa sin cara",
-      "musica": "Acordeón melancólico en chiste, tenue",
-      "cta": "DM",
-      "referencias": [
-        "BUCK · Asana Silos"
-      ],
-      "archivo": null,
-      "tecnica": "3d",
-      "guion": "pausado"
-    },
-    {
       "fecha": "2027-01-03",
       "turno": "reel",
       "titulo": "Página dos",
@@ -672,6 +606,73 @@
       "archivo": null,
       "tecnica": "3d",
       "guion": "pausado"
+    },
+    {
+      "fecha": "2027-01-30",
+      "turno": "reel",
+      "titulo": "La agenda de Marta",
+      "estilo": "experimental",
+      "servicio": "automatización: recordatorios",
+      "publico": "profesionales independientes",
+      "objetivo": "generar identificación",
+      "concepto": "Pongamos que Marta es kinesióloga y su agenda de papel tiene tantas flechas y tachones que se vuelve un laberinto; un recordatorio encuentra la salida",
+      "gancho": "Un laberinto hecho con tachones",
+      "mensaje": "Los recordatorios salen solos y la agenda se vuelve a leer",
+      "narrativa": "caso de ejemplo con nombre",
+      "direccionArtistica": "Papel recortado en capas con sombras largas, birome azul y corrector",
+      "musica": "Kalimba suave",
+      "cta": "AGENDA",
+      "referencias": [
+        "BUCK · papel"
+      ],
+      "tecnica": "papel-stop-motion",
+      "guion": "dinamico",
+      "caso": "Marta, kinesióloga",
+      "archivo": null
+    },
+    {
+      "fecha": "2027-01-31",
+      "turno": "reel",
+      "titulo": "Bajo la alfombra",
+      "estilo": "3d-conceptual",
+      "servicio": "software: control administrativo",
+      "publico": "pymes",
+      "objetivo": "educar",
+      "concepto": "Una alfombra impecable tiene un bulto que crece con cada «después lo cargo»; al levantarla aparece todo ordenado en carpetas de colores",
+      "gancho": "Alguien barre un ticket bajo la alfombra",
+      "mensaje": "Lo que se deja para después se paga junto",
+      "narrativa": "metáfora visual",
+      "direccionArtistica": "Living de estudio en tonos ladrillo, tela con peso real",
+      "musica": "Oboe y pizzicato, muy espaciado",
+      "cta": "ORDEN",
+      "referencias": [
+        "ManvsMachine"
+      ],
+      "tecnica": "3d",
+      "guion": "pausado",
+      "archivo": null
+    },
+    {
+      "fecha": "2027-02-01",
+      "turno": "reel",
+      "titulo": "El botón que faltaba",
+      "estilo": "motion-tech",
+      "servicio": "web: captación de clientes",
+      "publico": "empresas de servicios",
+      "objetivo": "demostrar capacidad técnica",
+      "concepto": "Recorrido de cerca por una página demo que explica todo y no dice cómo pedir presupuesto, hasta que aparece un solo botón y se ordena alrededor",
+      "gancho": "Una página perfecta sin ninguna salida",
+      "mensaje": "Si no está claro qué hacer, la gente se va",
+      "narrativa": "demostración",
+      "direccionArtistica": "Pantalla en macro con luz de atardecer, verde y crema",
+      "musica": "Synth cálido con silencios",
+      "cta": "BOTÓN",
+      "referencias": [
+        "Ordinary Folk"
+      ],
+      "tecnica": "pantallas",
+      "guion": "dinamico",
+      "archivo": null
     }
   ]
 }

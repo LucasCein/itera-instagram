@@ -4,13 +4,10 @@
 
 Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.
 
-Cinematográfico 6 · Motion tecnológico 4 · Personajes 5 · Editorial 5 · Proyecto real 3 · 3D conceptual 4 · Experimental 3
+Editorial 5 · Proyecto real 3 · Personajes 4 · Cinematográfico 5 · Motion tecnológico 4 · 3D conceptual 5 · Experimental 4
 
 | Día | Video | Estilo | Técnica | Tema · público | Idea | Objetivo |
 |---|---|---|---|---|---|---|
-| jue 31-12 | **Última hoja** | Cinematográfico | 3d | marca: fin de año · comercios minoristas | El dueño apaga las luces del local y arranca la última hoja del almanaque; atrás hay una hoja en blanco | reconocimiento de marca |
-| vie 01-01 | **Novedades de la versión 2027** | Motion tecnológico | pantallas | software: evolución de un sistema · pymes en crecimiento | El negocio publica sus notas de versión como una app: «Se corrigió un error por el que trabajabas los domingos» | alcance orgánico |
-| sáb 02-01 | **El carrito** | Personajes | 3d | ecommerce: abandono del carrito · tiendas de ropa | Un chango solo en un estacionamiento bajo la lluvia espera al cliente que lo dejó lleno | generar identificación |
 | dom 03-01 | **Página dos** | Editorial | tipografia | web: visibilidad en Google · profesionales independientes | Tu nombre está escrito detrás de la hoja: hay que darla vuelta para leerlo, y nadie la da vuelta | educar |
 | lun 04-01 | **Tu cuaderno** | Proyecto real | pantallas | ecommerce: productos personalizados · marcas de producto | Un cuaderno se arma físicamente mientras se elige cada parte en la tienda real de Curnuta | portfolio |
 | mar 05-01 | **Mesa cuatro** | Personajes | ilustracion-2d | software: comandas y pedidos · restaurantes | El salero y el pimentero comentan la odisea de una comanda en papel que nunca llega a la cocina | generar identificación |
@@ -38,6 +35,9 @@ Cinematográfico 6 · Motion tecnológico 4 · Personajes 5 · Editorial 5 · Pr
 | mié 27-01 | **El turno de las diez** | Personajes | ilustracion-2d | software: turnos · gimnasios y clubes | Pongamos que Caro tiene un estudio de pilates: seis camillas, nueve anotadas en el cuaderno y una clase que se acomoda sola cuando los cupos se cuentan | generar identificación |
 | jue 28-01 | **¿Cuánto sale una web?** | Editorial | tipografia | web: preguntas frecuentes · profesionales independientes | Una frase que se arma y se desarma según lo que la web tiene que hacer: cada verbo que se agrega cambia el tamaño del texto | resolver dudas frecuentes |
 | vie 29-01 | **La planta de la entrada** | Cinematográfico | 3d | web: mantenimiento · comercios minoristas | La planta de un local se seca y revive en un mes de cámara fija mientras alguien se ocupa de ella; una web también necesita que la rieguen | generar confianza |
+| sáb 30-01 | **La agenda de Marta** | Experimental | papel-stop-motion | automatización: recordatorios · profesionales independientes | Pongamos que Marta es kinesióloga y su agenda de papel tiene tantas flechas y tachones que se vuelve un laberinto; un recordatorio encuentra la salida | generar identificación |
+| dom 31-01 | **Bajo la alfombra** | 3D conceptual | 3d | software: control administrativo · pymes | Una alfombra impecable tiene un bulto que crece con cada «después lo cargo»; al levantarla aparece todo ordenado en carpetas de colores | educar |
+| lun 01-02 | **El botón que faltaba** | Motion tecnológico | pantallas | web: captación de clientes · empresas de servicios | Recorrido de cerca por una página demo que explica todo y no dice cómo pedir presupuesto, hasta que aparece un solo botón y se ordena alrededor | demostrar capacidad técnica |
 
 ## Reel de las 19:00 (nivel intermedio)
 
