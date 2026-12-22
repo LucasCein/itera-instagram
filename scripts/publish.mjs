@@ -2,20 +2,24 @@
 // Uso:
 //   node scripts/publish.mjs reel  <archivo.mp4> <caption.txt> [--yes]
 //   node scripts/publish.mjs image <url_publica.jpg> <caption.txt> [--yes]
-// Sin --yes no publica nada (modo prueba).
+//   node scripts/publish.mjs story <url_publica.jpg> [--yes|--validar]
+// Sin --yes no publica nada (modo prueba). --validar le hace revisar la imagen a Instagram, sin publicarla.
+// Las historias no llevan texto ni stickers: la API de Meta no los admite.
 // Secretos (variables de entorno): IG_USER_ID, IG_ACCESS_TOKEN
 import {readFileSync, statSync} from 'node:fs';
 
 const V = 'v25.0';
 const GRAPH = `https://graph.facebook.com/${V}`;
-const [kind, media, captionFile, flag] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const flag = args.find((a) => a.startsWith('--'));
+const [kind, media, captionFile] = args.filter((a) => !a.startsWith('--'));
 const {IG_USER_ID, IG_ACCESS_TOKEN} = process.env;
-if (!['reel', 'image'].includes(kind) || !media || !captionFile) {
-  throw new Error('Uso: publish.mjs reel|image <archivo o url> <caption.txt> [--yes]');
+if (!['reel', 'image', 'story'].includes(kind) || !media || (kind !== 'story' && !captionFile)) {
+  throw new Error('Uso: publish.mjs reel|image <archivo o url> <caption.txt> [--yes] · publish.mjs story <url> [--yes|--validar]');
 }
-const caption = readFileSync(captionFile, 'utf8').trim();
+const caption = kind === 'story' ? '' : readFileSync(captionFile, 'utf8').trim();
 
-if (flag !== '--yes') {
+if (flag !== '--yes' && flag !== '--validar') {
   console.log(`MODO PRUEBA (${kind}): no se publica nada.\nMedia: ${media}\nCaption:\n${caption}`);
   process.exit(0);
 }
@@ -32,6 +36,8 @@ const api = async (path, params = {}, method = 'POST') => {
 let containerId;
 if (kind === 'image') {
   ({id: containerId} = await api(`${IG_USER_ID}/media`, {image_url: media, caption}));
+} else if (kind === 'story') {
+  ({id: containerId} = await api(`${IG_USER_ID}/media`, {media_type: 'STORIES', image_url: media}));
 } else {
   // Reel: subida directa del archivo (no hace falta URL pública)
   ({id: containerId} = await api(`${IG_USER_ID}/media`, {media_type: 'REELS', upload_type: 'resumable', caption, share_to_feed: 'true'}));
@@ -45,13 +51,20 @@ if (kind === 'image') {
 }
 console.log('Contenedor:', containerId);
 
-for (let i = 0; i < 30; i++) {
+let listo = false;
+for (let i = 0; i < 30 && !listo; i++) {
   const {status_code} = await api(containerId, {fields: 'status_code'}, 'GET');
   console.log('Estado:', status_code);
-  if (status_code === 'FINISHED') break;
+  if (status_code === 'FINISHED') { listo = true; break; }
   if (status_code === 'ERROR' || status_code === 'EXPIRED') throw new Error('Instagram rechazó el contenido: ' + status_code);
   await new Promise((r) => setTimeout(r, 20000));
 }
+if (flag === '--validar') {
+  if (!listo) throw new Error('Instagram no terminó de revisar el contenido.');
+  console.log('VALIDADO: Instagram aceptó el contenido. No se publicó.');
+  process.exit(0);
+}
 const {id: mediaId} = await api(`${IG_USER_ID}/media_publish`, {creation_id: containerId});
-const {permalink} = await api(mediaId, {fields: 'permalink'}, 'GET');
-console.log('Publicado:', permalink);
+// Ya está publicado: si falla pedir el enlace no es un error (si no, la corrida de respaldo lo publicaría dos veces).
+const {permalink} = await api(mediaId, {fields: 'permalink'}, 'GET').catch(() => ({}));
+console.log('Publicado:', permalink ?? mediaId);

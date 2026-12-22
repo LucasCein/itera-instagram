@@ -1,6 +1,6 @@
-// Historias de Instagram (1080×1920, 7 s, sin sonido): dos por día, las sube Lucas a mano. Los datos van en
+// Historias de Instagram (1080×1920, 7 s, sin sonido): dos por día, se publican solas como imagen. Los datos van en
 // historias/AAAA-MM-DD.json y el fondo sale de las escenas 3D ya renderizadas. Lo importante queda entre y=250 e y=1580
-// (Instagram tapa el resto) y cada historia deja un hueco para el sticker.
+// (Instagram tapa el resto) y cada historia se ve completa sin stickers (la API no los admite).
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import '../brand';
