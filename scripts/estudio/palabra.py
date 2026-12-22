@@ -187,8 +187,8 @@ def m_carton():
 def m_chapa():
     n = N('chapa')
     r = n.ruido(3.4, 12, rug=0.68, dist=0.4)
-    oxido = n.rango(r, 0.47, 0.50)
-    borde = n.rango(r, 0.455, 0.475)
+    oxido = n.rango(r, 0.535, 0.56)
+    borde = n.rango(r, 0.51, 0.535)
     pintura = n.mezcla(n.ruido(14), '#E9DFC6', '#CFC2A2')
     ox = n.mezcla(n.ruido(26, 10), '#7A3414', '#2E130A')
     ox = n.mezcla(n.rango(n.ruido(60, 6), 0.58, 0.7), ox, '#B85A1E')
@@ -350,18 +350,18 @@ def set_chapa():
         tt = t - 0.2
         a = 0 if tt < 0 else 0.6 * (1 - math.exp(-tt * 2.6) * math.cos(tt * 8.5))
         piv.rotation_euler = (0, a, 0)
-        encuadrar(cam, (lerp(1.7, 1.45, k), lerp(-6.4, -6.0, k), 0.5), (0.0, -0.1, lerp(1.98, 1.92, k)), lens=lerp(36, 37, k), fstop=5.6)
+        encuadrar(cam, (lerp(1.5, 1.25, k), lerp(-7.1, -6.7, k), 0.5), (0.12, -0.1, lerp(1.98, 1.92, k)), lens=lerp(36, 37, k), fstop=5.6)
     return sc, upd
 
 
 def set_globos():
     sc = nueva_escena('globos')
     setup_render(sc)
-    fondo = principled('fondo', '#F2B705', rough=0.6)
+    fondo = principled('fondo', '#EFA500', rough=0.6)
     infinito(sc, fondo)
     cam, _ = camara(sc)
     D = np.load('out/palabra/mallas.npz')
-    mat = m_globo('#D81E10')
+    mat = m_globo('#B3100A')
     rng = random.Random(9)
     L = []
     for r, fila in enumerate(GRILLA):
@@ -383,7 +383,7 @@ def set_globos():
             ob.location = (x, 0, z + 0.03)
             fase = [rng.uniform(0, 6.3) for _ in range(6)]
             L.append((ob, v, d, fase, {(0, 1): 0.0, (1, 2): 0.35, (2, 0): 0.6, (0, 2): 0.75}.get((r, c), 1.2), r))
-    cielo_color(sc, '#FFF1D0', 0.55)
+    cielo_color(sc, '#FFF1D0', 0.32)
     area(sc, 'key', 2.6, 700, '#FFFFFF', (-3.8, -4.6, 5.4), (0, 0, 1.7), sy=1.2)
     area(sc, 'tira', 0.4, 260, '#FFFFFF', (3.6, -2.8, 2.6), (0, 0, 1.7), sy=4.5)
 
@@ -398,7 +398,7 @@ def set_globos():
             w = doblar(w, -0.12, 1.5 * p ** 1.4, 0.5, 0.25 * math.sin(F[5]))
             w[:, 2] -= 0.05 * p
             poner(ob, w)
-        encuadrar(cam, (lerp(-0.5, -0.2, k), lerp(-9.0, -8.5, k), 2.2), (0, 0, 1.92), lens=50, fstop=5.6)
+        encuadrar(cam, (lerp(-0.4, -0.1, k), lerp(-9.6, -9.1, k), 2.2), (0.02, 0, 1.92), lens=50, fstop=5.6)
     return sc, upd
 
 
@@ -419,7 +419,7 @@ def set_bronce():
         box(sc, 'j', (0.012, 0.012, 16), (x, 0.0, 7.9), junta)
     move_loose_objects(sc)
     cielo_color(sc, '#BFD4F2', 0.42)
-    s = sol(sc, (0.62, 0.66, -0.52), 5.2, '#FFD9A0', 0.9)
+    s = sol(sc, (0.62, 0.66, -0.52), 5.2, '#FFD9A0', 0.5)
     area(sc, 'rebote', 5, 130, '#FFE9CC', (3.5, -5.5, 2.4), (0, 0, 1.7))
     # follaje fuera de cuadro: su sombra se mueve sobre la piedra
     hoja = principled('hoja', '#3E5A34', rough=0.6)
@@ -431,14 +431,14 @@ def set_bronce():
     follaje.location = centro
     rng = random.Random(21)
     me = bpy.data.meshes.new('hoja')
-    me.from_pydata([(0, 0, 0), (0.035, 0, 0.1), (0, 0, 0.27), (-0.035, 0, 0.1)], [], [(0, 1, 2, 3)])
+    me.from_pydata([(0, 0, 0), (0.06, 0, 0.14), (0, 0, 0.36), (-0.06, 0, 0.14)], [], [(0, 1, 2, 3)])
     me.materials.append(hoja)
-    for _ in range(26):
+    for _ in range(34):
         ox, oz = rng.uniform(-3.6, 3.6), rng.uniform(-2.6, 3.4)
-        if abs(ox) < 1.2 and abs(oz) < 1.4:
+        if abs(ox) < 0.7 and abs(oz) < 0.9:
             continue
         a0 = rng.uniform(-0.9, 0.9)
-        for i in range(16):
+        for i in range(20):
             q = u * (ox + math.cos(a0) * i * 0.075) + w * (oz + math.sin(a0) * i * 0.075 - 0.004 * i * i)
             h = link(sc, bpy.data.objects.new('hoja', me))
             h.parent = follaje
@@ -450,34 +450,35 @@ def set_bronce():
         ang = lerp(-0.10, 0.10, t / 13.3)
         s.rotation_euler = Vector((0.62 + ang, 0.66, -0.52)).to_track_quat('-Z', 'Y').to_euler()
 
-    def macro(t, k):          # 6,7–9,4 rasante sobre el canto de las letras
+    def macro(t, k):          # 6,75–9,45 rasante sobre el canto de las letras
         luz(t - 6.7)
         q = eio(k)
         encuadrar(cam, (lerp(-2.5, -1.9, q), lerp(-1.35, -1.75, q), lerp(1.45, 1.75, q)), (lerp(-0.5, 0.1, q), -0.25, 1.72), lens=60, fstop=2.0)
 
-    def bajo(t, k):           # 9,4–12,3 contrapicado
+    def bajo(t, k):           # 9,45–11,75 contrapicado
         luz(t - 6.7)
-        encuadrar(cam, (lerp(1.5, 1.05, k), lerp(-4.9, -4.6, k), 0.32), (lerp(0.1, 0.0, k), -0.1, 2.0), lens=30, fstop=4.0)
+        encuadrar(cam, (lerp(1.4, 1.0, k), lerp(-5.5, -5.2, k), 0.32), (lerp(0.1, 0.0, k), -0.1, 2.0), lens=30, fstop=4.0)
 
-    def detalle(t, k):        # 12,3–15,3 la luz cruza la Z
+    def detalle(t, k):        # 11,75–15,1 la luz cruza la Z
         luz(t - 6.7)
         encuadrar(cam, (lerp(0.9, 0.35, k), -3.0, lerp(0.75, 0.95, k)), (lerp(0.25, 0.0, k), -0.26, 0.62), lens=70, fstop=2.2)
 
-    def cierre(t, k):         # 15,3–20 general de frente, cámara que retrocede
+    def cierre(t, k):         # 15,1–20 general de frente, cámara que retrocede
         luz(t - 6.7)
         q = eout(k, 2)
-        encuadrar(cam, (0, lerp(-7.9, -9.6, q), lerp(1.9, 1.5, q)), (0, 0, lerp(1.85, 1.15, q)), lens=50, fstop=5.6)
+        encuadrar(cam, (0, lerp(-8.7, -10.2, q), lerp(1.9, 1.5, q)), (0, 0, lerp(1.85, 1.15, q)), lens=50, fstop=5.6)
     return sc, macro, bajo, detalle, cierre
 
 
 def armar():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
     a, ua = set_carton()
     b, ub = set_chapa()
     c, uc = set_globos()
     d, m, j, z, f = set_bronce()
     return [Plano('carton', 0, 3.35, a, ua), Plano('chapa', 3.35, 5.05, b, ub), Plano('globos', 5.05, 6.75, c, uc),
-            Plano('macro', 6.75, 9.45, d, m), Plano('bajo', 9.45, 12.3, d, j), Plano('detalle', 12.3, 15.3, d, z),
-            Plano('cierre', 15.3, DUR, d, f)]
+            Plano('macro', 6.75, 9.45, d, m), Plano('bajo', 9.45, 11.75, d, j), Plano('detalle', 11.75, 15.1, d, z),
+            Plano('cierre', 15.1, DUR, d, f)]
 
 
 if __name__ == '__main__':
