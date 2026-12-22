@@ -1,9 +1,9 @@
 // Marcas de tiempo (segundos) medidas sobre la voz. Cada escena entra apenas antes de su palabra.
-export const VOZ: [string, number][] = [['b1', 0.25], ['b2', 10.9], ['b3', 17.0], ['b4', 25.6]];
+export const VOZ: [string, number][] = [['b1', 0.2], ['b2', 10.15], ['b3', 15.25], ['b4', 23.35]];
 export const Q = {
-  cuatro: 2.2, amasa: 3.7, celu: 5.0, m1: 6.6, m2: 8.0, m3: 9.6,
-  manos: 10.8, nadie: 13.3, peor: 14.1, quema: 15.6,
-  pagina: 16.9, que: 19.2, cuanto: 19.8, cuando: 20.5, lista: 21.6, nombre: 23.7,
-  final: 25.5, palabra: 26.8, cierre: 27.5,
+  cuatro: 2.2, amasa: 3.0, celu: 4.0, explota: 5.4, m1: 6.5, m2: 7.55, m3: 8.85,
+  manos: 10.05, nadie: 12.05, peor: 12.97, quema: 14.3,
+  pagina: 15.2, encargos: 16.0, que: 18.0, cuanto: 18.58, cuando: 18.95, lista: 19.7, nombre: 21.98,
+  final: 23.3, palabra: 24.88, cierre: 25.4,
 };
-export const BRUNO_DUR = 24 * 29;
+export const BRUNO_DUR = 24 * 27.5;

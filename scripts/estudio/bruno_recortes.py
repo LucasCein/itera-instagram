@@ -10,14 +10,19 @@ import numpy as np
 from PIL import Image
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'public', 'estudio', 'bruno')
-FOTOS = {'bruno': 6605421, 'reloj': 18911015, 'celular': 30930310, 'manos': 11923993, 'tostada': 7696923, 'baguettes': 14459711,
-         'canasta': 2000498, 'masa': 29609010, 'bandeja': 7965947, 'hogaza': 5920963, 'medialunas': 7140434}
-BORDE = {'bruno': 16, 'reloj': 13, 'celular': 0, 'manos': 14, 'tostada': 16, 'baguettes': 15, 'canasta': 15, 'masa': 16, 'bandeja': 9, 'hogaza': 15}
+FOTOS = {'bruno': 6605421, 'reloj': 18911015, 'celular': 30930310, 'manos': 11923993, 'tostada': 7696923, 'par': 1775033,
+         'canasta': 2000498, 'masa': 29609010, 'bandeja': 7965947, 'medialunas': 7140434}
+BORDE = {'bruno': 16, 'reloj': 13, 'celular': 0, 'manos': 14, 'tostada': 16, 'baguettes': 15, 'canasta': 15, 'masa': 16, 'bandeja': 9}
 os.makedirs(f'{D}/src', exist_ok=True)
 if '--bajar' in sys.argv:
     for n, i in FOTOS.items():
         rq = urllib.request.Request(f'https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&cs=tinysrgb&w=1800', headers={'User-Agent': 'curl/8'})
         open(f'{D}/src/{n}.jpg', 'wb').write(urllib.request.urlopen(rq).read())
+    par = Image.open(f'{D}/src/par.jpg').convert('RGB')      # dos baguettes enteras, sin las manos de la foto
+    dos = Image.new('RGB', (1000, 1560), (250, 244, 246))
+    dos.paste(par.crop((250, 130, 650, 1480)), (40, 210))
+    dos.paste(par.crop((860, 900, 1290, 2400)).rotate(180), (520, 40))
+    dos.save(f'{D}/src/baguettes.jpg', quality=95)
     from rembg import new_session, remove
     s = new_session('isnet-general-use')
     for n in BORDE:

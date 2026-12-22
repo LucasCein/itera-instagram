@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from itera3d.sonido import Mezcla  # noqa: E402
 from itera3d.calma import guardar_pistas, musica_calma  # noqa: E402
 
-DUR, CAIDAS = 22.5, [0.45, 1.80, 2.88, 5.62]
+DUR, CAIDAS = 24.5, [0.45, 2.20, 3.65, 6.10]
 fx = Mezcla(DUR, seed=61)
 rng = np.random.default_rng(8)
 

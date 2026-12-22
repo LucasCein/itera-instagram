@@ -27,7 +27,7 @@ const Presentacion: React.FC<P> = ({u}) => (
     {seg(540, 1080, 1700, 13, Math.floor(u * 6) * 0.05, '#F7C659')}
     <Textura fuerza={0.5} />
     <Papel pts={circulo(540, 1060, 470, 'sol')} color={C.tomate} sombra={14} />
-    <Tira u={u} a={0.72} texto="BRUNO" x={540} y={385} size={375} rot={-3} seed="bru" />
+    <Tira u={u} a={-1} texto="BRUNO" x={540} y={385} size={375} rot={-3} seed="bru" />
     <Recorte u={u} a={0.0} img="bruno.png" x={540} y={1240} w={860} entra="abajo" temblor={0.45} />
     <Tira u={u} a={1.0} texto="TIENE UNA PANADERÍA" x={540} y={1430} size={118} rot={2.5} fondo={C.tinta} color={C.crema} desde={-1} />
     <Tira u={u} a={0.15} texto="Caso de ejemplo" x={280} y={1590} size={50} rot={-3} marcador />
@@ -35,7 +35,7 @@ const Presentacion: React.FC<P> = ({u}) => (
 );
 
 const Madrugada: React.FC<P> = ({u}) => {
-  const k = tw(u, 0.25, 1.0, 0, 1, E.io);
+  const k = tw(u, 0.08, 0.5, 0, 1, E.io);
   const min = 60 - 1140 * k; // de 10:10 a 4:00, hacia atrás
   const hora = 305 - 185 * k;
   const aguja = (g: number, l: number, w: number, c: string) => (
@@ -56,7 +56,7 @@ const Madrugada: React.FC<P> = ({u}) => {
           <circle cx={302} cy={441} r={17} fill={C.tinta} />
         </svg>
       </Recorte>
-      <Tira u={u} a={0.35} texto="4 DE LA MAÑANA" x={540} y={1505} size={160} rot={-2.5} />
+      <Tira u={u} a={0.15} texto="4 DE LA MAÑANA" x={540} y={1505} size={146} rot={-2.5} />
     </Hoja>
   );
 };
@@ -79,18 +79,28 @@ const Amasa: React.FC<P> = ({u}) => {
 const Celular: React.FC<P> = ({u}) => {
   const m = [Q.m1 - Q.celu, Q.m2 - Q.celu, Q.m3 - Q.celu];
   const vibra = Math.floor(u * 12) % 2 ? 1 : -1;
-  const zoom = 1 + 0.05 * tw(u, m[0], m[2] + 1, 0, 1, E.io);
+  // cada mensaje es un golpe de cámara: se acerca, gira y se acomoda
+  const paso = (a: number) => tw(u, a, a + 0.17, 0, 1, E.out);
+  const zoom = 1 + 0.1 * paso(Q.explota - Q.celu) + 0.1 * paso(m[0]) + 0.08 * paso(m[1]) - 0.16 * paso(m[2]);
+  const giro = -5 * paso(m[0]) + 10 * paso(m[1]) - 7 * paso(m[2]);
   const n = Math.min(47, Math.floor(3 + u * u * 2.6 + u * 3));
   return (
     <Hoja u={u} color={C.cielo} desde="abajo" seed="s4">
       {seg(540, 1000, 1700, 16, Math.floor(u * 6) * -0.05, '#A9DAE7')}
       <Textura fuerza={0.45} />
-      <div style={{position: 'absolute', inset: 0, transform: `scale(${zoom})`, transformOrigin: '50% 58%'}}>
+      <div style={{position: 'absolute', inset: 0, transform: `rotate(${giro}deg) scale(${zoom})`, transformOrigin: '50% 58%'}}>
         <div style={{position: 'absolute', inset: 0, transform: `translate(${vibra * 9}px, 0) rotate(${vibra * 1.6}deg)`, transformOrigin: '50% 60%'}}>
           <div style={{position: 'absolute', left: 302, top: 640, width: 476, height: 990, background: '#FFFDF7', borderRadius: 66, boxShadow: '10px 34px 40px rgba(25,12,5,.35)'}} />
           <Recorte u={u} a={0} img="celular.png" x={540} y={1135} w={500} entra="ya" temblor={0}>
             <div style={{position: 'absolute', left: 0, right: 0, top: '15%', textAlign: 'center', fontFamily: ANTON, fontSize: 150, color: C.tinta}}>8:00</div>
             <div style={{position: 'absolute', left: 0, right: 0, top: '33%', textAlign: 'center', fontFamily: MARCADOR, fontSize: 48, color: C.tomate}}>mensajes nuevos</div>
+            {[['Marta', '¿Tenés facturas?'], ['Nico', '¿Abrís hoy?'], ['Laura', '¿Precio de la docena?'], ['Tomi', '¿Hacés envíos?'], ['Sofi', '¿Hola? ¿Estás?']].map(([n1, m1], i) => u > 0.35 + i * 0.4 && (
+              <div key={n1} style={{position: 'absolute', left: '10%', right: '10%', top: `${42.5 + i * 10.4}%`, background: ['#FFE08A', '#F7B7A3', '#BFE3CF', '#D9CDF6', '#FFE08A'][i], padding: '11px 20px 13px', borderRadius: 14, fontFamily: SANS, color: C.tinta,
+                transform: `scale(${1.35 - 0.35 * paso(0.35 + i * 0.4)}) rotate(${i % 2 ? 1.2 : -1.2}deg)`, boxShadow: '0 5px 8px rgba(25,12,5,.22)'}}>
+                <div style={{fontWeight: 800, fontSize: 27, letterSpacing: -0.6}}>{n1}</div>
+                <div style={{fontWeight: 550, fontSize: 30, letterSpacing: -0.8}}>{m1}</div>
+              </div>
+            ))}
           </Recorte>
         </div>
         <Trazo u={u} a={0.1} id="v1" d="M205 900 C160 960 160 1030 205 1090 M130 850 C60 950 60 1050 130 1150" color={C.tomate} ancho={15} />
@@ -98,6 +108,7 @@ const Celular: React.FC<P> = ({u}) => {
         <Papel pts={circulo(790, 700, 118 + 8 * vibra, 'glob')} color={C.tomate} sombra={16} />
         <div style={{position: 'absolute', left: 640, top: 606, width: 300, textAlign: 'center', fontFamily: ANTON, fontSize: 150, lineHeight: '188px', color: C.crema}}>{n}</div>
       </div>
+      {u < m[0] && <Tira u={u} a={Q.explota - Q.celu} texto="EXPLOTA" x={540} y={370} size={250} rot={-4} fondo={C.tomate} color={C.crema} />}
       <Globo u={u} a={m[0]} texto={'¿Me guardás\n2 docenas?'} x={350} y={375} size={82} rot={-5} />
       <Globo u={u} a={m[1]} texto={'¿Hacés tortas\npara el sábado?'} x={655} y={1130} size={78} rot={4} cola="der" fondo="#FFE08A" />
       <Globo u={u} a={m[2]} texto={'¿Hasta qué\nhora estás?'} x={390} y={1490} size={84} rot={-4} fondo="#F7B7A3" />
@@ -116,7 +127,7 @@ const Manos: React.FC<P> = ({u}) => (
     <Harina u={u} a={0.7} x={770} y={900} seed="g2" fuerza={0.9} />
     <Tira u={u} a={0.08} texto="¿Y QUIÉN" x={350} y={240} size={165} rot={-3} />
     <Tira u={u} a={0.24} texto="CONTESTA?" x={575} y={472} size={190} rot={2} fondo={C.tomate} color={C.crema} desde={-1} />
-    <Tira u={u} a={0.95} texto="con las manos así" x={600} y={1610} size={80} rot={-2.5} marcador />
+    <Tira u={u} a={0.75} texto="con las manos así" x={600} y={1610} size={80} rot={-2.5} marcador />
   </Hoja>
 );
 
@@ -137,7 +148,7 @@ const OPeor: React.FC<P> = ({u}) => (
     </div>
     <Trazo u={u} a={0.35} id="g7" d="M640 640 C665 600 690 610 676 660 C668 690 636 684 640 640 M735 740 C760 700 785 710 771 760 C763 790 731 784 735 740" color="#E8F6FF" ancho={12} />
     <Tira u={u} a={0.05} texto="O PEOR:" x={330} y={260} size={170} rot={-4} fondo={C.mostaza} />
-    <Tira u={u} a={0.4} texto="CONTESTA BRUNO" x={540} y={480} size={138} rot={2} desde={-1} />
+    <Tira u={u} a={0.7} texto="CONTESTA BRUNO" x={540} y={480} size={138} rot={2} desde={-1} />
   </Hoja>
 );
 
@@ -171,7 +182,7 @@ const Pagina: React.FC<P> = ({u}) => {
     <Hoja u={u} color={C.lavanda} seed="s9">
       <Papel pts={circulo(560, 1060, 560, 'c9', 30)} color="#EFE7FF" sombra={6} />
       <div style={{position: 'absolute', inset: 0, transform: `translateY(${tw(u, 0.05, 0.4, 1500, 0, E.out)}px) rotate(${2 + tiembla(u, 'pg', 0.25)}deg)`, transformOrigin: '50% 60%'}}>
-        <div style={{position: 'absolute', left: 265, top: 420, width: 580, height: 1190, borderRadius: 82, background: '#FFFFFF', boxShadow: '14px 44px 60px rgba(40,20,90,.35)', overflow: 'hidden', fontFamily: SANS, color: '#1B1226'}}>
+        <div style={{position: 'absolute', left: 265, top: 418, width: 580, height: 1206, borderRadius: 82, background: '#FFFFFF', boxShadow: '14px 44px 60px rgba(40,20,90,.35)', overflow: 'hidden', fontFamily: SANS, color: '#1B1226'}}>
           <div style={{padding: '88px 36px 0', fontWeight: 800, fontSize: 48, letterSpacing: -1.6}}>Panadería Bruno</div>
           <div style={{padding: '2px 36px 20px', fontWeight: 500, fontSize: 28, color: '#746B82'}}>Encargá y pasá a buscar</div>
           <Img src={staticFile(`${CARPETA}/medialunas.jpg`)} style={{width: '100%', height: 390, objectFit: 'cover', display: 'block'}} />
@@ -190,10 +201,11 @@ const Pagina: React.FC<P> = ({u}) => {
         </div>
         <Recorte u={u + 1} a={0} img="celular.png" x={555} y={1015} w={616} entra="ya" temblor={0} />
       </div>
-      <Tira u={u} a={0.02} texto="AHORA MIRÁ" x={540} y={290} size={180} rot={-2.5} fondo={C.tinta} color={C.crema} />
+      {u < Q.encargos - Q.pagina + 0.1 && <Tira u={u} a={0.02} texto="AHORA MIRÁ" x={540} y={290} size={180} rot={-2.5} fondo={C.tinta} color={C.crema} />}
+      <Tira u={u} a={Q.encargos - Q.pagina} texto="PÁGINA DE ENCARGOS" x={540} y={310} size={122} rot={2} fondo={C.mostaza} desde={-1} />
       <Tira u={u} a={q} texto="QUÉ" x={160} y={1060} size={130} rot={-7} fondo={C.mostaza} />
       <Tira u={u} a={c} texto="CUÁNTO" x={845} y={1300} size={112} rot={5} fondo={C.tomate} color={C.crema} desde={-1} />
-      <Tira u={u} a={d} texto="CUÁNDO" x={225} y={1500} size={110} rot={-4} fondo={C.menta} />
+      <Tira u={u} a={d} texto="CUÁNDO" x={215} y={1610} size={110} rot={-4} fondo={C.menta} />
     </Hoja>
   );
 };
@@ -231,7 +243,7 @@ const Lista: React.FC<P> = ({u}) => {
 const ConNombre: React.FC<P> = ({u}) => (
   <Hoja u={u} color={C.menta} desde="izq" seed="s11">
     <Papel pts={[[-40, 1380], [420, 1355], [1130, 1395], [1130, 1990], [-40, 1990]]} color={C.kraft} />
-    <Recorte u={u} a={0.02} img="baguettes.png" x={350} y={860} w={560} entra="abajo" rot={-3} />
+    <Recorte u={u} a={0.02} img="baguettes.png" x={355} y={1000} w={420} entra="abajo" rot={-3} />
     <Papel pts={[[92, 1010], [140, 985], [190, 1012], [250, 984], [310, 1010], [372, 982], [430, 1010], [492, 986], [548, 1010], [600, 988], [632, 1012], [612, 1560], [120, 1566]]} color="#D8B384" sombra={18}
       style={{transform: `translateY(${tw(u, 0.02, 0.32, 1300, 0, E.out)}px)`}} />
     <Recorte u={u} a={0.25} img="canasta.png" x={760} y={1300} w={640} entra="der" rot={3} />
@@ -253,8 +265,8 @@ const Final: React.FC<P> = ({u}) => {
       <Recorte u={u} a={0} img="bruno.png" x={370} y={1335} w={720} entra="abajo" temblor={0.45} />
       <Recorte u={u} a={0.12} img="canasta.png" x={800} y={1250} w={540} entra="der" rot={4} />
       <Tira u={u} a={0.05} texto="¿TE SUENA?" x={530} y={250} size={180} rot={-3} />
-      <Tira u={u} a={Q.palabra - Q.final - 0.45} texto="Escribinos" x={310} y={436} size={84} rot={-4} marcador />
-      <Tira u={u} a={Q.palabra - Q.final} texto="ENCARGOS" x={575} y={590} size={195} rot={2} fondo={C.tomate} color={C.crema} desde={-1} />
+      <Tira u={u} a={Q.palabra - Q.final - 0.6} texto="Escribinos" x={310} y={424} size={84} rot={-4} marcador />
+      <Tira u={u} a={Q.palabra - Q.final} texto="ENCARGOS" x={575} y={612} size={190} rot={2} fondo={C.tomate} color={C.crema} desde={-1} />
       {u >= c && (
         <div style={{position: 'absolute', inset: 0, transform: `translateY(${700 * k}px)`}}>
           <Papel pts={[[-40, 1392], [180, 1372], [420, 1398], [700, 1370], [930, 1394], [1130, 1374], [1130, 1990], [-40, 1990]]} color="#F6F1FD" sombra={22} />

@@ -17,10 +17,10 @@ from itera3d import *  # noqa: F401,F403
 from itera3d.base import bpy, clamp, lerp, eio, eout, p01, srgb, link
 from mathutils import Vector
 
-FPS, DUR = 24, 22.5
+FPS, DUR = 24, 24.5
 TOTAL = int(FPS * DUR)
 PASO = 0.235                                     # separación entre gorras apiladas
-CAIDAS = [0.45, 1.80, 2.88, 5.62]                # instante en que cada gorra toca la pila
+CAIDAS = [0.45, 2.20, 3.65, 6.10]                # instante en que cada gorra toca la pila
 COLORES = ['#B8332A', '#E9E2D2', '#1F4F8F', '#1F7A5A']
 AX, AY = 0.5, 0.57                               # semiejes de la boca
 ALTO = 0.46                                      # alto de la copa
@@ -260,8 +260,8 @@ def armar():
             golpe = sum(0.028 * math.exp(-(t - q) * 9) * math.sin(min(math.pi, (t - q) * 16)) * (i + 1) / 4 for q in CAIDAS[i + 1:] if t > q)
             if t < tc:
                 if i == 3:       # la cuarta queda flotando en cámara lenta y después cae
-                    k = p01(t, 3.4, tc - 0.24 - 3.4)
-                    alto = lerp(1.35, 0.98, eout(k)) if t < tc - 0.24 else 0.98 * (1 - ((t - tc + 0.24) / 0.24) ** 2)
+                    k = p01(t, 4.7, tc - 0.24 - 4.7)
+                    alto = 5.0 if t < 4.7 else lerp(1.35, 0.98, eout(k)) if t < tc - 0.24 else 0.98 * (1 - ((t - tc + 0.24) / 0.24) ** 2)
                 else:
                     alto = 9.0 * (tc - t) ** 2 + 1.2 * (tc - t)
                 rot = (0.10 * alto, 0.16 * alto * (-1) ** i, 0.5 * alto * (-1) ** i)
@@ -281,27 +281,36 @@ def armar():
 
     def cam_en(t):
         c4 = CAIDAS[3]
-        if t < 3.6:                      # golpes: cada gorra empuja un poco la cámara hacia arriba
-            n = sum(eout(p01(t, q - 0.1, 0.5)) for q in CAIDAS[:3])
-            encuadrar(cam, (1.25 - 0.15 * n, -4.1 - 0.12 * n, 1.25 + 0.12 * n), (0, -0.25, 0.55 + 0.10 * n), lens=52, fstop=2.0, foco=(0, -0.8, 0.5))
+        if t < 2.05:                     # una: bien de cerca, a la altura de la visera
+            k = eout(p01(t, 0.35, 0.5))
+            encuadrar(cam, (lerp(0.75, 0.6, k), lerp(-3.3, -3.55, k), 0.95), (0, -0.25, 0.44), lens=52, fstop=2.0, foco=(0, -0.8, 0.4))
+        elif t < 3.5:                    # dos: del otro lado
+            k = eout(p01(t, 2.1, 0.5))
+            encuadrar(cam, (lerp(-1.75, -1.6, k), lerp(-3.5, -3.7, k), 1.15), (0, -0.25, 0.55), lens=50, fstop=2.0, foco=(0, -0.8, 0.5))
+        elif t < 4.75:                   # tres: de frente, un poco más lejos
+            k = eout(p01(t, 3.55, 0.5))
+            encuadrar(cam, (0.85, lerp(-4.2, -4.5, k), 1.6), (0, -0.25, 0.78), lens=52, fstop=2.2, foco=(0, -0.8, 0.6))
         elif t < c4 - 0.24:              # la cuarta, desde abajo
-            k = p01(t, 3.6, c4 - 0.24 - 3.6)
+            k = p01(t, 4.75, c4 - 0.24 - 4.75)
             encuadrar(cam, (lerp(-1.1, -0.8, k), -3.1, 0.75), (0, -0.1, 1.72), lens=42, fstop=2.0, foco=(0, -0.6, 2.0))
-        elif t < 7.65:                   # impacto y vuelta de las etiquetas
-            k = p01(t, c4 - 0.24, 7.65 - c4 + 0.24)
+        elif t < 7.85:                   # impacto y vuelta de las etiquetas
+            k = p01(t, c4 - 0.24, 7.85 - c4 + 0.24)
             encuadrar(cam, (lerp(0.1, 0.0, k), lerp(-5.0, -4.45, eio(k)), 1.0), (0, -0.4, 0.80), lens=52, fstop=2.4, foco=(0, -1.05, 0.8))
-        elif t < 10.25:                  # travelling de la pila a la web real
-            k = eio(p01(t, 7.65, 2.6))
+        elif t < 9.75:                   # travelling de la pila a la web real
+            k = eio(p01(t, 7.85, 1.85))
             encuadrar(cam, (lerp(-0.6, 1.75, k), lerp(-4.6, -4.4, k), 1.35), (lerp(0.75, 2.05, k), 0.0, lerp(1.1, 1.38, k)), lens=lerp(40, 44, k), fstop=2.8,
                       foco=(lerp(0.0, 2.35, k), lerp(-0.8, 0.75, k), 1.3))
-        elif t < 14.5:                   # la web, de cerca
-            k = p01(t, 10.25, 4.25)
-            encuadrar(cam, (lerp(2.95, 2.75, k), lerp(-3.5, -3.0, eio(k)), 1.75), (2.35, 0.75, lerp(1.62, 1.72, k)), lens=52, fstop=4.0)
-        elif t < 17.75:                  # macro: etiqueta, pespunte y visera
-            k = p01(t, 14.5, 3.25)
+        elif t < 13.45:                  # la web, de cerca
+            k = p01(t, 9.75, 3.7)
+            encuadrar(cam, (lerp(2.95, 2.75, k), lerp(-3.5, -2.9, eio(k)), 1.75), (2.35, 0.75, lerp(1.62, 1.72, k)), lens=52, fstop=4.0)
+        elif t < 15.55:                  # macro: etiqueta, pespunte y visera
+            k = p01(t, 13.45, 2.1)
             encuadrar(cam, (lerp(-1.15, -0.75, k), -2.75, lerp(1.15, 1.0, k)), (lerp(-0.1, 0.03, k), -0.9, lerp(0.86, 0.74, k)), lens=80, fstop=2.0, foco=(0, -1.08, 0.75))
+        elif t < 18.05:                  # sube por las cuatro etiquetas
+            k = eio(p01(t, 15.55, 2.5))
+            encuadrar(cam, (lerp(1.5, 1.1, k), -3.0, lerp(0.35, 1.45, k)), (0.02, -0.9, lerp(0.50, 0.95, k)), lens=70, fstop=2.2, foco=(0, -1.08, lerp(0.45, 1.0, k)))
         else:                            # cierre: la pared entera
-            k = p01(t, 17.75, DUR - 17.75)
+            k = p01(t, 18.05, DUR - 18.05)
             encuadrar(cam, (lerp(0.9, 0.95, k), lerp(-6.6, -8.4, eout(k, 2)), 1.35), (0.95, 0, lerp(0.95, 0.55, k)), lens=45, fstop=4.0, foco=(0, -0.8, 0.7))
     return sc, pose, cam_en
 

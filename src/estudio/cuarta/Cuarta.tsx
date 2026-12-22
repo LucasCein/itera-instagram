@@ -7,9 +7,10 @@ import {matrizEsquinas} from '../lib/esquinas';
 import ESQ_JSON from './esquinas.json';
 
 const ESQ = ESQ_JSON as unknown as Record<string, [number, number][]>;
-export const CUA_DUR = 540; // 22,5 s
-const VOZ: [string, number][] = [['k1', 0.35], ['k2', 3.7], ['k3', 7.7], ['k4', 14.7], ['k5', 18.0]];
-const CIERRE = 19.2;
+export const CUA_DUR = 588; // 24,5 s
+const VOZ: [string, number][] = [['k1', 0.2], ['k2', 7.9], ['k3', 13.55], ['k4', 18.2]];
+const CIERRE = 21.0;
+const C4 = 6.1; // la cuarta toca la pila
 const TINTA = '#17201F';
 const VERDE = '#0B6670';
 
@@ -31,13 +32,13 @@ export const Cuarta: React.FC<{withAudio?: boolean; fondo?: number; dir?: string
   const t = f / fps;
   const q = ESQ[String(f)];
   const cierre = tw(t, CIERRE, CIERRE + 0.6, 0, 1, E.io);
-  const marca = tw(t, 11.75, 12.35, 0, 1, E.io);
+  const marca = tw(t, 11.9, 12.5, 0, 1, E.io);
   return (
     <AbsoluteFill style={{background: '#EDE7DC'}}>
       <Secuencia dir={dir} f={f} />
-      {q && t >= 9.6 && t < 14.5 && (
+      {q && t >= 9.15 && t < 13.45 && (
         <>
-          <PantallaPegada src="estudio/cuarta/web.png" w={780} h={1090} q={q} style={{opacity: tw(t, 9.6, 10.1, 0, 1, E.io), filter: 'brightness(0.97)'}} />
+          <PantallaPegada src="estudio/cuarta/web.png" w={780} h={1090} q={q} style={{opacity: tw(t, 9.15, 9.6, 0, 1, E.io), filter: 'brightness(0.97)'}} />
           {marca > 0 && (
             <div style={{position: 'absolute', left: 0, top: 0, width: 780, height: 1090, transformOrigin: '0 0', transform: matrizEsquinas(780, 1090, q), mixBlendMode: 'multiply'}}>
               <div style={{position: 'absolute', left: 334, top: 682, width: 266 * marca, height: 46, background: '#FFE066', borderRadius: 6}} />
@@ -45,25 +46,31 @@ export const Cuarta: React.FC<{withAudio?: boolean; fondo?: number; dir?: string
           )}
         </>
       )}
-      {(t < 3.6 || t >= 17.75) && <Velo lado="arriba" fuerza={0.9} alto={34} color="246,240,230" />}
-      {t >= 5.38 && t < 7.65 && <Velo lado="arriba" fuerza={0.92} alto={34} color="246,240,230" />}
-      {t >= 3.6 && t < 5.38 && <Velo lado="abajo" fuerza={0.9} alto={36} color="246,240,230" />}
-      {t >= 10.25 && t < 14.5 && <Velo lado="abajo" fuerza={0.95} alto={30} color="246,240,230" />}
-      {t >= 14.5 && t < 17.75 && <Velo lado="abajo" fuerza={0.95} alto={42} color="246,240,230" />}
+      {(t < 4.75 || (t >= C4 - 0.24 && t < 7.85) || t >= 18.05) && <Velo lado="arriba" fuerza={0.92} alto={34} color="246,240,230" />}
+      {t >= 4.75 && t < C4 - 0.24 && <Velo lado="abajo" fuerza={0.9} alto={36} color="246,240,230" />}
+      {t >= 9.75 && t < 13.45 && <Velo lado="abajo" fuerza={0.95} alto={32} color="246,240,230" />}
+      {t >= 13.45 && t < 18.05 && <Velo lado="abajo" fuerza={0.95} alto={42} color="246,240,230" />}
       <Vineta fuerza={0.18} color="30,22,12" />
 
-      <Sello t={t} a={0.42} b={1.78} texto="Una." size={250} top={170} color={TINTA} />
-      <Sello t={t} a={1.78} b={2.86} texto="Dos." size={250} top={170} color={TINTA} />
-      <Sello t={t} a={2.86} b={3.6} texto="Tres." size={250} top={170} color={TINTA} />
-      <Sello t={t} a={3.75} b={5.38} texto="Con la cuarta" size={138} top={1430} color={TINTA} />
-      <Sello t={t} a={4.62} b={5.38} texto="pasa algo." size={176} top={1572} color={VERDE} serif />
-      <Sello t={t} a={5.7} b={7.65} texto="Cambia el precio" size={120} top={196} color={TINTA} />
-      <Sello t={t} a={6.45} b={7.65} texto="de todas." size={196} top={320} color={VERDE} serif />
-      <Sello t={t} a={10.4} b={14.5} texto="La tienda que hicimos para KHAM" size={58} top={1690} color={TINTA} />
-      <Sello t={t} a={14.72} b={17.75} texto="Sin pedir la lista." size={112} top={1420} color={TINTA} />
-      <Sello t={t} a={16.42} b={17.75} texto="Sin esperar respuesta." size={122} top={1552} color={VERDE} serif />
-      <Sello t={t} a={18.05} b={99} texto="¿Vendés por mayor?" size={104} top={180} color={TINTA} />
-      <Sello t={t} a={19.35} b={99} texto="Hagamos la tuya." size={150} top={296} color={VERDE} serif />
+      <Sello t={t} a={0} b={2.05} texto="Una." size={250} top={150} color={TINTA} />
+      <Sello t={t} a={2.05} b={3.5} texto="Dos." size={250} top={150} color={TINTA} />
+      <Sello t={t} a={3.5} b={4.75} texto="Tres." size={250} top={150} color={TINTA} />
+      <Sello t={t} a={1.12} b={2.05} texto="precio minorista" size={112} top={392} color={VERDE} serif />
+      <Sello t={t} a={2.8} b={3.5} texto="lo mismo" size={112} top={392} color={VERDE} serif />
+      <Sello t={t} a={4.14} b={4.75} texto="lo mismo" size={112} top={392} color={VERDE} serif />
+      <Sello t={t} a={4.95} b={C4 - 0.24} texto="¿Y con la cuarta?" size={124} top={1500} color={TINTA} />
+      <Sello t={t} a={C4 + 0.05} b={7.85} texto="Cambia el precio" size={120} top={176} color={TINTA} />
+      <Sello t={t} a={C4 + 0.72} b={7.85} texto="¡de todas!" size={190} top={296} color={VERDE} serif />
+      <Sello t={t} a={8.55} b={9.75} texto="La tienda de KHAM" size={104} top={1560} color={TINTA} />
+      <Sello t={t} a={9.95} b={11.6} texto="Modelos y colores" size={104} top={1660} color={TINTA} />
+      <Sello t={t} a={11.6} b={13.45} texto="4 o más: mayorista" size={102} top={1660} color={VERDE} />
+      <Sello t={t} a={13.6} b={15.55} texto="Nadie manda" size={128} top={1430} color={TINTA} />
+      <Sello t={t} a={13.95} b={15.55} texto="una lista." size={172} top={1560} color={VERDE} serif />
+      <Sello t={t} a={15.6} b={18.05} texto="El carrito" size={140} top={1430} color={TINTA} />
+      <Sello t={t} a={16.4} b={18.05} texto="lo calcula solo." size={168} top={1570} color={VERDE} serif />
+      <Sello t={t} a={18.25} b={20.75} texto="¿Vendés por mayor?" size={104} top={210} color={TINTA} />
+      <Sello t={t} a={20.85} b={99} texto="Escribinos" size={104} top={170} color={TINTA} />
+      <Sello t={t} a={21.35} b={99} texto="«mayorista»" size={176} top={278} color={VERDE} serif />
 
       {cierre > 0 && (
         <>
@@ -73,7 +80,7 @@ export const Cuarta: React.FC<{withAudio?: boolean; fondo?: number; dir?: string
       )}
       {withAudio && <Audio src={staticFile('estudio/cuarta/sonido.wav')} volume={0.8} />}
       {withAudio && VOZ.map(([id, a]) => (
-        <Sequence key={id} from={Math.round(a * fps)}><Audio src={staticFile(`locucion/cuarta/${id}.wav`)} /></Sequence>
+        <Sequence key={id} from={Math.round(a * fps)}><Audio src={staticFile(`locucion/cuarta2/${id}.wav`)} /></Sequence>
       ))}
     </AbsoluteFill>
   );

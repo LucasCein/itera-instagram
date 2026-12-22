@@ -15,3 +15,7 @@ Bruno es inventado: se dice «Pongamos que…» y en pantalla dice «Caso de eje
 - **Tipografía:** Anton sobre tiras rasgadas y marcador a mano; DM Sans solo dentro de la página de encargos.
 - **Paleta:** mostaza, tomate, azul noche, celeste, menta; el violeta aparece recién cuando llega la solución.
 - **Música:** guitarra nylon suelta. Efectos: papel, tijera, golpecitos de mesa.
+
+## Fotos
+Todas de Pexels (licencia Pexels, uso comercial). Los números de cada foto están en `scripts/estudio/bruno_recortes.py`,
+que las baja, las recorta y les pone el borde de tijera. No se commitean.
