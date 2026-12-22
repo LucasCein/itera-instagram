@@ -1,0 +1,1 @@
+{"nombre": "ultima", "script": "scripts/estudio/ultima.py", "antes": ["python scripts/estudio/ultima_tex.py"], "total": 624, "partes": 10, "w": 720, "h": 1280, "samples": 20}

@@ -15,6 +15,7 @@ import {Historia} from './historias/Historia';
 import {Cuarta, CUA_DUR} from './estudio/cuarta/Cuarta';
 import {Carrito, CARRITO_DUR} from './estudio/carrito/Carrito';
 import {Bruno, BRUNO_DUR} from './estudio/bruno/Bruno';
+import {Ultima, ULTIMA_DUR} from './estudio/ultima/Ultima';
 import {Obra, OBRA_DUR} from './estudio/obra/Obra';
 import {Palabra, PAL_DUR} from './estudio/palabra/Palabra';
 import {Estacion, EST_DUR} from './estudio/estacion/Estacion';
@@ -100,6 +101,7 @@ export const Root = () => (
     <Composition id="Cuarta" component={Cuarta} width={1080} height={1920} fps={24} durationInFrames={CUA_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Carrito" component={Carrito} width={1080} height={1920} fps={24} durationInFrames={CARRITO_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Bruno" component={Bruno} width={1080} height={1920} fps={24} durationInFrames={BRUNO_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Ultima" component={Ultima} width={1080} height={1920} fps={24} durationInFrames={ULTIMA_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Obra" component={Obra} width={1080} height={1920} fps={24} durationInFrames={OBRA_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Palabra" component={Palabra} width={1080} height={1920} fps={24} durationInFrames={PAL_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Estacion" component={Estacion} width={1080} height={1920} fps={24} durationInFrames={EST_DUR} defaultProps={{withAudio: true}} />

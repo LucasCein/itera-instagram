@@ -15,12 +15,12 @@ from itera3d import *  # noqa: F401,F403
 from itera3d.base import bpy, math, clamp, lerp, eio, eout, p01, srgb, link, nueva_escena
 from mathutils import Vector
 
-FPS, DUR = 24, 22.5
+FPS, DUR = 24, 26.0
 TOTAL = int(FPS * DUR)
 TEX = os.path.join(ROOT, 'public', 'estudio', 'ultima', 'tex')
 # planos (s), medidos sobre la voz
-LLUVIA, NOCHE, SABADO, LOCAL, ARRANCA, BLANCA, FINAL = 1.9, 4.25, 6.35, 8.75, 11.3, 13.6, 16.9
-APAGA = (LOCAL + 0.55, LOCAL + 1.05, LOCAL + 1.55)
+LLUVIA, NOCHE, SABADO, LOCAL, ARRANCA, BLANCA, FINAL = 2.7, 4.8, 7.5, 10.1, 12.85, 15.0, 18.55
+APAGA = (LOCAL + 1.5, LOCAL + 1.95, LOCAL + 2.4)
 AX, AZ = -0.62, 1.60                  # centro de la hoja del almanaque
 HW, HH = 0.30, 0.34
 VX0, VX1, VZ0, VZ1 = -0.18, 1.42, 0.98, 2.62   # vidriera
@@ -130,11 +130,12 @@ class Hoja:
 class Fuegos:
     """Fuegos artificiales: chispas con estela que se abren, frenan y caen. Se rehace la malla en cada cuadro."""
     #      inicio, x, z, radio, color (r, g, b), n
-    LISTA = [(LOCAL + 1.9, 0.28, 3.72, 1.7, '#FFB04A', 90), (LOCAL + 2.35, 2.75, 4.34, 1.3, '#FF5A6E', 80),
+    LISTA = [(LOCAL + 1.6, 0.28, 3.72, 1.7, '#FFB04A', 90), (LOCAL + 2.35, 2.75, 4.34, 1.3, '#FF5A6E', 80),
              (ARRANCA + 0.5, 1.04, 4.09, 1.8, '#8FA8FF', 90), (ARRANCA + 1.5, 2.37, 3.60, 1.5, '#FFD27A', 80),
              (BLANCA + 0.3, 0.66, 3.97, 1.8, '#FF7A9A', 90), (BLANCA + 1.25, 2.18, 4.22, 1.6, '#7FE0C2', 90), (BLANCA + 2.3, 0.85, 3.72, 1.8, '#FFC25C', 90),
              (FINAL + 0.15, 0.56, 4.16, 1.9, '#B48CFF', 110), (FINAL + 0.8, 2.65, 3.78, 1.6, '#FFB04A', 100), (FINAL + 1.5, 1.51, 4.59, 1.9, '#FF6E7E', 110),
-             (FINAL + 2.35, 0.47, 3.66, 1.5, '#7FD4FF', 90), (FINAL + 3.1, 2.18, 4.28, 2.0, '#FFD27A', 120), (FINAL + 4.0, 1.04, 3.97, 1.8, '#B48CFF', 110)]
+             (FINAL + 2.35, 0.47, 3.66, 1.5, '#7FD4FF', 90), (FINAL + 3.1, 2.18, 4.28, 2.0, '#FFD27A', 120), (FINAL + 4.9, 2.7, 3.7, 1.7, '#FF6E7E', 100), (FINAL + 5.7, 0.7, 4.3, 1.8, '#7FE0C2', 100), (FINAL + 6.4, 1.9, 3.9, 1.9, '#FFB04A', 110),
+             (FINAL + 4.0, 1.04, 3.97, 1.8, '#B48CFF', 110)]
     Y = 11.0
 
     def __init__(self, sc):
@@ -468,6 +469,7 @@ if __name__ == '__main__':
     args = args_render(TOTAL, 'out/ultima/frames')
     sc, pose, cam_en = armar()
     setup_render(sc, args.w, args.h, args.samples, FPS, look='AgX - Medium High Contrast')
+    sc.view_settings.exposure = 0.3
     sc.cycles.max_bounces, sc.cycles.transmission_bounces, sc.cycles.transparent_max_bounces = 10, 8, 8
 
     def elegir(t, f):
