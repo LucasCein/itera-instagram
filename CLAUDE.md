@@ -61,6 +61,28 @@ Lucas no aprueba cada concepto: hay autonomía creativa dentro de los estándare
 No usar siempre teléfonos flotantes, notebooks, dashboards, tarjetas, fondos violetas ni las mismas transiciones.
 El estilo se elige por lo que mejor comunica el mensaje.
 
+### 1 bis. Técnica de animación (Lucas, 22/12/2026: «el estilo me refiero a la animación en sí»)
+
+El `estilo` dice de qué va el video; la `tecnica` dice cómo está hecho lo que se mueve. Cambiar el tema y volver a filmar un
+set 3D con cámara lenta se ve igual. Desde el 29/12 el Reel de las 12:00 **no repite técnica dos días seguidos**, usa al menos
+4 técnicas en 7 días y como mucho 3 veces 3D (lo controla `revisar.mjs`):
+
+- `3d`: escenas de Blender. · `collage-foto`: fotos reales recortadas, papel, marcador. · `ilustracion-2d`: dibujo animado con
+  personajes articulados, luz, textura y fondos ilustrados (nunca vectores planos sobre un fondo liso).
+- `tipografia`: letras que actúan, ritmo rápido. · `papel-stop-motion`: papel y cartón a 12 cuadros por segundo.
+- `pantallas`: productos y sistemas reales o demo, filmados de cerca. · `trazo`: una línea dibujada a mano que se transforma.
+
+Cambian también el ritmo de cortes, la cámara, la tipografía y la forma de presentar el logo. El piso de calidad es el mismo.
+
+### 1 ter. Guiones (Lucas, 22/12/2026)
+
+- **Dinámicos** (`guion: dinamico`, al menos la mitad): como los primeros Reels, con la calidad nueva. Pregunta o dato en los
+  primeros dos segundos, frases cortas, cosas concretas («precio, horarios, dirección»), sin silencios largos, 55 a 75 palabras
+  en 20 a 25 segundos y cierre con palabra clave («Escribinos *encargos*»). Corte o cambio visual cada 1 a 2 segundos.
+- **Pausados** para piezas emocionales o de marca.
+- **Casos con nombre** (`caso`): 2 o 3 por semana, «Bruno tiene una panadería…». Son ejemplos inventados: se dice («pongamos
+  que», «imaginate a») o se ve en pantalla «Caso de ejemplo», y nunca se presentan como clientes ni con resultados.
+
 ### 2. Temas (punto de partida, no lista cerrada; investigar y proponer ideas nuevas todo el tiempo)
 
 No todo puede hablar de ahorrar tiempo, automatizar o digitalizar de manera genérica.

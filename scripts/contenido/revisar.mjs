@@ -16,6 +16,9 @@ const CAMPOS = ['fecha', 'turno', 'titulo', 'estilo', 'servicio', 'publico', 'ob
   'narrativa', 'direccionArtistica', 'musica', 'cta', 'referencias'];
 // El control entró en vigencia con este pedido; lo publicado antes queda solo como antecedente.
 const DESDE = '2026-12-22';
+// La técnica es cómo está hecha la animación. Desde el 29/12 cambia todos los días (Lucas: «el estilo me refiero a la animación en sí»).
+const TECNICAS = ['3d', 'collage-foto', 'ilustracion-2d', 'tipografia', 'papel-stop-motion', 'pantallas', 'trazo'];
+const DESDE_TECNICA = '2026-12-29';
 
 if (process.argv.includes('--ultimas')) {
   for (const p of historial.slice(-20)) {
@@ -67,6 +70,17 @@ todas.forEach((p, i) => {
   const turno = previas.filter((q) => q.turno === p.turno);
   if (p.turno === 'reel' && turno.slice(-3).some((q) => q.musica === p.musica)) avisos.push(`${nombre(p)}: misma música que una de las tres anteriores`);
   if (turno.length >= 2 && turno.slice(-2).every((q) => q.narrativa === p.narrativa)) avisos.push(`${nombre(p)}: tercera narrativa «${p.narrativa}» seguida`);
+  if (p.turno === 'reel' && p.fecha >= DESDE_TECNICA) {
+    if (!TECNICAS.includes(p.tecnica)) errores.push(`${nombre(p)}: falta «tecnica» (${TECNICAS.join(', ')})`);
+    if (turno.at(-1)?.tecnica === p.tecnica) errores.push(`${nombre(p)}: misma técnica («${p.tecnica}») que el día anterior`);
+    const semana = [...turno.slice(-6).filter((q) => q.fecha >= DESDE_TECNICA), p];
+    if (semana.length === 7) {
+      if (new Set(semana.map((q) => q.tecnica)).size < 4) errores.push(`${nombre(p)}: menos de 4 técnicas distintas en 7 días`);
+      if (semana.filter((q) => q.tecnica === '3d').length > 3) errores.push(`${nombre(p)}: más de 3 videos 3D en 7 días`);
+      if (semana.filter((q) => q.guion === 'dinamico').length < 2) avisos.push(`${nombre(p)}: menos de 2 guiones dinámicos en 7 días`);
+      if (!semana.some((q) => q.caso)) avisos.push(`${nombre(p)}: ningún caso con nombre en 7 días`);
+    }
+  }
   const area = (q) => q.servicio.split(':')[0];
   if (turno.length >= 2 && turno.slice(-2).every((q) => area(q) === area(p))) avisos.push(`${nombre(p)}: tercer video seguido de ${area(p)}`);
 });
@@ -81,8 +95,8 @@ writeFileSync(raiz + 'PLAN-30-DIAS.md', [
   '# Plan de Reels de las 12:00', '',
   '<!-- Generado por scripts/contenido/revisar.mjs a partir de planificacion.json. No editar a mano. -->', '',
   'Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.', '', cuenta, '',
-  '| Día | Video | Estilo | Tema · público | Idea | Objetivo |', '|---|---|---|---|---|---|',
-  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${NOMBRES[p.estilo]} | ${p.servicio} · ${p.publico} | ${p.concepto} | ${p.objetivo} |`), '',
+  '| Día | Video | Estilo | Técnica | Tema · público | Idea | Objetivo |', '|---|---|---|---|---|---|---|',
+  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${NOMBRES[p.estilo]} | ${p.tecnica ?? ''} | ${p.servicio} · ${p.publico} | ${p.concepto} | ${p.objetivo} |`), '',
   ...(plan2.length ? ['## Reel de las 19:00 (nivel intermedio)', '', 'Plan aparte en planificacion-reel2.json; la tarea semanal escribe los reel2.json a partir de acá.', '',
     '| Día | Video | Estilo | Tema · público | Idea | Objetivo |', '|---|---|---|---|---|---|',
     ...plan2.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${NOMBRES[p.estilo]} | ${p.servicio} · ${p.publico} | ${p.concepto} | ${p.objetivo} |`), ''] : []),

@@ -466,7 +466,7 @@ def set_bronce():
     def cierre(t, k):         # 15,1–20 general de frente, cámara que retrocede
         luz(t - 6.7)
         q = eout(k, 2)
-        encuadrar(cam, (0, lerp(-8.7, -10.2, q), lerp(1.9, 1.5, q)), (0, 0, lerp(1.85, 1.15, q)), lens=50, fstop=5.6)
+        encuadrar(cam, (0, lerp(-8.7, -10.7, q), lerp(1.9, 1.5, q)), (0, 0, lerp(1.85, 1.52, q)), lens=50, fstop=5.6)
     return sc, macro, bajo, detalle, cierre
 
 

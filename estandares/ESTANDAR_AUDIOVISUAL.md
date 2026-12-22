@@ -238,3 +238,10 @@ se integra con luz, grano y color del video (no pegada encima).
 - Sin zumbidos, aire ni ruido de ambiente constante. Los efectos acompañan una acción concreta y van bajos.
 - Mezcla final con `scripts/estudio/mezclar.py` (voz -15, efectos -29, música -32 LUFS). No pasar `loudnorm` a la
   mezcla: en una sola pasada levanta la música en cada pausa de la voz.
+
+## Animación, guion y casos (Lucas, 22/12/2026)
+
+Forman parte del estándar: rotación de técnicas de animación, guiones dinámicos y casos con nombre. Las reglas están en
+`CLAUDE.md`, puntos 1 bis y 1 ter. Los requisitos de la sección 3 pensados para sets 3D (lentes, materiales, luz) se traducen
+a cada técnica: en collage, papel, trazo o ilustración se exige profundidad por capas, sombras de contacto, textura real,
+detalle fino y movimiento con peso.
