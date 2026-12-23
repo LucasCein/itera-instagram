@@ -347,10 +347,62 @@ Cambian también el ritmo de cortes, la cámara, la tipografía y la forma de pr
 
 - **Dinámicos** (`guion: dinamico`, al menos la mitad): como los primeros Reels, con la calidad nueva. Pregunta o dato en los
   primeros dos segundos, frases cortas, cosas concretas («precio, horarios, dirección»), sin silencios largos, 55 a 75 palabras
-  en 20 a 25 segundos. La palabra clave («Escribinos *encargos*») va solo cuando el cierre es `consulta`. Corte o cambio visual cada 1 a 2 segundos.
+  en 20 a 25 segundos. La palabra clave («Escribinos *encargos*») va solo cuando el cierre es `consulta`. La velocidad de los cortes la decide el `ritmo` (1 quater).
 - **Pausados** para piezas emocionales o de marca.
 - **Casos con nombre** (`caso`): 2 o 3 por semana, «Bruno tiene una panadería…». Son ejemplos inventados: se dice («pongamos
   que», «imaginate a») o se ve en pantalla «Caso de ejemplo», y nunca se presentan como clientes ni con resultados.
+
+#### 1 quater. Ritmo y edición (Lucas, 22/12/2026)
+
+Contenido pensado para detener el scroll y mantener la atención, no anuncios corporativos en formato vertical: la calidad visual
+de una agencia premium con el oficio de un buen creador. **La edición rápida es una alternativa, no una obligación.** Hay videos
+rápidos y sorprendentes, y hay videos elegantes, contemplativos o minimalistas. «Variedad sin monotonía, dinamismo sin
+saturación y sofisticación sin aburrimiento.»
+
+**El ritmo se elige (campo `ritmo`)** según el concepto, el público, la emoción y el propósito, no por costumbre:
+
+| `ritmo` | Cómo se siente | Para qué suele servir |
+|---|---|---|
+| `retencion` | Algo cambia cada 0,5 a 2 s; escalas y encuadres que contrastan; interrupciones de patrón; sin pausas | Ideas prácticas, ventas, trucos |
+| `tech-fluido` | Un solo movimiento que se transforma, sin cortes duros; interfaces precisas | Proyectos, sistemas |
+| `cine-emocional` | Planos que respiran, detalles, cambios de punto de vista; el silencio cuenta | Historias |
+| `educativo-agil` | Una pregunta y respuestas de a una; cada idea tiene su imagen | Conceptos, consejos |
+| `3d-hipnotico` | Mecanismo, materia o bucle satisfactorio; poco texto | Metáforas, marca |
+| `editorial-minimal` | Pocas palabras, mucho aire, un gesto exacto | Mensajes contundentes |
+| `humor-corte` | Preparación corta, corte seco, remate; la pausa es parte del chiste | Humor |
+| `progresivo` | Empieza tranquilo y acelera, o al revés; cambia de intensidad | Historias con giro |
+
+- `revisar.mjs` controla la variedad en los dos turnos: nunca el mismo ritmo dos publicaciones seguidas, hasta 3 veces en 10 y al
+  menos 5 distintos en 10. La `duracion` también varía.
+- **Se varía cada cosa por separado:** mensaje, dirección artística, narrativa, música, duración y velocidad. No hay
+  parejas fijas (emocional no es sinónimo de lento; tecnología no es sinónimo de rápido) ni estructura rígida.
+- **No se aplican en automático** zooms, subtítulos dinámicos, efectos de sonido, cortes rápidos ni cambios de escena.
+
+**Vale para todos los ritmos**
+
+- **Los primeros dos segundos** ya son la idea: una pregunta que intriga, una afirmación inesperada, una situación reconocible,
+  una transformación o un movimiento que sorprende. Nunca el logo ni una presentación. En un video pausado puede ser una imagen
+  rara y quieta, pero tiene que dar curiosidad.
+- Ninguna composición se queda sin que pase algo que importe. Cambio no es corte: también vale una transformación, un
+  movimiento interno o una revelación. En un pausado, lo que sostiene es la tensión.
+- Lo que se ve muestra lo que se dice, en el momento en que se dice.
+- **Voz:** natural, argentina, con ganas; ni lenta, ni robótica, ni solemne. Frases cortas, palabras de todos los días,
+  información de a poco y un remate que no se veía venir.
+- **Sonido:** impactos, clics, ambiente y movimientos que correspondan a algo que se ve, sincronizados con la voz y el corte. La
+  música sigue tranquila y muy por debajo de la voz («Música y mezcla»); nada de zumbidos ni soplidos constantes.
+- **Emoción no es lentitud:** una historia puede contarse con una secuencia de detalles y cambios de perspectiva.
+
+**Qué miramos de otros** (técnicas, nunca su diseño ni su contenido; notas y fuentes en `referencias-creativas.md`): Daniel
+Schiffer, Johnny Harris, MagnatesMedia, Iman Gadzhi y Alex Hormozi para la atención; Ordinary Folk, BUCK, Studio
+Dumbar y FutureDeluxe para la dirección artística.
+
+**Control antes de entregar:** `python3 scripts/estudio/ritmo.py VIDEO` y mirar la hoja entera, primero sin sonido.
+
+1. ¿El comienzo da curiosidad? 2. ¿Dónde se aburriría alguien? 3. ¿Qué se puede acortar? 4. ¿Las animaciones acompañan la
+historia? 5. ¿Se sostiene sin sonido? 6. ¿Hay suficientes cambios visuales *para el ritmo elegido*? 7. ¿El cierre se recuerda?
+
+Se corrige todo tramo que haga caer el interés sin motivo. Un video pausado que sostiene el interés no se acelera, y la calidad
+visual de la referencia no se cambia por velocidad.
 
 #### 2. Temas (punto de partida, no lista cerrada; investigar y proponer ideas nuevas todo el tiempo)
 
@@ -387,7 +439,7 @@ incentivar consultas comerciales. Algunos emocionales, otros comerciales, otros 
 #### 6. Reglas contra la repetición
 
 `historial-contenidos.json` registra de cada pieza: fecha, estilo audiovisual, servicio, público objetivo, objetivo de
-marketing, propósito, serie, cierre, concepto creativo, gancho, mensaje principal, estructura narrativa, dirección artística, música, llamada a
+marketing, propósito, serie, cierre, ritmo, duración, concepto creativo, gancho, mensaje principal, estructura narrativa, dirección artística, música, llamada a
 la acción, referencias utilizadas y archivo final.
 
 - No usar el mismo estilo principal más de dos veces consecutivas.

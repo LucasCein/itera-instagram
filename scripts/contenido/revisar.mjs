@@ -25,6 +25,9 @@ const PROPOSITOS = {emocional: 'Emocional', cotidiano: 'Vida de dueño', humor: 
   crecimiento: 'Crecimiento', proyecto: 'Proyecto real', detras: 'Ítera por dentro', venta: 'Venta directa'};
 const SERIES = ['Detrás del mostrador', 'Diccionario de mostrador', 'Lo resolvés hoy', 'En criollo', 'La primera vez', 'Puertas adentro'];
 const CIERRES = ['logo', 'pregunta', 'guardar', 'compartir', 'seguir', 'consulta'];
+// Ritmo de edición (Lucas, 22/12/2026): la edición rápida es una alternativa, no una obligación. Se controla la variedad.
+const RITMOS = {retencion: 'Rápido', 'tech-fluido': 'Tecnológico fluido', 'cine-emocional': 'Cine emocional', 'educativo-agil': 'Educativo ágil',
+  '3d-hipnotico': '3D hipnótico', 'editorial-minimal': 'Editorial minimalista', 'humor-corte': 'Humor con corte', progresivo: 'Progresivo'};
 const COMERCIAL = (p) => p.proposito === 'venta' || p.proposito === 'proyecto';
 const DESDE_COMUNIDAD = '2027-01-03';
 
@@ -92,6 +95,16 @@ todas.forEach((p, i) => {
   if (p.fecha >= DESDE_COMUNIDAD) {
     if (!PROPOSITOS[p.proposito]) errores.push(`${nombre(p)}: falta «proposito» (${Object.keys(PROPOSITOS).join(', ')})`);
     if (!CIERRES.includes(p.cierre)) errores.push(`${nombre(p)}: falta «cierre» (${CIERRES.join(', ')})`);
+    if (!RITMOS[p.ritmo]) errores.push(`${nombre(p)}: falta «ritmo» (${Object.keys(RITMOS).join(', ')})`);
+    else if (previas.at(-1)?.ritmo === p.ritmo) errores.push(`${nombre(p)}: mismo ritmo de edición que la publicación anterior (${p.ritmo})`);
+    if (!(p.duracion > 0)) errores.push(`${nombre(p)}: falta «duracion» (segundos)`);
+    const conRitmo = [...previas.slice(-9).filter((q) => q.ritmo), p];
+    if (conRitmo.length === 10) {
+      if (conRitmo.filter((q) => q.ritmo === p.ritmo).length > 3) errores.push(`${nombre(p)}: ritmo ${p.ritmo} más de 3 veces en 10 publicaciones`);
+      if (new Set(conRitmo.map((q) => q.ritmo)).size < 5) errores.push(`${nombre(p)}: menos de 5 ritmos distintos en 10 publicaciones`);
+      const ds = conRitmo.slice(-5).map((q) => q.duracion);
+      if (Math.max(...ds) - Math.min(...ds) < 6) avisos.push(`${nombre(p)}: cinco publicaciones seguidas duran casi lo mismo`);
+    }
     if (p.serie && !SERIES.includes(p.serie)) avisos.push(`${nombre(p)}: serie nueva «${p.serie}»: sumala a CLAUDE.md y a revisar.mjs`);
     if (p.serie && previas.slice(-3).some((q) => q.serie === p.serie)) errores.push(`${nombre(p)}: la serie «${p.serie}» salió hace menos de cuatro publicaciones`);
     if (p.proposito === 'venta' && previas.at(-1)?.proposito === 'venta') errores.push(`${nombre(p)}: dos ventas directas seguidas`);
@@ -119,11 +132,11 @@ writeFileSync(raiz + 'PLAN-30-DIAS.md', [
   '# Plan de Reels de las 12:00', '',
   '<!-- Generado por scripts/contenido/revisar.mjs a partir de planificacion.json. No editar a mano. -->', '',
   'Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.', '', '**Para qué sirve cada pieza (los dos turnos):** ' + mezcla, '', '**Estilos de las 12:00:** ' + cuenta, '',
-  '| Día | Video | Para qué | Serie | Técnica | Idea | Cierre |', '|---|---|---|---|---|---|---|',
-  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${p.tecnica ?? ''} | ${p.concepto} | ${p.cta} |`), '',
+  '| Día | Video | Para qué | Serie | Técnica | Ritmo | Idea | Cierre |', '|---|---|---|---|---|---|---|---|',
+  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${p.tecnica ?? ''} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto} | ${p.cta} |`), '',
   ...(plan2.length ? ['## Reel de las 19:00 (nivel intermedio)', '', 'Plan aparte en planificacion-reel2.json; la tarea semanal escribe los reel2.json a partir de acá.', '',
-    '| Día | Video | Para qué | Serie | Estilo | Idea | Cierre |', '|---|---|---|---|---|---|---|',
-    ...plan2.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${NOMBRES[p.estilo]} | ${p.concepto} | ${p.cta} |`), ''] : []),
+    '| Día | Video | Para qué | Serie | Estilo | Ritmo | Idea | Cierre |', '|---|---|---|---|---|---|---|---|',
+    ...plan2.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${NOMBRES[p.estilo]} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto} | ${p.cta} |`), ''] : []),
 ].join('\n'));
 
 avisos.forEach((a) => console.log('aviso: ' + a));

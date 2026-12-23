@@ -1,0 +1,14 @@
+{
+ "nombre": "regalo",
+ "script": "scripts/estudio/regalo.py",
+ "antes": [
+  "sudo apt-get install -y --no-install-recommends fonts-crosextra-caladea fonts-dejavu-core"
+ ],
+ "desde": 271,
+ "total": 504,
+ "partes": 8,
+ "w": 720,
+ "h": 1280,
+ "samples": 16,
+ "version": 2
+}

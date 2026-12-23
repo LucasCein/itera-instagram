@@ -264,8 +264,8 @@
    "publico": "marcas y comercios",
    "objetivo": "reconocimiento de marca",
    "concepto": "Una web se compone como una pieza de imprenta, letra por letra",
-   "gancho": "Macro de una caja de tipos de plomo",
-   "mensaje": "Tu web no sale de una plantilla",
+   "gancho": "¿Y si tu web se hiciera así?",
+   "mensaje": "Las plantillas se notan; lo hecho a mano, también",
    "narrativa": "metáfora visual",
    "direccionArtistica": "Taller de imprenta de tarde, plomo y tinta",
    "musica": "Cuerdas pulsadas, muy espaciadas",
@@ -273,7 +273,11 @@
    "referencias": [
     "ver historial-videos.md"
    ],
-   "archivo": "queue/2026-12-23/reel.mp4"
+   "archivo": "queue/2026-12-23/reel.mp4",
+   "ritmo": "retencion",
+   "duracion": 18,
+   "proposito": "venta",
+   "cierre": "consulta"
   },
   {
    "fecha": "2026-12-23",
@@ -415,7 +419,9 @@
    "tecnica": "3d",
    "guion": "pausado",
    "proposito": "educativo",
-   "cierre": "pregunta"
+   "cierre": "pregunta",
+   "ritmo": "editorial-minimal",
+   "duracion": 20
   },
   {
    "fecha": "2026-12-28",
@@ -439,7 +445,9 @@
    "tecnica": "3d",
    "guion": "dinamico",
    "proposito": "proyecto",
-   "cierre": "consulta"
+   "cierre": "consulta",
+   "ritmo": "retencion",
+   "duracion": 24
   },
   {
    "fecha": "2026-12-29",
@@ -464,7 +472,9 @@
    "guion": "dinamico",
    "caso": "Bruno, panadero",
    "proposito": "cotidiano",
-   "cierre": "consulta"
+   "cierre": "consulta",
+   "ritmo": "humor-corte",
+   "duracion": 27
   },
   {
    "fecha": "2026-12-30",
@@ -488,7 +498,9 @@
    "tecnica": "papel-stop-motion",
    "guion": "pausado",
    "proposito": "venta",
-   "cierre": "consulta"
+   "cierre": "consulta",
+   "ritmo": "progresivo",
+   "duracion": 30
   },
   {
    "fecha": "2026-12-31",
@@ -512,7 +524,9 @@
    "tecnica": "3d",
    "guion": "pausado",
    "proposito": "emocional",
-   "cierre": "pregunta"
+   "cierre": "pregunta",
+   "ritmo": "cine-emocional",
+   "duracion": 26
   },
   {
    "fecha": "2027-01-01",
@@ -536,7 +550,9 @@
    "tecnica": "pantallas",
    "guion": "dinamico",
    "proposito": "humor",
-   "cierre": "pregunta"
+   "cierre": "pregunta",
+   "ritmo": "humor-corte",
+   "duracion": 24
   },
   {
    "fecha": "2027-01-02",
@@ -560,7 +576,9 @@
    "tecnica": "3d",
    "guion": "pausado",
    "proposito": "humor",
-   "cierre": "pregunta"
+   "cierre": "pregunta",
+   "ritmo": "cine-emocional",
+   "duracion": 23
   }
  ]
 }

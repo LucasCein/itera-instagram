@@ -1,0 +1,26 @@
+{
+  "voice": "Puck",
+  "style": "Creador de contenido argentino intrigando a un amigo: natural, ágil y curioso, con energía y una sonrisa; frases cortas, sin pausas largas ni tono solemne; remate firme y pícaro. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {
+      "id": "h1",
+      "text": "¿Y si tu página web se hiciera así?"
+    },
+    {
+      "id": "h2",
+      "text": "Letra por letra. Con tinta. En una prensa."
+    },
+    {
+      "id": "h3",
+      "text": "Suena antiguo, ¿no? Mirá lo que sale."
+    },
+    {
+      "id": "h4",
+      "text": "Una web que no se parece a ninguna otra. Hecha a medida, para tu marca."
+    },
+    {
+      "id": "h5",
+      "text": "Las plantillas se notan. Lo hecho a mano, también."
+    }
+  ]
+}
