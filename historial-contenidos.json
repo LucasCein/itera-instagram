@@ -415,7 +415,9 @@
    "tecnica": "3d",
    "guion": "pausado",
    "proposito": "educativo",
-   "cierre": "pregunta"
+   "cierre": "pregunta",
+   "ritmo": "editorial-minimal",
+   "duracion": 20
   },
   {
    "fecha": "2026-12-28",
@@ -439,7 +441,9 @@
    "tecnica": "3d",
    "guion": "dinamico",
    "proposito": "proyecto",
-   "cierre": "consulta"
+   "cierre": "consulta",
+   "ritmo": "retencion",
+   "duracion": 24
   },
   {
    "fecha": "2026-12-29",
@@ -464,7 +468,9 @@
    "guion": "dinamico",
    "caso": "Bruno, panadero",
    "proposito": "cotidiano",
-   "cierre": "consulta"
+   "cierre": "consulta",
+   "ritmo": "humor-corte",
+   "duracion": 27
   },
   {
    "fecha": "2026-12-30",
@@ -488,7 +494,9 @@
    "tecnica": "papel-stop-motion",
    "guion": "pausado",
    "proposito": "venta",
-   "cierre": "consulta"
+   "cierre": "consulta",
+   "ritmo": "progresivo",
+   "duracion": 30
   },
   {
    "fecha": "2026-12-31",
@@ -512,7 +520,9 @@
    "tecnica": "3d",
    "guion": "pausado",
    "proposito": "emocional",
-   "cierre": "pregunta"
+   "cierre": "pregunta",
+   "ritmo": "cine-emocional",
+   "duracion": 26
   },
   {
    "fecha": "2027-01-01",
@@ -536,7 +546,9 @@
    "tecnica": "pantallas",
    "guion": "dinamico",
    "proposito": "humor",
-   "cierre": "pregunta"
+   "cierre": "pregunta",
+   "ritmo": "humor-corte",
+   "duracion": 24
   },
   {
    "fecha": "2027-01-02",
@@ -560,7 +572,9 @@
    "tecnica": "3d",
    "guion": "pausado",
    "proposito": "humor",
-   "cierre": "pregunta"
+   "cierre": "pregunta",
+   "ritmo": "cine-emocional",
+   "duracion": 23
   }
  ]
 }

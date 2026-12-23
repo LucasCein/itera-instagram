@@ -101,3 +101,23 @@ Vistas en 12 cuadros por pieza, sin sonido, salvo la nota de stop motion, que se
 
 Pendientes de mirar: Ordinary Folk (Techless «Less is more», Introducing Spline, Minima Manifesto), Studio Dumbar
 (Google Sans Flex, DEMO 2025), FutureDeluxe (Reel 2026, Arc'teryx S25).
+
+## Referencias de ritmo y atención sumadas el 22/12/2026
+
+Se leyeron análisis de terceros y las guías de TikTok; los videos de estos creadores no se vieron (YouTube no se puede
+abrir desde este entorno). Son técnicas para adaptar, no estilos para copiar.
+
+- **TikTok for Business** (https://ads.tiktok.com/business/en-US/blog/creative-best-practices-top-performing-ads): según
+  TikTok, el 90 % del recuerdo de un anuncio se juega en los primeros seis segundos. Estructura gancho, desarrollo y cierre.
+- **Johnny Harris** (https://medium.com/@LMK_writing/how-johnny-harris-mastered-visual-storytelling-on-youtube-343ddf9160ec):
+  primero la prueba visual y después la explicación; el comienzo hace una promesa y el resto la cumple; el guion
+  explica lo que ya se está viendo. Sirve para `educativo-agil` y `progresivo`.
+- **Iman Gadzhi** (https://sozai.app/transcript/ai-edit-iman-gadzhi-videos/): más animación en la introducción que en el
+  desarrollo; se anima lo que importa (una cifra, una promesa, una prueba) y no todo; escenas solo con efectos, sin música.
+- **Alex Hormozi** (https://joyspace.ai/hormozi-editing-style-2026-analysis, nota de una empresa que vende subtítulos):
+  sacar los tiempos muertos y abrir con texto grande sigue funcionando; las letras amarillas gigantes, los emojis y los
+  «whoosh» genéricos ya cansan. No usarlos.
+- **Daniel Schiffer** (https://lensvid.com/technique/reacting-to-daniel-schiffers-take-on-my-handheld-broll-piece/): planos
+  de acción muy cerca, foco que cambia en movimiento, y un plano que termina como empieza el siguiente (misma dirección, color o
+  desenfoque); esta última idea es del autor de la nota. Sirve para `retencion` y `3d-hipnotico`.
+- **MagnatesMedia:** no se encontró un análisis confiable para leer. Pendiente.
