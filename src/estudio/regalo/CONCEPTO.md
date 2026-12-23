@@ -17,3 +17,8 @@ Diferencia con lo anterior: «03:12» fue depósito nocturno realista y «Hecha 
 | 7 | 15–19 | cierre | «Regalate tiempo.» · Ítera · Sistemas a medida · Felices fiestas |
 
 Sonido: papel y cinta, cajita de música en mayor; sin ruido de ambiente constante.
+
+## Reedición (22/12/2026)
+
+El final era un solo plano de cinco segundos. Ahora son seis: el local de cerca, el local trabajando y los tres deseos que vuelven
+de a uno con «Y te devuelve el tiempo». Cuadros 271–503 nuevos (render/regalo.json).
