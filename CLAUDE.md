@@ -108,9 +108,14 @@ Lucas no aprueba cada concepto: hay autonomía creativa dentro de los estándare
 - `editorial`: tipografía cinética, composiciones gráficas sofisticadas, mensajes contundentes, contrastes.
 - `3d-conceptual`: metáforas visuales, mecanismos, objetos, materiales realistas, transformaciones, física.
 - `cine`: escenarios realistas, situaciones comerciales, iluminación cuidada, narrativa emocional.
-- `personajes`: situaciones cotidianas, humor inteligente, personajes expresivos (el presentador y Loop, muy de vez en cuando).
+- `personajes`: situaciones cotidianas, humor inteligente, personajes expresivos (ver «Presentador y Loop»).
 - `experimental`: técnicas mixtas, composiciones originales, recursos inesperados.
 - `showcase`: proyectos reales desarrollados por Ítera.
+
+**Presentador y Loop (Lucas, 22/12/2026: «puede seguir apareciendo el personaje, la mascota, y el personaje vendedor… que peguen
+con el video»).** Siguen apareciendo, de vez en cuando y solo si suman a la historia: tienen un papel (el guía, el que se equivoca, el que
+explica), no un saludo pegado al principio. Están integrados a la escena, con la misma luz, escala y técnica, y cumplen el
+estándar como todo lo demás. Se anota en el campo `personaje` del plan (`presentador` o `loop`).
 
 No usar siempre teléfonos flotantes, notebooks, dashboards, tarjetas, fondos violetas ni las mismas transiciones.
 El estilo se elige por lo que mejor comunica el mensaje.

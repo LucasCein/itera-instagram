@@ -105,6 +105,8 @@ todas.forEach((p, i) => {
       const ds = conRitmo.slice(-5).map((q) => q.duracion);
       if (Math.max(...ds) - Math.min(...ds) < 6) avisos.push(`${nombre(p)}: cinco publicaciones seguidas duran casi lo mismo`);
     }
+    if (p.personaje && !['presentador', 'loop', 'duo'].includes(p.personaje)) errores.push(`${nombre(p)}: «personaje» desconocido (presentador, loop o duo)`);
+    if (p.personaje && previas.slice(-4).some((q) => q.personaje)) avisos.push(`${nombre(p)}: el presentador o Loop ya aparecieron hace menos de cinco publicaciones`);
     if (p.serie && !SERIES.includes(p.serie)) avisos.push(`${nombre(p)}: serie nueva «${p.serie}»: sumala a CLAUDE.md y a revisar.mjs`);
     if (p.serie && previas.slice(-3).some((q) => q.serie === p.serie)) errores.push(`${nombre(p)}: la serie «${p.serie}» salió hace menos de cuatro publicaciones`);
     if (p.proposito === 'venta' && previas.at(-1)?.proposito === 'venta') errores.push(`${nombre(p)}: dos ventas directas seguidas`);
@@ -133,10 +135,10 @@ writeFileSync(raiz + 'PLAN-30-DIAS.md', [
   '<!-- Generado por scripts/contenido/revisar.mjs a partir de planificacion.json. No editar a mano. -->', '',
   'Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.', '', '**Para qué sirve cada pieza (los dos turnos):** ' + mezcla, '', '**Estilos de las 12:00:** ' + cuenta, '',
   '| Día | Video | Para qué | Serie | Técnica | Ritmo | Idea | Cierre |', '|---|---|---|---|---|---|---|---|',
-  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${p.tecnica ?? ''} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto} | ${p.cta} |`), '',
+  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${p.tecnica ?? ''} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto}${p.personaje ? ` (con ${p.personaje === 'loop' ? 'Loop' : p.personaje === 'duo' ? 'el presentador y Loop' : 'el presentador'})` : ''} | ${p.cta} |`), '',
   ...(plan2.length ? ['## Reel de las 19:00 (nivel intermedio)', '', 'Plan aparte en planificacion-reel2.json; la tarea semanal escribe los reel2.json a partir de acá.', '',
     '| Día | Video | Para qué | Serie | Estilo | Ritmo | Idea | Cierre |', '|---|---|---|---|---|---|---|---|',
-    ...plan2.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${NOMBRES[p.estilo]} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto} | ${p.cta} |`), ''] : []),
+    ...plan2.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${NOMBRES[p.estilo]} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto}${p.personaje ? ` (con ${p.personaje === 'loop' ? 'Loop' : p.personaje === 'duo' ? 'el presentador y Loop' : 'el presentador'})` : ''} | ${p.cta} |`), ''] : []),
 ].join('\n'));
 
 avisos.forEach((a) => console.log('aviso: ' + a));
