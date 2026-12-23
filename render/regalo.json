@@ -1,0 +1,11 @@
+{
+ "nombre": "regalo",
+ "script": "scripts/estudio/regalo.py",
+ "antes": [],
+ "desde": 271,
+ "total": 504,
+ "partes": 8,
+ "w": 720,
+ "h": 1280,
+ "samples": 16
+}

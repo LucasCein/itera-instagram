@@ -20,7 +20,8 @@ from mathutils import Vector
 FPS = 24
 DUR = 21.0
 TOTAL = int(DUR * FPS)
-PL = [(0.0, 3.0), (3.0, 4.5), (4.5, 6.55), (6.55, 8.5), (8.5, 11.3), (11.3, DUR)]
+PL = [(0.0, 3.0), (3.0, 4.5), (4.5, 6.55), (6.55, 8.5), (8.5, 11.3),
+      (11.3, 13.05), (13.05, 14.6), (14.6, 15.2), (15.2, 15.8), (15.8, 16.4), (16.4, DUR)]   # 22/12: el final ya no es un solo plano
 # caja: (x, y, abre en s)
 CAJAS = {'patio': (-1.2, 0.12, 2.75), 'cena': (0.0, 0.95, 4.3), 'laguna': (1.2, 0.12, 6.35), 'local': (0.0, -1.05, 8.55)}
 PISO = 0.40        # altura del piso de cada mundo dentro de la caja
@@ -691,9 +692,18 @@ def camara_en(o, t):
         grua(cam, k, rel('laguna', (-0.35, -1.45, 1.95)), rel('laguna', (-0.6, -1.65, 1.25)), rel('laguna', (0, -0.02, 0.5)), rel('laguna', (0, 0.05, 0.58)), lens=48, fstop=0.8, foco=rel('laguna', (-0.05, -0.05, 0.45)))
     elif i == 4:  # el local se arma
         grua(cam, k, rel('local', (0.6, -1.95, 1.5)), rel('local', (-0.35, -2.0, 1.2)), rel('local', (0, 0, 0.55)), rel('local', (0, 0.05, 0.66)), lens=48, fstop=1.0, foco=rel('local', (0, -0.1, 0.62)))
+    elif i == 5:  # el local, muy cerca: de la puerta al cartel
+        grua(cam, k, rel('local', (0.32, -0.98, 0.74)), rel('local', (-0.2, -1.12, 0.95)), rel('local', (0.05, -0.1, 0.66)), rel('local', (0, 0, 0.84)), lens=46, fstop=2.2, foco=rel('local', (0, -0.3, 0.8)))
+    elif i == 6:  # rasante sobre la mesa: el local trabaja solo, los regalos atrás
+        grua(cam, k, (-0.95, -2.55, 0.62), (0.75, -2.7, 0.78), (0.0, -0.95, 0.62), (0.0, -0.9, 0.66), lens=40, fstop=0.8, foco=(0, -1.25, 0.6))
+    elif i == 7:  # y te devuelve los tres deseos, uno por golpe
+        grua(cam, k, rel('patio', (-0.35, -1.25, 1.12)), rel('patio', (-0.2, -1.05, 1.02)), rel('patio', (0, 0, 0.6)), rel('patio', (0, 0, 0.6)), lens=50, fstop=0.8, foco=rel('patio', (0, -0.1, 0.52)))
+    elif i == 8:
+        grua(cam, k, rel('cena', (0.5, -1.15, 1.2)), rel('cena', (0.32, -1.0, 1.08)), rel('cena', (0, 0, 0.62)), rel('cena', (0, 0, 0.62)), lens=50, fstop=0.8, foco=rel('cena', (0, -0.15, 0.6)))
+    elif i == 9:
+        grua(cam, k, rel('laguna', (0.25, -1.2, 1.05)), rel('laguna', (0.08, -1.05, 0.95)), rel('laguna', (0, 0, 0.52)), rel('laguna', (0, 0, 0.52)), lens=50, fstop=0.8, foco=rel('laguna', (0, -0.1, 0.46)))
     else:         # los cuatro mundos encendidos
-        kk = clamp((t - a) / (b - a))
-        grua(cam, kk, (0.35, -4.4, 2.2), (0.0, -5.9, 2.9), (0, -0.3, 0.6), (0, -0.05, 0.45), lens=38, fstop=1.4, foco=(0, -0.7, 0.6))
+        grua(cam, k, (0.35, -4.4, 2.2), (0.0, -5.9, 2.9), (0, -0.3, 0.6), (0, -0.05, 0.45), lens=38, fstop=1.4, foco=(0, -0.7, 0.6))
 
 
 def actualizar(sc, o, t, f):
