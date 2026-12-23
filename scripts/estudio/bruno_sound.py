@@ -45,6 +45,8 @@ for ta, pan in ((1.0, 0.2), (Q['amasa'] + 0.12, -0.2), (Q['amasa'] + 0.3, 0.2), 
     pegar(ta, 0.5, pan)
 for i in range(6):                        # reloj hacia atrás
     fx.add(fx.golpe(900 + 60 * (i % 2), 0.02), Q['cuatro'] + 0.1 + 0.07 * i, 0.16)
+for d_ in (1.05, 1.75):   # el dedo desliza el catálogo
+    fx.add(fx.swish(0.25), Q['pagina'] + d_ - 0.02, 0.16)
 for ta in (Q['amasa'] + 0.3, Q['amasa'] + 0.8):   # la masa contra la mesa
     fx.add(fx.golpe(80, 0.2), ta, 0.8)
 for k in ('m1', 'm2', 'm3'):              # dos vibraciones cortas por mensaje

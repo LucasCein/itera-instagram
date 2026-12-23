@@ -172,7 +172,13 @@ const Quemado: React.FC<P> = ({u}) => {
   );
 };
 
+// el cliente desliza el catálogo hasta encontrar lo suyo (reedición 22/12: antes la página quedaba quieta dos segundos)
+const CATALOGO: [string, string, string, string][] = [['Pancitos', 'canasta.png', '#E9CFA6', 'contain'], ['Baguettes', 'baguettes.png', '#BFD8C6', 'contain'], ['Medialunas', 'medialunas.jpg', '#fff', 'cover']];
+const DESLIZA = [1.05, 1.75];
+
 const Pagina: React.FC<P> = ({u}) => {
+  const pos = tw(u, DESLIZA[0], DESLIZA[0] + 0.32, 0, 1, E.io) + tw(u, DESLIZA[1], DESLIZA[1] + 0.32, 0, 1, E.io);
+  const desliza = DESLIZA.find((a) => u > a - 0.12 && u < a + 0.4);
   const [q, c, d] = [Q.que - Q.pagina, Q.cuanto - Q.pagina, Q.cuando - Q.pagina];
   const cant = Math.min(24, Math.max(0, Math.floor((u - c) * 48)));
   const chip = (t: string, on: boolean): React.ReactNode => (
@@ -185,10 +191,19 @@ const Pagina: React.FC<P> = ({u}) => {
         <div style={{position: 'absolute', left: 265, top: 418, width: 580, height: 1206, borderRadius: 82, background: '#FFFFFF', boxShadow: '14px 44px 60px rgba(40,20,90,.35)', overflow: 'hidden', fontFamily: SANS, color: '#1B1226'}}>
           <div style={{padding: '88px 36px 0', fontWeight: 800, fontSize: 48, letterSpacing: -1.6}}>Panadería Bruno</div>
           <div style={{padding: '2px 36px 20px', fontWeight: 500, fontSize: 28, color: '#746B82'}}>Encargá y pasá a buscar</div>
-          <Img src={staticFile(`${CARPETA}/medialunas.jpg`)} style={{width: '100%', height: 390, objectFit: 'cover', display: 'block'}} />
+          <div style={{position: 'relative', height: 390, overflow: 'hidden'}}>
+            {CATALOGO.map(([n, img, fondo, fit], i) => (
+              <div key={n} style={{position: 'absolute', inset: 0, background: fondo, transform: `translateX(${(i - pos) * 100}%)`}}>
+                <Img src={staticFile(`${CARPETA}/${img}`)} style={{width: '100%', height: '100%', objectFit: fit as 'cover', padding: fit === 'contain' ? 26 : 0, boxSizing: 'border-box', display: 'block'}} />
+              </div>
+            ))}
+            <div style={{position: 'absolute', bottom: 16, left: 0, right: 0, display: 'flex', gap: 10, justifyContent: 'center'}}>
+              {CATALOGO.map(([n], i) => <div key={n} style={{width: Math.round(pos) === i ? 34 : 12, height: 12, borderRadius: 8, background: Math.round(pos) === i ? C.violeta : 'rgba(27,18,38,.35)'}} />)}
+            </div>
+          </div>
           <div style={{padding: '24px 36px'}}>
             <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 750, fontSize: 40, letterSpacing: -1}}>
-              Medialunas
+              {CATALOGO[Math.round(pos)][0]}
               <div style={{width: 50, height: 50, borderRadius: 25, border: `4px solid ${C.violeta}`, background: u > q ? C.violeta : 'transparent', color: '#fff', display: 'grid', placeItems: 'center', fontSize: 32}}>{u > q ? '✓' : ''}</div>
             </div>
             <div style={{marginTop: 22, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#F6F2FD', borderRadius: 26, padding: '14px 26px', fontWeight: 750, fontSize: 50}}>
@@ -200,6 +215,7 @@ const Pagina: React.FC<P> = ({u}) => {
           </div>
         </div>
         <Recorte u={u + 1} a={0} img="celular.png" x={555} y={1015} w={616} entra="ya" temblor={0} />
+        {desliza !== undefined && <div style={{position: 'absolute', left: tw(u, desliza - 0.1, desliza + 0.3, 720, 370, E.io), top: 790, width: 92, height: 92, borderRadius: 60, background: 'rgba(29,25,27,.38)', border: '7px solid rgba(255,255,255,.9)', boxSizing: 'border-box'}} />}
       </div>
       {u < Q.encargos - Q.pagina + 0.1 && <Tira u={u} a={0.02} texto="AHORA MIRÁ" x={540} y={290} size={180} rot={-2.5} fondo={C.tinta} color={C.crema} />}
       <Tira u={u} a={Q.encargos - Q.pagina} texto="PÁGINA DE ENCARGOS" x={540} y={310} size={122} rot={2} fondo={C.mostaza} desde={-1} />

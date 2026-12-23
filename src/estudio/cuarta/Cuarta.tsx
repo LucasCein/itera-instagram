@@ -25,6 +25,29 @@ const Sello: React.FC<{t: number; a: number; b: number; texto: string; size: num
   );
 };
 
+/** Reedición 22/12: cuatro golpes de gorra (una por color) donde antes la web quedaba quieta. [desde (s), cuadro de origen] */
+const GOLPES: [number, number][] = [[10.0, 3], [10.4, 50], [10.8, 85], [11.2, 145]];
+const FIN_GOLPES = 11.6;
+
+/** Los mensajes que nadie quiere seguir contestando: caen encima de las gorras y después los barre la respuesta. */
+const MENSAJES: [string, number, boolean][] = [['¿Precio por 10?', 19.2, false], ['¿Y por 20?', 19.48, false], ['Ahora te paso la lista', 19.76, true], ['¿Mezclo colores?', 20.04, false], ['¿Sigue este precio?', 20.3, false]];
+const Mensajes: React.FC<{t: number}> = ({t}) => {
+  if (t < 19.15 || t > 21.05) return null;
+  const sale = tw(t, 20.75, 21.0, 0, 1, E.in);
+  return (
+    <div style={{position: 'absolute', inset: 0, transform: `translateX(${sale * 1300}px)`}}>
+      {MENSAJES.map(([texto, a, mio], i) => {
+        const k = tw(t, a, a + 0.2, 0, 1, E.back);
+        return t < a ? null : (
+          <div key={texto} style={{position: 'absolute', [mio ? 'right' : 'left']: mio ? 70 : 70 + (i % 2) * 60, top: 520 + i * 176, transform: `scale(${0.6 + 0.4 * k})`, transformOrigin: mio ? '100% 100%' : '0 100%',
+            opacity: Math.min(1, k * 2), background: mio ? '#CFF3D6' : '#FFFFFF', color: TINTA, fontFamily: SANS, fontWeight: 600, fontSize: 66, letterSpacing: -2, padding: '26px 42px 30px',
+            borderRadius: mio ? '44px 44px 10px 44px' : '44px 44px 44px 10px', boxShadow: '0 22px 44px rgba(40,28,12,0.28)'}}>{texto}</div>
+        );
+      })}
+    </div>
+  );
+};
+
 export const Cuarta: React.FC<{withAudio?: boolean; fondo?: number; dir?: string}> = ({withAudio = true, fondo, dir = 'estudio/cuarta/frames'}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -32,11 +55,15 @@ export const Cuarta: React.FC<{withAudio?: boolean; fondo?: number; dir?: string
   const t = f / fps;
   const q = ESQ[String(f)];
   const cierre = tw(t, CIERRE, CIERRE + 0.6, 0, 1, E.io);
-  const marca = tw(t, 11.9, 12.5, 0, 1, E.io);
+  const marca = tw(t, 11.9, 12.4, 0, 1, E.io);
+  const golpe = t < FIN_GOLPES ? [...GOLPES].reverse().find(([a]) => t >= a - 0.001) : undefined;
+  // al volver a la web, la cámara se mete en la frase que importa
+  const zoom = golpe ? 1.42 - 0.12 * E.out((t - golpe[0]) / 0.4) : t >= FIN_GOLPES && t < 13.45 ? tw(t, FIN_GOLPES, 12.5, 1, 1.14, E.io) : 1;
   return (
     <AbsoluteFill style={{background: '#EDE7DC'}}>
-      <Secuencia dir={dir} f={f} />
-      {q && t >= 9.15 && t < 13.45 && (
+      <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: golpe ? '50% 44%' : '50% 69%'}}>
+      <Secuencia dir={dir} f={golpe ? golpe[1] + Math.floor((t - golpe[0]) * fps) : f} />
+      {q && t >= 9.15 && t < 13.45 && !golpe && (
         <>
           <PantallaPegada src="estudio/cuarta/web.png" w={780} h={1090} q={q} style={{opacity: tw(t, 9.15, 9.6, 0, 1, E.io), filter: 'brightness(0.97)'}} />
           {marca > 0 && (
@@ -46,6 +73,7 @@ export const Cuarta: React.FC<{withAudio?: boolean; fondo?: number; dir?: string
           )}
         </>
       )}
+      </AbsoluteFill>
       {(t < 4.75 || (t >= C4 - 0.24 && t < 7.85) || t >= 18.05) && <Velo lado="arriba" fuerza={0.92} alto={34} color="246,240,230" />}
       {t >= 4.75 && t < C4 - 0.24 && <Velo lado="abajo" fuerza={0.9} alto={36} color="246,240,230" />}
       {t >= 7.85 && t < 13.45 && <Velo lado="abajo" fuerza={0.95} alto={32} color="246,240,230" />}
@@ -62,12 +90,13 @@ export const Cuarta: React.FC<{withAudio?: boolean; fondo?: number; dir?: string
       <Sello t={t} a={C4 + 0.05} b={7.85} texto="Cambia el precio" size={120} top={176} color={TINTA} />
       <Sello t={t} a={C4 + 0.72} b={7.85} texto="¡de todas!" size={190} top={296} color={VERDE} serif />
       <Sello t={t} a={8.55} b={9.75} texto="La tienda de KHAM" size={104} top={1560} color={TINTA} />
-      <Sello t={t} a={9.95} b={11.6} texto="Modelos y colores" size={104} top={1660} color={TINTA} />
+      <Sello t={t} a={10.0} b={FIN_GOLPES} texto="Modelos y colores" size={104} top={1660} color={TINTA} />
       <Sello t={t} a={11.6} b={13.45} texto="4 o más: mayorista" size={102} top={1660} color={VERDE} />
       <Sello t={t} a={13.6} b={15.55} texto="Nadie manda" size={128} top={1430} color={TINTA} />
       <Sello t={t} a={13.95} b={15.55} texto="una lista." size={172} top={1560} color={VERDE} serif />
       <Sello t={t} a={15.6} b={18.05} texto="El carrito" size={140} top={1430} color={TINTA} />
       <Sello t={t} a={16.4} b={18.05} texto="lo calcula solo." size={168} top={1570} color={VERDE} serif />
+      <Mensajes t={t} />
       <Sello t={t} a={18.25} b={20.75} texto="¿Vendés por mayor?" size={104} top={210} color={TINTA} />
       <Sello t={t} a={20.85} b={99} texto="Escribinos" size={104} top={170} color={TINTA} />
       <Sello t={t} a={21.35} b={99} texto="«mayorista»" size={176} top={278} color={VERDE} serif />
