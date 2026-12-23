@@ -1,0 +1,25 @@
+{
+ "h1": {
+  "cuando": "12:00",
+  "props": {
+   "dir": "estudio/regalo/frames", "desde": 116, "hasta": 116, "tono": "oscuro", "velo": "9,22,15", "lado": "abajo", "top": 1130,
+   "lineas": [
+    {"texto": "Menú de hoy:", "size": 104},
+    {"texto": "lo que sobró", "size": 188, "serif": true, "color": "#FFD79A"},
+    {"texto": "de anoche.", "size": 188, "serif": true, "color": "#FFD79A"}
+   ]
+  }
+ },
+ "h2": {
+  "cuando": "19:00",
+  "props": {
+   "dir": "estudio/regalo/frames", "desde": 412, "hasta": 412, "tono": "oscuro", "velo": "16,11,26", "top": 366,
+   "lineas": [
+    {"texto": "Mañana empiezan", "size": 112},
+    {"texto": "los cambios.", "size": 168, "serif": true, "color": "#FFD79A"},
+    {"texto": "Dejalo escrito hoy en tu Instagram:", "size": 52, "aire": 26}
+   ],
+   "lista": ["Qué días hacés cambios", "Si hace falta el ticket", "Hasta cuándo hay tiempo"], "topLista": 1330
+  }
+ }
+}
