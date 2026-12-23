@@ -121,3 +121,14 @@ abrir desde este entorno). Son técnicas para adaptar, no estilos para copiar.
   de acción muy cerca, foco que cambia en movimiento, y un plano que termina como empieza el siguiente (misma dirección, color o
   desenfoque); esta última idea es del autor de la nota. Sirve para `retencion` y `3d-hipnotico`.
 - **MagnatesMedia:** no se encontró un análisis confiable para leer. Pendiente.
+
+## Qué hace que un Reel llegue a más gente (leído el 22/12/2026)
+
+- Adam Mosseri, de Instagram: las tres señales principales son tiempo de visualización, «me gusta» y envíos; los envíos pesan
+  un poco más para llegar a quienes no siguen la cuenta
+  (https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-for-2025/738034/).
+- Instagram para creadores: para ser recomendado, video original, vertical, sin marcas de agua de otras apps, de hasta 3
+  minutos y con un gancho en los primeros 3 segundos
+  (https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators).
+- Buffer: hacer piezas para mandarle a un amigo concreto y publicar una continuación cuando una funciona
+  (https://buffer.com/resources//instagram-algorithms/).

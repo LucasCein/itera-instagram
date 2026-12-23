@@ -306,6 +306,25 @@ reales; si llevan nombre propio, valen las reglas de los casos (1 ter). Los cons
 **Emoción y forma.** La dirección artística, la música, el ritmo y la narrativa se adaptan a la emoción que se busca. El piso
 de calidad audiovisual no cambia.
 
+#### 0 bis. Hecho para que lo compartan (Lucas, 22/12/2026: «Quiero que nos volvamos virales con estos videos. Hay que buscar eso.»)
+
+Ningún video se puede garantizar viral; sí se puede hacer cada uno para que alguien lo mire hasta el final y se lo mande a otro.
+Según Instagram, lo que más pesa es el tiempo de visualización, los «me gusta» y los envíos, y los envíos pesan un poco más para llegar a
+gente que todavía no nos sigue (fuentes en `referencias-creativas.md`). Antes de producir, en el `CONCEPTO.md`:
+
+1. **El envío, en una frase:** quién se lo manda a quién y qué le escribe. «Un mozo al grupo del restaurante: "somos nosotros"».
+   Si la frase no sale sola, la idea todavía no está. En una venta directa, la frase puede ser «mirá, esto te sirve».
+2. **Una sola idea que se pueda contar** en diez palabras, con un detalle tan preciso que alguien diga «me pasó ayer».
+3. **Un momento para volver a ver:** un remate, un detalle escondido o un final que engancha con el principio.
+4. **Se entiende sin sonido** y desde el primer cuadro, con el tema escrito en pantalla.
+5. **Dura lo justo:** si se puede contar en 12 segundos, no dura 20.
+
+No vale todo: nada de polémica buscada, promesas falsas, «comentá SÍ», audios o memes ajenos sin permiso ni burlas a comerciantes.
+
+**Aprender de los datos.** Cuando haya números de los Reels (sin publicidad), se comparan envíos y guardados sobre alcance, y
+tiempo promedio sobre duración. Lo que funciona tiene una continuación con otra idea y otra forma, no una copia; lo que no
+funciona dos veces se cambia. La mezcla y la variedad siguen valiendo.
+
 #### Antes de cada video (obligatorio)
 
 1. Leé las últimas 20 producciones: `node scripts/contenido/revisar.mjs --ultimas`.
@@ -328,7 +347,7 @@ Lucas no aprueba cada concepto: hay autonomía creativa dentro de los estándare
 - `showcase`: proyectos reales desarrollados por Ítera.
 
 **Presentador y Loop (Lucas, 22/12/2026: «puede seguir apareciendo el personaje, la mascota, y el personaje vendedor… que peguen
-con el video»).** Siguen apareciendo, de vez en cuando y solo si suman a la historia: tienen un papel (el guía, el que se equivoca, el que
+con el video»).** Siguen apareciendo, muy de vez en cuando (alrededor de uno cada veinte videos) y solo si suman a la historia: tienen un papel (el guía, el que se equivoca, el que
 explica), no un saludo pegado al principio. Están integrados a la escena, con la misma luz, escala y técnica, y cumplen el
 estándar como todo lo demás. Se anota en el campo `personaje` del plan (`presentador` o `loop`).
 
