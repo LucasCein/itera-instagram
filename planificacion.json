@@ -6,9 +6,9 @@
       "turno": "reel",
       "titulo": "Los zapatos",
       "proposito": "emocional",
-      "cierre": "pregunta",
+      "cierre": "solucion",
       "ritmo": "cine-emocional",
-      "duracion": 24,
+      "duracion": 28,
       "estilo": "cine",
       "tecnica": "3d",
       "guion": "pausado",
@@ -21,11 +21,12 @@
       "narrativa": "pequeña historia",
       "direccionArtistica": "Zaguán de noche, pasto y agua, luz de luna cálida",
       "musica": "Caja de música lejana",
-      "cta": "¿Qué pondrías en tu cartita?",
+      "cta": "Sistemas a medida. Escribinos",
       "referencias": [
         "ManvsMachine"
       ],
-      "archivo": null
+      "archivo": null,
+      "solucion": "Un sistema a medida que toma pedidos y avisa solo: el sábado vuelve a ser tuyo"
     },
     {
       "fecha": "2027-01-07",
@@ -141,9 +142,9 @@
       "titulo": "El plato que se enfría",
       "proposito": "cotidiano",
       "serie": "Detrás del mostrador",
-      "cierre": "logo",
+      "cierre": "solucion",
       "ritmo": "progresivo",
-      "duracion": 26,
+      "duracion": 30,
       "estilo": "cine",
       "tecnica": "3d",
       "guion": "pausado",
@@ -156,11 +157,12 @@
       "narrativa": "pequeña historia",
       "direccionArtistica": "Un solo encuadre de mostrador, la luz cruza la mesa, el repasador tapa y destapa",
       "musica": "Guitarra sola con mucho aire",
-      "cta": "Solo logo",
+      "cta": "Páginas y respuestas automáticas. Escribinos",
       "referencias": [
         "BUCK"
       ],
-      "archivo": null
+      "archivo": null,
+      "solucion": "Una página con precios y horarios y respuestas automáticas: la puerta suena menos y el plato se come caliente"
     },
     {
       "fecha": "2027-01-12",
@@ -301,9 +303,9 @@
       "titulo": "La copia de la llave",
       "proposito": "emocional",
       "serie": "La primera vez",
-      "cierre": "logo",
+      "cierre": "solucion",
       "ritmo": "3d-hipnotico",
-      "duracion": 15,
+      "duracion": 19,
       "estilo": "cine",
       "tecnica": "3d",
       "guion": "pausado",
@@ -316,11 +318,12 @@
       "narrativa": "pequeña historia",
       "direccionArtistica": "Banco de cerrajero, viruta de bronce, macro, luz de tarde",
       "musica": "Chelo solo, notas largas",
-      "cta": "Solo logo",
+      "cta": "Sistemas con usuarios para tu equipo. Escribinos",
       "referencias": [
         "ManvsMachine"
       ],
-      "archivo": null
+      "archivo": null,
+      "solucion": "La otra llave: un usuario propio para cada persona del equipo en el sistema, y el dueño ve el día desde donde esté"
     },
     {
       "fecha": "2027-01-18",
@@ -354,7 +357,7 @@
       "turno": "reel",
       "titulo": "El turno de las diez",
       "proposito": "cotidiano",
-      "cierre": "compartir",
+      "cierre": "solucion",
       "ritmo": "progresivo",
       "duracion": 32,
       "estilo": "personajes",
@@ -370,11 +373,12 @@
       "narrativa": "caso de ejemplo con nombre",
       "direccionArtistica": "Estudio luminoso ilustrado, cuerpos articulados que se estiran como resortes",
       "musica": "Ukelele tenue y suelto",
-      "cta": "Mandáselo a quien da clases",
+      "cta": "Turnos online. Escribinos",
       "referencias": [
         "BUCK · personajes"
       ],
-      "archivo": null
+      "archivo": null,
+      "solucion": "Turnos online con cupo y lista de espera: la clase se llena sola y nadie queda afuera sin saber"
     },
     {
       "fecha": "2027-01-20",
@@ -435,9 +439,9 @@
       "turno": "reel",
       "titulo": "Memorias de una caja",
       "proposito": "cotidiano",
-      "cierre": "logo",
+      "cierre": "solucion",
       "ritmo": "progresivo",
-      "duracion": 22,
+      "duracion": 26,
       "estilo": "personajes",
       "tecnica": "ilustracion-2d",
       "guion": "dinamico",
@@ -451,11 +455,12 @@
       "narrativa": "pequeña historia",
       "direccionArtistica": "Cámara subjetiva de caja: camión, ruta, timbre",
       "musica": "Guitarra de ruta, espaciada",
-      "cta": "Solo logo",
+      "cta": "Sistemas de pedidos y envíos. Escribinos",
       "referencias": [
         "BUCK · Dunkin'"
       ],
-      "archivo": null
+      "archivo": null,
+      "solucion": "Un sistema de pedidos donde cada caja avisa sola: preparada, en camino, entregada"
     },
     {
       "fecha": "2027-01-23",
@@ -491,9 +496,9 @@
       "titulo": "Domingo, 21:15",
       "proposito": "emocional",
       "serie": "Detrás del mostrador",
-      "cierre": "logo",
+      "cierre": "solucion",
       "ritmo": "cine-emocional",
-      "duracion": 24,
+      "duracion": 28,
       "estilo": "cine",
       "tecnica": "3d",
       "guion": "pausado",
@@ -506,11 +511,12 @@
       "narrativa": "pequeña historia",
       "direccionArtistica": "Cocina con lámpara baja, papeles y crayones con textura real, sin personas en cuadro",
       "musica": "Piano de juguete y silencio",
-      "cta": "Solo logo",
+      "cta": "Sistemas de gestión a medida. Escribinos",
       "referencias": [
         "BUCK"
       ],
-      "archivo": null
+      "archivo": null,
+      "solucion": "Un sistema donde cada factura se carga cuando llega: el domingo la mesa queda para dibujar"
     },
     {
       "fecha": "2027-01-25",
@@ -727,9 +733,9 @@
       "fecha": "2027-02-02",
       "titulo": "El audio de cuatro minutos",
       "proposito": "cotidiano",
-      "cierre": "compartir",
+      "cierre": "solucion",
       "ritmo": "progresivo",
-      "duracion": 20,
+      "duracion": 24,
       "estilo": "personajes",
       "tecnica": "collage-foto",
       "guion": "dinamico",
@@ -742,12 +748,13 @@
       "narrativa": "situación humorística",
       "direccionArtistica": "Mesa de trabajo cenital en collage, la luz del día gira alrededor del teléfono",
       "musica": "Un ukelele que se va durmiendo",
-      "cta": "Mandáselo al de los audios largos",
+      "cta": "Pedidos por formulario. Escribinos",
       "referencias": [
         "BUCK · collage"
       ],
       "turno": "reel",
-      "archivo": null
+      "archivo": null,
+      "solucion": "Un formulario de pedidos: qué, cuánto y para qué día, sin escuchar cuatro minutos"
     },
     {
       "fecha": "2027-02-03",
@@ -781,9 +788,9 @@
       "titulo": "Cerrado por vacaciones",
       "proposito": "crecimiento",
       "serie": "La primera vez",
-      "cierre": "logo",
+      "cierre": "solucion",
       "ritmo": "cine-emocional",
-      "duracion": 22,
+      "duracion": 26,
       "estilo": "cine",
       "tecnica": "ilustracion-2d",
       "guion": "pausado",
@@ -796,12 +803,13 @@
       "narrativa": "pequeña historia",
       "direccionArtistica": "Pintura de verano, amanecer en la vereda y ruta, espejo retrovisor",
       "musica": "Guitarra criolla lejana",
-      "cta": "Solo logo",
+      "cta": "Tiendas online. Escribinos",
       "referencias": [
         "Johnny Harris · detalles"
       ],
       "turno": "reel",
-      "archivo": null
+      "archivo": null,
+      "solucion": "La tienda online sigue tomando pedidos con el local cerrado y avisa cuándo se entregan"
     }
   ]
 }

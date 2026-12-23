@@ -1,0 +1,14 @@
+{
+  "voice": "Puck",
+  "style": "Un comerciante de barrio argentino, unos cincuenta años, contándole algo suyo a alguien de confianza, apoyado en el mostrador, con el local ya vacío. Voz cercana y tranquila, con humor seco; no recita ni declama, no suena a publicidad. Pausas naturales. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {
+      "id": "k6",
+      "text": "Por eso hacemos sistemas que guardan cada venta: qué vendiste, cuándo y a quién."
+    },
+    {
+      "id": "k7",
+      "text": "De la primera no te olvidás. De las otras diez mil, nos acordamos nosotros."
+    }
+  ]
+}

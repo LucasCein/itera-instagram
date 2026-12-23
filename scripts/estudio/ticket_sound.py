@@ -65,7 +65,14 @@ for k in range(n):                                                         # eti
 fx.add(roce(0.6, 600, 0.7, 0.35), Q['vacio'], 0.34)
 golpe(Q['vacio'] + 0.62, 70, 0.3)
 imprime(Q['vacio'] + 0.52, 4, 0.12)
-fx.add(roce(0.35, 2600, 1.0, 0.1), Q['frase'], 0.07)
+fx.add(roce(0.35, 2600, 1.0, 0.1), Q['frase'], 0.1)
+ini = Q['voz']['../ticket2/k6']
+imprime(ini + 0.1); imprime(ini + 1.55, 4)
+for k, a in enumerate((2.62, 3.55, 4.05)):                                 # qué, cuándo, a quién
+    fx.add(fx.click(1500 + 250 * k, q=5, dec=0.012), ini + a, 0.26)
+for k in range(12):                                                        # la lista vuelve hasta 2004: un clic por fila
+    fx.add(fx.click(2300, q=6, dec=0.006), ini + 1.9 + 2.0 * (k / 11) ** 0.9, 0.12)
+fx.add(roce(0.45, 3200, 1.4, 0.05), Q['primera'], 0.18)                    # la misma birome la encierra
 for k in range(9):                                                         # la mano escribe de memoria
     fx.add(roce(0.12, 3000 + 300 * (k % 3), 1.5, 0.04), 21.3 + k * 0.13, 0.15)
 

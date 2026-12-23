@@ -271,22 +271,33 @@ tecnología*.
 - `crecimiento`: sostener, crecer, superarse. · `proyecto`: trabajos reales. · `detras`: Ítera por dentro. · `venta`: publicidad directa.
 
 **Mezcla** (la controla `revisar.mjs` sobre los dos turnos juntos, de a 10 publicaciones): hasta 3 ventas directas, hasta 4
-entre venta y proyectos, nunca dos ventas seguidas, al menos 5 propósitos distintos y hasta 4 cierres que pidan una consulta.
+entre venta y proyectos, nunca dos ventas seguidas, al menos 5 propósitos distintos y hasta 4 cierres que pidan una consulta (6 contando los `solucion`).
 
 **Cómo termina (campo `cierre`).** `logo` (solo el logo y una frase para recordar), `pregunta`, `guardar`, `compartir`,
-`seguir` o `consulta`. La mención comercial no se fuerza: si la historia termina bien sin ella, termina sin ella. En los
+`seguir`, `consulta` o `solucion` (cómo lo resolvemos nosotros). La mención comercial no se fuerza: si la historia termina bien sin ella, termina sin ella. En los
 Reels de las 19:00, `"sub": false` en la escena `cta` deja solo el logo y la frase.
+
+**Los sentimentales venden al final (Lucas, 23/12/2026: «Los sentimentales esos si necesito que la conclusion sea de como
+resolveriamos el problema… Tal vez no siempre… pero que si ayude a nuestra marca a vender mas al final»).** Vale para `emocional`,
+`cotidiano` y `crecimiento`. De cada tres seguidos, al menos dos cierran con `solucion`: después de la historia, 5 a 9 segundos
+en los que se ve y se dice cómo lo resolveríamos nosotros, siempre con algo que Ítera hace de verdad (página web, tienda online,
+sistema a medida, turnos, automatización, integraciones). Se anota en el campo `solucion`.
+
+- La solución sale de esa misma historia (al ticket que se borra, un sistema que guarda cada venta), se muestra funcionando y termina
+  con el logo, qué hacemos en cinco palabras y «Escribinos». Sin discurso, sin promesas ni resultados inventados; la interfaz se
+  marca «de ejemplo».
+- Los demás pueden terminar en `logo`, `pregunta` o `compartir`: suman seguidores y vistas, con la marca bien clara.
 
 **Series.** Tienen nombre, un rasgo fijo que se reconoce y todo lo demás cambia (idea, lugar, técnica, música). No salen todos
 los días ni con menos de cuatro publicaciones en el medio, y no todo pertenece a una serie:
 
 | Serie | Qué es | Rasgo fijo | Cómo termina |
 |---|---|---|---|
-| **Detrás del mostrador** | Momentos que nadie ve: comer parado, cerrar tarde, las cuentas en la cocina | Abre con una hora («14:10») y pasa en un solo lugar | Solo logo |
+| **Detrás del mostrador** | Momentos que nadie ve: comer parado, cerrar tarde, las cuentas en la cocina | Abre con una hora («14:10») y pasa en un solo lugar | Solución o logo |
 | **Diccionario de mostrador** | Frases que solo entiende quien atiende público («Ahora te lo paso») | Una entrada de diccionario que se define sola | Logo o compartir |
 | **Lo resolvés hoy** | Una idea práctica, sin gastar y sin contratarnos | Un problema, un método corto y algo listo para copiar | Guardar |
 | **En criollo** | Un concepto de tecnología explicado con un objeto de todos los días | «X es como…», y qué revisar hoy | Guardar o compartir |
-| **La primera vez** | Pequeñas victorias: la primera venta, la primera llave que le das a otro | Un objeto que guarda el recuerdo | Solo logo |
+| **La primera vez** | Pequeñas victorias: la primera venta, la primera llave que le das a otro | Un objeto que guarda el recuerdo | Solución o logo |
 | **Puertas adentro** | Cómo trabajamos y qué pensamos, incluso cuando no nos conviene | Primera persona, sin solemnidad | Seguir o pregunta |
 
 Si una serie se agota, se cierra y se propone otra (se agrega acá y en `revisar.mjs`).

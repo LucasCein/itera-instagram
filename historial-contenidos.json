@@ -613,9 +613,9 @@
    "titulo": "El primer ticket",
    "proposito": "crecimiento",
    "serie": "La primera vez",
-   "cierre": "logo",
+   "cierre": "solucion",
    "ritmo": "progresivo",
-   "duracion": 27,
+   "duracion": 34,
    "estilo": "cine",
    "tecnica": "collage-foto",
    "guion": "pausado",
@@ -624,15 +624,16 @@
    "objetivo": "generar identificación",
    "concepto": "El primer ticket de un local queda pegado al lado de la caja; el local cambia de color, de muebles y de caja alrededor, y el papelito amarillento sigue ahí",
    "gancho": "Un ticket por casi nada, enmarcado",
-   "mensaje": "Nadie se olvida de su primera venta",
+   "mensaje": "De la primera venta te acordás vos; de las otras diez mil, nosotros",
    "narrativa": "pequeña historia",
    "direccionArtistica": "Diorama de fotos recortadas en capas a 12 cuadros por segundo; el local cambia y el ticket enmarcado queda fijo; rótulos impresos en papel térmico",
    "musica": "Piano suelto y lejano",
-   "cta": "Solo logo",
+   "cta": "Sistemas de ventas a medida. Escribinos",
    "referencias": [
     "BUCK · collage"
    ],
-   "archivo": "queue/2027-01-04/reel.mp4"
+   "archivo": "queue/2027-01-04/reel.mp4",
+   "solucion": "Un sistema que guarda cada venta: qué, cuándo y a quién"
   },
   {
    "fecha": "2027-01-05",

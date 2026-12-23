@@ -5,6 +5,7 @@ import {AbsoluteFill, Audio, Img, Sequence, random, staticFile, useCurrentFrame,
 import {loadFont} from '@remotion/fonts';
 import '../../brand';
 import {E, ISO_A, ISO_B, SANS, SERIF, tw} from '../lib';
+import {matrizEsquinas} from '../lib/esquinas';
 import Q from './tiempos.json';
 
 loadFont({family: 'Termica', url: staticFile('fonts/plexmono-700.woff2'), weight: '700'});
@@ -283,35 +284,105 @@ const Blanco: React.FC<{t: number; u: number}> = ({t, u}) => {
   const l = t - Q.cerca;
   const k = tw(t, Q.borra, Q.borra + 1.9, 0.3, 1.01, E.io);
   const f = t - Q.frase;
-  const pal = (i: number) => tw(t, Q.frase + 0.1 + i * 0.16, Q.frase + 0.6 + i * 0.16, 0, 1, E.out);
+  const sube = f > 0 ? 250 : 0;
   return (
     <AbsoluteFill style={{background: '#EFE3CB', overflow: 'hidden'}}>
       <AbsoluteFill style={{transform: `scale(${1.06 + 0.035 * E.io(Math.min(1, l / 7.5))}) rotate(-1.2deg)`, transformOrigin: '50% 45%'}}>
         <div style={{position: 'absolute', inset: -100, background: 'linear-gradient(160deg, #F4EAD6, #D9C7A6)'}} />
-        <div style={{position: 'absolute', left: 540 - (TW * 1.12) / 2, top: 230, transform: 'scale(1.12)', transformOrigin: '0 0', filter: sombra(24, 0.4)}}><Primero circulo={1} vejez={1} borra={k} memoria={Math.ceil(tw(t, 21.25, 22.5, 0, 1, E.io) * 15) / 15} /></div>
+        <div style={{position: 'absolute', left: 540 - (TW * 1.12) / 2, top: 230 - sube, transform: 'scale(1.12)', transformOrigin: '0 0', filter: sombra(24, 0.4)}}><Primero circulo={1} vejez={1} borra={k} memoria={Math.ceil(tw(t, 21.25, 22.5, 0, 1, E.io) * 15) / 15} /></div>
       </AbsoluteFill>
       <Vidrio k={tw(t, Q.cerca, Q.dur, 0.2, 1.7, E.io)} />
       <AbsoluteFill style={{background: 'radial-gradient(90% 75% at 50% 45%, rgba(60,30,8,0) 55%, rgba(60,30,8,.5) 100%)'}} />
       {f > 0 && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 990, textAlign: 'center', color: '#2A1B3D', transform: 'rotate(-1.2deg)'}}>
-          {[['Nadie se olvida', SANS, 104], ['de su primera', SERIF, 156], ['venta.', SERIF, 156]].map(([s, ff, z], i) => (
-            <div key={i} style={{overflow: 'hidden', paddingBottom: 24, marginBottom: -16}}>
-              <div style={{transform: `translateY(${(1 - pal(i)) * 115}%)`, fontFamily: ff as string, fontStyle: ff === SERIF ? 'italic' : 'normal', fontWeight: ff === SERIF ? 400 : 750, fontSize: z as number, lineHeight: 1.06, letterSpacing: ff === SERIF ? -1 : -4.5, color: ff === SERIF ? '#5A2FD0' : undefined}}>{s}</div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 760, textAlign: 'center', color: '#2A1B3D', transform: 'rotate(-1.2deg)'}}>
+          {([['De la primera', SANS, 92, 0.1], ['te acordás vos.', SERIF, 132, 0.45], ['De las otras diez mil,', SANS, 78, 1.75], ['nosotros.', SERIF, 168, 2.75]] as const).map(([s, ff, z, a], i) => (
+            <div key={i} style={{overflow: 'hidden', paddingBottom: 22, marginBottom: i === 1 ? 14 : -16}}>
+              <div style={{transform: `translateY(${(1 - tw(t, Q.frase + a, Q.frase + a + 0.45, 0, 1, E.out)) * 118}%)`, fontFamily: ff, fontStyle: ff === SERIF ? 'italic' : 'normal', fontWeight: ff === SERIF ? 400 : 750, fontSize: z, lineHeight: 1.06, letterSpacing: ff === SERIF ? -1 : -3.5, color: ff === SERIF ? '#5A2FD0' : undefined}}>{s}</div>
             </div>
           ))}
-          <div style={{marginTop: 72, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 20, opacity: tw(t, Q.frase + 0.9, Q.frase + 1.3)}}>
+          <div style={{marginTop: 135, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 20, opacity: tw(t, Q.frase + 3.5, Q.frase + 3.9)}}>
             <svg viewBox="0 0 48 48" width={92} height={92} style={{overflow: 'visible'}}>
               <g fill="none" strokeWidth={8} strokeLinejoin="round">
-                {[ISO_A, ISO_B].map((d, i) => <path key={i} d={d} stroke={i ? '#382078' : '#663ADA'} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - tw(t, Q.frase + 0.9 + i * 0.15, Q.frase + 1.6 + i * 0.15, 0, 1, E.io)} />)}
+                {[ISO_A, ISO_B].map((d, i) => <path key={i} d={d} stroke={i ? '#382078' : '#663ADA'} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - tw(t, Q.frase + 3.5 + i * 0.15, Q.frase + 4.2 + i * 0.15, 0, 1, E.io)} />)}
               </g>
             </svg>
             <span style={{fontFamily: SANS, fontWeight: 700, fontSize: 84, letterSpacing: -3}}>Ítera</span>
           </div>
+          <div style={{marginTop: 10, fontFamily: SANS, fontWeight: 650, fontSize: 43, letterSpacing: -1, opacity: tw(t, Q.frase + 3.9, Q.frase + 4.3)}}>Sistemas de ventas a medida. Escribinos.</div>
         </div>
       )}
     </AbsoluteFill>
   );
 };
+
+// ---------------------------------------------------------------- el sistema: la misma venta, guardada
+const UI_W = 1200, UI_H = 800, FILA = 100;
+const VENTAS: [string, string, string, string][] = [
+  ['23/12/2026', 'Mochila con ruedas', 'Carla', '48.900'], ['23/12/2026', '2 resmas A4', 'Estudio Paz', '17.800'], ['22/12/2026', 'Caja de 24 lápices', 'Una abuela', '21.500'], ['22/12/2026', 'Agenda 2027', 'Marcos', '15.200'],
+  ['14/03/2022', 'Lista de 4.º grado', 'Mamá de Juana', '6.340'], ['02/03/2020', '40 fotocopias', 'El profe de Física', '320'], ['09/08/2017', 'Cartulina, 21:58', 'Un papá', '18'], ['05/03/2014', 'Compás', 'Ludmila, 3.º B', '45'],
+  ['11/06/2010', 'Figuritas, 10 sobres', 'Los mellizos', '20'], ['04/03/2007', 'Cuaderno rayado', 'Rosa', '9,50'], ['09/03/2004', 'Goma de borrar', 'El mismo de ayer', '0,40'], ['08/03/2004', '1 birome azul', 'Un nene', '0,60']];
+const Sistema: React.FC<{t: number; u: number}> = ({t, u}) => {
+  const l = t - Q.sistema;
+  const ini = Q.voz['../ticket2/k6'];
+  const baja = tw(t, ini + 1.7, Q.primera, 0, 1, E.io);
+  const y = baja * (VENTAS.length * FILA - 560);
+  const col = [ini + 2.62, ini + 3.55, ini + 4.05];
+  const circ = Math.ceil(tw(t, Q.primera, Q.primera + 0.5, 0, 1, E.io) * 8) / 8;
+  // la cámara se acerca y se endereza: la foto y la pantalla se mueven con la misma perspectiva
+  const c = tw(t, Q.sistema + 0.25, Q.sistema + 1.9, 0, 1, E.io), z = 1 + 0.03 * l;
+  const de = [[125, 135], [800, 76], [1255, 430], [560, 578]], pos = de.map(([a, b]) => [a * 0.82 + 20, b * 0.82 + 860]);
+  const a = [[56, 700], [955, 645], [985, 1230], [92, 1300]];
+  const q = pos.map(([x0, y0], i) => [540 + (x0 + (a[i][0] - x0) * c - 540) * z, 980 + (y0 + (a[i][1] - y0) * c - 980) * z]) as [number, number][];
+  const foto = matrizFoto(de as [number, number][], q);
+  return (
+    <AbsoluteFill style={{background: '#33241A', overflow: 'hidden'}}>
+      <AbsoluteFill style={{transform: `scale(${1.05 + 0.1 * c})`, filter: `blur(${2 + 5 * c}px)`}}>
+        <Foto src="lisa.jpg" style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.7) brightness(1.25)'}} />
+        <AbsoluteFill style={{background: PINTURAS[1], mixBlendMode: 'multiply'}} />
+        <div style={{position: 'absolute', left: 130, top: 150, width: 440, height: 577, filter: sombra(26, 0.6)}}><Foto src="marco.jpg" style={{position: 'absolute', width: '100%', height: '100%'}} />
+          <div style={{position: 'absolute', left: '50%', top: '50%', transform: `translate(-50%,-50%) rotate(-1.5deg) scale(${(440 * 0.72) / TW})`}}><Primero circulo={1} vejez={1} borra={1.01} memoria={1} /></div></div>
+        <div style={{position: 'absolute', left: 660, top: 330, filter: sombra(16, 0.5)}}><Foto src="lapices.png" style={{width: 230}} /></div>
+        <div style={{position: 'absolute', left: 600, top: 610, width: 520, height: 40, overflow: 'hidden', boxShadow: '0 18px 24px rgba(40,14,4,.5)'}}><Foto src="m1.jpg" style={{position: 'absolute', left: -300, top: -520, width: 1100, transform: 'rotate(90deg)', filter: 'brightness(1.7) saturate(.9)'}} /></div>
+        <div style={{position: 'absolute', left: -60, right: -60, top: 1560, height: 90, overflow: 'hidden'}}><Foto src="m8.jpg" style={{position: 'absolute', left: -60, top: -620, width: 1400, height: 1400, objectFit: 'cover', transform: 'rotate(90deg)', filter: 'brightness(1.5) saturate(.9)'}} /></div>
+        <div style={{position: 'absolute', left: -60, right: -60, top: 1640, height: 400, overflow: 'hidden'}}><Foto src="m6.jpg" style={{position: 'absolute', width: 1300, top: -300, filter: 'brightness(.8) sepia(.25) saturate(1.3)'}} /></div>
+      </AbsoluteFill>
+      <div style={{position: 'absolute', left: 0, top: 0, filter: sombra(34, 0.5)}}><Foto src="caja3.png" style={{display: 'block', width: 1347, height: 1038, transformOrigin: '0 0', transform: foto}} /></div>
+      <div style={{position: 'absolute', left: 0, top: 0, width: UI_W, height: UI_H, transformOrigin: '0 0', transform: matrizEsquinas(UI_W, UI_H, q), background: '#FFFCF5', overflow: 'hidden', borderRadius: 10, fontFamily: SANS, color: '#2A1B3D'}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 196, transform: `translateY(${-y}px)`}}>
+          {VENTAS.map(([f, v, quien, p], i) => {
+            const es = i === VENTAS.length - 1;
+            const cel = (k: number, texto: string, x: number, w: number, tam: number, peso: number) => <span style={{position: 'absolute', left: x, width: w, top: 24, fontSize: tam, fontWeight: peso, letterSpacing: -1, whiteSpace: 'nowrap', color: t > col[k] ? '#5A2FD0' : undefined}}>{texto}</span>;
+            return (
+              <div key={i} style={{position: 'relative', height: FILA, borderBottom: '2px solid #E9DFCF', background: es && t > Q.primera ? '#FFF0B8' : i % 2 ? '#FBF4E7' : undefined, fontVariantNumeric: 'tabular-nums'}}>
+                {cel(1, f, 40, 220, 38, 550)}{cel(0, v, 306, 430, 42, 700)}{cel(2, quien, 712, 330, 34, 550)}<span style={{position: 'absolute', right: 34, top: 24, fontSize: 40, fontWeight: 700}}>${p}</span>
+                {es && <svg width={1200} height={130} style={{position: 'absolute', left: 12, top: -16, overflow: 'visible'}}><path d="M270 66 C258 6 540 0 586 48 C612 98 440 126 326 114 C256 104 244 58 336 26" fill="none" stroke="#1F49C9" strokeWidth={8} strokeLinecap="round" pathLength={1} strokeDasharray="1 1.1" strokeDashoffset={1 - circ} /></svg>}
+              </div>
+            );
+          })}
+        </div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 196, background: '#2A1B3D', color: '#FFF7E8'}}>
+          <div style={{position: 'absolute', left: 40, top: 22, fontSize: 62, fontWeight: 750, letterSpacing: -2}}>Ventas</div><div style={{position: 'absolute', right: 36, top: 40, fontSize: 32, fontWeight: 600, color: '#C9B8FF'}}>Sistema de ejemplo</div>
+          {([['Cuándo', 40, 1], ['Qué', 306, 0], ['A quién', 712, 2]] as const).map(([s, x, k]) => <div key={s} style={{position: 'absolute', left: x - 14, top: 124, padding: '4px 16px', borderRadius: 12, fontSize: 38, fontWeight: 700, background: t > col[k] ? '#FFD23F' : 'transparent', color: t > col[k] ? '#2A1B3D' : '#D9CCF5'}}>{s}</div>)}
+        </div>
+        <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(112deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.1) 26%, rgba(255,255,255,0) 26.5%), linear-gradient(to right, rgba(60,30,10,0) 60%, rgba(60,30,10,.12))'}} />
+      </div>
+      <AbsoluteFill style={{background: 'radial-gradient(90% 75% at 50% 50%, rgba(20,8,2,0) 60%, rgba(20,8,2,.5) 100%)'}} />
+      <Tira t={u} a={ini + 0.1} b={90} x={90} y={1450} w={880} size={64} rot={-1.5} renglones={[[ini + 0.1, {t: 'Un sistema que guarda'}], [ini + 1.55, {t: 'cada venta.'}]]} />
+    </AbsoluteFill>
+  );
+};
+/** La misma perspectiva que lleva `de` a `a`, para una foto de 1347×1038. */
+const matrizFoto = (de: [number, number][], a: [number, number][]) => {
+  const n = (s: string) => { const v = s.slice(9, -1).split(',').map(Number); return new Mat3([v[0], v[4], v[12], v[1], v[5], v[13], v[3], v[7], v[15]]); };
+  const m = n(matrizEsquinas(1, 1, a)).por(n(matrizEsquinas(1, 1, de)).inversa()).v;
+  const [p, q, r, s, t, u, v, w, x] = m.map((k) => k / m[8]);
+  return `matrix3d(${p},${s},0,${v},${q},${t},0,${w},0,0,1,0,${r},${u},0,${x})`;
+};
+class Mat3 {
+  constructor(public v: number[]) {}
+  por(o: Mat3) { return new Mat3([0, 1, 2].flatMap((i) => [0, 1, 2].map((j) => [0, 1, 2].reduce((s, k) => s + this.v[3 * i + k] * o.v[3 * k + j], 0)))); }
+  inversa() { const [a, b, c, d, e, f, g, h, i] = this.v; return new Mat3([e * i - f * h, c * h - b * i, b * f - c * e, f * g - d * i, a * i - c * g, c * d - a * f, d * h - e * g, b * g - a * h, a * e - b * d]); }
+}
 
 export const Ticket: React.FC<{withAudio?: boolean; fondo?: number}> = ({withAudio = true, fondo}) => {
   const frame = useCurrentFrame();
@@ -320,7 +391,7 @@ export const Ticket: React.FC<{withAudio?: boolean; fondo?: number}> = ({withAud
   const u = a12(t);
   return (
     <AbsoluteFill style={{background: '#1A100A'}}>
-      {t < Q.reloj ? <Venta t={t} u={u} /> : t < Q.local ? <Hora t={t} u={u} /> : t < Q.cerca ? <Local t={t} u={u} /> : <Blanco t={t} u={u} />}
+      {t < Q.reloj ? <Venta t={t} u={u} /> : t < Q.local ? <Hora t={t} u={u} /> : t < Q.cerca ? <Local t={t} u={u} /> : t >= Q.sistema && t < Q.frase ? <Sistema t={t} u={u} /> : <Blanco t={t} u={u} />}
       {withAudio && Object.entries(Q.voz).map(([id, a]) => <Sequence key={id} from={Math.round(a * fps)}><Audio src={staticFile(`locucion/ticket/${id}.wav`)} /></Sequence>)}
       {withAudio && <Audio src={staticFile(`${D}/sonido.wav`)} volume={0.8} />}
     </AbsoluteFill>

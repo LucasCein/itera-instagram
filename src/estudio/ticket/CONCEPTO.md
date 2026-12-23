@@ -20,3 +20,8 @@
 - Es ficción: no se presenta como el caso de un cliente. El 8/3/2004 fue lunes.
 
 Fotos: Pexels, uso comercial (números en `scripts/estudio/ticket_recortes.py`). No se commitean ni se altera a ninguna persona.
+
+## Cambio del 23/12/2026 (Lucas: los sentimentales cierran con cómo lo resolveríamos)
+
+El papel se borra; un sistema, no. Después de la historia, la tablet del mismo mostrador muestra las ventas y la lista vuelve hasta
+el 08/03/2004: «1 birome azul». Cierre: «De la primera te acordás vos. De las otras diez mil, nosotros.» La pantalla dice «Sistema de ejemplo».

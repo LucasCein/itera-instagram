@@ -419,7 +419,7 @@
    "turno": "reel2",
    "titulo": "¿Tiene en M?",
    "proposito": "cotidiano",
-   "cierre": "compartir",
+   "cierre": "solucion",
    "ritmo": "progresivo",
    "duracion": 32,
    "estilo": "motion-tech",
@@ -432,18 +432,19 @@
    "narrativa": "humor",
    "direccionArtistica": "Escritorio de día, tienda demo con filtros en el celular",
    "musica": "Ritmo de percusión liviana",
-   "cta": "Mandáselo a quien vende ropa",
+   "cta": "Tiendas online con stock. Escribinos",
    "referencias": [
     "Ordinary Folk"
    ],
-   "archivo": null
+   "archivo": null,
+   "solucion": "Una tienda online con talles, colores y stock a la vista: la pregunta llega contestada"
   },
   {
    "fecha": "2027-01-13",
    "turno": "reel2",
    "titulo": "Te googlearon",
    "proposito": "cotidiano",
-   "cierre": "logo",
+   "cierre": "solucion",
    "ritmo": "progresivo",
    "duracion": 22,
    "estilo": "editorial",
@@ -456,11 +457,12 @@
    "narrativa": "pequeña historia",
    "direccionArtistica": "Editorial en papel oscuro, frases que aparecen como en una búsqueda",
    "musica": "Teclas suaves",
-   "cta": "Solo logo",
+   "cta": "Páginas web. Escribinos",
    "referencias": [
     "Studio Dumbar"
    ],
-   "archivo": null
+   "archivo": null,
+   "solucion": "Una página propia para que, cuando te busquen, encuentren lo que hacés"
   },
   {
    "fecha": "2027-01-14",
