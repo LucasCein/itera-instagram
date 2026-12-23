@@ -1,0 +1,1 @@
+{"nombre": "pagina", "script": "scripts/estudio/pagina.py", "antes": ["python scripts/estudio/pagina_tex.py"], "total": 678, "partes": 10, "w": 810, "h": 1440, "samples": 16}

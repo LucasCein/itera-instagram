@@ -18,6 +18,7 @@ import {Bruno, BRUNO_DUR} from './estudio/bruno/Bruno';
 import {Novedades, NOVEDADES_DUR} from './estudio/novedades/Novedades';
 import {Ultima, ULTIMA_DUR} from './estudio/ultima/Ultima';
 import {Obra, OBRA_DUR} from './estudio/obra/Obra';
+import {Pagina, PAGINA_DUR} from './estudio/pagina/Pagina';
 import {Palabra, PAL_DUR} from './estudio/palabra/Palabra';
 import {Estacion, EST_DUR} from './estudio/estacion/Estacion';
 import {ImpWeb, ImpPliego} from './estudio/imprenta/Texturas';
@@ -105,6 +106,7 @@ export const Root = () => (
     <Composition id="Novedades" component={Novedades} width={1080} height={1920} fps={24} durationInFrames={NOVEDADES_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Ultima" component={Ultima} width={1080} height={1920} fps={24} durationInFrames={ULTIMA_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Obra" component={Obra} width={1080} height={1920} fps={24} durationInFrames={OBRA_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Pagina" component={Pagina} width={1080} height={1920} fps={24} durationInFrames={PAGINA_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Palabra" component={Palabra} width={1080} height={1920} fps={24} durationInFrames={PAL_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Estacion" component={Estacion} width={1080} height={1920} fps={24} durationInFrames={EST_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Imprenta" component={Imprenta} width={1080} height={1920} fps={IMP_FPS} durationInFrames={IMP_DUR} defaultProps={{withAudio: true}} />
