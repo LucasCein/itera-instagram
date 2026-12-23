@@ -86,7 +86,7 @@ export const cuesFor = (s, d) => {
   switch (s.type) {
     case 'hook': each(t.presses, 'key'); if (t.v === 'notifs') each(t.items, 'pop'); else if (!t.presses) { c.push([10, 'riser_short']); c.push([t.items?.[t.items.length - 1] ?? 60, 'ding']); } break;
     case 'bigtext': c.push([4, 'whoosh_soft']); break;
-    case 'cta': c.push([0, 'logo'], [t.button, 'pop'], [t.click, 'click']); break;
+    case 'cta': c.push([0, 'logo']); if (s.sub !== false) c.push([t.button, 'pop'], [t.click, 'click']); break;
     case 'project': each(t.points, 'pop'); break;
     case 'storm': each(t.items, 'pop'); break;
     case 'chat': t.msgs.forEach((p, i) => c.push([p, i === t.msgs.length - 1 ? 'ding' : 'pop'])); break;

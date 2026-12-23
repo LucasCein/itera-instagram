@@ -4,74 +4,76 @@
 
 Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.
 
-Editorial 5 · Proyecto real 3 · Personajes 4 · Cinematográfico 5 · Motion tecnológico 4 · 3D conceptual 5 · Experimental 4
+**Para qué sirve cada pieza (los dos turnos):** Venta directa 9 · Humor 8 · Idea práctica 8 · Educativo 6 · Proyecto real 6 · Emocional 5 · Vida de dueño 5 · Ítera por dentro 5 · Consejo tecnológico 5 · Crecimiento 3
 
-| Día | Video | Estilo | Técnica | Tema · público | Idea | Objetivo |
+**Estilos de las 12:00:** Editorial 6 · Cinematográfico 8 · Personajes 4 · Experimental 6 · Proyecto real 2 · Motion tecnológico 2 · 3D conceptual 2
+
+| Día | Video | Para qué | Serie | Técnica | Idea | Cierre |
 |---|---|---|---|---|---|---|
-| dom 03-01 | **Página dos** | Editorial | tipografia | web: visibilidad en Google · profesionales independientes | Tu nombre está escrito detrás de la hoja: hay que darla vuelta para leerlo, y nadie la da vuelta | educar |
-| lun 04-01 | **Tu cuaderno** | Proyecto real | pantallas | ecommerce: productos personalizados · marcas de producto | Un cuaderno se arma físicamente mientras se elige cada parte en la tienda real de Curnuta | portfolio |
-| mar 05-01 | **Mesa cuatro** | Personajes | ilustracion-2d | software: comandas y pedidos · restaurantes | El salero y el pimentero comentan la odisea de una comanda en papel que nunca llega a la cocina | generar identificación |
-| mié 06-01 | **Los zapatos** | Cinematográfico | 3d | software: necesidades específicas · pymes en crecimiento | Noche de Reyes: borcegos de obra, zapatillas de profe, zuecos de cocina, cada par con su cartita de pedido | generar identificación |
-| jue 07-01 | **Cuatro locales** | Motion tecnológico | ilustracion-2d | software: varias sucursales · tiendas de ropa | Una campera viaja entre cuatro vidrieras y el stock se acomoda en todas a la vez | demostrar capacidad técnica |
-| vie 08-01 | **Adaptadores** | 3D conceptual | 3d | integraciones: comunicación entre sistemas · distribuidoras | Una torre absurda de adaptadores para conectar dos aparatos; se cambia por un solo cable hecho a medida | educar |
-| sáb 09-01 | **¿Cuánto sale?** | Editorial | tipografia | confianza: preguntas frecuentes · pymes | La pregunta que todos hacen crece hasta ocupar la pantalla; se responde de qué depende, sin vueltas ni precios inventados | resolver dudas |
-| dom 10-01 | **Lo pesado** | Experimental | trazo | software: cuotas y socios · gimnasios y clubes | Una barra se carga con discos que dicen cuotas, altas, asistencias; al sacarlos se levanta con un dedo | conseguir clientes |
-| lun 11-01 | **Casa abierta** | Cinematográfico | 3d | web: experiencia de usuario · inmobiliarias | Se visita una casa y cada puerta es un filtro de búsqueda: dos ambientes, balcón, luz de mañana | conseguir clientes |
-| mar 12-01 | **Escala real** | Proyecto real | collage-foto | web: presentación institucional · constructoras | La web real de Ceyba proyectada a escala de obra, sobre hormigón y tierra | portfolio |
-| mié 13-01 | **Qué pasa cuando tocás «Pagar»** | Motion tecnológico | pantallas | ecommerce: integraciones de pagos · comercios minoristas | Zoom hacia adentro del botón: el recorrido de un pago contado como un viaje en miniatura | educar |
-| jue 14-01 | **No puedo atender** | Personajes | ilustracion-2d | automatización: consultas · centros de estética | El teléfono del salón vibra, camina por la mesada, pide ayuda y termina en remojo | generar identificación |
-| vie 15-01 | **El lugar vacío** | 3D conceptual | 3d | software: reposición e inventario · comercios minoristas | Una góndola perfecta con un solo hueco: todo el mundo mira el hueco | conseguir clientes |
-| sáb 16-01 | **Letra chica** | Editorial | tipografia | confianza: errores al contratar software · pymes en crecimiento | Un contrato se lee con marcador: cinco cosas para preguntar antes de firmar, también con nosotros | educar |
-| dom 17-01 | **Traé la lupa** | Experimental | collage-foto | web: adaptación a celulares · comercios minoristas | El video entero se ve chiquito y torcido, como una web vieja en un celular, hasta que se acomoda | alcance orgánico |
-| lun 18-01 | **De la servilleta** | Cinematográfico | trazo | confianza: proceso de trabajo · pymes | El dibujo de una servilleta de café crece hasta volverse el sistema construido | generar confianza |
-| mar 19-01 | **Sala de control** | Proyecto real | pantallas | software: gestión por obra · constructoras | El sistema que hicimos para Ceyba (demo con datos ficticios) seguido desde un pedido de materiales hasta la obra | demostrar capacidad técnica |
-| mié 20-01 | **Museo de la web** | 3D conceptual | 3d | web: páginas desactualizadas · profesionales independientes | Visita guiada a un museo donde se exhiben contadores de visitas, «en construcción» y letras que titilan | alcance orgánico |
-| jue 21-01 | **Edición de las 8** | Editorial | tipografia | automatización: reportes · distribuidoras | Cada mañana sale un diario impreso sobre tu propio negocio: tapa, clima de caja y clasificados de stock | conseguir clientes |
-| vie 22-01 | **Memorias de una caja** | Personajes | ilustracion-2d | automatización: notificaciones de envío · distribuidoras | Una caja narra en primera persona su viaje mal despachado y el que salió bien | reconocimiento de marca |
-| sáb 23-01 | **Cotizá mientras hablás** | Motion tecnológico | pantallas | software: presupuestador · empresas de servicios | Un ambiente se mide, se despieza y se presupuesta en el aire mientras el cliente habla | conseguir clientes |
-| dom 24-01 | **Probador** | Experimental | collage-foto | ecommerce: experiencia de compra · tiendas de ropa | Letras de tela se prueban en un probador hasta que una cae perfecta: COMPRAR | consultas comerciales |
-| lun 25-01 | **Dos sillas** | Cinematográfico | 3d | confianza: equipo tecnológico · pymes | Una mesa, dos sillas y un mate: de un lado vos, del otro quien hace tu proyecto | generar confianza |
-| mar 26-01 | **Una llave, una cerradura** | 3D conceptual | trazo | software: genérico vs. a medida · empresas de servicios | Cien llaves iguales no abren; una se talla mirando la cerradura por dentro y gira | educar |
-| mié 27-01 | **El turno de las diez** | Personajes | ilustracion-2d | software: turnos · gimnasios y clubes | Pongamos que Caro tiene un estudio de pilates: seis camillas, nueve anotadas en el cuaderno y una clase que se acomoda sola cuando los cupos se cuentan | generar identificación |
-| jue 28-01 | **¿Cuánto sale una web?** | Editorial | tipografia | web: preguntas frecuentes · profesionales independientes | Una frase que se arma y se desarma según lo que la web tiene que hacer: cada verbo que se agrega cambia el tamaño del texto | resolver dudas frecuentes |
-| vie 29-01 | **La planta de la entrada** | Cinematográfico | 3d | web: mantenimiento · comercios minoristas | La planta de un local se seca y revive en un mes de cámara fija mientras alguien se ocupa de ella; una web también necesita que la rieguen | generar confianza |
-| sáb 30-01 | **La agenda de Marta** | Experimental | papel-stop-motion | automatización: recordatorios · profesionales independientes | Pongamos que Marta es kinesióloga y su agenda de papel tiene tantas flechas y tachones que se vuelve un laberinto; un recordatorio encuentra la salida | generar identificación |
-| dom 31-01 | **Bajo la alfombra** | 3D conceptual | 3d | software: control administrativo · pymes | Una alfombra impecable tiene un bulto que crece con cada «después lo cargo»; al levantarla aparece todo ordenado en carpetas de colores | educar |
-| lun 01-02 | **El botón que faltaba** | Motion tecnológico | pantallas | web: captación de clientes · empresas de servicios | Recorrido de cerca por una página demo que explica todo y no dice cómo pedir presupuesto, hasta que aparece un solo botón y se ordena alrededor | demostrar capacidad técnica |
+| dom 03-01 | **Página dos** | Educativo | En criollo | tipografia | Tu nombre está escrito detrás de la hoja: hay que darla vuelta para leerlo, y nadie la da vuelta. Cierra con algo para hacer hoy: buscarte en Google desde otro celular | Guardalo y buscá tu nombre |
+| lun 04-01 | **El primer ticket** | Crecimiento | La primera vez | collage-foto | El primer ticket de un local queda pegado al lado de la caja; el local cambia de color, de muebles y de caja alrededor, y el papelito amarillento sigue ahí | Solo logo |
+| mar 05-01 | **Mesa cuatro** | Humor |  | ilustracion-2d | El salero y el pimentero relatan como un partido la odisea de una comanda en papel que nunca llega a la cocina | Mandáselo a un gastronómico |
+| mié 06-01 | **Los zapatos** | Emocional |  | 3d | Noche de Reyes: borcegos de obra, zapatillas de profe, zuecos de cocina, cada par con su cartita. Nadie pide plata: piden un sábado, una siesta, que llegue la mercadería | ¿Qué pondrías en tu cartita? |
+| jue 07-01 | **Ahora te lo paso** | Humor | Diccionario de mostrador | tipografia | Una definición de diccionario se corrige sola en vivo: «Ahora te lo paso: unidad de tiempo que va de cinco minutos a marzo» | Solo logo |
+| vie 08-01 | **La dirección y el terreno** | Educativo | En criollo | papel-stop-motion | Un barrio de papel explica una web: el dominio es la dirección, el hosting es el terreno y la página es la casa. Si no renovás la dirección, nadie encuentra la casa | Guardalo |
+| sáb 09-01 | **La luz de la ventana** | Idea práctica | Lo resolvés hoy | collage-foto | Cómo sacar una buena foto de producto con lo que hay en casa: ventana, cartulina blanca y celular apoyado. El mismo objeto pasa de foto triste a foto linda en tres pasos | Guardalo para tu próxima foto |
+| dom 10-01 | **Lo pesado** | Venta directa |  | trazo | Una barra se carga con discos que dicen cuotas, altas, asistencias; al sacarlos se levanta con un dedo | CLUB |
+| lun 11-01 | **El plato que se enfría** | Vida de dueño | Detrás del mostrador | 3d | Un plato de milanesa con puré arriba del mostrador a las 14:10. Suena la puerta, se tapa; suena de nuevo, se tapa; a las 16:40 se come frío y de parado, mirando la vereda | Solo logo |
+| mar 12-01 | **Tu cuaderno** | Proyecto real |  | pantallas | Un cuaderno se arma físicamente mientras se elige cada parte en la tienda real de Curnuta | Mirá el proyecto en nuestra web |
+| mié 13-01 | **Qué pasa cuando tocás «Pagar»** | Educativo |  | ilustracion-2d | Zoom hacia adentro del botón: el recorrido de un pago contado como un viaje en miniatura | Mandáselo a quien siempre pregunta si es seguro |
+| jue 14-01 | **No puedo atender** | Humor |  | 3d | El teléfono del salón vibra, camina por la mesada, pide ayuda y termina en remojo | ¿Cuántos sin leer tenés ahora? |
+| vie 15-01 | **La pregunta repetida** | Idea práctica | Lo resolvés hoy | trazo | Una semana haciendo palitos en un papel cada vez que te preguntan lo mismo; las tres con más palitos van fijadas en tu perfil y en las respuestas rápidas | Guardalo y probalo esta semana |
+| sáb 16-01 | **Letra chica** | Educativo |  | tipografia | Un contrato se lee con marcador: cinco cosas para preguntar antes de firmar, también con nosotros | Guardalo |
+| dom 17-01 | **La copia de la llave** | Emocional | La primera vez | 3d | El cerrajero talla una copia de la llave del local: es para la primera persona que va a abrir cuando no estés. La viruta cae y el llavero pasa de una mano a otra | Solo logo |
+| lun 18-01 | **De la servilleta** | Ítera por dentro | Puertas adentro | trazo | El dibujo de una servilleta de café crece hasta volverse el sistema construido | ¿Qué idea tenés anotada por ahí? |
+| mar 19-01 | **El turno de las diez** | Vida de dueño |  | ilustracion-2d | Pongamos que Caro tiene un estudio de pilates: seis camillas, nueve anotadas y una mañana de equilibrio para que nadie se quede afuera. La clase la da ella; la gimnasia la hace la agenda | Mandáselo a quien da clases |
+| mié 20-01 | **Museo de la web** | Humor |  | 3d | Visita guiada a un museo donde se exhiben contadores de visitas, «en construcción» y letras que titilan | Etiquetá a quien todavía tiene una así |
+| jue 21-01 | **Edición de las 8** | Venta directa |  | tipografia | Cada mañana sale un diario impreso sobre tu propio negocio: tapa, clima de caja y clasificados de stock | REPORTE |
+| vie 22-01 | **Memorias de una caja** | Vida de dueño |  | ilustracion-2d | Una caja narra en primera persona quién la armó, quién la cargó y quién la esperaba | Solo logo |
+| sáb 23-01 | **¿Cómo le cobro sin quedar mal?** | Idea práctica | Lo resolvés hoy | collage-foto | Pongamos que Julián hizo el trabajo hace un mes y no le pagaron: borra y reescribe el mensaje veinte veces. Aparece uno corto, amable y con fecha, listo para copiar | Guardate el mensaje |
+| dom 24-01 | **Domingo, 21:15** | Emocional | Detrás del mostrador | 3d | La mesa de la cocina un domingo a la noche: de un lado las facturas de la semana, del otro los lápices de una nena que dibuja. Al guardar todo, una factura tiene un dibujo atrás: el local, con la familia en la puerta | Solo logo |
+| lun 25-01 | **Dos sillas** | Ítera por dentro | Puertas adentro | papel-stop-motion | Una mesa, dos sillas y un mate: de un lado vos, del otro quien hace tu proyecto | Seguinos |
+| mar 26-01 | **Una llave, una cerradura** | Venta directa |  | trazo | Cien llaves iguales no abren; una se talla mirando la cerradura por dentro y gira | Escribinos |
+| mié 27-01 | **Sala de control** | Proyecto real |  | pantallas | El sistema que hicimos para Ceyba (demo con datos ficticios) seguido desde un pedido de materiales hasta la obra | Mirá el proyecto en nuestra web |
+| jue 28-01 | **¿Cuánto sale una web?** | Educativo |  | tipografia | Una frase que se arma y se desarma según lo que la web tiene que hacer: cada verbo que se agrega cambia el tamaño del texto | Guardalo para cuando pidas presupuesto |
+| vie 29-01 | **La planta de la entrada** | Crecimiento |  | 3d | La planta que le regalaron el día que abrió: se seca, la cambian de maceta, le dan otra ventana, y un día tapa el cartel. Años de un negocio contados por una planta | Solo logo |
+| sáb 30-01 | **La agenda de Marta** | Venta directa |  | papel-stop-motion | Pongamos que Marta es kinesióloga y su agenda de papel tiene tantas flechas y tachones que se vuelve un laberinto; un recordatorio encuentra la salida | AGENDA |
+| dom 31-01 | **Vacaciones** | Humor | Diccionario de mostrador | tipografia | «Vacaciones: actividad que consiste en contestar mensajes con los pies en el agua». Las letras se queman al sol, flotan y se llenan de arena | Etiquetá a tu socio |
+| lun 01-02 | **El botón que faltaba** | Consejo tecnológico |  | pantallas | Recorrido de cerca por una página demo que explica todo y no dice cómo pedir presupuesto, hasta que aparece un solo botón y se ordena alrededor | Guardalo y mirá tu página |
 
 ## Reel de las 19:00 (nivel intermedio)
 
 Plan aparte en planificacion-reel2.json; la tarea semanal escribe los reel2.json a partir de acá.
 
-| Día | Video | Estilo | Tema · público | Idea | Objetivo |
-|---|---|---|---|---|---|
-| sáb 26-12 | **3 preguntas antes de abrir tu tienda** | Motion tecnológico | ecommerce: experiencia de compra · comercios minoristas | Tres preguntas que se contestan mientras la tienda se arma sola en el celular: fotos, pagos, envíos | educar |
-| dom 27-12 | **Hablás con quien lo hace** | Motion tecnológico | confianza: equipo tecnológico · pymes | Un chat en el que quien contesta es la misma persona que después programa tu sistema | generar confianza |
-| lun 28-12 | **Cerrado por inventario** | Editorial | software: control de stock · distribuidoras | El cartel CERRADO POR INVENTARIO se tacha letra por letra: cada venta ya descuenta stock | educar |
-| mar 29-12 | **23:40** | Motion tecnológico | automatización: consultas fuera de horario · gimnasios y clubes | Una consulta por la cuota a las 23:40 recibe horarios, precio y link de inscripción en segundos | conseguir clientes |
-| mié 30-12 | **Versión final final** | Editorial | automatización: organización de información · empresas de servicios | Nombres de archivo que se apilan (presupuesto_final_FINAL_v7.xlsx) hasta que todo pasa a un solo lugar | generar identificación |
-| jue 31-12 | **La obra en una pantalla** | Proyecto real | software: gestión por obra · constructoras | Recorrido por el sistema real que hicimos para Ceyba, en la laptop de la oficina | mostrar portfolio |
-| vie 01-01 | **Propósitos 2027** | Editorial | marca: año nuevo · pymes | Una lista de propósitos del negocio escrita a mano en tipografía que se van cumpliendo uno por uno | generar reconocimiento de marca |
-| sáb 02-01 | **Entró un pedido** | Motion tecnológico | ecommerce: gestión de pedidos · tiendas de ropa | Un pedido web recorre solo: descuenta stock, confirma el pago, arma la etiqueta y avisa al cliente | demostrar capacidad técnica |
-| dom 03-01 | **Día 30** | Motion tecnológico | software: contabilidad · pymes | El cierre de mes como maratón de facturas sueltas contra un tablero que ya tiene todo sumado | educar |
-| lun 04-01 | **Lo primero no es programar** | Editorial | confianza: cómo desarrollamos · pymes en crecimiento | Los cuatro pasos antes del código: escuchar, recorrer el negocio, dibujar y probar con vos | generar confianza |
-| mar 05-01 | **Por mayor, desde el celular** | Proyecto real | ecommerce: catálogo mayorista · mayoristas | La tienda mayorista real de KHAM recorrida en el celular: catálogo, cantidades y pedido | mostrar portfolio |
-| mié 06-01 | **Un precio, todos lados** | Motion tecnológico | automatización: sincronización de datos · comercios minoristas | Cambiás un precio una vez y se actualiza en la web, el local y la lista de WhatsApp | demostrar capacidad técnica |
-| jue 07-01 | **¿Y si mañana no venís?** | Editorial | software: control administrativo · pymes en crecimiento | Todo lo que solo sabe el dueño (claves, precios, deudas) escrito en tarjetas que pasan a un sistema | generar identificación |
-| vie 08-01 | **El informe del lunes** | Motion tecnológico | software: reportes empresariales · empresas de servicios | El lunes a las 9 el informe ya está armado: ventas, cobros y pendientes en una pantalla | conseguir clientes |
-| sáb 09-01 | **Tu diseño, tu pedido** | Proyecto real | ecommerce: productos personalizados · marcas de producto | La web real de Curnuta mostrando cómo el cliente arma su producto antes de comprar | mostrar portfolio |
-| dom 10-01 | **Recordatorio que llega solo** | Motion tecnológico | automatización: notificaciones automáticas · profesionales independientes | Un recordatorio sale solo 24 horas antes y el cliente confirma con un toque | conseguir clientes |
-| lun 11-01 | **© 2019** | Editorial | web: páginas desactualizadas · comercios minoristas | El pie de página de una web dice © 2019 y el texto pregunta qué piensa el cliente al verlo | educar |
-| mar 12-01 | **¿Tiene en M?** | Motion tecnológico | ecommerce: organización de productos · tiendas de ropa | Filtros por talle, color y precio que encuentran la prenda en dos toques | educar |
-| mié 13-01 | **Te googlearon** | Editorial | web: credibilidad del negocio · empresas de servicios | Una recomendación, una búsqueda en Google y lo que encuentra la persona: la historia contada solo con tipografía | generar confianza |
-| jue 14-01 | **Sin volver a tipear** | Motion tecnológico | automatización: documentos sin recarga · constructoras | Presupuesto aprobado que se convierte en orden y en remito sin volver a escribir un dato | conseguir clientes |
-| vie 15-01 | **Una web que se lee en el celular** | Proyecto real | ecommerce: compra desde el celular · marcas de producto | La web real de Curnuta recorrida en el celular, mostrando cómo se adapta cada sección | mostrar portfolio |
-| sáb 16-01 | **Del formulario al vendedor** | Motion tecnológico | web: captación de clientes · inmobiliarias | Una consulta desde la web llega ordenada y se asigna a un vendedor con aviso inmediato | conseguir clientes |
-| dom 17-01 | **Lo que nos preguntan** | Editorial | confianza: preguntas frecuentes · pymes | Tres preguntas reales antes de empezar: cuánto tarda, de quién es el sistema, qué pasa si algo falla | resolver dudas |
-| lun 18-01 | **Reservá con seña** | Motion tecnológico | software: sistemas de turnos · profesionales independientes | El cliente elige horario y deja una seña online: el turno queda firme | conseguir clientes |
-| mar 19-01 | **Ordenamos negocios** | Editorial | marca: manifiesto · pymes | Manifiesto tipográfico de Ítera: no vendemos software, ordenamos negocios | generar reconocimiento de marca |
-| mié 20-01 | **Stock bajo, aviso alto** | Motion tecnológico | automatización: alertas de stock · distribuidoras | Cuando un producto baja del mínimo, llega el aviso y el pedido al proveedor queda armado | demostrar capacidad técnica |
-| jue 21-01 | **Pedidos que llegan ordenados** | Proyecto real | ecommerce: gestión de pedidos mayoristas · mayoristas | Recorrido por la tienda real de KHAM en la laptop: cómo se arma un pedido grande | mostrar portfolio |
-| vie 22-01 | **¿A qué hora cierra tu web?** | Editorial | ecommerce: pedidos online · restaurantes | Un cartel de horario de atención cuyos números se borran hasta quedar: SIEMPRE | conseguir clientes |
-| sáb 23-01 | **Pip** | Motion tecnológico | software: gestión de inventarios · comercios minoristas | Cada código que pasa por el lector descuenta stock y actualiza el tablero al instante | demostrar capacidad técnica |
-| dom 24-01 | **Antes de firmar** | Editorial | confianza: errores al contratar software · pymes en crecimiento | Las cuatro preguntas para hacerle a cualquiera antes de contratar un desarrollo, en tarjetas tipográficas | educar |
+| Día | Video | Para qué | Serie | Estilo | Idea | Cierre |
+|---|---|---|---|---|---|---|
+| sáb 26-12 | **3 preguntas antes de abrir tu tienda** | Consejo tecnológico |  | Motion tecnológico | Tres preguntas que se contestan mientras la tienda se arma sola en el celular: fotos, pagos, envíos | DM TIENDA |
+| dom 27-12 | **Hablás con quien lo hace** | Ítera por dentro |  | Motion tecnológico | Un chat en el que quien contesta es la misma persona que después programa tu sistema | DM HOLA |
+| lun 28-12 | **Diez por día** | Idea práctica | Lo resolvés hoy | Editorial | El cartel CERRADO POR INVENTARIO se tacha y aparece un método: diez productos por día, siempre a la misma hora, empezando por los que más se venden | Guardalo |
+| mar 29-12 | **23:40** | Venta directa |  | Motion tecnológico | Una consulta por la cuota a las 23:40 recibe horarios, precio y link de inscripción en segundos | DM SOCIOS |
+| mié 30-12 | **Versión final final** | Humor |  | Editorial | Nombres de archivo que se apilan (presupuesto_final_FINAL_v7.xlsx) hasta que todo pasa a un solo lugar | Mandáselo a quien nombra así los archivos |
+| jue 31-12 | **La obra en una pantalla** | Proyecto real |  | Proyecto real | Recorrido por el sistema real que hicimos para Ceyba, en la laptop de la oficina | Mirá más en la web |
+| vie 01-01 | **Propósitos 2027** | Crecimiento |  | Editorial | Una lista de propósitos de dueño de negocio: almorzar sentado, cobrar a tiempo, tomarse un feriado. Se tacha uno solo, y está bien | Solo logo |
+| sáb 02-01 | **Entró un pedido** | Educativo |  | Motion tecnológico | Un pedido web recorre solo: descuenta stock, confirma el pago, arma la etiqueta y avisa al cliente | Seguinos |
+| dom 03-01 | **Dos billeteras** | Idea práctica | Lo resolvés hoy | Editorial | La plata del negocio y la de tu casa en la misma billetera: se separan en dos columnas y por primera vez se ve cuánto queda | Guardalo |
+| lun 04-01 | **Lo primero no es programar** | Ítera por dentro | Puertas adentro | Editorial | Los cuatro pasos antes del código: escuchar, recorrer el negocio, dibujar y probar con vos | Seguinos |
+| mar 05-01 | **Por mayor, desde el celular** | Proyecto real |  | Proyecto real | La tienda mayorista real de KHAM recorrida en el celular: catálogo, cantidades y pedido | Mirá más en la web |
+| mié 06-01 | **Un precio, todos lados** | Venta directa |  | Motion tecnológico | Cambiás un precio una vez y se actualiza en la web, el local y la lista de WhatsApp | DM PRECIOS |
+| jue 07-01 | **¿Y si mañana no venís?** | Consejo tecnológico |  | Editorial | Todo lo que solo sabe el dueño (claves, proveedores, precios, deudas) sale de la cabeza y queda en una hoja que otra persona puede leer | Guardalo |
+| vie 08-01 | **Tres números los lunes** | Idea práctica |  | Motion tecnológico | Diez minutos, un café y tres números: lo vendido, lo que falta cobrar y lo que hay que pagar esta semana | Guardalo |
+| sáb 09-01 | **Tu diseño, tu pedido** | Proyecto real |  | Proyecto real | La web real de Curnuta mostrando cómo el cliente arma su producto antes de comprar | Mirá más en la web |
+| dom 10-01 | **¿Y si se te cae el celular?** | Consejo tecnológico | En criollo | Motion tecnológico | Qué es una copia de seguridad explicado como una segunda llave de tu casa, y dónde mirar si la tuya está activada | Guardalo |
+| lun 11-01 | **© 2019** | Humor |  | Editorial | El pie de página de una web dice © 2019 y el texto pregunta qué piensa el cliente al verlo | Contanos qué año dice la tuya |
+| mar 12-01 | **¿Tiene en M?** | Vida de dueño |  | Motion tecnológico | Una charla de chat que conoce cualquiera que vendió ropa: ¿tiene en M?, ¿y en negro?, ¿y más barato?, ¿y en M? | Mandáselo a quien vende ropa |
+| mié 13-01 | **Te googlearon** | Vida de dueño |  | Editorial | Una recomendación, una búsqueda en Google y lo que encuentra la persona: la historia contada solo con tipografía | Solo logo |
+| jue 14-01 | **Sin volver a tipear** | Venta directa |  | Motion tecnológico | Presupuesto aprobado que se convierte en orden y en remito sin volver a escribir un dato | DM PAPELES |
+| vie 15-01 | **Lo de siempre** | Emocional | Diccionario de mostrador | Editorial | «Lo de siempre: tres palabras que tardan años en ganarse». Las entradas del diccionario cuentan a un cliente que vuelve todos los martes | Solo logo |
+| sáb 16-01 | **Contestá con una pregunta** | Idea práctica |  | Motion tecnológico | A «¿precio?» se le contesta con el precio y una pregunta: ¿es para vos o para regalar? La charla sigue en vez de morir en un número | Guardalo |
+| dom 17-01 | **No siempre necesitás un sistema** | Ítera por dentro |  | Editorial | Tres casos en los que un cuaderno o una planilla alcanzan, dichos por quienes hacen sistemas; y la señal de que ya no alcanzan | Seguinos |
+| lun 18-01 | **Reservá con seña** | Venta directa |  | Motion tecnológico | El cliente elige horario y deja una seña online: el turno queda firme | DM TURNOS |
+| mar 19-01 | **Alguien prende la luz** | Emocional | Detrás del mostrador | Editorial | Horas del día en letras enormes: 6:40 alguien prende la luz, 13:15 come parado, 20:50 barre la vereda. Y mañana, de nuevo | Solo logo |
+| mié 20-01 | **Dos cerrojos** | Consejo tecnológico | En criollo | Motion tecnológico | La verificación en dos pasos contada como un segundo cerrojo: dónde se activa en Instagram y WhatsApp y por qué nadie de confianza te pide el código | Guardalo y mandáselo a tu familia |
+| jue 21-01 | **Pedidos que llegan ordenados** | Proyecto real |  | Proyecto real | Recorrido por la tienda real de KHAM en la laptop: cómo se arma un pedido grande | Mirá más en la web |
+| vie 22-01 | **¿A qué hora cierra tu web?** | Venta directa |  | Editorial | Un cartel de horario de atención cuyos números se borran hasta quedar: SIEMPRE | DM PEDIDOS |
+| sáb 23-01 | **Pedí la reseña ahora** | Idea práctica |  | Motion tecnológico | El mejor momento para pedir una reseña es cuando te acaban de dar las gracias: un mensaje de dos líneas con el enlace | Guardate el mensaje |
+| dom 24-01 | **Cerramos a las ocho** | Humor | Diccionario de mostrador | Editorial | «Cerramos a las ocho: frase que activa a los clientes de las 19:58». El reloj tipográfico avanza y la puerta no se cierra nunca | Mandáselo a tu compañero de turno |

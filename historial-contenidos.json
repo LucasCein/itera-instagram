@@ -393,29 +393,6 @@
    "archivo": "queue/2026-12-26/reel.mp4"
   },
   {
-   "fecha": "2026-12-29",
-   "turno": "reel",
-   "titulo": "Bruno tiene una panadería",
-   "estilo": "personajes",
-   "servicio": "ecommerce: pedidos anticipados",
-   "publico": "restaurantes y panaderías",
-   "objetivo": "generar identificación",
-   "concepto": "Un panadero de ejemplo hornea de madrugada y contesta pedidos con las manos llenas de harina; con una página de encargos, el pan ya sale con nombre",
-   "gancho": "Pongamos que Bruno tiene una panadería",
-   "mensaje": "Los encargos llegan ordenados y vos seguís horneando",
-   "narrativa": "caso de ejemplo con nombre",
-   "direccionArtistica": "Collage de fotos reales recortadas con tijera, papeles de color, marcador y harina, a 12 cuadros por segundo",
-   "musica": "Guitarra nylon suelta",
-   "cta": "ENCARGOS",
-   "referencias": [
-    "BUCK · collage y stop motion"
-   ],
-   "archivo": "queue/2026-12-29/reel.mp4",
-   "tecnica": "collage-foto",
-   "guion": "dinamico",
-   "caso": "Bruno, panadero"
-  },
-  {
    "fecha": "2026-12-27",
    "turno": "reel",
    "titulo": "La misma palabra",
@@ -436,7 +413,9 @@
    ],
    "archivo": "queue/2026-12-27/reel.mp4",
    "tecnica": "3d",
-   "guion": "pausado"
+   "guion": "pausado",
+   "proposito": "educativo",
+   "cierre": "pregunta"
   },
   {
    "fecha": "2026-12-28",
@@ -458,7 +437,34 @@
    ],
    "archivo": "queue/2026-12-28/reel.mp4",
    "tecnica": "3d",
-   "guion": "dinamico"
+   "guion": "dinamico",
+   "proposito": "proyecto",
+   "cierre": "consulta"
+  },
+  {
+   "fecha": "2026-12-29",
+   "turno": "reel",
+   "titulo": "Bruno tiene una panadería",
+   "estilo": "personajes",
+   "servicio": "ecommerce: pedidos anticipados",
+   "publico": "restaurantes y panaderías",
+   "objetivo": "generar identificación",
+   "concepto": "Un panadero de ejemplo hornea de madrugada y contesta pedidos con las manos llenas de harina; con una página de encargos, el pan ya sale con nombre",
+   "gancho": "Pongamos que Bruno tiene una panadería",
+   "mensaje": "Los encargos llegan ordenados y vos seguís horneando",
+   "narrativa": "caso de ejemplo con nombre",
+   "direccionArtistica": "Collage de fotos reales recortadas con tijera, papeles de color, marcador y harina, a 12 cuadros por segundo",
+   "musica": "Guitarra nylon suelta",
+   "cta": "ENCARGOS",
+   "referencias": [
+    "BUCK · collage y stop motion"
+   ],
+   "archivo": "queue/2026-12-29/reel.mp4",
+   "tecnica": "collage-foto",
+   "guion": "dinamico",
+   "caso": "Bruno, panadero",
+   "proposito": "cotidiano",
+   "cierre": "consulta"
   },
   {
    "fecha": "2026-12-30",
@@ -480,7 +486,9 @@
    ],
    "archivo": "queue/2026-12-30/reel.mp4",
    "tecnica": "papel-stop-motion",
-   "guion": "pausado"
+   "guion": "pausado",
+   "proposito": "venta",
+   "cierre": "consulta"
   },
   {
    "fecha": "2026-12-31",
@@ -502,7 +510,9 @@
    ],
    "archivo": "queue/2026-12-31/reel.mp4",
    "tecnica": "3d",
-   "guion": "pausado"
+   "guion": "pausado",
+   "proposito": "emocional",
+   "cierre": "pregunta"
   },
   {
    "fecha": "2027-01-01",
@@ -524,7 +534,9 @@
    ],
    "archivo": "queue/2027-01-01/reel.mp4",
    "tecnica": "pantallas",
-   "guion": "dinamico"
+   "guion": "dinamico",
+   "proposito": "humor",
+   "cierre": "pregunta"
   },
   {
    "fecha": "2027-01-02",
@@ -546,7 +558,9 @@
    ],
    "archivo": "queue/2027-01-02/reel.mp4",
    "tecnica": "3d",
-   "guion": "pausado"
+   "guion": "pausado",
+   "proposito": "humor",
+   "cierre": "pregunta"
   }
  ]
 }
