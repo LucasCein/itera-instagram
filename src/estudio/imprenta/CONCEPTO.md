@@ -16,3 +16,9 @@ Servicio: desarrollo web a medida. Público: marcas y profesionales que quieren 
 | 7 | cierre | — | «Tu web, hecha a medida.» · Ítera · Desarrollo web |
 
 Voz (a generar): «Las mejores cosas no salen de una plantilla. / Se eligen letra por letra. / Así hacemos tu web: a medida, pensada para tu marca. / Que se note que es tuya. Escribinos por DM.»
+
+## Reedición (22/12/2026, ritmo `retencion`, 18,5 s)
+
+La primera versión arrancaba con cuatro segundos de una sola toma y cerraba con cinco. Mismos cuadros 3D, otro montaje: abre con
+el rodillo en movimiento y una pregunta, frena una vez («Suena antiguo, ¿no?») y remata con doce webs de plantilla iguales.
+Voz: locucion/imprenta2.

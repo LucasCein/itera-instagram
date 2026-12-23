@@ -264,8 +264,8 @@
    "publico": "marcas y comercios",
    "objetivo": "reconocimiento de marca",
    "concepto": "Una web se compone como una pieza de imprenta, letra por letra",
-   "gancho": "Macro de una caja de tipos de plomo",
-   "mensaje": "Tu web no sale de una plantilla",
+   "gancho": "¿Y si tu web se hiciera así?",
+   "mensaje": "Las plantillas se notan; lo hecho a mano, también",
    "narrativa": "metáfora visual",
    "direccionArtistica": "Taller de imprenta de tarde, plomo y tinta",
    "musica": "Cuerdas pulsadas, muy espaciadas",
@@ -273,7 +273,11 @@
    "referencias": [
     "ver historial-videos.md"
    ],
-   "archivo": "queue/2026-12-23/reel.mp4"
+   "archivo": "queue/2026-12-23/reel.mp4",
+   "ritmo": "retencion",
+   "duracion": 18,
+   "proposito": "venta",
+   "cierre": "consulta"
   },
   {
    "fecha": "2026-12-23",
