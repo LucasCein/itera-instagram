@@ -579,6 +579,87 @@
    "cierre": "pregunta",
    "ritmo": "cine-emocional",
    "duracion": 23
+  },
+  {
+   "fecha": "2027-01-03",
+   "turno": "reel",
+   "titulo": "Página dos",
+   "proposito": "educativo",
+   "serie": "En criollo",
+   "cierre": "compartir",
+   "ritmo": "progresivo",
+   "duracion": 28,
+   "estilo": "editorial",
+   "tecnica": "tipografia",
+   "guion": "pausado",
+   "servicio": "web: visibilidad en Google",
+   "publico": "profesionales independientes",
+   "objetivo": "educar",
+   "concepto": "Tu nombre está escrito detrás de la hoja: hay que darla vuelta para leerlo, y nadie la da vuelta. Cierra con algo para hacer hoy: buscarte en Google desde otro celular",
+   "gancho": "Hoja en blanco con una sombra de texto del otro lado",
+   "mensaje": "Buscate en Google como te buscaría un cliente",
+   "narrativa": "explicación educativa",
+   "direccionArtistica": "Papel translúcido a contraluz, tipografía que atraviesa la hoja",
+   "musica": "Guitarra de nylon muy espaciada, tenue",
+   "cta": "Mandáselo a alguien y pedile que te busque",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": "queue/2027-01-03/reel.mp4"
+  },
+  {
+   "fecha": "2027-01-04",
+   "turno": "reel",
+   "titulo": "El primer ticket",
+   "proposito": "crecimiento",
+   "serie": "La primera vez",
+   "cierre": "logo",
+   "ritmo": "progresivo",
+   "duracion": 27,
+   "estilo": "cine",
+   "tecnica": "collage-foto",
+   "guion": "pausado",
+   "servicio": "comunidad: emprender",
+   "publico": "comercios minoristas",
+   "objetivo": "generar identificación",
+   "concepto": "El primer ticket de un local queda pegado al lado de la caja; el local cambia de color, de muebles y de caja alrededor, y el papelito amarillento sigue ahí",
+   "gancho": "Un ticket por casi nada, enmarcado",
+   "mensaje": "Nadie se olvida de su primera venta",
+   "narrativa": "pequeña historia",
+   "direccionArtistica": "Diorama de fotos recortadas en capas a 12 cuadros por segundo; el local cambia y el ticket enmarcado queda fijo; rótulos impresos en papel térmico",
+   "musica": "Piano suelto y lejano",
+   "cta": "Solo logo",
+   "referencias": [
+    "BUCK · collage"
+   ],
+   "archivo": "queue/2027-01-04/reel.mp4"
+  },
+  {
+   "fecha": "2027-01-05",
+   "turno": "reel",
+   "titulo": "Mesa cuatro",
+   "proposito": "humor",
+   "cierre": "compartir",
+   "ritmo": "humor-corte",
+   "duracion": 20,
+   "estilo": "personajes",
+   "tecnica": "ilustracion-2d",
+   "guion": "dinamico",
+   "caso": "Nati, dueña de un bodegón",
+   "servicio": "software: comandas y pedidos",
+   "publico": "restaurantes",
+   "objetivo": "generar identificación",
+   "concepto": "El salero y el pimentero relatan como un partido la odisea de una comanda en papel que nunca llega a la cocina",
+   "gancho": "Dos saleros miran pasar a un mozo",
+   "mensaje": "El que atiende también corre, aunque no se note",
+   "narrativa": "situación humorística",
+   "direccionArtistica": "Bodegón porteño pintado en gouache, a la altura de la mesa, con gráfica de transmisión de fútbol",
+   "musica": "Guitarra mínima que se calla antes del remate",
+   "cta": "Mandáselo a alguien que labure en gastronomía",
+   "referencias": [
+    "BUCK · Dunkin' Munchkins"
+   ],
+   "archivo": "queue/2027-01-05/reel.mp4"
   }
  ]
 }

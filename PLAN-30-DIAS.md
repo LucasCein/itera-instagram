@@ -4,15 +4,12 @@
 
 Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.
 
-**Para qué sirve cada pieza (los dos turnos):** Venta directa 9 · Humor 8 · Idea práctica 8 · Educativo 6 · Proyecto real 6 · Emocional 5 · Vida de dueño 5 · Ítera por dentro 5 · Consejo tecnológico 5 · Crecimiento 3
+**Para qué sirve cada pieza (los dos turnos):** Venta directa 9 · Idea práctica 8 · Humor 7 · Educativo 6 · Vida de dueño 6 · Proyecto real 6 · Emocional 5 · Ítera por dentro 5 · Consejo tecnológico 5 · Crecimiento 3
 
-**Estilos de las 12:00:** Editorial 6 · Cinematográfico 8 · Personajes 4 · Experimental 6 · Proyecto real 2 · Motion tecnológico 2 · 3D conceptual 2
+**Estilos de las 12:00:** Cinematográfico 8 · Editorial 5 · Experimental 6 · Proyecto real 2 · Motion tecnológico 2 · Personajes 4 · 3D conceptual 3
 
 | Día | Video | Para qué | Serie | Técnica | Ritmo | Idea | Cierre |
 |---|---|---|---|---|---|---|---|
-| dom 03-01 | **Página dos** | Educativo | En criollo | tipografia | Progresivo, 26 s | Tu nombre está escrito detrás de la hoja: hay que darla vuelta para leerlo, y nadie la da vuelta. Cierra con algo para hacer hoy: buscarte en Google desde otro celular | Guardalo y buscá tu nombre |
-| lun 04-01 | **El primer ticket** | Crecimiento | La primera vez | collage-foto | Progresivo, 32 s | El primer ticket de un local queda pegado al lado de la caja; el local cambia de color, de muebles y de caja alrededor, y el papelito amarillento sigue ahí | Solo logo |
-| mar 05-01 | **Mesa cuatro** | Humor |  | ilustracion-2d | Humor con corte, 15 s | El salero y el pimentero relatan como un partido la odisea de una comanda en papel que nunca llega a la cocina | Mandáselo a un gastronómico |
 | mié 06-01 | **Los zapatos** | Emocional |  | 3d | Cine emocional, 24 s | Noche de Reyes: borcegos de obra, zapatillas de profe, zuecos de cocina, cada par con su cartita. Nadie pide plata: piden un sábado, una siesta, que llegue la mercadería | ¿Qué pondrías en tu cartita? |
 | jue 07-01 | **Ahora te lo paso** | Humor | Diccionario de mostrador | tipografia | Humor con corte, 20 s | Una definición de diccionario se corrige sola en vivo: «Ahora te lo paso: unidad de tiempo que va de cinco minutos a marzo» | Solo logo |
 | vie 08-01 | **La dirección y el terreno** | Educativo | En criollo | papel-stop-motion | Progresivo, 22 s | Un barrio de papel explica una web: el dominio es la dirección, el hosting es el terreno y la página es la casa. Si no renovás la dirección, nadie encuentra la casa | Guardalo |
@@ -40,6 +37,9 @@ Es una guía móvil: antes de producir cada video se comparan tres propuestas y 
 | sáb 30-01 | **La agenda de Marta** | Venta directa |  | papel-stop-motion | Tecnológico fluido, 24 s | Pongamos que Marta es kinesióloga y su agenda de papel tiene tantas flechas y tachones que se vuelve un laberinto; un recordatorio encuentra la salida | AGENDA |
 | dom 31-01 | **Vacaciones** | Humor | Diccionario de mostrador | tipografia | Humor con corte, 15 s | «Vacaciones: actividad que consiste en contestar mensajes con los pies en el agua». Las letras se queman al sol, flotan y se llenan de arena | Etiquetá a tu socio |
 | lun 01-02 | **El botón que faltaba** | Consejo tecnológico |  | pantallas | Educativo ágil, 26 s | Recorrido de cerca por una página demo que explica todo y no dice cómo pedir presupuesto, hasta que aparece un solo botón y se ordena alrededor | Guardalo y mirá tu página |
+| mar 02-02 | **El audio de cuatro minutos** | Vida de dueño |  | collage-foto | Progresivo, 20 s | Un proveedor manda un audio de 4:12; mientras suena, el mate se enfría, cambia la luz y le crece la barba a la foto del almanaque; en el minuto 3:50 dice lo único que importaba. Remate útil: pasar el audio a texto (verificar el camino del menú antes de producir) | Mandáselo al de los audios largos |
+| mié 03-02 | **La galletita** | Educativo | En criollo | 3d | 3D hipnótico, 18 s | Una galletita con un papelito adentro, como las de la fortuna: «este ya entró», «dejó dos cosas en el carrito», «habla español». Eso es una cookie: una notita que la web te deja para acordarse de vos | Guardalo para cuando te pregunten |
+| jue 04-02 | **Cerrado por vacaciones** | Crecimiento | La primera vez | ilustracion-2d | Cine emocional, 22 s | La primera vez que se animan a cerrar una semana: escriben el cartel, vuelven tres veces a mirar si cerraron el gas, y en la ruta el local va quedando chiquito en el espejo | Solo logo |
 
 ## Reel de las 19:00 (nivel intermedio)
 
