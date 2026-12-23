@@ -24,7 +24,9 @@ const DESDE_TECNICA = '2026-12-29';
 const PROPOSITOS = {emocional: 'Emocional', cotidiano: 'Vida de dueño', humor: 'Humor', consejo: 'Consejo tecnológico', idea: 'Idea práctica', educativo: 'Educativo',
   crecimiento: 'Crecimiento', proyecto: 'Proyecto real', detras: 'Ítera por dentro', venta: 'Venta directa'};
 const SERIES = ['Detrás del mostrador', 'Diccionario de mostrador', 'Lo resolvés hoy', 'En criollo', 'La primera vez', 'Puertas adentro'];
-const CIERRES = ['logo', 'pregunta', 'guardar', 'compartir', 'seguir', 'consulta'];
+const CIERRES = ['logo', 'pregunta', 'guardar', 'compartir', 'seguir', 'consulta', 'solucion'];
+// Los sentimentales cierran con lo que haría Ítera (Lucas, 23/12/2026): al menos 2 de cada 3.
+const SENTIMENTAL = (p) => ['emocional', 'cotidiano', 'crecimiento'].includes(p.proposito);
 // Ritmo de edición (Lucas, 22/12/2026): la edición rápida es una alternativa, no una obligación. Se controla la variedad.
 const RITMOS = {retencion: 'Rápido', 'tech-fluido': 'Tecnológico fluido', 'cine-emocional': 'Cine emocional', 'educativo-agil': 'Educativo ágil',
   '3d-hipnotico': '3D hipnótico', 'editorial-minimal': 'Editorial minimalista', 'humor-corte': 'Humor con corte', progresivo: 'Progresivo'};
@@ -110,11 +112,17 @@ todas.forEach((p, i) => {
     if (p.serie && !SERIES.includes(p.serie)) avisos.push(`${nombre(p)}: serie nueva «${p.serie}»: sumala a CLAUDE.md y a revisar.mjs`);
     if (p.serie && previas.slice(-3).some((q) => q.serie === p.serie)) errores.push(`${nombre(p)}: la serie «${p.serie}» salió hace menos de cuatro publicaciones`);
     if (p.proposito === 'venta' && previas.at(-1)?.proposito === 'venta') errores.push(`${nombre(p)}: dos ventas directas seguidas`);
+    if (p.cierre === 'solucion' && !p.solucion) errores.push(`${nombre(p)}: falta «solucion» (qué hace Ítera para resolverlo)`);
+    if (SENTIMENTAL(p)) {
+      const tres = [...previas.filter((q) => q.fecha >= DESDE_COMUNIDAD && SENTIMENTAL(q)).slice(-2), p];
+      if (tres.length === 3 && tres.filter((q) => q.cierre === 'solucion').length < 2) errores.push(`${nombre(p)}: menos de 2 de los últimos 3 sentimentales cierran con la solución`);
+    }
     const diez = [...previas.slice(-9).filter((q) => q.proposito), p];
     if (diez.length === 10) {
       if (diez.filter(COMERCIAL).length > 4) errores.push(`${nombre(p)}: más de 4 piezas de venta o proyecto en 10 publicaciones`);
       if (diez.filter((q) => q.proposito === 'venta').length > 3) errores.push(`${nombre(p)}: más de 3 ventas directas en 10 publicaciones`);
       if (diez.filter((q) => q.cierre === 'consulta').length > 4) errores.push(`${nombre(p)}: más de 4 cierres que piden una consulta en 10 publicaciones`);
+      if (diez.filter((q) => ['consulta', 'solucion'].includes(q.cierre)).length > 6) errores.push(`${nombre(p)}: más de 6 cierres comerciales (consulta o solución) en 10 publicaciones`);
       if (new Set(diez.map((q) => q.proposito)).size < 5) errores.push(`${nombre(p)}: menos de 5 propósitos distintos en 10 publicaciones`);
       if (!diez.some((q) => q.cierre === 'logo')) avisos.push(`${nombre(p)}: ningún cierre solo con el logo en 10 publicaciones`);
     }

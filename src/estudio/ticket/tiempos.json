@@ -1,2 +1,1 @@
-{"dur": 26.6, "voz": {"k1": 0.25, "k2": 4.85, "k3": 8.6, "k4": 16.5, "k5": 19.5},
- "birome": 0.35, "reloj": 4.65, "cierra": 5.9, "entra": 7.3, "local": 8.45, "cartel": 9.35, "pintura": 10.1, "mostrador": 11.25, "caja2": 12.4, "caja3": 13.15, "precios": 14.05, "vacio": 16.35, "cerca": 18.7, "borra": 19.6, "frase": 22.9}
+{"dur": 34.4, "voz": {"k1": 0.25, "k2": 4.85, "k3": 8.6, "k4": 16.5, "k5": 19.5, "../ticket2/k6": 23.0, "../ticket2/k7": 28.1}, "birome": 0.35, "reloj": 4.65, "cierra": 5.9, "entra": 7.3, "local": 8.45, "cartel": 9.35, "pintura": 10.1, "mostrador": 11.25, "caja2": 12.4, "caja3": 13.15, "precios": 14.05, "vacio": 16.35, "cerca": 18.7, "borra": 19.6, "frase": 28.0, "sistema": 22.8, "primera": 27.05}
