@@ -1,0 +1,12 @@
+{
+  "voice": "Puck",
+  "style": "Creador de contenido argentino explicándole algo a un amigo en la mesa: arranca bajito, intrigado, casi en secreto; en la segunda mitad se entusiasma y acelera. Natural, con sonrisa, frases cortas, nada solemne ni publicitario. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {"id": "g1", "text": "¿Ves tu nombre en esta hoja? Yo tampoco."},
+    {"id": "g2", "text": "Y eso que está. Pero del otro lado."},
+    {"id": "g3", "text": "Eso es estar en la página dos de Google. Existís. Pero alguien tiene que dar vuelta la hoja, y no la da vuelta casi nadie."},
+    {"id": "g4", "text": "Hacé esta prueba. Agarrá un celular que no sea el tuyo. No busques tu nombre: buscá lo que hacés, y tu barrio. Así te busca el que todavía no te conoce."},
+    {"id": "g5", "text": "¿No aparecés? Empezá por la ficha de Google, que es gratis."},
+    {"id": "g6", "text": "¿Y si no tenés otro celular a mano? Mandale esto a un amigo, y que te busque él."}
+  ]
+}

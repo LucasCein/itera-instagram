@@ -1,0 +1,8 @@
+{
+  "voice": "Charon",
+  "style": "Comentarista de fútbol argentino veterano por radio, resignado, seco, voz grave y pausada, humor inexpresivo. Español rioplatense con acento porteño.",
+  "lines": [
+    {"id": "p1", "text": "Era una milanesa. Nada más que una milanesa."},
+    {"id": "p2", "text": "Y la cuatro ya pidió la cuenta."}
+  ]
+}
