@@ -126,7 +126,10 @@ async function reel(name, idx) {
     // Lucas (21/12): el presentador y Loop aparecen muy de vez en cuando; la mayoría sale sin personajes.
     // n avanza 3 por día: en 14 días hay 1 Reel con presentador, 1 con Loop y 1 con los dos.
     const rueda = Array(14).fill('pantalla'); rueda[0] = 'presentador'; rueda[5] = 'loop'; rueda[10] = 'duo';
-    pr.format = process.env.FORMAT || rueda[n % 14];
+    // Desde el 28/12 los personajes aparecen donde pegan con el video (Lucas, 22/12), no por turno: "personaje" en el JSON
+    // ("presentador", "loop" o "duo"), que sale de la fila del plan. Sin ese campo, el Reel va sin personajes.
+    const elegido = ['presentador', 'loop', 'duo'].includes(pr.personaje) ? pr.personaje : 'pantalla';
+    pr.format = process.env.FORMAT || (pr.personaje || day >= '2026-12-28' ? elegido : rueda[n % 14]);
     // Nivel intermedio (Lucas, 21/12): el Reel de las 19:00 usa sets fotorrealistas de Blender (public/sets) con la
     // interfaz proyectada sobre el teléfono o la laptop del set. NIVEL=plantilla vuelve a la plantilla anterior.
     if (name === 'reel2' && process.env.NIVEL !== 'plantilla') pr.nivel = 'intermedio';
