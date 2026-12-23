@@ -20,9 +20,17 @@ const DESDE = '2026-12-22';
 const TECNICAS = ['3d', 'collage-foto', 'ilustracion-2d', 'tipografia', 'papel-stop-motion', 'pantallas', 'trazo'];
 const DESDE_TECNICA = '2026-12-29';
 
+// Comunidad antes que venta (Lucas, 22/12/2026): para qué sirve la pieza, a qué serie pertenece y cómo termina.
+const PROPOSITOS = {emocional: 'Emocional', cotidiano: 'Vida de dueño', humor: 'Humor', consejo: 'Consejo tecnológico', idea: 'Idea práctica', educativo: 'Educativo',
+  crecimiento: 'Crecimiento', proyecto: 'Proyecto real', detras: 'Ítera por dentro', venta: 'Venta directa'};
+const SERIES = ['Detrás del mostrador', 'Diccionario de mostrador', 'Lo resolvés hoy', 'En criollo', 'La primera vez', 'Puertas adentro'];
+const CIERRES = ['logo', 'pregunta', 'guardar', 'compartir', 'seguir', 'consulta'];
+const COMERCIAL = (p) => p.proposito === 'venta' || p.proposito === 'proyecto';
+const DESDE_COMUNIDAD = '2027-01-03';
+
 if (process.argv.includes('--ultimas')) {
   for (const p of historial.slice(-20)) {
-    console.log(`${p.fecha} ${p.turno.padEnd(5)} ${p.estilo.padEnd(13)} ${p.titulo}\n    ${p.servicio} · ${p.publico} · ${p.objetivo} · ${p.narrativa}\n    Gancho: ${p.gancho}\n    Mensaje: ${p.mensaje}`);
+    console.log(`${p.fecha} ${p.turno.padEnd(5)} ${p.estilo.padEnd(13)} ${p.titulo}\n    ${p.proposito ? PROPOSITOS[p.proposito] + (p.serie ? ` (${p.serie})` : '') + ' · ' : ''}${p.servicio} · ${p.publico} · ${p.objetivo} · ${p.narrativa}\n    Gancho: ${p.gancho}\n    Mensaje: ${p.mensaje}`);
   }
   process.exit(0);
 }
@@ -81,6 +89,21 @@ todas.forEach((p, i) => {
       if (!semana.some((q) => q.caso)) avisos.push(`${nombre(p)}: ningún caso con nombre en 7 días`);
     }
   }
+  if (p.fecha >= DESDE_COMUNIDAD) {
+    if (!PROPOSITOS[p.proposito]) errores.push(`${nombre(p)}: falta «proposito» (${Object.keys(PROPOSITOS).join(', ')})`);
+    if (!CIERRES.includes(p.cierre)) errores.push(`${nombre(p)}: falta «cierre» (${CIERRES.join(', ')})`);
+    if (p.serie && !SERIES.includes(p.serie)) avisos.push(`${nombre(p)}: serie nueva «${p.serie}»: sumala a CLAUDE.md y a revisar.mjs`);
+    if (p.serie && previas.slice(-3).some((q) => q.serie === p.serie)) errores.push(`${nombre(p)}: la serie «${p.serie}» salió hace menos de cuatro publicaciones`);
+    if (p.proposito === 'venta' && previas.at(-1)?.proposito === 'venta') errores.push(`${nombre(p)}: dos ventas directas seguidas`);
+    const diez = [...previas.slice(-9).filter((q) => q.proposito), p];
+    if (diez.length === 10) {
+      if (diez.filter(COMERCIAL).length > 4) errores.push(`${nombre(p)}: más de 4 piezas de venta o proyecto en 10 publicaciones`);
+      if (diez.filter((q) => q.proposito === 'venta').length > 3) errores.push(`${nombre(p)}: más de 3 ventas directas en 10 publicaciones`);
+      if (diez.filter((q) => q.cierre === 'consulta').length > 4) errores.push(`${nombre(p)}: más de 4 cierres que piden una consulta en 10 publicaciones`);
+      if (new Set(diez.map((q) => q.proposito)).size < 5) errores.push(`${nombre(p)}: menos de 5 propósitos distintos en 10 publicaciones`);
+      if (!diez.some((q) => q.cierre === 'logo')) avisos.push(`${nombre(p)}: ningún cierre solo con el logo en 10 publicaciones`);
+    }
+  }
   const area = (q) => q.servicio.split(':')[0];
   if (turno.length >= 2 && turno.slice(-2).every((q) => area(q) === area(p))) avisos.push(`${nombre(p)}: tercer video seguido de ${area(p)}`);
 });
@@ -90,16 +113,17 @@ if (plan2.length && plan2.length < 30) avisos.push(`El plan de las 19:00 tiene $
 
 const NOMBRES = {'motion-tech': 'Motion tecnológico', editorial: 'Editorial', '3d-conceptual': '3D conceptual', cine: 'Cinematográfico', personajes: 'Personajes', experimental: 'Experimental', showcase: 'Proyecto real'};
 const dia = (f) => new Date(f + 'T12:00:00Z').toLocaleDateString('es-AR', {weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC'});
+const mezcla = Object.entries([...plan, ...plan2].reduce((a, p) => ({...a, [p.proposito]: (a[p.proposito] ?? 0) + 1}), {})).sort((a, b) => b[1] - a[1]).map(([e, n]) => `${PROPOSITOS[e] ?? e} ${n}`).join(' · ');
 const cuenta = Object.entries(plan.reduce((a, p) => ({...a, [p.estilo]: (a[p.estilo] ?? 0) + 1}), {})).map(([e, n]) => `${NOMBRES[e]} ${n}`).join(' · ');
 writeFileSync(raiz + 'PLAN-30-DIAS.md', [
   '# Plan de Reels de las 12:00', '',
   '<!-- Generado por scripts/contenido/revisar.mjs a partir de planificacion.json. No editar a mano. -->', '',
-  'Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.', '', cuenta, '',
-  '| Día | Video | Estilo | Técnica | Tema · público | Idea | Objetivo |', '|---|---|---|---|---|---|---|',
-  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${NOMBRES[p.estilo]} | ${p.tecnica ?? ''} | ${p.servicio} · ${p.publico} | ${p.concepto} | ${p.objetivo} |`), '',
+  'Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.', '', '**Para qué sirve cada pieza (los dos turnos):** ' + mezcla, '', '**Estilos de las 12:00:** ' + cuenta, '',
+  '| Día | Video | Para qué | Serie | Técnica | Idea | Cierre |', '|---|---|---|---|---|---|---|',
+  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${p.tecnica ?? ''} | ${p.concepto} | ${p.cta} |`), '',
   ...(plan2.length ? ['## Reel de las 19:00 (nivel intermedio)', '', 'Plan aparte en planificacion-reel2.json; la tarea semanal escribe los reel2.json a partir de acá.', '',
-    '| Día | Video | Estilo | Tema · público | Idea | Objetivo |', '|---|---|---|---|---|---|',
-    ...plan2.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${NOMBRES[p.estilo]} | ${p.servicio} · ${p.publico} | ${p.concepto} | ${p.objetivo} |`), ''] : []),
+    '| Día | Video | Para qué | Serie | Estilo | Idea | Cierre |', '|---|---|---|---|---|---|---|',
+    ...plan2.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${NOMBRES[p.estilo]} | ${p.concepto} | ${p.cta} |`), ''] : []),
 ].join('\n'));
 
 avisos.forEach((a) => console.log('aviso: ' + a));

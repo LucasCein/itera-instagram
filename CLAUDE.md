@@ -35,14 +35,68 @@ Ese video es el **piso mínimo** de calidad que pidió Lucas (21/12/2026), no el
 Complementa los estándares de arriba, no los reemplaza ni los modifica. La originalidad, la diversidad y la
 renovación creativa son obligatorias, pero nunca a costa de la calidad: todo mantiene o supera
 `itera-vidriera-v2.mp4`. Los videos no pueden convertirse en variaciones de una misma plantilla: cada publicación
-tiene personalidad propia, un concepto original y un motivo comercial para existir.
+tiene personalidad propia, un concepto original y un motivo para que alguien la mire, la guarde o la comparta.
+
+### 0. Comunidad antes que venta (pedido de Lucas, 22/12/2026) — manda sobre todo lo que sigue
+
+El objetivo no es solo vender servicios: es construir una comunidad de emprendedores, comerciantes y empresarios que se
+identifiquen con la marca y tengan motivos para seguirla **aunque todavía no necesiten contratar nada**. Ítera tiene que
+sentirse como una marca que entiende a los emprendedores, no como una empresa que vende páginas web y sistemas.
+Alcanza a todo lo que se publica: los dos Reels, la imagen y las historias.
+
+**De qué hablamos.** De las personas que están detrás de los negocios: dificultades, aspiraciones, sacrificios y pequeñas
+victorias. El propósito aparece solo cuando viene al caso: *ayudar a las personas a construir mejores negocios mediante la
+tecnología*.
+
+**Para qué sirve la pieza (campo `proposito`).** Se elige antes que el estilo:
+
+- `emocional`: historias sobre emprender. · `cotidiano`: situaciones de todos los días de quien tiene un negocio.
+- `humor`: chistes de adentro, nunca burlas al comerciante. · `consejo`: tecnología fácil de entender.
+- `idea`: algo práctico para hacer hoy, gratis y sin contratarnos. · `educativo`: cómo funciona algo.
+- `crecimiento`: sostener, crecer, superarse. · `proyecto`: trabajos reales. · `detras`: Ítera por dentro. · `venta`: publicidad directa.
+
+**Mezcla** (la controla `revisar.mjs` sobre los dos turnos juntos, de a 10 publicaciones): hasta 3 ventas directas, hasta 4
+entre venta y proyectos, nunca dos ventas seguidas, al menos 5 propósitos distintos y hasta 4 cierres que pidan una consulta.
+
+**Cómo termina (campo `cierre`).** `logo` (solo el logo y una frase para recordar), `pregunta`, `guardar`, `compartir`,
+`seguir` o `consulta`. La mención comercial no se fuerza: si la historia termina bien sin ella, termina sin ella. En los
+Reels de las 19:00, `"sub": false` en la escena `cta` deja solo el logo y la frase.
+
+**Series.** Tienen nombre, un rasgo fijo que se reconoce y todo lo demás cambia (idea, lugar, técnica, música). No salen todos
+los días ni con menos de cuatro publicaciones en el medio, y no todo pertenece a una serie:
+
+| Serie | Qué es | Rasgo fijo | Cómo termina |
+|---|---|---|---|
+| **Detrás del mostrador** | Momentos que nadie ve: comer parado, cerrar tarde, las cuentas en la cocina | Abre con una hora («14:10») y pasa en un solo lugar | Solo logo |
+| **Diccionario de mostrador** | Frases que solo entiende quien atiende público («Ahora te lo paso») | Una entrada de diccionario que se define sola | Logo o compartir |
+| **Lo resolvés hoy** | Una idea práctica, sin gastar y sin contratarnos | Un problema, un método corto y algo listo para copiar | Guardar |
+| **En criollo** | Un concepto de tecnología explicado con un objeto de todos los días | «X es como…», y qué revisar hoy | Guardar |
+| **La primera vez** | Pequeñas victorias: la primera venta, la primera llave que le das a otro | Un objeto que guarda el recuerdo | Solo logo |
+| **Puertas adentro** | Cómo trabajamos y qué pensamos, incluso cuando no nos conviene | Primera persona, sin solemnidad | Seguir o pregunta |
+
+Si una serie se agota, se cierra y se propone otra (se agrega acá y en `revisar.mjs`).
+
+**Cómo está escrito.** Español argentino natural, con detalles concretos: una hora, un plato, un mensaje. Se escribe lo que
+diría un comerciante a otro. **Prohibido:** frases motivacionales vacías («seguí tus sueños», «el límite sos vos»), mensajes
+artificiales, clichés corporativos («soluciones integrales», «llevá tu negocio al siguiente nivel»), romantizar el
+agotamiento y sacar la moraleja en voz alta.
+
+**Prueba antes de producir:** ¿alguien que no va a contratarnos lo guardaría, lo compartiría o se lo mandaría a un amigo?
+Si la respuesta es no y no es una venta directa, se busca otra idea.
+
+**Verdad.** No se inventan testimonios ni historias reales de clientes, y tampoco anécdotas de Lucas, Gastón o Ítera: en
+«Puertas adentro» va solo lo que ellos contaron o lo que se ve en el trabajo. Las historias de ficción no se presentan como
+reales; si llevan nombre propio, valen las reglas de los casos (1 ter). Los consejos se verifican antes de publicarse.
+
+**Emoción y forma.** La dirección artística, la música, el ritmo y la narrativa se adaptan a la emoción que se busca. El piso
+de calidad audiovisual no cambia.
 
 ### Antes de cada video (obligatorio)
 
 1. Leé las últimas 20 producciones: `node scripts/contenido/revisar.mjs --ultimas`.
 2. Mirá la fila del día en `planificacion.json` (legible en `PLAN-30-DIAS.md`).
-3. Desarrollá **tres propuestas creativas internas** (la del plan puede ser una) y elegí la de mayor potencial
-   publicitario, originalidad y diferencia con lo reciente. Anotá las descartadas en el `CONCEPTO.md` del video.
+3. Desarrollá **tres propuestas creativas internas** (la del plan puede ser una) y elegí la que más ganas dé
+   de guardar o compartir (o de consultar, si es una venta), con originalidad y diferencia con lo reciente. Anotá las descartadas en el `CONCEPTO.md` del video.
 4. Al terminar: agregá la pieza a `historial-contenidos.json` (y a `historial-videos.md`), sacala del plan, completá
    el plan hasta tener 30 días por delante y corré `node scripts/contenido/revisar.mjs`. Tiene que dar sin errores.
 
@@ -78,7 +132,7 @@ Cambian también el ritmo de cortes, la cámara, la tipografía y la forma de pr
 
 - **Dinámicos** (`guion: dinamico`, al menos la mitad): como los primeros Reels, con la calidad nueva. Pregunta o dato en los
   primeros dos segundos, frases cortas, cosas concretas («precio, horarios, dirección»), sin silencios largos, 55 a 75 palabras
-  en 20 a 25 segundos y cierre con palabra clave («Escribinos *encargos*»). Corte o cambio visual cada 1 a 2 segundos.
+  en 20 a 25 segundos. La palabra clave («Escribinos *encargos*») va solo cuando el cierre es `consulta`. Corte o cambio visual cada 1 a 2 segundos.
 - **Pausados** para piezas emocionales o de marca.
 - **Casos con nombre** (`caso`): 2 o 3 por semana, «Bruno tiene una panadería…». Son ejemplos inventados: se dice («pongamos
   que», «imaginate a») o se ve en pantalla «Caso de ejemplo», y nunca se presentan como clientes ni con resultados.
@@ -118,7 +172,7 @@ incentivar consultas comerciales. Algunos emocionales, otros comerciales, otros 
 ### 6. Reglas contra la repetición
 
 `historial-contenidos.json` registra de cada pieza: fecha, estilo audiovisual, servicio, público objetivo, objetivo de
-marketing, concepto creativo, gancho, mensaje principal, estructura narrativa, dirección artística, música, llamada a
+marketing, propósito, serie, cierre, concepto creativo, gancho, mensaje principal, estructura narrativa, dirección artística, música, llamada a
 la acción, referencias utilizadas y archivo final.
 
 - No usar el mismo estilo principal más de dos veces consecutivas.
@@ -144,6 +198,9 @@ públicos distintos. Es una guía: si aparece una idea mejor, se cambia.
 - Dos historias por día (`historias/DIA.json` + `node scripts/historias.mjs DIA --foto`), como imágenes (Lucas no las quiere en video).
   Se publican solas, sin stickers (Lucas, 22/12): `queue/DIA/historia1.jpg` a las 12:00 y `historia2.jpg` a las 19:00.
   Cada una se ve completa sin sticker ni hueco vacío; una puede invitar a responder por mensaje y la otra es útil, de marca o de la fecha. No repetir idea ni fondo de los días previos.
+- **Imagen diaria e historias (Lucas, 22/12):** siguen la misma mezcla de «Comunidad antes que venta». De cada 7 imágenes, como
+  mucho 2 venden; las demás son una frase que un comerciante compartiría, una idea para guardar, humor o un dato útil. De las dos
+  historias del día, como mucho una habla de Ítera. Nunca repetir el tema del Reel del mismo día.
 
 ### 8. Libertad creativa y herramientas
 

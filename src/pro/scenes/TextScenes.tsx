@@ -165,11 +165,13 @@ export const CTA: React.FC<SceneProps> = ({s, d, mode, presenter, talk, cast}) =
   const ripple = f >= t.click ? tw(f, t.click, t.click + 30) : -1;
   const cx = interpolate(f, [t.click - 36, t.click - 2], [980, 650], {easing: ease.out, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const cy = interpolate(f, [t.click - 36, t.click - 2], [1620, presenter ? 640 : 1250], {easing: ease.out, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  // `"sub": false` termina solo con el logo y la frase: sin botón, sin cursor (contenido de comunidad).
+  const soloLogo = (s as {sub?: unknown}).sub === false;
   const sub = clean(s.sub || 'Escribinos por DM');
   const top = presenter ? 250 : 0;
   const {lines} = titleLines(s.text || s.title || 'Hablemos.');
   return (
-    <Stage mode={mode} d={d} glow={hit(f, t.click, 2, 40)}>
+    <Stage mode={mode} d={d} glow={soloLogo ? 0 : hit(f, t.click, 2, 40)}>
       {!presenter && (
         <>
           <AbsoluteFill style={{perspective: 1200}}>
@@ -192,7 +194,7 @@ export const CTA: React.FC<SceneProps> = ({s, d, mode, presenter, talk, cast}) =
         <Kinetic start={20} stagger={4} size={lines.join(' ').length > 26 ? 84 : 100} align="center" weight={780} lines={lines}
           color={mode === 'noche' ? C.white : C.text} accent={mode === 'noche' ? C.lilac : C.violet} />
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: presenter ? 560 : 1150 - (lines.length < 2 ? 100 : 0) + (lines.length > 2 ? 90 : 0), display: 'flex', justifyContent: 'center'}}>
+      {!soloLogo && <div style={{position: 'absolute', left: 0, right: 0, top: presenter ? 560 : 1150 - (lines.length < 2 ? 100 : 0) + (lines.length > 2 ? 90 : 0), display: 'flex', justifyContent: 'center'}}>
         <div style={{transform: `scale(${pop(f, t.button, 24) * (1 - click * 0.06)})`}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 20, padding: '30px 50px', borderRadius: 80, background: 'linear-gradient(180deg,#FFFFFF,#EFE9FF)',
             color: C.deep, fontFamily: F.sans, fontWeight: 780, fontSize: sub.length > 20 ? 40 : 46, letterSpacing: '-0.02em', whiteSpace: 'nowrap',
@@ -201,7 +203,7 @@ export const CTA: React.FC<SceneProps> = ({s, d, mode, presenter, talk, cast}) =
             <svg width={44} height={44} viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke={C.violet} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" /></svg>
           </div>
         </div>
-      </div>
+      </div>}
       {!presenter && (
         <div style={{position: 'absolute', left: 0, right: 0, top: 1350 - (lines.length < 2 ? 100 : 0) + (lines.length > 2 ? 90 : 0), textAlign: 'center', fontFamily: F.sans, fontSize: 32,
           color: 'rgba(255,255,255,0.62)', fontWeight: 500, opacity: tw(f, t.button + 20, t.button + 40)}}>
@@ -209,7 +211,7 @@ export const CTA: React.FC<SceneProps> = ({s, d, mode, presenter, talk, cast}) =
         </div>
       )}
       {presenter && <Host d={d} talk={talk ?? 0} mode={mode} cast={cast} kind="cta" clickAt={t.click} />}
-      {f >= t.click - 36 && cast !== 'loop' && cast !== 'duo' && <div style={{opacity: 1 - tw(f, t.click + 30, t.click + 50)}}><Cursor x={cx} y={cy} click={click} ripple={ripple} size={70} /></div>}
+      {!soloLogo && f >= t.click - 36 && cast !== 'loop' && cast !== 'duo' && <div style={{opacity: 1 - tw(f, t.click + 30, t.click + 50)}}><Cursor x={cx} y={cy} click={click} ripple={ripple} size={70} /></div>}
     </Stage>
   );
 };
