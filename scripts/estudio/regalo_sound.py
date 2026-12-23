@@ -52,6 +52,11 @@ for k, r in enumerate([0.0, 0.15, 0.27, 0.45, 0.52, 0.66, 0.8, 0.95, 1.05, 1.2, 
 for k, m in enumerate((72, 76, 79, 84, 88)):
     fx.add(lamina(m, 1.8) * 0.12, t0 + 1.85 + k * 0.03)
 
+# los tres deseos vuelven, uno por golpe (planos de 14,6 a 16,4 s): cinta que se tensa y una lámina que sube
+for k, a in enumerate((14.6, 15.2, 15.8)):
+    fx.add(fx.click(1500, q=4, dec=0.012), a, 0.3)
+    fx.add(lamina((79, 84, 88)[k], 1.2) * 0.13, a + 0.02, pan=(-0.3, 0, 0.3)[k])
+
 # música: notas sueltas y suaves, sin ritmo ni bajo (pedido de Lucas 22/12: la anterior era invasiva)
 ACORDES = [(48, 72, 76, 79), (45, 72, 76, 81), (41, 72, 77, 81), (43, 71, 74, 79)]
 musica = musica_calma(DUR, ACORDES, timbre='lamina', paso=1.0, seed=22)

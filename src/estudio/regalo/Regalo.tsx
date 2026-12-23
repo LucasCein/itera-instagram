@@ -61,6 +61,7 @@ export const Regalo: React.FC<{withAudio?: boolean; fondo?: number; dir?: string
       <Velo lado="arriba" fuerza={0.5} alto={32} color="12,20,16" />
       {/* apaga las lamparitas justo detrás de las frases */}
       <AbsoluteFill style={{background: 'radial-gradient(62% 13% at 50% 20.5%, rgba(12,18,15,0.82) 0%, rgba(12,18,15,0.7) 55%, rgba(12,18,15,0) 100%)', opacity: t < 3 ? 1 - tw(t, 2.65, 2.95, 0, 1, E.io) : tw(t, 11.2, 11.7, 0, 1, E.io)}} />
+      {t >= 11.3 && t < CIERRE && <Velo lado="arriba" fuerza={0.72} alto={44} color="12,18,16" />}
       <Vineta fuerza={0.3} color="12,8,16" />
 
       <Frase t={t} a={0.45} b={2.65} texto="Este año, todos" size={112} top={270} />
@@ -73,8 +74,8 @@ export const Regalo: React.FC<{withAudio?: boolean; fondo?: number; dir?: string
       <Frase t={t} a={10.25} b={11.1} texto="construir." serif size={160} top={356} color="#D3C0FF" />
       <Frase t={t} a={11.5} b={14.5} texto="Un sistema a medida" size={92} top={250} />
       <Frase t={t} a={13.25} b={14.5} texto="trabaja por vos." serif size={132} top={352} color="#D3C0FF" />
-      <Frase t={t} a={14.75} b={CIERRE - 0.15} texto="Y te devuelve" size={104} top={250} />
-      <Frase t={t} a={15.35} b={CIERRE - 0.1} texto="el tiempo." serif size={160} top={356} color="#FFD79A" />
+      <Frase t={t} a={14.62} b={CIERRE - 0.12} texto="Y te devuelve" size={104} top={250} />
+      <Frase t={t} a={15.22} b={CIERRE - 0.1} texto="el tiempo." serif size={160} top={356} color="#FFD79A" />
       <Frase t={t} a={16.6} b={99} texto="Regalate tiempo." serif size={150} top={262} color="#FFD79A" />
       <Frase t={t} a={17.9} b={99} texto="Felices fiestas" size={58} top={436} />
 

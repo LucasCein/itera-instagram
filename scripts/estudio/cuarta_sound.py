@@ -39,6 +39,14 @@ t = Mezcla.t(1.8)
 for k, m in enumerate((72, 79)):       # dos notas claras: el precio cambió
     fx.add(np.sin(2 * np.pi * 440 * 2 ** ((m - 69) / 12) * t) * np.exp(-t * 3) * np.minimum(1, t / 0.004), CAIDAS[3] + 0.62 + 0.13 * k, 0.16)
 
+# reedición 22/12: cuatro golpes de gorra y los mensajes que se amontonan (tiempos de Cuarta.tsx)
+for c in (10.0, 10.4, 10.8, 11.2):
+    tela(0.8, c + 0.12)
+for i, c in enumerate((19.2, 19.48, 19.76, 20.04, 20.3)):
+    t = Mezcla.t(0.12)
+    fx.add(np.sin(2 * np.pi * (520 + 60 * i + 1400 * t) * t) * np.exp(-t * 34) * np.minimum(1, t / 0.002), c, 0.22, pan=0.3 if i == 2 else -0.25)
+fx.add(fx.swish(0.3), 20.72, 0.25)
+
 ACORDES = [(41, 60, 64, 67), (50, 60, 65, 69), (46, 62, 65, 69), (48, 58, 64, 67)]
 musica = musica_calma(DUR, ACORDES, timbre='rhodes', paso=1.3, seed=61)
 print(guardar_pistas(fx, musica, os.path.join(os.path.dirname(__file__), '..', '..', 'public', 'estudio', 'cuarta')))
