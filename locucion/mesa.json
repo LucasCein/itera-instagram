@@ -1,0 +1,9 @@
+{
+  "voice": "Puck",
+  "style": "Relator de fútbol argentino por radio, relatando a toda velocidad y con pasión desmedida una jugada; sube y sube hasta el desenlace. Muy rápido, casi sin respirar. Español rioplatense con acento porteño.",
+  "lines": [
+    {"id": "m1", "text": "¡Sale Nati con la comanda de la mesa cuatro! ¡Esquiva la silla! ¡La llaman de la ocho, no escucha, sigue Nati!"},
+    {"id": "m2", "text": "¡Deja el papelito en la barra! ¡El ventilador, cuidado el ventilador!"},
+    {"id": "m3", "text": "¡Se voló! ¡Se voló la comanda! ¡Cae en la sopa de la dos!"}
+  ]
+}

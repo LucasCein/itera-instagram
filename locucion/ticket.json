@@ -1,0 +1,11 @@
+{
+  "voice": "Puck",
+  "style": "Un comerciante de barrio argentino, unos cincuenta años, contándole algo suyo a alguien de confianza, apoyado en el mostrador, con el local ya vacío. Voz cercana y tranquila, con humor seco; no recita ni declama, no suena a publicidad. Pausas naturales. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {"id": "k1", "text": "Una birome azul. Eso fue todo lo que vendiste el primer día."},
+    {"id": "k2", "text": "Cinco menos diez, ya ibas a cerrar. Y entró alguien."},
+    {"id": "k3", "text": "Después cambiaste el cartel. La pintura. El mostrador. La caja, tres veces. Los precios... bueno, los precios ni hablemos."},
+    {"id": "k4", "text": "Lo único que no tocó nadie es el papelito."},
+    {"id": "k5", "text": "Ya no se lee nada. Pero a vos no te hace falta leerlo."}
+  ]
+}
