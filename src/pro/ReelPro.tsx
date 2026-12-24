@@ -11,6 +11,7 @@ import {EscenaIntermedia} from './intermedio';
 const Nivel: React.FC<{on: boolean; s: ProScene; mode: string; index: number; estilo?: string; children: React.ReactNode}> = ({on, children, ...p}) =>
   on ? <EscenaIntermedia {...p}>{children}</EscenaIntermedia> : <>{children}</>;
 import {Flow, Automation, Steps, Problem, Storm, Sheet, Boxes, Compare, Slider, Clock, Stat} from './scenes/SystemScenes';
+import {Cartel, Grilla, Lista, Pila, Columnas} from './scenes/EditorialScenes';
 
 // Reel premium automático (1080x1920, 60 fps). Usa los MISMOS guiones JSON de queue/ (mismos tipos de escena),
 // pero cada escena está rediseñada con la calidad de la campaña "Copiar y pegar".
@@ -21,6 +22,7 @@ const SCENES: Record<string, React.FC<SceneProps>> = {
   hook: Hook, bigtext: BigText, cta: CTA, project: Project, chat: Chat, phone: PhoneNotifs, search: Search, ecommerce: Ecommerce,
   loading: Loading, calendar: Calendar, dashboard: Dashboard, flow: Flow, automation: Automation, steps: Steps, problem: Problem,
   storm: Storm, sheet: Sheet, boxes: Boxes, compare: Compare, slider: Slider, clock: Clock, stat: Stat,
+  cartel: Cartel, grilla: Grilla, lista: Lista, pila: Pila, columnas: Columnas,
 };
 export const reelProDuration = (p: ReelProProps) => totalFrames(p.scenes);
 

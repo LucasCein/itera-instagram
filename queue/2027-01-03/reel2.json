@@ -1,0 +1,71 @@
+{
+ "estilo": "editorial",
+ "scenes": [
+  {
+   "type": "bigtext",
+   "text": "¿Cuánto ganaste |en diciembre?",
+   "mode": "dia",
+   "seconds": 2.2,
+   "say": "¿Cuánto ganaste en diciembre?"
+  },
+  {
+   "type": "bigtext",
+   "text": "¿Seguro?",
+   "mode": "noche",
+   "seconds": 2.2,
+   "say": "¿Seguro?"
+  },
+  {
+   "type": "columnas",
+   "title": "Todo sale del |mismo lado",
+   "left": "Negocio",
+   "right": "Casa",
+   "items": [
+    {
+     "t": "El súper",
+     "lado": 1
+    },
+    {
+     "t": "El proveedor",
+     "lado": 0
+    },
+    {
+     "t": "Zapatillas de los chicos",
+     "lado": 1
+    },
+    {
+     "t": "La luz del local",
+     "lado": 0
+    },
+    {
+     "t": "La cena del viernes",
+     "lado": 1
+    },
+    {
+     "t": "Bolsas y etiquetas",
+     "lado": 0
+    }
+   ],
+   "seconds": 7,
+   "say": "El súper, el proveedor, las zapatillas de los chicos, la luz del local. Si sale todo de la misma billetera, no hay forma de saberlo. Separalas."
+  },
+  {
+   "type": "lista",
+   "title": "Hoy |mismo",
+   "items": [
+    "Una cuenta para el negocio",
+    "Otra para tu casa",
+    "Un sueldo fijo para vos"
+   ],
+   "seconds": 5,
+   "say": "Una cuenta para el negocio, otra para tu casa y un sueldo fijo para vos, aunque sea chico."
+  },
+  {
+   "type": "cta",
+   "text": "Dos billeteras, |números claros.",
+   "sub": "Guardalo",
+   "seconds": 3,
+   "say": "Guardalo para hacerlo hoy."
+  }
+ ]
+}

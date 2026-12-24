@@ -1,0 +1,61 @@
+{
+ "estilo": "motion-tech",
+ "scenes": [
+  {
+   "type": "phone",
+   "mode": "noche",
+   "title": "23:40. Alguien |pregunta.",
+   "time": "23:40",
+   "date": "Esta noche",
+   "notifications": [
+    "¿Cuánto sale la cuota?"
+   ],
+   "seconds": 4.5,
+   "say": "Once y cuarenta de la noche. Alguien se decidió a arrancar el gimnasio y te pregunta la cuota."
+  },
+  {
+   "type": "chat",
+   "mode": "noche",
+   "title": "Contesta tu |sistema",
+   "time": "23:40",
+   "contact": "Consulta nueva",
+   "badge": "Respuesta automática · ejemplo",
+   "messages": [
+    {
+     "text": "¿Cuánto sale la cuota?"
+    },
+    {
+     "me": true,
+     "text": "¡Hola! Acá tenés los planes, los precios y los horarios"
+    },
+    {
+     "text": "¿Me puedo anotar ahora?"
+    },
+    {
+     "me": true,
+     "text": "Sí, desde este enlace"
+    }
+   ],
+   "seconds": 6,
+   "say": "En segundos recibe los planes, los precios, los horarios y el enlace para anotarse. Vos, durmiendo."
+  },
+  {
+   "type": "phone",
+   "title": "Y a la mañana, |esto.",
+   "time": "7:05",
+   "date": "Buen día",
+   "notifications": [
+    "Nueva inscripción: plan mensual"
+   ],
+   "seconds": 3.5,
+   "say": "Y a la mañana te despertás con la inscripción hecha."
+  },
+  {
+   "type": "cta",
+   "text": "Que la noche |también anote.",
+   "sub": "Escribinos SOCIOS",
+   "seconds": 3.5,
+   "say": "¿Tenés un gimnasio o un club? Escribinos socios."
+  }
+ ]
+}

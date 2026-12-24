@@ -1,0 +1,39 @@
+{
+ "estilo": "showcase",
+ "scenes": [
+  {
+   "type": "project",
+   "mode": "noche",
+   "title": "Así se ve una obra |en un sistema",
+   "image": "projects/ceyba-interno-web.jpg",
+   "url": "Demo con datos ficticios",
+   "points": [
+    "Compras",
+    "Materiales",
+    "Finanzas"
+   ],
+   "scroll": 8,
+   "seconds": 6,
+   "say": "Así se ve una obra cuando las compras, los materiales y la plata están en el mismo lugar."
+  },
+  {
+   "type": "project",
+   "image": "projects/ceyba-interno-movil.jpg",
+   "device": "movil",
+   "title": "Una ficha |por obra",
+   "url": "Demo del sistema de Ceyba",
+   "points": [],
+   "scroll": 100,
+   "seconds": 5.5,
+   "say": "Es el sistema que hicimos para Ceyba: alertas, órdenes desde el chat y una ficha para cada obra.",
+   "scrollFrom": 72
+  },
+  {
+   "type": "cta",
+   "text": "Feliz año a |quien construye.",
+   "sub": "Seguinos",
+   "seconds": 3.5,
+   "say": "Feliz año a los que construyen. Seguinos y te mostramos más."
+  }
+ ]
+}

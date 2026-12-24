@@ -1,0 +1,46 @@
+{
+ "estilo": "editorial",
+ "scenes": [
+  {
+   "type": "cartel",
+   "title": "¿Cerrás un día |para contar?",
+   "text": "CERRADO POR|INVENTARIO",
+   "seconds": 3.6,
+   "say": "¿Cerrás un día entero para contar el stock? No hace falta."
+  },
+  {
+   "type": "grilla",
+   "title": "Diez por día. |Nada más.",
+   "rows": [
+    "Lun",
+    "Mar",
+    "Mié",
+    "Jue",
+    "Vie",
+    "Sáb"
+   ],
+   "cells": 10,
+   "total": "productos por semana",
+   "seconds": 4.2,
+   "say": "Contá diez productos por día. En una semana son sesenta, sin bajar la persiana."
+  },
+  {
+   "type": "lista",
+   "title": "El método |entero",
+   "items": [
+    "Siempre a la misma hora",
+    "Primero, lo que más vendés",
+    "Si no coincide, anotá por qué"
+   ],
+   "seconds": 6,
+   "say": "Siempre a la misma hora, empezando por lo que más vendés. Y si un número no coincide, anotá por qué."
+  },
+  {
+   "type": "cta",
+   "text": "Hoy, los primeros |diez.",
+   "sub": "Guardalo",
+   "seconds": 3,
+   "say": "Guardalo, y arrancá hoy con los primeros diez."
+  }
+ ]
+}
