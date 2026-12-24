@@ -1,0 +1,13 @@
+{
+  "voice": "Puck",
+  "style": "Un vecino simpático que te cuenta algo útil en la vereda, a la hora de la siesta. Cercano, con picardía, sin apuro al principio y más ágil al final. Nada de tono publicitario ni de maestro. Español rioplatense con acento porteño natural.",
+  "lines": [
+    {"id": "c1", "text": "Esta casa es hermosa. Y no la encuentra nadie."},
+    {"id": "c2", "text": "Tu página web es una casa."},
+    {"id": "c3", "text": "El hosting es el terreno: donde está parada."},
+    {"id": "c4", "text": "Y el dominio es la dirección. Con eso te encuentran."},
+    {"id": "c5", "text": "Pero la dirección no se compra para siempre: se renueva."},
+    {"id": "c6", "text": "Si te olvidás… la puede usar otro."},
+    {"id": "c7", "text": "Fijate hoy: ¿a nombre de quién está? ¿Y cuándo vence?"}
+  ]
+}
