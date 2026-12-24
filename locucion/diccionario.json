@@ -1,0 +1,12 @@
+{
+  "voice": "Puck",
+  "style": "Un académico de la lengua muy solemne leyendo un diccionario en voz alta, que se va cansando porque ninguna definición es cierta; el humor está en la seriedad y en las pausas secas. No exagera, no grita, no suena a publicidad. Español rioplatense con acento porteño natural.",
+  "lines": [
+    {"id": "d1", "text": "Ahora te lo paso. Locución. Significa: ya mismo."},
+    {"id": "d2", "text": "No."},
+    {"id": "d3", "text": "En cinco minutos. Tampoco. A la tarde. El lunes. ¿Qué lunes?"},
+    {"id": "d4", "text": "Unidad de tiempo que va de cinco minutos… a marzo."},
+    {"id": "d5", "text": "Ejemplo: «ahora te lo paso». Dicho en dos mil diecinueve."},
+    {"id": "d6", "text": "Antónimo: comprobante adjunto."}
+  ]
+}
