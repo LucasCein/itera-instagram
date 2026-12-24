@@ -4,7 +4,7 @@
 
 Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.
 
-**Para qué sirve cada pieza (los dos turnos):** Venta directa 10 · Idea práctica 9 · Humor 7 · Vida de dueño 6 · Proyecto real 6 · Educativo 5 · Ítera por dentro 5 · Consejo tecnológico 5 · Emocional 4 · Crecimiento 3
+**Para qué sirve cada pieza (los dos turnos):** Venta directa 10 · Idea práctica 9 · Vida de dueño 7 · Humor 7 · Proyecto real 6 · Educativo 5 · Ítera por dentro 5 · Consejo tecnológico 5 · Emocional 4 · Crecimiento 2
 
 **Estilos de las 12:00:** Experimental 6 · Cinematográfico 7 · Proyecto real 2 · Motion tecnológico 2 · Personajes 5 · Editorial 4 · 3D conceptual 4
 
@@ -47,15 +47,6 @@ Plan aparte en planificacion-reel2.json; la tarea semanal escribe los reel2.json
 
 | Día | Video | Para qué | Serie | Estilo | Ritmo | Idea | Cierre |
 |---|---|---|---|---|---|---|---|
-| sáb 26-12 | **3 preguntas antes de abrir tu tienda** | Consejo tecnológico |  | Motion tecnológico | Educativo ágil, 26 s | Tres preguntas que se contestan mientras la tienda se arma sola en el celular: fotos, pagos, envíos | DM TIENDA |
-| dom 27-12 | **Hablás con quien lo hace** | Ítera por dentro |  | Motion tecnológico | Progresivo, 26 s | Un chat en el que quien contesta es la misma persona que después programa tu sistema | DM HOLA |
-| lun 28-12 | **Diez por día** | Idea práctica | Lo resolvés hoy | Editorial | Educativo ágil, 20 s | El cartel CERRADO POR INVENTARIO se tacha y aparece un método: diez productos por día, siempre a la misma hora, empezando por los que más se venden | Guardalo |
-| mar 29-12 | **23:40** | Venta directa |  | Motion tecnológico | Tecnológico fluido, 20 s | Una consulta por la cuota a las 23:40 recibe horarios, precio y link de inscripción en segundos | DM SOCIOS |
-| mié 30-12 | **Versión final final** | Humor |  | Editorial | Humor con corte, 20 s | Nombres de archivo que se apilan (presupuesto_final_FINAL_v7.xlsx) hasta que todo pasa a un solo lugar | Mandáselo a quien nombra así los archivos |
-| jue 31-12 | **La obra en una pantalla** | Proyecto real |  | Proyecto real | Tecnológico fluido, 16 s | Recorrido por el sistema real que hicimos para Ceyba, en la laptop de la oficina | Mirá más en la web |
-| vie 01-01 | **Propósitos 2027** | Crecimiento |  | Editorial | Progresivo, 22 s | Una lista de propósitos de dueño de negocio: almorzar sentado, cobrar a tiempo, tomarse un feriado. Se tacha uno solo, y está bien | Solo logo |
-| sáb 02-01 | **Entró un pedido** | Educativo |  | Motion tecnológico | Educativo ágil, 30 s | Un pedido web recorre solo: descuenta stock, confirma el pago, arma la etiqueta y avisa al cliente (con Loop) | Seguinos |
-| dom 03-01 | **Dos billeteras** | Idea práctica | Lo resolvés hoy | Editorial | Rápido, 18 s | La plata del negocio y la de tu casa en la misma billetera: se separan en dos columnas y por primera vez se ve cuánto queda | Guardalo |
 | lun 04-01 | **Lo primero no es programar** | Ítera por dentro | Puertas adentro | Editorial | Editorial minimalista, 16 s | Los cuatro pasos antes del código: escuchar, recorrer el negocio, dibujar y probar con vos | Seguinos |
 | mar 05-01 | **Por mayor, desde el celular** | Proyecto real |  | Proyecto real | Tecnológico fluido, 24 s | La tienda mayorista real de KHAM recorrida en el celular: catálogo, cantidades y pedido | Mirá más en la web |
 | mié 06-01 | **Un precio, todos lados** | Venta directa |  | Motion tecnológico | Tecnológico fluido, 20 s | Cambiás un precio una vez y se actualiza en la web, el local y la lista de WhatsApp | DM PRECIOS |
@@ -77,3 +68,12 @@ Plan aparte en planificacion-reel2.json; la tarea semanal escribe los reel2.json
 | vie 22-01 | **¿A qué hora cierra tu web?** | Venta directa |  | Editorial | Tecnológico fluido, 20 s | Un cartel de horario de atención cuyos números se borran hasta quedar: SIEMPRE | DM PEDIDOS |
 | sáb 23-01 | **Pedí la reseña ahora** | Idea práctica |  | Motion tecnológico | Rápido, 20 s | El mejor momento para pedir una reseña es cuando te acaban de dar las gracias: un mensaje de dos líneas con el enlace | Guardate el mensaje |
 | dom 24-01 | **Cerramos a las ocho** | Humor | Diccionario de mostrador | Editorial | Humor con corte, 11 s | «Cerramos a las ocho: frase que activa a los clientes de las 19:58». El reloj tipográfico avanza y la puerta no se cierra nunca | Mandáselo a tu compañero de turno |
+| lun 25-01 | **El mozo de los sistemas** | Educativo | En criollo | Motion tecnológico | Educativo ágil, 22 s | Una integración explicada como un mozo: lleva el pedido de la mesa a la cocina y vuelve con la respuesta, sin que nadie se levante | Guardalo |
+| mar 26-01 | **Lo que cuesta la bolsa** | Idea práctica | Lo resolvés hoy | Editorial | Progresivo, 20 s | Un precio de venta al que se le van restando la bolsa, la comisión de la tarjeta, el envío y la etiqueta, hasta ver qué queda | Guardalo |
+| mié 27-01 | **Preguntale a Mirta** | Vida de dueño |  | Editorial | Editorial minimalista, 24 s | Pongamos que Mirta sabe dónde está todo. Las preguntas que recibe en un día llenan la página, y el lunes sale de vacaciones | Escribinos |
+| jue 28-01 | **hola@tunegocio** | Consejo tecnológico |  | Motion tecnológico | Educativo ágil, 20 s | Dos presupuestos idénticos llegan a la misma bandeja: uno desde un correo gratis con números y otro desde el dominio del negocio | ¿Desde qué correo escribís vos? |
+| vie 29-01 | **Armalo vos** | Proyecto real |  | Proyecto real | Rápido, 15 s | Recorrido rápido por la web real de Curnuta en el celular, siguiendo solo las decisiones que toma quien compra | Seguinos |
+| sáb 30-01 | **Antes del presupuesto** | Ítera por dentro | Puertas adentro | Editorial | Editorial minimalista, 16 s | Las preguntas que conviene contestar antes de pedir un sistema aparecen de a una, y la última es si hace falta hacerlo | Seguinos |
+| dom 31-01 | **Foto al lado de la ventana** | Idea práctica |  | Motion tecnológico | Rápido, 18 s | La misma remera fotografiada con flash y al lado de una ventana, en tres cambios que se hacen con el celular | Guardalo |
+| lun 01-02 | **El pedido del camino** | Venta directa |  | Motion tecnológico | Tecnológico fluido, 16 s | Un vendedor toma el pedido en la vereda de un almacén y el depósito lo empieza a armar antes de que vuelva a la camioneta | DM PEDIDOS |
+| mar 02-02 | **¿Me hacés precio?** | Humor |  | Editorial | Humor con corte, 12 s | El mismo regateo dicho de seis maneras, cada una más creativa, hasta que alguien pide descuento por ser zurdo | Mandáselo a quien atiende con vos |

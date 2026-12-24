@@ -27,10 +27,10 @@ const Orbit: React.FC<{d: number; children: React.ReactNode; from?: number; to?:
   );
 };
 
-const StatusBar: React.FC<{dark?: boolean}> = ({dark}) => (
+const StatusBar: React.FC<{dark?: boolean; time?: string}> = ({dark, time}) => (
   <div style={{height: 48, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '0 34px', fontSize: 18, fontWeight: 700,
     fontFamily: F.sans, color: dark ? '#fff' : C.text}}>
-    <span>9:41</span><span style={{opacity: 0.7}}>●●● ▮</span>
+    <span>{time || '9:41'}</span><span style={{opacity: 0.7}}>●●● ▮</span>
   </div>
 );
 
@@ -44,6 +44,7 @@ const Shot: React.FC<{src: string; y: number}> = ({src, y}) => (
 // ---------- PROYECTO REAL ----------
 export const Project: React.FC<SceneProps> = ({s, d, mode}) => {
   const f = useCurrentFrame();
+  const nivel = useIntermedio();
   const t = T.project(d, s);
   const img = s.image as string;
   const isMob = s.device === 'movil' || /movil/.test(img);
@@ -54,7 +55,8 @@ export const Project: React.FC<SceneProps> = ({s, d, mode}) => {
   const below = 290 + tl.lines.length * tl.size * 1.04 + 36;
   const shift = Math.max(0, below - 600);
   const scroll = (s.scroll ?? 20) / 100;
-  const prog = tw(f, 20, d - 10, 0, 1, ease.soft);
+  const desde = (s.scrollFrom ?? 0) / 100; // la captura puede arrancar más abajo
+  const pos = desde + tw(f, 20, d - 10, 0, 1, ease.soft) * (scroll - desde);
   const lw = 960, sw = lw * 0.88, pw = isMob ? 380 : 270;
   return (
     <Stage mode={mode} d={d}>
@@ -62,13 +64,13 @@ export const Project: React.FC<SceneProps> = ({s, d, mode}) => {
         {!isMob && (
           <div style={{position: 'absolute', left: (1080 - lw) / 2, top: 700 + shift, transform: 'translateZ(-40px)'}}>
             <Laptop w={lw}>
-              <div style={{width: sw, height: sw * 0.625, position: 'relative'}}><Shot src={webImg} y={prog * scroll} /></div>
+              <div style={{width: sw, height: sw * 0.625, position: 'relative'}}><Shot src={webImg} y={pos} /></div>
             </Laptop>
           </div>
         )}
         <div style={{position: 'absolute', left: isMob ? 120 : 700, top: isMob ? 640 + shift : 960 + shift, transform: `translateZ(${isMob ? 40 : 140}px) rotateY(${isMob ? 10 : -8}deg)`}}>
           <Phone w={pw} screenBg="#fff">
-            <Shot src={mobImg} y={prog * scroll} />
+            <Shot src={mobImg} y={pos} />
           </Phone>
         </div>
         {isMob && (
@@ -92,7 +94,7 @@ export const Project: React.FC<SceneProps> = ({s, d, mode}) => {
         {s.tag && s.title && <div style={{padding: '10px 20px', borderRadius: 30, border: `2px solid ${C.violet}33`, color: C.violet, fontFamily: F.sans, fontWeight: 650, fontSize: 26}}>{clean(s.tag)}</div>}
       </div>
       {!isMob && (s.points || []).length > 0 && (
-        <div style={{position: 'absolute', left: 90, top: Math.max(560, below), display: 'flex', gap: 14, flexWrap: 'wrap', maxWidth: 900}}>
+        <div style={{position: 'absolute', left: 90, top: nivel.on ? 1420 + shift : Math.max(560, below), display: 'flex', gap: 14, flexWrap: 'wrap', maxWidth: 900}}>
           {(s.points || []).map((p: string, i: number) => (
             <div key={i} style={{transform: `scale(${pop(f, t.points[i], 18)})`, display: 'flex', alignItems: 'center', gap: 10, padding: '12px 22px', borderRadius: 30,
               background: C.violet, color: '#fff', fontFamily: F.sans, fontWeight: 650, fontSize: 28, boxShadow: '0 14px 34px rgba(102,58,218,0.35)'}}>
@@ -116,7 +118,7 @@ export const Chat: React.FC<SceneProps> = ({s, d, mode}) => {
         <div style={{position: 'absolute', left: 300, top: 600, transform: 'rotateY(8deg)'}}>
           <Phone w={480} screenBg="#F1ECFA">
             <div style={{fontFamily: F.sans, color: C.text, height: '100%', display: 'flex', flexDirection: 'column'}}>
-              <StatusBar />
+              <StatusBar time={s.time} />
               <div style={{display: 'flex', alignItems: 'center', gap: 14, padding: '20px 24px 16px', background: '#fff', borderBottom: '1px solid #E6DEF8'}}>
                 <div style={{width: 56, height: 56, borderRadius: 28, background: 'linear-gradient(135deg,#9F86E8,#5C3BC4)', color: '#fff', display: 'flex',
                   alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 24}}>{clean(s.contact || 'Cliente').slice(0, 1)}</div>
@@ -161,7 +163,7 @@ export const PhoneNotifs: React.FC<SceneProps> = ({s, d, mode}) => {
           <Phone w={500} screenBg="#1B1236">
             <AbsoluteFill style={{background: 'radial-gradient(circle at 30% 20%, #7B55E8 0%, #3A2380 45%, #140C2C 100%)'}} />
             <div style={{position: 'relative', fontFamily: F.sans, color: '#fff'}}>
-              <StatusBar dark />
+              <StatusBar dark time={s.time} />
               <div style={{textAlign: 'center', marginTop: 50, fontSize: 30, fontWeight: 500, opacity: 0.8}}>{s.date || 'martes 15 de diciembre'}</div>
               <div style={{textAlign: 'center', fontSize: 150, fontWeight: 300, letterSpacing: '-0.04em', lineHeight: 1}}>{s.time || '9:41'}</div>
               <div style={{padding: '40px 20px', display: 'flex', flexDirection: 'column', gap: 14}}>

@@ -1,0 +1,61 @@
+{
+ "personaje": "loop",
+ "estilo": "motion-tech",
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Entró un pedido. |¿Y ahora qué?",
+   "seconds": 3.2,
+   "say": "Entró un pedido en tu tienda online. ¿Y ahora qué?"
+  },
+  {
+   "type": "phone",
+   "title": "Remera negra, |talle M",
+   "time": "16:20",
+   "date": "Sábado",
+   "notifications": [
+    "Nuevo pedido: remera negra, M"
+   ],
+   "seconds": 3.5,
+   "say": "Alguien compró una remera negra, talle eme. La venta recién empieza."
+  },
+  {
+   "type": "flow",
+   "title": "Lo que pasa |detrás",
+   "steps": [
+    "Se confirma el pago",
+    "Se descuenta del stock",
+    "Se arma la etiqueta",
+    "Se avisa al cliente"
+   ],
+   "seconds": 9,
+   "say": "Se confirma el pago. Se descuenta del stock, para no venderla dos veces. Se arma la etiqueta del envío. Y sale el aviso para el cliente."
+  },
+  {
+   "type": "chat",
+   "title": "Y nadie |pregunta",
+   "time": "16:21",
+   "contact": "Tu tienda",
+   "badge": "Aviso automático · ejemplo",
+   "messages": [
+    {
+     "text": "¡Hola! Ya estamos preparando tu remera"
+    },
+    {
+     "me": true,
+     "text": "¡Qué rápido! Gracias"
+    }
+   ],
+   "seconds": 4.5,
+   "say": "Así nadie tiene que escribirte: hola, ¿ya salió lo mío?",
+   "set": "telefono-podio-dia"
+  },
+  {
+   "type": "cta",
+   "text": "Cuatro pasos en |un clic.",
+   "sub": "Seguinos",
+   "seconds": 3.5,
+   "say": "Seguinos, que te mostramos cómo funciona lo que no se ve."
+  }
+ ]
+}

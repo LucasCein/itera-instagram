@@ -1,0 +1,54 @@
+{
+ "estilo": "editorial",
+ "scenes": [
+  {
+   "type": "lista",
+   "title": "Propósitos |2027",
+   "items": [
+    "Almorzar sentado"
+   ],
+   "seconds": 3,
+   "say": "Propósito número uno: almorzar sentado.",
+   "renglones": 4,
+   "letra": 52
+  },
+  {
+   "type": "lista",
+   "title": "Propósitos |2027",
+   "items": [
+    "Almorzar sentado",
+    "Cobrar a tiempo",
+    "Tomarme un feriado entero",
+    "No contestar desde la cama"
+   ],
+   "desde": 1,
+   "seconds": 7,
+   "say": "Dos: cobrar a tiempo. Tres: tomarme un feriado entero. Cuatro: no contestar mensajes desde la cama.",
+   "letra": 52
+  },
+  {
+   "type": "lista",
+   "title": "Con cumplir uno, |alcanza.",
+   "items": [
+    "Almorzar sentado",
+    "Cobrar a tiempo",
+    "Tomarme un feriado entero",
+    "No contestar desde la cama"
+   ],
+   "listos": true,
+   "tildar": [
+    0
+   ],
+   "seconds": 4.5,
+   "say": "¿Y si a fin de año cumpliste uno solo? Ya es un montón.",
+   "letra": 52
+  },
+  {
+   "type": "cta",
+   "text": "Buen año. Y |buen provecho.",
+   "sub": false,
+   "seconds": 4,
+   "say": "Buen año. Y buen provecho."
+  }
+ ]
+}

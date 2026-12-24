@@ -1,0 +1,56 @@
+{
+ "estilo": "editorial",
+ "scenes": [
+  {
+   "type": "pila",
+   "title": "¿Cuál es el |bueno?",
+   "items": [
+    "presupuesto.xlsx",
+    "presupuesto_final.xlsx",
+    "presupuesto_final_FINAL.xlsx",
+    "presupuesto_final_FINAL_v7.xlsx",
+    "presupuesto_final_FINAL_v7_ESTE_SI.xlsx"
+   ],
+   "seconds": 5,
+   "say": "Presupuesto. Presupuesto final. Presupuesto final final. Final final siete. Final final siete, este sí."
+  },
+  {
+   "type": "bigtext",
+   "text": "¿Cuál le |mandaste?",
+   "mode": "dia",
+   "seconds": 2.2,
+   "say": "¿Y cuál le mandaste al cliente?"
+  },
+  {
+   "type": "bigtext",
+   "text": "El |primero.",
+   "mode": "noche",
+   "seconds": 2.2,
+   "say": "El primero."
+  },
+  {
+   "type": "pila",
+   "title": "Puede haber uno |solo",
+   "items": [
+    "presupuesto_final.xlsx",
+    "presupuesto_final_FINAL.xlsx",
+    "presupuesto_final_FINAL_v7.xlsx",
+    "presupuesto_ESTE_SI.xlsx"
+   ],
+   "junta": "Presupuesto",
+   "detalle": [
+    "Siempre el último",
+    "Los cambios viejos, guardados atrás"
+   ],
+   "seconds": 4.5,
+   "say": "Puede haber uno solo: siempre el último, con los cambios viejos guardados atrás."
+  },
+  {
+   "type": "cta",
+   "text": "Vos sabés a quién |mandárselo.",
+   "sub": "Compartilo",
+   "seconds": 3,
+   "say": "Mandáselo a quien nombra así los archivos."
+  }
+ ]
+}

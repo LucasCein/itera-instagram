@@ -1,0 +1,11 @@
+Entró un pedido en tu tienda online. ¿Y ahora qué? 📦
+
+Lo que pasa detrás cuando la tienda está bien conectada:
+1. Se confirma el pago.
+2. Se descuenta del stock, para no vender dos veces lo mismo.
+3. Se arma la etiqueta del envío.
+4. Se avisa al cliente, así no tiene que preguntar.
+
+¿Cuál de estos pasos hacés hoy a mano? Contanos, y seguinos para ver más de lo que no se ve.
+
+#tiendaonline #ecommerce #tiendaderopa #ventasonline #pymesargentinas

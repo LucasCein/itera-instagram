@@ -8,6 +8,7 @@ export const MIN_SECONDS = {
   hook: 2.6, bigtext: 2.2, cta: 4.2, project: 4, storm: 3.2, chat: 3.6, loading: 3.4, compare: 3.6, calendar: 3.4,
   phone: 3.2, flow: 3.4, ecommerce: 3.8, sheet: 3, clock: 2.8, automation: 3.4, slider: 3, steps: 3.4, search: 3.6,
   problem: 3.4, dashboard: 3.4, boxes: 3.6, stat: 3, chaos: 5,
+  cartel: 2.6, grilla: 3.4, lista: 2.6, pila: 2.8, columnas: 4,
 };
 
 // Luz por defecto: noche para el problema, día para la solución.
@@ -16,6 +17,7 @@ export const DEFAULT_MODE = {
   compare: 'noche', slider: 'noche', stat: 'noche',
   project: 'dia', chat: 'dia', calendar: 'dia', phone: 'dia', flow: 'dia', ecommerce: 'dia', automation: 'dia', steps: 'dia',
   search: 'dia', dashboard: 'dia', boxes: 'dia',
+  cartel: 'dia', grilla: 'dia', lista: 'dia', pila: 'dia', columnas: 'dia',
 };
 export const modeOf = (s) => s.mode || (s.type === 'sheet' ? (s.mode === 'ok' ? 'dia' : 'noche') : DEFAULT_MODE[s.type]) || 'dia';
 
@@ -74,6 +76,19 @@ export const T = {
   dashboard: (d) => ({kpi: 18, chart: 30, alert: Math.round(d * 0.62)}),
   boxes: (d) => ({sales: spread(4, 24, Math.round(d * 0.52)), alert: Math.round(d * 0.62)}),
   stat: (d) => ({roll: [18, Math.round(18 + d * 0.45)]}),
+  cartel: (d) => ({tacha: Math.round(d * 0.55)}),
+  grilla: (d, s) => {
+    const filas = spread(len(s.rows) || 1, 20, Math.round(d * 0.62));
+    const hueco = filas.length > 1 ? filas[1] - filas[0] : 40;
+    return {filas, paso: Math.max(1, Math.floor((hueco * 0.9) / (s.cells ?? 10)))};
+  },
+  lista: (d, s) => {
+    const nuevos = Math.max(1, len(s.items) - (s.desde ?? 0));
+    const entra = spread(nuevos, 14, Math.max(40, d * 0.6));
+    return {items: (s.items || []).map((_, i) => (s.listos || i < (s.desde ?? 0) ? 0 : entra[i - (s.desde ?? 0)])), tilde: Math.round(d * (s.listos ? 0.3 : 0.75))};
+  },
+  pila: (d, s) => ({items: spread(len(s.items) || 1, 6, Math.max(50, d * 0.72)), junta: Math.round(d * 0.2)}),
+  columnas: (d, s) => ({items: spread(len(s.items) || 1, 8, Math.round(d * 0.44)), separa: Math.round(d * 0.62)}),
   chaos: (d) => ({w2: Math.round(d * 0.17), w3: Math.round(d * 0.42), sel: Math.round(d * 0.16), fly1: Math.round(d * 0.25),
     type1: Math.round(d * 0.34), fly2: Math.round(d * 0.5), type2: Math.round(d * 0.6), err: Math.round(d * 0.7)}),
 };
@@ -106,6 +121,11 @@ export const cuesFor = (s, d) => {
     case 'dashboard': c.push([t.kpi, 'data'], [t.alert, 'ding']); break;
     case 'boxes': each(t.sales, 'tick'); c.push([t.alert, 'pop']); break;
     case 'stat': c.push([t.roll[0], 'riser_short'], [t.roll[1], 'ding']); break;
+    case 'cartel': c.push([t.tacha, 'whoosh_soft']); break;
+    case 'grilla': each(t.filas, 'tick'); break;
+    case 'lista': if (!s.listos) each(t.items.slice(s.desde ?? 0), 'tick'); if (len(s.tildar)) c.push([t.tilde, 'ding']); break;
+    case 'pila': if (s.junta) c.push([t.junta, 'whoosh'], [t.junta + 26, 'ding']); else each(t.items, 'pop'); break;
+    case 'columnas': each(t.items, 'pop'); c.push([t.separa, 'whoosh'], [t.separa + 36, 'ding']); break;
     case 'chaos': c.push([22, 'pop'], [t.sel, 'select'], [t.fly1, 'whoosh'], [t.type1, 'type'], [t.fly2, 'whoosh'], [t.type2, 'type'], [t.err, 'error']); break;
   }
   return c;
