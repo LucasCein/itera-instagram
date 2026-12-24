@@ -1,0 +1,13 @@
+{
+  "voice": "Puck",
+  "style": "Alguien que cierra la puerta de casa de noche, bajito para no despertar a nadie, y le cuenta algo tierno y un poco gracioso a un amigo. Cálido, íntimo, con una sonrisa; frases cortas y pausas naturales, sin solemnidad ni tono de publicidad. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {"id": "z1", "text": "¿Y si en Reyes los zapatos los pusiéramos los grandes?"},
+    {"id": "z2", "text": "El de la obra pide un sábado."},
+    {"id": "z3", "text": "La de la cocina, comer sentada."},
+    {"id": "z4", "text": "El del kiosco, una siesta. Entera."},
+    {"id": "z5", "text": "Y al lado, uno chiquito: que mamá no mire el celu en la cena."},
+    {"id": "z6", "text": "La siesta no la podemos traer. Pero que los pedidos se anoten solos, sí."},
+    {"id": "z7", "text": "Y que el sábado vuelva a ser sábado."}
+  ]
+}
