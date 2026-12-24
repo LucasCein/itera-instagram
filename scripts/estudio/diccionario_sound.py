@@ -33,7 +33,10 @@ fx.add(roce(0.6, 1500, 1.0, 0.2), 0.0, 0.22)                                    
 for k in ('loc', 'sig', 'ya', 'ej', 'anio', 'ant'):
     hoja(Q[k], 0.26)
 for k in (0, 0.14):
-    fx.add(roce(0.17, 3300, 1.6, 0.03), Q['no'] + k, 0.42)
+    fx.add(roce(0.17, 3300, 1.6, 0.03), Q['no'] - 0.4 + k, 0.42)
+fx.add(fx.golpe(66, 0.35), Q['no'] + 0.04, 0.6)
+for i in range(26):                                                               # puntos suspensivos
+    fx.add(fx.tap(), 14.77 + i / 21, 0.10)
 escribe(Q['min'] + 0.35, Q['min'] + 1.6, n=11)
 fx.add(roce(0.18, 3300, 1.6, 0.03), Q['tampoco'], 0.4)
 escribe(Q['tarde'] + 0.1, Q['tarde'] + 0.8, n=8)
@@ -43,7 +46,8 @@ escribe(Q['que'] + 0.06, Q['que'] + 0.7, n=9)
 fx.add(roce(0.34, 2900, 1.4, 0.05), Q['que'] + 0.72, 0.4)
 fx.add(roce(0.12, 800, 0.8, 0.003), Q['tira'], 0.6)                               # se pega la tira
 fx.add(fx.golpe(75, 0.25), Q['tira'], 0.5)
-fx.add(fx.golpe(62, 0.3), Q['marzo'], 0.45)
+fx.add(fx.golpe(62, 0.35), Q['marzo'] + 0.08, 0.8)
+fx.add(roce(0.3, 3000, 1.4, 0.05), Q['anio'] + 0.38, 0.35)
 fx.add(roce(0.7, 1500, 1.0, 0.2), Q['comp'] + 0.05, 0.22)
 fx.add(fx.swish(0.5), Q['fin'], 0.22)
 fx.add(fx.tap(), Q['logo'], 0.35)

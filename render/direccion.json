@@ -1,0 +1,1 @@
+{"nombre": "direccion", "script": "scripts/estudio/direccion.py", "antes": ["python scripts/estudio/direccion_tex.py"], "total": 306, "partes": 6, "w": 810, "h": 1440, "samples": 24}

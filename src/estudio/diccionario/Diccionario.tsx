@@ -87,9 +87,12 @@ const Mano: React.FC<{t: number; pts: [number, number, number][]; sale: number}>
   return <Img src={staticFile(`${D}/mano.png`)} style={{position: 'absolute', width: 700, left: xa + (xb - xa) * k - 16 + fuera * 560, top: ya + (yb - ya) * k - 358 + v + fuera * 300, filter: 'drop-shadow(16px 30px 22px rgba(40,20,8,.45))'}} />;
 };
 
+/** Palabras que aparecen cuando se dicen. */
+const Dicho: React.FC<{t: number; s: string; a: number[]}> = ({t, s, a}) => <>{s.split(' ').map((p, i) => <span key={i} style={{opacity: t >= a[i] ? 1 : 0}}>{p}{i < a.length - 1 ? ' ' : ''}</span>)}</>;
+
 // ---------------------------------------------------------------- la página
 const Pagina: React.FC<{t: number}> = ({t}) => {
-  const tacha = tw(t, Q.no, Q.no + 0.16, 0, 1, E.io), tacha2 = tw(t, Q.no + 0.14, Q.no + 0.3, 0, 1, E.io);
+  const tacha = tw(t, Q.no - 0.4, Q.no - 0.22, 0, 1, E.io), tacha2 = tw(t, Q.no - 0.2, Q.no - 0.04, 0, 1, E.io);
   const cae = tw(t, Q.tira - 0.16, Q.tira, 0, 1, E.in);
   const golpe = t > Q.tira ? Math.exp(-(t - Q.tira) * 13) * Math.sin((t - Q.tira) * 50) : 0;
   const resalta = tw(t, -0.35, 0.55, 0, 1, E.io), resalta2 = tw(t, Q.comp + 0.05, Q.comp + 0.75, 0, 1, E.io);
@@ -110,8 +113,8 @@ const Pagina: React.FC<{t: number}> = ({t}) => {
           <div style={{position: 'absolute', top: 1505, fontSize: 44, whiteSpace: 'nowrap'}}><i>loc. adv.</i> (De <i>ahora</i>, «algún día».)</div>
           <div style={{position: 'absolute', top: 1566, fontSize: 60, whiteSpace: 'nowrap', letterSpacing: -0.5}}><b>1.</b> En este momento; <b>ya mismo.</b></div>
           <div style={{position: 'absolute', top: 1662, fontSize: 50, lineHeight: 1.26, whiteSpace: 'nowrap'}}><b>2.</b> Enseguida. <b>3.</b> En un rato, sin falta.<br /><b>4.</b> Apenas cuelgue con vos.<br /><b>5.</b> Cuando me paguen a mí.<br /><b>6.</b> ¿No te llegó?</div>
-          <div style={{position: 'absolute', top: 1984, fontSize: 58, lineHeight: 1.2, whiteSpace: 'nowrap'}}><i>Ej.:</i> —¿Y la transferencia?<br />—<i>Ahora te lo paso.</i> <span style={{fontSize: 46}}>(14/3/2019)</span></div>
-          <div style={{position: 'absolute', top: 2160, fontSize: 66, whiteSpace: 'nowrap', letterSpacing: -0.8}}><i>Ant.:</i> <b>comprobante adjunto.</b></div>
+          <div style={{position: 'absolute', top: 1984, opacity: t > Q.ej - 0.05 ? 1 : 0, fontSize: 58, lineHeight: 1.2, whiteSpace: 'nowrap'}}><i>Ej.:</i> —¿Y la transferencia?<br />—<i>Ahora te lo paso.</i> <span style={{fontSize: 46}}>(14/3/2019)</span></div>
+          <div style={{position: 'absolute', top: 2160, opacity: t > Q.ant - 0.05 ? 1 : 0, fontSize: 66, whiteSpace: 'nowrap', letterSpacing: -0.8}}><i>Ant.:</i> <b>comprobante adjunto.</b></div>
         </div>
         <Bloque x={X1} y={2292} es={DESPUES} />
       </div>
@@ -121,6 +124,7 @@ const Pagina: React.FC<{t: number}> = ({t}) => {
         {trazo('M66 1628 C200 1602 380 1616 552 1566', tw(t, Q.tampoco, Q.tampoco + 0.17, 0, 1, E.io))}
         {trazo('M72 1776 C200 1754 350 1760 512 1714', tw(t, Q.lunes - 0.2, Q.lunes - 0.05, 0, 1, E.io))}
         {trazo('M66 2152 C180 2128 360 2130 548 2092 M96 2176 C220 2152 380 2150 520 2122', tw(t, Q.que + 0.72, Q.que + 1.05, 0, 1, E.io), 8)}
+        {trazo(`M${X1 + 545} 2050 C${X1 + 620} 2028 ${X1 + 690} 2046 ${X1 + 684} 2092 C${X1 + 676} 2136 ${X1 + 508} 2140 ${X1 + 500} 2094 C${X1 + 496} 2054 ${X1 + 590} 2030 ${X1 + 655} 2044`, tw(t, Q.anio + 0.35, Q.anio + 0.85, 0, 1, E.io), 8)}
       </svg>
       <AMano t={t} a={Q.min + 0.35} b={Q.min + 1.6} x={64} y={1560} w={560} texto="en 5 minutos" size={122} rot={-5} />
       <AMano t={t} a={Q.tarde + 0.1} b={Q.tarde + 0.8} x={76} y={1706} w={560} texto="a la tarde" size={128} rot={-5} />
@@ -131,8 +135,10 @@ const Pagina: React.FC<{t: number}> = ({t}) => {
         <div style={{position: 'absolute', left: X1 - 36, top: 1570 - 420 * (1 - cae), width: 985, height: 402, transform: `rotate(${1.1 + 9 * (1 - cae) + golpe * 1.2}deg) scale(${1 + 0.35 * (1 - cae)})`, background: '#FFFDF6', boxShadow: `${4 + 60 * (1 - cae)}px ${10 + 160 * (1 - cae)}px ${18 + 90 * (1 - cae)}px rgba(50,28,6,${0.42 - 0.2 * (1 - cae)}), inset 0 0 0 1.5px rgba(120,90,40,.18)`, clipPath: 'polygon(-20% -80%, 120% -80%, 120% 130%, -20% 130%)', fontFamily: LIBRO, color: TINTA}}>
           <div style={{position: 'absolute', inset: 0, background: `url(${staticFile(`${D}/papel.jpg`)})`, backgroundSize: '700px', mixBlendMode: 'multiply', opacity: 0.5}} />
           <div style={{position: 'absolute', left: 48, top: 18, fontSize: 32, letterSpacing: 7, fontWeight: 700, color: ROJO}}>FE DE ERRATAS</div>
-          <div style={{position: 'absolute', left: 48, top: 62, fontSize: 90, lineHeight: 1.12, letterSpacing: -1.6, whiteSpace: 'nowrap'}}>Unidad de tiempo<br /><span style={{opacity: t > 13.1 ? 1 : 0}}>que va de cinco minutos</span><br /><b style={{opacity: t >= Q.marzo ? 1 : 0}}>a marzo.</b></div>
-          {t > 15.1 && t < Q.marzo && Math.floor(t * 4) % 2 === 0 && <div style={{position: 'absolute', left: 52, top: 284, width: 6, height: 82, background: TINTA}} />}
+          <div style={{position: 'absolute', left: 48, top: 62, fontSize: 90, lineHeight: 1.12, letterSpacing: -1.6, whiteSpace: 'nowrap'}}><Dicho t={t} s="Unidad de tiempo" a={[11.72, 12.2, 12.38]} /><br /><Dicho t={t} s="que va de cinco minutos" a={[13.12, 13.3, 13.55, 13.75, 14.15]} />
+            {/* la espera: puntos suspensivos que no terminan nunca */}
+            <br /><span style={{letterSpacing: 5}}>{t < Q.marzo ? '.'.repeat(Math.max(0, Math.min(26, Math.floor((t - 14.72) * 21)))) : ''}</span></div>
+          {t >= Q.marzo && <div style={{position: 'absolute', left: 40, top: 214, fontFamily: LIBRO, fontWeight: 700, fontSize: 196, lineHeight: 1, letterSpacing: -7, color: ROJO, whiteSpace: 'nowrap', mixBlendMode: 'multiply', transformOrigin: '30% 60%', transform: `rotate(-3.5deg) scale(${1 + 0.9 * (1 - tw(t, Q.marzo, Q.marzo + 0.1, 0, 1, E.in))})`}}>a marzo.</div>}
         </div>
       )}
       <Mano t={t} sale={Q.tampoco + 0.2} pts={[[Q.min + 0.3, 80, 1660], [Q.min + 1.6, 545, 1615], [Q.tampoco - 0.08, 72, 1628], [Q.tampoco + 0.17, 552, 1568]]} />
@@ -151,15 +157,15 @@ const PLANOS: [number, C, C][] = [
   [Q.loc, [835, 1530, 2.35, 3, 18], [870, 1530, 2.45, 3, 16]],
   [Q.sig, [1010, 1570, 1.24, -1, 8], [1010, 1574, 1.28, -1, 8]],
   [Q.ya, [1250, 1604, 2.35, -4, 20], [1270, 1604, 2.7, -4, 20]],
-  [Q.no - 0.1, [1010, 1620, 1.22, 2, 8], [1010, 1620, 1.17, 2, 8]],
+  [Q.no - 0.5, [1010, 1620, 1.22, 2, 8], [1010, 1620, 1.17, 2, 8]],
   [Q.min, [330, 1610, 1.78, 3, 14], [345, 1610, 1.88, 2, 12]],
   [Q.tarde - 0.04, [320, 1765, 1.95, -5, 16], [320, 1765, 2.05, -5, 16]],
   [Q.lunes, [330, 1880, 1.72, 4, 12], [330, 1890, 1.76, 4, 12]],
   [Q.que, [340, 1960, 1.5, -3, 12], [335, 2030, 1.78, -3, 12]],
   [Q.tira - 0.22, [1062, 1740, 0.98, -2, 6], [1062, 1748, 1.06, -1, 6]],
-  [Q.marzo, [825, 1862, 2.2, 3, 18], [835, 1862, 2.36, 3, 16]],
+  [Q.marzo, [1045, 1840, 1.13, 3, 10], [1045, 1840, 1.19, 2, 10]],
   [Q.ej, [1010, 2030, 1.2, -2, 10], [1000, 2040, 1.26, -2, 10]],
-  [Q.anio, [1230, 2090, 2.1, 4, 18], [1250, 2090, 2.3, 4, 18]],
+  [Q.anio, [1130, 2078, 1.75, 4, 14], [1140, 2078, 1.95, 4, 14]],
   [Q.ant, [800, 2200, 1.75, -3, 14], [800, 2200, 1.8, -3, 14]],
   [Q.comp, [995, 2205, 1.3, 1, 10], [995, 2208, 1.36, 0, 8]],
 ];
@@ -174,7 +180,7 @@ export const Diccionario: React.FC<{withAudio?: boolean; fondo?: number}> = ({wi
   const k = tw(t, PLANOS[i][0], b, 0, 1, E.out);
   const z = tw(t, Q.fin, Q.fin + 0.75, 0, 1, E.io);
   const c = PLANOS[i][1].map((v, j) => v + (PLANOS[i][2][j] - v) * k).map((v, j) => v + ([W / 2, H / 2 + 40, 0.395, -5, 0][j] - v) * z);
-  const tiem = [Q.no, Q.tira].reduce((s, a) => t >= a ? s + Math.exp(-(t - a) * 11) * Math.sin((t - a) * 62) * 15 : s, 0);
+  const tiem = [Q.no, Q.tira, Q.marzo].reduce((s, a) => t >= a ? s + Math.exp(-(t - a) * 11) * Math.sin((t - a) * 62) * 15 : s, 0);
   const cerca = Math.min(1, Math.max(0, (c[2] - 0.9) / 0.8)) * (1 - z);
   const pulso = (s: string) => (random(s + Math.floor(t * 8)) - 0.5) * 1.6;
   const logo = (a: number, d = 0.35) => tw(t, Q.logo + a, Q.logo + a + d, 0, 1, E.out);
@@ -193,6 +199,16 @@ export const Diccionario: React.FC<{withAudio?: boolean; fondo?: number}> = ({wi
       {/* sol de ventana, con la sombra de los parantes */}
       <AbsoluteFill style={{mixBlendMode: 'multiply', opacity: 1 - 0.55 * z, background: `linear-gradient(${112 + t * 0.35}deg, rgba(74,44,20,.36) 0%, rgba(74,44,20,.22) 17%, rgba(74,44,20,0) 25%, rgba(74,44,20,0) 47%, rgba(74,44,20,.15) 51%, rgba(74,44,20,.15) 54%, rgba(74,44,20,0) 58%, rgba(74,44,20,0) 80%, rgba(74,44,20,.24) 100%)`}} />
       <AbsoluteFill style={{mixBlendMode: 'soft-light', background: 'radial-gradient(70% 45% at 62% 40%, rgba(255,240,196,.55), rgba(255,240,196,0) 100%)'}} />
+      {/* «No.» a pantalla completa */}
+      {t >= Q.no + 0.04 && t < Q.min && (
+        <AbsoluteFill style={{background: AMARILLO}}>
+          <AbsoluteFill style={{background: `url(${staticFile(`${D}/papel.jpg`)})`, backgroundSize: '1400px', mixBlendMode: 'multiply'}} />
+          <AbsoluteFill style={{maskImage: `url(${staticFile(`${D}/tinta.png`)})`, maskSize: '1500px', WebkitMaskImage: `url(${staticFile(`${D}/tinta.png`)})`, WebkitMaskSize: '1500px'}}>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontFamily: LIBRO, fontWeight: 700, fontSize: 680, lineHeight: 1, letterSpacing: -34, color: TINTA, transform: `translateY(${tiem * 1.4}px) rotate(-3deg) scale(${1.16 - 0.16 * tw(t, Q.no + 0.04, Q.no + 0.16, 0, 1, E.out)})`}}>No.</div>
+          </AbsoluteFill>
+          <AbsoluteFill style={{background: 'linear-gradient(112deg, rgba(74,44,20,.34) 0%, rgba(74,44,20,.2) 17%, rgba(74,44,20,0) 25%, rgba(74,44,20,0) 80%, rgba(74,44,20,.24) 100%)', mixBlendMode: 'multiply'}} />
+        </AbsoluteFill>
+      )}
       {/* cierre */}
       {t >= Q.logo && (
         <div style={{position: 'absolute', left: 0, right: 0, top: 1478, textAlign: 'center', color: '#24163E'}}>
