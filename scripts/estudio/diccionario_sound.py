@@ -47,10 +47,12 @@ fx.add(roce(0.34, 2900, 1.4, 0.05), Q['que'] + 0.72, 0.4)
 fx.add(roce(0.12, 800, 0.8, 0.003), Q['tira'], 0.6)                               # se pega la tira
 fx.add(fx.golpe(75, 0.25), Q['tira'], 0.5)
 fx.add(fx.golpe(62, 0.35), Q['marzo'] + 0.08, 0.8)
-fx.add(roce(0.3, 3000, 1.4, 0.05), Q['anio'] + 0.38, 0.35)
+fx.add(roce(0.3, 3000, 1.4, 0.05), Q['anio'] + 0.7, 0.35)
 fx.add(roce(0.7, 1500, 1.0, 0.2), Q['comp'] + 0.05, 0.22)
 fx.add(fx.swish(0.5), Q['fin'], 0.22)
 fx.add(fx.tap(), Q['logo'], 0.35)
+fx.add(fx.golpe(58, 0.35), Q['marzo'] + 0.52, 0.55)
+fx.add(fx.golpe(70, 0.3), Q['anio'] + 0.04, 0.5)
 
 ACORDES = [(36, 60, 64, 67), (43, 59, 62, 67), (41, 60, 65, 69), (43, 59, 65, 67)]
 musica = musica_calma(Q['dur'], ACORDES, timbre='nylon', paso=0.95, seed=72, desde=0.5)

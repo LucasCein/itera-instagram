@@ -810,6 +810,86 @@
       "turno": "reel",
       "archivo": null,
       "solucion": "La tienda online sigue tomando pedidos con el local cerrado y avisa cuándo se entregan"
+    },
+    {
+      "fecha": "2027-02-05",
+      "turno": "reel",
+      "titulo": "El recorrido de Ramiro",
+      "proposito": "venta",
+      "cierre": "consulta",
+      "ritmo": "tech-fluido",
+      "duracion": 20,
+      "estilo": "experimental",
+      "tecnica": "trazo",
+      "guion": "dinamico",
+      "caso": "Ramiro, inmobiliaria",
+      "servicio": "web: fichas de propiedades",
+      "publico": "inmobiliarias",
+      "objetivo": "conseguir clientes",
+      "concepto": "Pongamos que Ramiro tiene una inmobiliaria: una sola línea dibuja el plano de un dos ambientes, sale por la puerta y se vuelve el mapa de las seis visitas del día, un garabato imposible; con la ficha completa en la web, el garabato se estira hasta ser una sola visita",
+      "gancho": "Un plano dibujado de un trazo del que se escapa la línea por la puerta",
+      "mensaje": "Una ficha completa ahorra las visitas que no iban a ningún lado",
+      "narrativa": "transformación sorprendente",
+      "direccionArtistica": "Papel de arquitecto azul, tiza blanca y un solo color para Ramiro",
+      "musica": "Contrabajo pellizcado, muy espaciado",
+      "cta": "INMUEBLES",
+      "referencias": [
+        "Ordinary Folk"
+      ],
+      "archivo": null
+    },
+    {
+      "fecha": "2027-02-06",
+      "turno": "reel",
+      "titulo": "La murga del mostrador",
+      "proposito": "humor",
+      "cierre": "compartir",
+      "ritmo": "humor-corte",
+      "duracion": 20,
+      "estilo": "personajes",
+      "tecnica": "ilustracion-2d",
+      "guion": "dinamico",
+      "servicio": "comunidad: Carnaval",
+      "publico": "comercios minoristas",
+      "objetivo": "alcance orgánico",
+      "concepto": "Fin de semana de Carnaval: una murga desfila entre las góndolas y canta lo que se escucha todo el año del otro lado del mostrador: «¿me hacés precio?», «¿no tenés más chico?», «miro nomás»",
+      "gancho": "Un bombo entra al almacén a las nueve de la mañana",
+      "mensaje": "Las frases de siempre, pero con bombo",
+      "narrativa": "humor",
+      "direccionArtistica": "Gouache con lentejuelas, levitas de colores, banderines y papel picado entre latas",
+      "musica": "Bombo con platillo, lejos y bajito",
+      "cta": "Mandáselo a quien atiende con vos",
+      "referencias": [
+        "BUCK"
+      ],
+      "archivo": null
+    },
+    {
+      "fecha": "2027-02-07",
+      "turno": "reel",
+      "titulo": "Dos segundos en el aire",
+      "proposito": "idea",
+      "serie": "Lo resolvés hoy",
+      "cierre": "guardar",
+      "ritmo": "progresivo",
+      "duracion": 16,
+      "estilo": "3d-conceptual",
+      "tecnica": "3d",
+      "guion": "dinamico",
+      "servicio": "idea práctica: copia de seguridad",
+      "publico": "pymes",
+      "objetivo": "educar",
+      "concepto": "Un celular se cae al balde de limpiar en cámara lentísima y mientras cae se le salen volando los chats, los pedidos y las fotos; el video rebobina, hace la copia y lo vuelve a dejar caer",
+      "gancho": "Un celular a mitad de caída sobre un balde con agua",
+      "mensaje": "Hacé hoy la copia de seguridad del celular del negocio",
+      "narrativa": "historia que rebobina",
+      "direccionArtistica": "Trastienda con luz de mañana, agua y espuma reales, papelitos suspendidos",
+      "musica": "Un solo marimbín que se frena y vuelve",
+      "cta": "Guardalo y hacé la copia ahora",
+      "referencias": [
+        "FutureDeluxe"
+      ],
+      "archivo": null
     }
   ]
 }

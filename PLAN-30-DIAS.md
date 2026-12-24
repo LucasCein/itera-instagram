@@ -4,9 +4,9 @@
 
 Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.
 
-**Para qué sirve cada pieza (los dos turnos):** Venta directa 9 · Idea práctica 8 · Humor 7 · Educativo 6 · Vida de dueño 6 · Proyecto real 6 · Emocional 5 · Ítera por dentro 5 · Consejo tecnológico 5 · Crecimiento 3
+**Para qué sirve cada pieza (los dos turnos):** Venta directa 10 · Idea práctica 9 · Humor 8 · Educativo 6 · Vida de dueño 6 · Proyecto real 6 · Emocional 5 · Ítera por dentro 5 · Consejo tecnológico 5 · Crecimiento 3
 
-**Estilos de las 12:00:** Cinematográfico 8 · Editorial 5 · Experimental 6 · Proyecto real 2 · Motion tecnológico 2 · Personajes 4 · 3D conceptual 3
+**Estilos de las 12:00:** Cinematográfico 8 · Editorial 5 · Experimental 7 · Proyecto real 2 · Motion tecnológico 2 · Personajes 5 · 3D conceptual 4
 
 | Día | Video | Para qué | Serie | Técnica | Ritmo | Idea | Cierre |
 |---|---|---|---|---|---|---|---|
@@ -40,6 +40,9 @@ Es una guía móvil: antes de producir cada video se comparan tres propuestas y 
 | mar 02-02 | **El audio de cuatro minutos** | Vida de dueño |  | collage-foto | Progresivo, 24 s | Un proveedor manda un audio de 4:12; mientras suena, el mate se enfría, cambia la luz y le crece la barba a la foto del almanaque; en el minuto 3:50 dice lo único que importaba. Remate útil: pasar el audio a texto (verificar el camino del menú antes de producir) | Pedidos por formulario. Escribinos |
 | mié 03-02 | **La galletita** | Educativo | En criollo | 3d | 3D hipnótico, 18 s | Una galletita con un papelito adentro, como las de la fortuna: «este ya entró», «dejó dos cosas en el carrito», «habla español». Eso es una cookie: una notita que la web te deja para acordarse de vos | Guardalo para cuando te pregunten |
 | jue 04-02 | **Cerrado por vacaciones** | Crecimiento | La primera vez | ilustracion-2d | Cine emocional, 26 s | La primera vez que se animan a cerrar una semana: escriben el cartel, vuelven tres veces a mirar si cerraron el gas, y en la ruta el local va quedando chiquito en el espejo | Tiendas online. Escribinos |
+| vie 05-02 | **El recorrido de Ramiro** | Venta directa |  | trazo | Tecnológico fluido, 20 s | Pongamos que Ramiro tiene una inmobiliaria: una sola línea dibuja el plano de un dos ambientes, sale por la puerta y se vuelve el mapa de las seis visitas del día, un garabato imposible; con la ficha completa en la web, el garabato se estira hasta ser una sola visita | INMUEBLES |
+| sáb 06-02 | **La murga del mostrador** | Humor |  | ilustracion-2d | Humor con corte, 20 s | Fin de semana de Carnaval: una murga desfila entre las góndolas y canta lo que se escucha todo el año del otro lado del mostrador: «¿me hacés precio?», «¿no tenés más chico?», «miro nomás» | Mandáselo a quien atiende con vos |
+| dom 07-02 | **Dos segundos en el aire** | Idea práctica | Lo resolvés hoy | 3d | Progresivo, 16 s | Un celular se cae al balde de limpiar en cámara lentísima y mientras cae se le salen volando los chats, los pedidos y las fotos; el video rebobina, hace la copia y lo vuelve a dejar caer | Guardalo y hacé la copia ahora |
 
 ## Reel de las 19:00 (nivel intermedio)
 

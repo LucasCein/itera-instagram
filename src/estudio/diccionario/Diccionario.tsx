@@ -124,7 +124,7 @@ const Pagina: React.FC<{t: number}> = ({t}) => {
         {trazo('M66 1628 C200 1602 380 1616 552 1566', tw(t, Q.tampoco, Q.tampoco + 0.17, 0, 1, E.io))}
         {trazo('M72 1776 C200 1754 350 1760 512 1714', tw(t, Q.lunes - 0.2, Q.lunes - 0.05, 0, 1, E.io))}
         {trazo('M66 2152 C180 2128 360 2130 548 2092 M96 2176 C220 2152 380 2150 520 2122', tw(t, Q.que + 0.72, Q.que + 1.05, 0, 1, E.io), 8)}
-        {trazo(`M${X1 + 545} 2050 C${X1 + 620} 2028 ${X1 + 690} 2046 ${X1 + 684} 2092 C${X1 + 676} 2136 ${X1 + 508} 2140 ${X1 + 500} 2094 C${X1 + 496} 2054 ${X1 + 590} 2030 ${X1 + 655} 2044`, tw(t, Q.anio + 0.35, Q.anio + 0.85, 0, 1, E.io), 8)}
+        {trazo(`M${X1 + 545} 2050 C${X1 + 620} 2028 ${X1 + 690} 2046 ${X1 + 684} 2092 C${X1 + 676} 2136 ${X1 + 508} 2140 ${X1 + 500} 2094 C${X1 + 496} 2054 ${X1 + 590} 2030 ${X1 + 655} 2044`, tw(t, Q.anio + 0.68, Q.anio + 1.15, 0, 1, E.io), 8)}
       </svg>
       <AMano t={t} a={Q.min + 0.35} b={Q.min + 1.6} x={64} y={1560} w={560} texto="en 5 minutos" size={122} rot={-5} />
       <AMano t={t} a={Q.tarde + 0.1} b={Q.tarde + 0.8} x={76} y={1706} w={560} texto="a la tarde" size={128} rot={-5} />
@@ -150,6 +150,16 @@ const Pagina: React.FC<{t: number}> = ({t}) => {
   );
 };
 
+const Golpe: React.FC<{t: number; a: number; b: number; texto: string; size: number; top: number; fondo: string; tinta: string; rot?: number; dy?: number}> = ({t, a, b, texto, size, top, fondo, tinta, rot = -3, dy = 0}) => t < a || t >= b ? null : (
+  <AbsoluteFill style={{background: fondo}}>
+    <AbsoluteFill style={{background: `url(${staticFile(`${D}/papel.jpg`)})`, backgroundSize: '1400px', mixBlendMode: 'multiply'}} />
+    <AbsoluteFill style={{maskImage: `url(${staticFile(`${D}/tinta.png`)})`, maskSize: '1500px', WebkitMaskImage: `url(${staticFile(`${D}/tinta.png`)})`, WebkitMaskSize: '1500px'}}>
+      <div style={{position: 'absolute', left: -200, right: -200, top, textAlign: 'center', whiteSpace: 'nowrap', fontFamily: LIBRO, fontWeight: 700, fontSize: size, lineHeight: 1, letterSpacing: -size * 0.05, color: tinta, fontVariantNumeric: 'lining-nums', transform: `translateY(${dy}px) rotate(${rot}deg) scale(${1.16 - 0.16 * tw(t, a, a + 0.12, 0, 1, E.out) + 0.03 * (t - a)})`}}>{texto}</div>
+    </AbsoluteFill>
+    <AbsoluteFill style={{background: 'linear-gradient(112deg, rgba(40,20,20,.42) 0%, rgba(40,20,20,.24) 17%, rgba(40,20,20,0) 25%, rgba(40,20,20,0) 72%, rgba(40,20,20,.34) 100%)', mixBlendMode: 'multiply'}} />
+  </AbsoluteFill>
+);
+
 // ---------------------------------------------------------------- cámara: [segundo, desde(x, y, escala, giro, inclinación), hasta]
 type C = [number, number, number, number, number];
 const PLANOS: [number, C, C][] = [
@@ -163,6 +173,8 @@ const PLANOS: [number, C, C][] = [
   [Q.lunes, [330, 1880, 1.72, 4, 12], [330, 1890, 1.76, 4, 12]],
   [Q.que, [340, 1960, 1.5, -3, 12], [335, 2030, 1.78, -3, 12]],
   [Q.tira - 0.22, [1062, 1740, 0.98, -2, 6], [1062, 1748, 1.06, -1, 6]],
+  [13.05, [1010, 1722, 1.18, 2, 8], [1010, 1735, 1.24, 1, 8]],
+  [14.68, [835, 1830, 1.75, -3, 14], [1080, 1838, 1.9, -1, 12]],
   [Q.marzo, [1045, 1840, 1.13, 3, 10], [1045, 1840, 1.19, 2, 10]],
   [Q.ej, [1010, 2030, 1.2, -2, 10], [1000, 2040, 1.26, -2, 10]],
   [Q.anio, [1130, 2078, 1.75, 4, 14], [1140, 2078, 1.95, 4, 14]],
@@ -197,18 +209,12 @@ export const Diccionario: React.FC<{withAudio?: boolean; fondo?: number}> = ({wi
         <AbsoluteFill key={dir} style={{backdropFilter: `blur(${9 * cerca}px)`, maskImage: `linear-gradient(${dir}, transparent 66%, #000 98%)`, WebkitMaskImage: `linear-gradient(${dir}, transparent 66%, #000 98%)`}} />
       ))}
       {/* sol de ventana, con la sombra de los parantes */}
-      <AbsoluteFill style={{mixBlendMode: 'multiply', opacity: 1 - 0.55 * z, background: `linear-gradient(${112 + t * 0.35}deg, rgba(74,44,20,.36) 0%, rgba(74,44,20,.22) 17%, rgba(74,44,20,0) 25%, rgba(74,44,20,0) 47%, rgba(74,44,20,.15) 51%, rgba(74,44,20,.15) 54%, rgba(74,44,20,0) 58%, rgba(74,44,20,0) 80%, rgba(74,44,20,.24) 100%)`}} />
-      <AbsoluteFill style={{mixBlendMode: 'soft-light', background: 'radial-gradient(70% 45% at 62% 40%, rgba(255,240,196,.55), rgba(255,240,196,0) 100%)'}} />
-      {/* «No.» a pantalla completa */}
-      {t >= Q.no + 0.04 && t < Q.min && (
-        <AbsoluteFill style={{background: AMARILLO}}>
-          <AbsoluteFill style={{background: `url(${staticFile(`${D}/papel.jpg`)})`, backgroundSize: '1400px', mixBlendMode: 'multiply'}} />
-          <AbsoluteFill style={{maskImage: `url(${staticFile(`${D}/tinta.png`)})`, maskSize: '1500px', WebkitMaskImage: `url(${staticFile(`${D}/tinta.png`)})`, WebkitMaskSize: '1500px'}}>
-            <div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontFamily: LIBRO, fontWeight: 700, fontSize: 680, lineHeight: 1, letterSpacing: -34, color: TINTA, transform: `translateY(${tiem * 1.4}px) rotate(-3deg) scale(${1.16 - 0.16 * tw(t, Q.no + 0.04, Q.no + 0.16, 0, 1, E.out)})`}}>No.</div>
-          </AbsoluteFill>
-          <AbsoluteFill style={{background: 'linear-gradient(112deg, rgba(74,44,20,.34) 0%, rgba(74,44,20,.2) 17%, rgba(74,44,20,0) 25%, rgba(74,44,20,0) 80%, rgba(74,44,20,.24) 100%)', mixBlendMode: 'multiply'}} />
-        </AbsoluteFill>
-      )}
+      <AbsoluteFill style={{mixBlendMode: 'multiply', opacity: 1 - 0.7 * z, background: `linear-gradient(${112 + t * 0.35}deg, rgba(58,34,44,.86) 0%, rgba(58,34,44,.66) 14%, rgba(58,34,44,0) 23%, rgba(58,34,44,0) 45%, rgba(58,34,44,.42) 49%, rgba(58,34,44,.42) 52%, rgba(58,34,44,0) 56%, rgba(58,34,44,0) 74%, rgba(58,34,44,.62) 92%, rgba(58,34,44,.78) 100%)`}} />
+      <AbsoluteFill style={{mixBlendMode: 'soft-light', background: 'radial-gradient(70% 45% at 62% 40%, rgba(255,232,170,.75), rgba(255,232,170,0) 100%)'}} />
+      {/* tres golpes a pantalla completa */}
+      <Golpe t={t} a={Q.no + 0.04} b={Q.min} texto="No." size={680} top={560} fondo={AMARILLO} tinta={TINTA} dy={tiem * 1.4} />
+      <Golpe t={t} a={Q.marzo + 0.5} b={Q.ej} texto="marzo." size={385} top={690} fondo="#D3202C" tinta="#FFF3D6" rot={-6} />
+      <Golpe t={t} a={Q.anio + 0.02} b={Q.anio + 0.62} texto="2019" size={500} top={620} fondo="#1B1614" tinta={AMARILLO} rot={3} />
       {/* cierre */}
       {t >= Q.logo && (
         <div style={{position: 'absolute', left: 0, right: 0, top: 1478, textAlign: 'center', color: '#24163E'}}>
