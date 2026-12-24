@@ -693,7 +693,7 @@
    "cierre": "consulta",
    "ritmo": "tech-fluido",
    "duracion": 16,
-   "estilo": "motion-tech",
+   "estilo": "editorial",
    "servicio": "software: ventas en la calle",
    "publico": "distribuidoras",
    "objetivo": "conseguir clientes",
@@ -701,11 +701,11 @@
    "gancho": "El pedido llegó antes que el vendedor",
    "mensaje": "Lo que se vende en la calle aparece al instante en el depósito",
    "narrativa": "demostración de funcionalidad",
-   "direccionArtistica": "Celular en la calle a la mañana, corte a la laptop del depósito",
+   "direccionArtistica": "Mapa tipográfico del recorrido en papel verde, el renglón del pedido viaja del almacén al depósito",
    "musica": "Pulso de caminata",
    "cta": "DM PEDIDOS",
    "referencias": [
-    "Ordinary Folk"
+    "Studio Dumbar"
    ],
    "turno": "reel2",
    "archivo": null

@@ -20,7 +20,7 @@
    "type": "project",
    "image": "projects/ceyba-interno-movil.jpg",
    "device": "movil",
-   "title": "Cada obra con |su ficha",
+   "title": "Una ficha |por obra",
    "url": "Demo del sistema de Ceyba",
    "points": [],
    "scroll": 100,
