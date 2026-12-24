@@ -4,14 +4,13 @@
 
 Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.
 
-**Para qué sirve cada pieza (los dos turnos):** Venta directa 10 · Idea práctica 9 · Humor 7 · Educativo 6 · Vida de dueño 6 · Proyecto real 6 · Emocional 5 · Ítera por dentro 5 · Consejo tecnológico 5 · Crecimiento 3
+**Para qué sirve cada pieza (los dos turnos):** Venta directa 10 · Idea práctica 9 · Humor 7 · Vida de dueño 6 · Proyecto real 6 · Emocional 5 · Educativo 5 · Ítera por dentro 5 · Consejo tecnológico 5 · Crecimiento 3
 
-**Estilos de las 12:00:** Cinematográfico 8 · Experimental 7 · Proyecto real 2 · Motion tecnológico 2 · Personajes 5 · Editorial 4 · 3D conceptual 4
+**Estilos de las 12:00:** Cinematográfico 8 · Experimental 6 · Proyecto real 2 · Motion tecnológico 2 · Personajes 5 · Editorial 4 · 3D conceptual 4
 
 | Día | Video | Para qué | Serie | Técnica | Ritmo | Idea | Cierre |
 |---|---|---|---|---|---|---|---|
 | mié 06-01 | **Los zapatos** | Emocional |  | 3d | Cine emocional, 28 s | Noche de Reyes: borcegos de obra, zapatillas de profe, zuecos de cocina, cada par con su cartita. Nadie pide plata: piden un sábado, una siesta, que llegue la mercadería | Sistemas a medida. Escribinos |
-| vie 08-01 | **La dirección y el terreno** | Educativo | En criollo | papel-stop-motion | Progresivo, 22 s | Un barrio de papel explica una web: el dominio es la dirección, el hosting es el terreno y la página es la casa. Si no renovás la dirección, nadie encuentra la casa | Guardalo |
 | sáb 09-01 | **La luz de la ventana** | Idea práctica | Lo resolvés hoy | collage-foto | Rápido, 12 s | Cómo sacar una buena foto de producto con lo que hay en casa: ventana, cartulina blanca y celular apoyado. El mismo objeto pasa de foto triste a foto linda en tres pasos | Guardalo para tu próxima foto |
 | dom 10-01 | **Lo pesado** | Venta directa |  | trazo | Rápido, 20 s | Una barra se carga con discos que dicen cuotas, altas, asistencias; al sacarlos se levanta con un dedo | CLUB |
 | lun 11-01 | **El plato que se enfría** | Vida de dueño | Detrás del mostrador | 3d | Progresivo, 30 s | Un plato de milanesa con puré arriba del mostrador a las 14:10. Suena la puerta, se tapa; suena de nuevo, se tapa; a las 16:40 se come frío y de parado, mirando la vereda | Páginas y respuestas automáticas. Escribinos |

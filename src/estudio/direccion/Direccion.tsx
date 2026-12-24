@@ -34,8 +34,8 @@ export const Direccion: React.FC<{withAudio?: boolean; fondo?: number; dir?: str
       <Img src={staticFile(`${dir}/${String(f12).padStart(4, '0')}.png`)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(1.13) contrast(1.1) saturate(1.12)'}} />
       <AbsoluteFill style={{mixBlendMode: 'soft-light', background: 'radial-gradient(90% 60% at 12% 8%, rgba(255,232,170,.6), rgba(255,232,170,0) 100%)'}} />
       <Vineta fuerza={0.14} color="40,30,60" />
-      <Recorte t={t} a={Q.renueva + 0.15} b={Q.renueva + 2.15} texto="NO ES PARA SIEMPRE" y={190} size={128} />
-      <Recorte t={t} a={Q.renueva + 2.2} b={Q.cae} texto="SE RENUEVA" y={180} size={190} color="#FFD34D" />
+      <Recorte t={t} a={Q.renueva + 0.15} b={Q.renueva + 2.35} texto="NO ES PARA SIEMPRE" y={190} size={116} />
+      <Recorte t={t} a={Q.renueva + 2.4} b={Q.cae} texto="SE RENUEVA" y={180} size={190} color="#FFD34D" />
       <Recorte t={t} a={Q.cae + 0.08} b={Q.otro - 0.25} texto="SI TE OLVIDÁS…" y={190} size={160} vel={36} />
       <Recorte t={t} a={Q.otro + 0.4} b={Q.ficha} texto="LA PUEDE" y={170} size={170} />
       <Recorte t={t} a={Q.otro + 0.7} b={Q.ficha} texto="USAR OTRO" y={365} size={170} color="#FFD34D" />

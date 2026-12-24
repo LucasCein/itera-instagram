@@ -29,33 +29,6 @@
       "solucion": "Un sistema a medida que toma pedidos y avisa solo: el sábado vuelve a ser tuyo"
     },
     {
-      "fecha": "2027-01-08",
-      "turno": "reel",
-      "titulo": "La dirección y el terreno",
-      "proposito": "educativo",
-      "serie": "En criollo",
-      "cierre": "guardar",
-      "ritmo": "progresivo",
-      "duracion": 22,
-      "estilo": "experimental",
-      "tecnica": "papel-stop-motion",
-      "guion": "dinamico",
-      "servicio": "web: dominio y hosting",
-      "publico": "profesionales independientes",
-      "objetivo": "educar",
-      "concepto": "Un barrio de papel explica una web: el dominio es la dirección, el hosting es el terreno y la página es la casa. Si no renovás la dirección, nadie encuentra la casa",
-      "gancho": "Una casa de papel sin número en la puerta",
-      "mensaje": "Fijate a nombre de quién está tu dominio y cuándo vence",
-      "narrativa": "explicación educativa",
-      "direccionArtistica": "Barrio de cartulina con cartero, vereda y luz de siesta",
-      "musica": "Banjo suave y espaciado",
-      "cta": "Guardalo",
-      "referencias": [
-        "BUCK · papel"
-      ],
-      "archivo": null
-    },
-    {
       "fecha": "2027-01-09",
       "turno": "reel",
       "titulo": "La luz de la ventana",

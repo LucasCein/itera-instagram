@@ -688,6 +688,33 @@
         "Studio Dumbar"
       ],
       "archivo": "queue/2027-01-07/reel.mp4"
+    },
+    {
+      "fecha": "2027-01-08",
+      "turno": "reel",
+      "titulo": "La dirección y el terreno",
+      "proposito": "educativo",
+      "serie": "En criollo",
+      "cierre": "guardar",
+      "ritmo": "progresivo",
+      "duracion": 26,
+      "estilo": "experimental",
+      "tecnica": "papel-stop-motion",
+      "guion": "dinamico",
+      "servicio": "web: dominio y hosting",
+      "publico": "profesionales independientes",
+      "objetivo": "educar",
+      "concepto": "Un barrio de papel explica una web: el dominio es la dirección, el hosting es el terreno y la página es la casa. Si no renovás la dirección, nadie encuentra la casa",
+      "gancho": "Un sobre con patitas pasa de largo por una casa hermosa sin dirección",
+      "mensaje": "Fijate a nombre de quién está tu dominio y cuándo vence",
+      "narrativa": "explicación educativa",
+      "direccionArtistica": "Barrio de cartulina con cartero, vereda y luz de siesta",
+      "musica": "Banjo suave y espaciado",
+      "cta": "Guardalo",
+      "referencias": [
+        "BUCK · papel"
+      ],
+      "archivo": "queue/2027-01-08/reel.mp4"
     }
   ]
 }
