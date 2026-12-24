@@ -1,0 +1,25 @@
+{
+ "h1": {
+  "cuando": "12:00",
+  "props": {
+   "dir": "estudio/fondos", "desde": 1, "hasta": 1, "tono": "claro", "velo": "238,240,238", "lado": "abajo", "top": 1080,
+   "lineas": [
+    {"texto": "«Es divino.", "size": 176, "serif": true, "color": "#5A2FD0"},
+    {"texto": "¿Lo puedo cambiar?»", "size": 96}
+   ],
+   "pie": "¿Cuántas veces lo escuchaste hoy?", "topPie": 1440
+  }
+ },
+ "h2": {
+  "cuando": "19:00",
+  "props": {
+   "dir": "estudio/fondos", "desde": 2, "hasta": 2, "tono": "oscuro", "velo": "8,32,20", "top": 366,
+   "lineas": [
+    {"texto": "¿Cuaderno nuevo", "size": 112},
+    {"texto": "para el 2027?", "size": 158, "serif": true, "color": "#FFE08A"},
+    {"texto": "Antes, sacale una foto al viejo:", "size": 58, "aire": 22}
+   ],
+   "lista": ["Teléfonos de clientes", "Lo que te quedaron debiendo", "Precios de proveedores"], "topLista": 1360
+  }
+ }
+}
