@@ -2,33 +2,6 @@
   "_leer": "Plan móvil de 30 días del Reel de las 12:00. Es una guía: se elige entre tres propuestas antes de producir. Resumen legible: PLAN-30-DIAS.md (se genera solo). «proposito», «serie» y «cierre»: ver «Comunidad antes que venta» en CLAUDE.md. «ritmo» y «duracion» (segundos orientativos): ver «1 quater» en CLAUDE.md.",
   "plan": [
     {
-      "fecha": "2027-01-06",
-      "turno": "reel",
-      "titulo": "Los zapatos",
-      "proposito": "emocional",
-      "cierre": "solucion",
-      "ritmo": "cine-emocional",
-      "duracion": 28,
-      "estilo": "cine",
-      "tecnica": "3d",
-      "guion": "pausado",
-      "servicio": "comunidad: Reyes",
-      "publico": "pymes en crecimiento",
-      "objetivo": "generar identificación",
-      "concepto": "Noche de Reyes: borcegos de obra, zapatillas de profe, zuecos de cocina, cada par con su cartita. Nadie pide plata: piden un sábado, una siesta, que llegue la mercadería",
-      "gancho": "Fila de zapatos de trabajo junto a la puerta",
-      "mensaje": "El que trabaja por su cuenta también tiene derecho a pedir",
-      "narrativa": "pequeña historia",
-      "direccionArtistica": "Zaguán de noche, pasto y agua, luz de luna cálida",
-      "musica": "Caja de música lejana",
-      "cta": "Sistemas a medida. Escribinos",
-      "referencias": [
-        "ManvsMachine"
-      ],
-      "archivo": null,
-      "solucion": "Un sistema a medida que toma pedidos y avisa solo: el sábado vuelve a ser tuyo"
-    },
-    {
       "fecha": "2027-01-09",
       "turno": "reel",
       "titulo": "La luz de la ventana",

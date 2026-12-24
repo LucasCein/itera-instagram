@@ -69,8 +69,8 @@ export const Zapatos: React.FC<{withAudio?: boolean; fondo?: number; dir?: strin
   return (
     <AbsoluteFill style={{background: '#0B0D1E'}}>
       <Secuencia dir={dir} f={f} />
-      {q && t < Q.sabado && prende > 0 && (
-        <div style={{position: 'absolute', left: 0, top: 0, width: UW, height: UH, transformOrigin: '0 0', transform: matrizEsquinas(UW, UH, q), opacity: prende}}><Pantalla t={t} /></div>
+      {q && t < Q.sabado && t >= Q.pedido - 0.05 && (
+        <div style={{position: 'absolute', left: 0, top: 0, width: UW, height: UH, transformOrigin: '0 0', transform: matrizEsquinas(UW, UH, q), background: '#040407', borderRadius: 84}}><div style={{opacity: prende}}><Pantalla t={t} /></div></div>
       )}
       <Vineta fuerza={dia ? 0.12 : 0.3} color={dia ? '90,60,20' : '6,8,24'} />
       {/* la pregunta */}
@@ -85,19 +85,19 @@ export const Zapatos: React.FC<{withAudio?: boolean; fondo?: number; dir?: strin
       <Linea t={t} a={Q.pedido - 0.1} b={Q.sabado} texto="Que los pedidos" size={118} top={250} />
       <Linea t={t} a={Q.pedido + 0.25} b={Q.sabado} texto="se anoten solos, sí." size={134} top={378} serif color={AMBAR} />
       {/* sábado */}
-      <Velo k={t >= Q.sabado ? 1 : 0} rgb="255,244,222" hasta={54} fuerza={0.95} />
+      <Velo k={t >= Q.sabado ? 1 : 0} rgb="255,244,222" hasta={62} fuerza={0.95} />
       <Linea t={t} a={Q.sabado + 0.25} b={99} texto="Sábado, 10:40." size={140} top={248} color="#2A1B3D" sombra="none" />
       <Linea t={t} a={Q.sabado + 1.25} b={99} texto="Nadie salió corriendo." size={112} top={404} serif color="#5A2FD0" sombra="none" />
       <div style={{position: 'absolute', left: 0, right: 0, top: 604, textAlign: 'center', color: '#2A1B3D', opacity: tw(t, Q.logo, Q.logo + 0.4)}}>
         <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 20}}>
-          <svg viewBox="0 0 48 48" width={92} height={92} style={{overflow: 'visible'}}>
+          <svg viewBox="0 0 48 48" width={122} height={122} style={{overflow: 'visible'}}>
             <g fill="none" strokeWidth={8} strokeLinejoin="round">
               {[ISO_A, ISO_B].map((d, i) => <path key={i} d={d} stroke={i ? '#382078' : '#663ADA'} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - tw(t, Q.logo + i * 0.15, Q.logo + 0.7 + i * 0.15, 0, 1, E.io)} />)}
             </g>
           </svg>
-          <span style={{fontFamily: SANS, fontWeight: 700, fontSize: 86, letterSpacing: -3}}>Ítera</span>
+          <span style={{fontFamily: SANS, fontWeight: 700, fontSize: 118, letterSpacing: -5}}>Ítera</span>
         </div>
-        <div style={{marginTop: 12, fontFamily: SANS, fontWeight: 680, fontSize: 46, letterSpacing: -1}}>Sistemas a medida. Escribinos.</div>
+        <div style={{marginTop: 10, fontFamily: SANS, fontWeight: 700, fontSize: 62, letterSpacing: -1}}>Sistemas a medida. Escribinos.</div>
       </div>
       {withAudio && Object.entries(Q.voz).map(([id, a]) => <Sequence key={id} from={Math.round(a * fps)}><Audio src={staticFile(`locucion/zapatos/${id}.wav`)} /></Sequence>)}
       {withAudio && <Audio src={staticFile('estudio/zapatos/sonido.wav')} volume={0.8} />}

@@ -715,6 +715,33 @@
         "BUCK · papel"
       ],
       "archivo": "queue/2027-01-08/reel.mp4"
+    },
+    {
+      "fecha": "2027-01-06",
+      "turno": "reel",
+      "titulo": "Los zapatos",
+      "proposito": "emocional",
+      "cierre": "solucion",
+      "ritmo": "cine-emocional",
+      "duracion": 29,
+      "estilo": "cine",
+      "tecnica": "3d",
+      "guion": "pausado",
+      "servicio": "comunidad: Reyes",
+      "publico": "pymes en crecimiento",
+      "objetivo": "generar identificación",
+      "concepto": "Noche de Reyes: borcegos de obra, zapatillas de profe, zuecos de cocina, cada par con su cartita. Nadie pide plata: piden un sábado, una siesta, que llegue la mercadería",
+      "gancho": "¿Y si en Reyes los zapatos los ponen los grandes?",
+      "mensaje": "El que trabaja por su cuenta también tiene derecho a pedir",
+      "narrativa": "pequeña historia",
+      "direccionArtistica": "Zaguán de noche, pasto y agua, luz de luna cálida",
+      "musica": "Caja de música lejana",
+      "cta": "Sistemas a medida. Escribinos",
+      "referencias": [
+        "ManvsMachine"
+      ],
+      "archivo": "queue/2027-01-06/reel.mp4",
+      "solucion": "Un sistema a medida que toma pedidos y avisa solo: el sábado vuelve a ser tuyo"
     }
   ]
 }
