@@ -36,3 +36,4 @@
 - 2026-12-24 imagen: https://raw.githubusercontent.com/LucasCein/itera-instagram/main/media/2026-12-24/post.jpg
 - 2026-12-24 historia1
 - 2026-12-24 reel
+- 2026-12-24 historia2
