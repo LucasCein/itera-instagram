@@ -1,0 +1,18 @@
+{
+  "voice": "Puck",
+  "style": "Alguien que le pasa un truco buenísimo a un amigo, rápido, entusiasmado y muy claro, como en un video corto de internet. Frases cortas, sin tono de publicidad. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "La misma taza. El mismo celular. ¿Cuál comprás?"
+    },
+    {
+      "id": "l2",
+      "text": "Uno: apagá el flash. Dos: arrimala a la ventana. Tres: atrás, una cartulina blanca, curvada."
+    },
+    {
+      "id": "l3",
+      "text": "Listo. Guardalo para tu próxima foto."
+    }
+  ]
+}

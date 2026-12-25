@@ -4,14 +4,12 @@
 
 Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.
 
-**Para qué sirve cada pieza (los dos turnos):** Venta directa 10 · Idea práctica 9 · Vida de dueño 7 · Humor 7 · Proyecto real 6 · Educativo 5 · Ítera por dentro 5 · Consejo tecnológico 5 · Emocional 4 · Crecimiento 2
+**Para qué sirve cada pieza (los dos turnos):** Venta directa 10 · Vida de dueño 8 · Idea práctica 8 · Humor 7 · Proyecto real 6 · Educativo 6 · Ítera por dentro 5 · Consejo tecnológico 5 · Emocional 4 · Crecimiento 2
 
-**Estilos de las 12:00:** Experimental 6 · Cinematográfico 7 · Proyecto real 2 · Motion tecnológico 2 · Personajes 5 · Editorial 4 · 3D conceptual 4
+**Estilos de las 12:00:** Cinematográfico 8 · Proyecto real 2 · Motion tecnológico 2 · Personajes 5 · Experimental 5 · Editorial 5 · 3D conceptual 4
 
 | Día | Video | Para qué | Serie | Técnica | Ritmo | Idea | Cierre |
 |---|---|---|---|---|---|---|---|
-| sáb 09-01 | **La luz de la ventana** | Idea práctica | Lo resolvés hoy | collage-foto | Rápido, 12 s | Cómo sacar una buena foto de producto con lo que hay en casa: ventana, cartulina blanca y celular apoyado. El mismo objeto pasa de foto triste a foto linda en tres pasos | Guardalo para tu próxima foto |
-| dom 10-01 | **Lo pesado** | Venta directa |  | trazo | Rápido, 20 s | Una barra se carga con discos que dicen cuotas, altas, asistencias; al sacarlos se levanta con un dedo | CLUB |
 | lun 11-01 | **El plato que se enfría** | Vida de dueño | Detrás del mostrador | 3d | Progresivo, 30 s | Un plato de milanesa con puré arriba del mostrador a las 14:10. Suena la puerta, se tapa; suena de nuevo, se tapa; a las 16:40 se come frío y de parado, mirando la vereda | Páginas y respuestas automáticas. Escribinos |
 | mar 12-01 | **Tu cuaderno** | Proyecto real |  | pantallas | Tecnológico fluido, 24 s | Un cuaderno se arma físicamente mientras se elige cada parte en la tienda real de Curnuta | Mirá el proyecto en nuestra web |
 | mié 13-01 | **Qué pasa cuando tocás «Pagar»** | Educativo |  | ilustracion-2d | Educativo ágil, 26 s | Loop viaja adentro del botón: el recorrido de un pago contado como un viaje en miniatura, con controles, valijas y una aduana que dice que no (con Loop) | Mandáselo a quien siempre pregunta si es seguro |
@@ -40,6 +38,9 @@ Es una guía móvil: antes de producir cada video se comparan tres propuestas y 
 | vie 05-02 | **El recorrido de Ramiro** | Venta directa |  | trazo | Tecnológico fluido, 20 s | Pongamos que Ramiro tiene una inmobiliaria: una sola línea dibuja el plano de un dos ambientes, sale por la puerta y se vuelve el mapa de las seis visitas del día, un garabato imposible; con la ficha completa en la web, el garabato se estira hasta ser una sola visita | INMUEBLES |
 | sáb 06-02 | **La murga del mostrador** | Humor |  | ilustracion-2d | Humor con corte, 20 s | Fin de semana de Carnaval: una murga desfila entre las góndolas y canta lo que se escucha todo el año del otro lado del mostrador: «¿me hacés precio?», «¿no tenés más chico?», «miro nomás» | Mandáselo a quien atiende con vos |
 | dom 07-02 | **Dos segundos en el aire** | Idea práctica | Lo resolvés hoy | 3d | Progresivo, 16 s | Un celular se cae al balde de limpiar en cámara lentísima y mientras cae se le salen volando los chats, los pedidos y las fotos; el video rebobina, hace la copia y lo vuelve a dejar caer | Guardalo y hacé la copia ahora |
+| lun 08-02 | **El único abierto** | Vida de dueño |  | papel-stop-motion | Cine emocional, 25 s | Lunes de Carnaval: una cuadra de cartón con todas las persianas bajas y una sola ventanita encendida; la única clienta del día da tres vueltas a la manzana porque no sabía que estaba abierto, hasta que el cartel de la web se lo dice | Escribinos |
+| mar 09-02 | **El adaptador** | Educativo | En criollo | collage-foto | Educativo ágil, 20 s | Una integración es como el adaptador que llevás de viaje: la tienda tiene un enchufe, el sistema de facturación otro, y en el medio alguien copia a mano; con fotos recortadas de enchufes de todo el mundo que intentan entrar donde no van | Mandáselo a quien copia de un sistema al otro |
+| mié 10-02 | **Hay, no hay** | Venta directa |  | tipografia | Rápido, 17 s | Pongamos que Nora tiene un restaurante: las letras del menú se cansan de mentir; los ñoquis se tachan solos, el flan se borra a mitad de la palabra y el precio se corre de lugar, hasta que la carta se escribe desde el celular de la cocina | CARTA |
 
 ## Reel de las 19:00 (nivel intermedio)
 

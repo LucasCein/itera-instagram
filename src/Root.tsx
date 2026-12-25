@@ -21,7 +21,10 @@ import {Obra, OBRA_DUR} from './estudio/obra/Obra';
 import {Pagina, PAGINA_DUR} from './estudio/pagina/Pagina';
 import {Direccion, DIRECCION_DUR} from './estudio/direccion/Direccion';
 import {Diccionario, DICCIONARIO_DUR} from './estudio/diccionario/Diccionario';
+import {Pesado, PESADO_DUR} from './estudio/pesado/Pesado';
+import {Luz, LUZ_DUR} from './estudio/luz/Luz';
 import {Zapatos, ZAPATOS_DUR} from './estudio/zapatos/Zapatos';
+import {Plato, PLATO_DUR} from './estudio/plato/Plato';
 import {Mesa, MESA_DUR} from './estudio/mesa/Mesa';
 import {Ticket, TICKET_DUR} from './estudio/ticket/Ticket';
 import {Palabra, PAL_DUR} from './estudio/palabra/Palabra';
@@ -114,6 +117,9 @@ export const Root = () => (
     <Composition id="Pagina" component={Pagina} width={1080} height={1920} fps={24} durationInFrames={PAGINA_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Diccionario" component={Diccionario} width={1080} height={1920} fps={24} durationInFrames={DICCIONARIO_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Direccion" component={Direccion} width={1080} height={1920} fps={24} durationInFrames={DIRECCION_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Pesado" component={Pesado} width={1080} height={1920} fps={24} durationInFrames={PESADO_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Plato" component={Plato} width={1080} height={1920} fps={24} durationInFrames={PLATO_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Luz" component={Luz} width={1080} height={1920} fps={24} durationInFrames={LUZ_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Zapatos" component={Zapatos} width={1080} height={1920} fps={24} durationInFrames={ZAPATOS_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Mesa" component={Mesa} width={1080} height={1920} fps={24} durationInFrames={MESA_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Ticket" component={Ticket} width={1080} height={1920} fps={24} durationInFrames={TICKET_DUR} defaultProps={{withAudio: true}} />

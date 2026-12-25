@@ -961,6 +961,60 @@
         "BUCK · papel"
       ],
       "archivo": "queue/2027-01-08/reel.mp4"
+    },
+    {
+      "fecha": "2027-01-09",
+      "turno": "reel",
+      "titulo": "La luz de la ventana",
+      "proposito": "idea",
+      "serie": "Lo resolvés hoy",
+      "cierre": "guardar",
+      "ritmo": "retencion",
+      "duracion": 13,
+      "estilo": "experimental",
+      "tecnica": "collage-foto",
+      "guion": "dinamico",
+      "servicio": "idea práctica: fotos de producto",
+      "publico": "marcas de producto",
+      "objetivo": "educar",
+      "concepto": "Cómo sacar una buena foto de producto con lo que hay en casa: ventana, cartulina blanca y celular apoyado. El mismo objeto pasa de foto triste a foto linda en tres pasos",
+      "gancho": "La misma taza, dos fotos: una vende y la otra no",
+      "mensaje": "Ventana, cartulina y sin flash: alcanza para una buena foto",
+      "narrativa": "antes y después",
+      "direccionArtistica": "Objetos reales recortados sobre papel, luz que se mueve, marcador que señala",
+      "musica": "Vibráfono y cepillo",
+      "cta": "Guardalo para tu próxima foto",
+      "referencias": [
+        "Ordinary Folk"
+      ],
+      "archivo": "queue/2027-01-09/reel.mp4"
+    },
+    {
+      "fecha": "2027-01-10",
+      "turno": "reel",
+      "titulo": "Lo pesado",
+      "proposito": "venta",
+      "cierre": "consulta",
+      "ritmo": "retencion",
+      "duracion": 21,
+      "estilo": "experimental",
+      "tecnica": "trazo",
+      "guion": "dinamico",
+      "caso": "Fede, gimnasio de barrio",
+      "servicio": "software: cuotas y socios",
+      "publico": "gimnasios y clubes",
+      "objetivo": "conseguir clientes",
+      "concepto": "Una barra se carga con discos que dicen cuotas, altas, asistencias; al sacarlos se levanta con un dedo",
+      "gancho": "Disco que cae con la palabra CUOTAS",
+      "mensaje": "Lo pesado tiene que estar en la barra, no en la administración",
+      "narrativa": "metáfora visual",
+      "direccionArtistica": "Gimnasio con tiza animada a mano sobre 3D",
+      "musica": "Aire y tiza, notas graves aisladas",
+      "cta": "CLUB",
+      "referencias": [
+        "BUCK"
+      ],
+      "archivo": "queue/2027-01-10/reel.mp4"
     }
   ]
 }
