@@ -1,0 +1,34 @@
+{
+  "voice": "Puck",
+  "style": "Alguien que atiende un negocio y se cuenta a sí mismo, medio en broma y medio cansado, cómo se le va el almuerzo. Seco, cómplice, con humor bajito; cada «ahora sí» un poco más resignado que el anterior. En las últimas dos líneas, cálido y claro. Frases cortas, sin solemnidad ni tono de publicidad. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {
+      "id": "p1",
+      "text": "Dos y diez. Milanesa con puré."
+    },
+    {
+      "id": "p2",
+      "text": "Ahora vuelvo."
+    },
+    {
+      "id": "p3",
+      "text": "Bueno. Ahora sí."
+    },
+    {
+      "id": "p4",
+      "text": "Ahora... sí."
+    },
+    {
+      "id": "p5",
+      "text": "Cinco menos veinte. Fría, y de parado."
+    },
+    {
+      "id": "p6",
+      "text": "Tres entraron a preguntar el horario. Dos, los precios. Eso lo puede contestar tu página, sola."
+    },
+    {
+      "id": "p7",
+      "text": "Y vos, comé tranquilo."
+    }
+  ]
+}

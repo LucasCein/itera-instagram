@@ -1,0 +1,30 @@
+{
+  "voice": "Puck",
+  "style": "Un amigo del gimnasio que te cuenta algo con mucha energía y humor, rápido, canchero, con ganas; acelera en la lista y remata con una sonrisa. Nada de tono de locutor. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {
+      "id": "g1",
+      "text": "¿Qué es lo más pesado de un gimnasio?"
+    },
+    {
+      "id": "g2",
+      "text": "Pongamos que Fede tiene uno. Levanta ciento veinte y ni se despeina."
+    },
+    {
+      "id": "g3",
+      "text": "Hasta que llega fin de mes. ¿Quién pagó? ¿Quién debe? ¿Quién se anotó? ¿Quién dejó de venir?"
+    },
+    {
+      "id": "g4",
+      "text": "Y eso no lo levanta nadie."
+    },
+    {
+      "id": "g5",
+      "text": "Con un sistema a medida, las cuotas se anotan solas, el aviso sale solo, y lo pesado queda en la barra."
+    },
+    {
+      "id": "g6",
+      "text": "Escribinos CLUB."
+    }
+  ]
+}
