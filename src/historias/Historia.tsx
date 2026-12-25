@@ -10,6 +10,7 @@ export type HistoriaProps = {
   dir: string; desde: number; hasta: number; cada?: number; // cuadros de fondo; `cada` = cuadros de video por cuadro de fondo
   tono: 'oscuro' | 'claro';
   velo?: string; // rgb del velo
+  fuerzaVelo?: number; // 0 a 1: menos velo cuando el fondo ya deja lugar al texto
   lineas: {texto: string; serif?: boolean; size: number; color?: string; aire?: number}[];
   top: number;
   lista?: string[]; topLista?: number;
@@ -31,7 +32,7 @@ const Firma: React.FC<{tinta: string; oscuro: boolean}> = ({tinta, oscuro}) => (
   </div>
 );
 
-export const Historia: React.FC<HistoriaProps> = ({dir, desde, hasta, cada = 1, tono, velo, lineas, top, lista, topLista = 1000, pie, topPie = 1480, alinear = 'izq', lado = 'arriba', mensaje, topMensaje = 760}) => {
+export const Historia: React.FC<HistoriaProps> = ({dir, desde, hasta, cada = 1, tono, velo, fuerzaVelo = 1, lineas, top, lista, topLista = 1000, pie, topPie = 1480, alinear = 'izq', lado = 'arriba', mensaje, topMensaje = 760}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -44,9 +45,9 @@ export const Historia: React.FC<HistoriaProps> = ({dir, desde, hasta, cada = 1, 
     <AbsoluteFill style={{background: `rgb(${v})`}}>
       <Img src={staticFile(`${dir}/${String(f).padStart(4, '0')}.png`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       {lado === 'arriba'
-        ? <AbsoluteFill style={{background: `linear-gradient(to bottom, rgba(${v},0.92) 0%, rgba(${v},0.8) 34%, rgba(${v},0) 60%)`}} />
-        : <AbsoluteFill style={{background: `linear-gradient(to top, rgba(${v},0.95) 0%, rgba(${v},0.84) 40%, rgba(${v},0) 66%), linear-gradient(to bottom, rgba(${v},0.75) 0%, rgba(${v},0) 26%)`}} />}
-      {lista && <AbsoluteFill style={{background: `linear-gradient(to top, rgba(${v},0.94) 0%, rgba(${v},0.86) ${100 - (topLista / 19.2)}%, rgba(${v},0) ${116 - topLista / 19.2}%)`}} />}
+        ? <AbsoluteFill style={{opacity: fuerzaVelo, background: `linear-gradient(to bottom, rgba(${v},0.92) 0%, rgba(${v},0.8) 34%, rgba(${v},0) 60%)`}} />
+        : <AbsoluteFill style={{opacity: fuerzaVelo, background: `linear-gradient(to top, rgba(${v},0.95) 0%, rgba(${v},0.84) 40%, rgba(${v},0) 66%), linear-gradient(to bottom, rgba(${v},0.75) 0%, rgba(${v},0) 26%)`}} />}
+      {lista && <AbsoluteFill style={{opacity: fuerzaVelo, background: `linear-gradient(to top, rgba(${v},0.94) 0%, rgba(${v},0.86) ${100 - (topLista / 19.2)}%, rgba(${v},0) ${116 - topLista / 19.2}%)`}} />}
       <Firma tinta={tinta} oscuro={oscuro} />
       <div style={{position: 'absolute', left: 76, right: 76, top, textAlign: centro ? 'center' : 'left'}}>
         {lineas.map((l, i) => {
