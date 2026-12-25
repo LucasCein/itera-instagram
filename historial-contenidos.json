@@ -988,6 +988,33 @@
         "Ordinary Folk"
       ],
       "archivo": "queue/2027-01-09/reel.mp4"
+    },
+    {
+      "fecha": "2027-01-10",
+      "turno": "reel",
+      "titulo": "Lo pesado",
+      "proposito": "venta",
+      "cierre": "consulta",
+      "ritmo": "retencion",
+      "duracion": 21,
+      "estilo": "experimental",
+      "tecnica": "trazo",
+      "guion": "dinamico",
+      "caso": "Fede, gimnasio de barrio",
+      "servicio": "software: cuotas y socios",
+      "publico": "gimnasios y clubes",
+      "objetivo": "conseguir clientes",
+      "concepto": "Una barra se carga con discos que dicen cuotas, altas, asistencias; al sacarlos se levanta con un dedo",
+      "gancho": "Disco que cae con la palabra CUOTAS",
+      "mensaje": "Lo pesado tiene que estar en la barra, no en la administración",
+      "narrativa": "metáfora visual",
+      "direccionArtistica": "Gimnasio con tiza animada a mano sobre 3D",
+      "musica": "Aire y tiza, notas graves aisladas",
+      "cta": "CLUB",
+      "referencias": [
+        "BUCK"
+      ],
+      "archivo": "queue/2027-01-10/reel.mp4"
     }
   ]
 }

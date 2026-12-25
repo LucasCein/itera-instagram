@@ -2,33 +2,6 @@
   "_leer": "Plan móvil de 30 días del Reel de las 12:00. Es una guía: se elige entre tres propuestas antes de producir. Resumen legible: PLAN-30-DIAS.md (se genera solo). «proposito», «serie» y «cierre»: ver «Comunidad antes que venta» en CLAUDE.md. «ritmo» y «duracion» (segundos orientativos): ver «1 quater» en CLAUDE.md.",
   "plan": [
     {
-      "fecha": "2027-01-10",
-      "turno": "reel",
-      "titulo": "Lo pesado",
-      "proposito": "venta",
-      "cierre": "consulta",
-      "ritmo": "retencion",
-      "duracion": 20,
-      "estilo": "experimental",
-      "tecnica": "trazo",
-      "guion": "dinamico",
-      "caso": "Fede, gimnasio de barrio",
-      "servicio": "software: cuotas y socios",
-      "publico": "gimnasios y clubes",
-      "objetivo": "conseguir clientes",
-      "concepto": "Una barra se carga con discos que dicen cuotas, altas, asistencias; al sacarlos se levanta con un dedo",
-      "gancho": "Disco que cae con la palabra CUOTAS",
-      "mensaje": "Lo pesado tiene que estar en la barra, no en la administración",
-      "narrativa": "metáfora visual",
-      "direccionArtistica": "Gimnasio con tiza animada a mano sobre 3D",
-      "musica": "Aire y tiza, notas graves aisladas",
-      "cta": "CLUB",
-      "referencias": [
-        "BUCK"
-      ],
-      "archivo": null
-    },
-    {
       "fecha": "2027-01-11",
       "turno": "reel",
       "titulo": "El plato que se enfría",

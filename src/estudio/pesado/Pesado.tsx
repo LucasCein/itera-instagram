@@ -170,7 +170,7 @@ const Fede: React.FC<{u: number}> = ({u}) => {
   const baila = !mes && u > Q.alza + 0.6 ? Math.abs(Math.sin((u - Q.alza - 0.6) * 6.4)) * 16 : 0;
   p = {...p, hombro: [540, p.hombro[1] - respira - baila * 0.6], cab: [540, p.cab[1] - respira * 1.4 - baila], mI: [p.mI[0], p.mI[1] - baila * 1.4], mD: [p.mD[0], p.mD[1] - baila * 1.4]};
   const barra = p.mI[1] + 2;
-  const z = lerp(1.22, 1.0, tw(u, Q.fede, Q.alza + 0.4, 0, 1, E.io)) + 0.03 * tw(u, Q.mes, Q.d1, 0, 1, E.io);
+  const z = lerp(1.1, 1.0, tw(u, Q.fede, Q.alza + 0.4, 0, 1, E.io)) + 0.03 * tw(u, Q.mes, Q.d1, 0, 1, E.io);
   return (
     <Pared z={z}>
       <Lienzo><Linea d={`M-60 ${PISO} C 120 ${PISO - 6} 260 ${PISO + 5} ${BAJO.pI[0] - 74} ${PISO - 4}`} k={tw(u, Q.fede - 0.1, Q.fede + 0.16, 0.2, 1)} w={12} /><Linea d={`M${BAJO.pD[0] + 74} ${PISO - 4} C 860 ${PISO + 4} 980 ${PISO - 5} 1150 ${PISO}`} k={tw(u, Q.fede + 0.7, Q.fede + 1.05)} w={12} /></Lienzo>
