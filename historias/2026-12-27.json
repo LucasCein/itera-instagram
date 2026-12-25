@@ -1,0 +1,65 @@
+{
+ "h1": {
+  "cuando": "12:00",
+  "props": {
+   "dir": "estudio/fondos",
+   "desde": 3,
+   "hasta": 3,
+   "tono": "claro",
+   "velo": "190,226,238",
+   "top": 366,
+   "lineas": [
+    {
+     "texto": "Domingo.",
+     "size": 178,
+     "serif": true,
+     "color": "#5A2FD0"
+    },
+    {
+     "texto": "El único del local",
+     "size": 82
+    },
+    {
+     "texto": "que descansa en serio.",
+     "size": 82
+    },
+    {
+     "texto": "¿El tuyo tiene mascota? Mandanos la foto.",
+     "size": 46,
+     "aire": 26
+    }
+   ],
+   "fuerzaVelo": 0.35
+  }
+ },
+ "h2": {
+  "cuando": "19:00",
+  "props": {
+   "dir": "estudio/fondos",
+   "desde": 4,
+   "hasta": 4,
+   "tono": "claro",
+   "velo": "240,222,196",
+   "top": 366,
+   "lineas": [
+    {
+     "texto": "Se gana en los detalles.",
+     "size": 84
+    },
+    {
+     "texto": "Mirá tu página hoy:",
+     "size": 112,
+     "serif": true,
+     "color": "#5A2FD0"
+    }
+   ],
+   "lista": [
+    "¿El teléfono es el de ahora?",
+    "¿Están los horarios de enero?",
+    "¿Las fotos son tuyas?"
+   ],
+   "topLista": 1400,
+   "fuerzaVelo": 0.4
+  }
+ }
+}
