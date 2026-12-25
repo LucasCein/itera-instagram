@@ -634,6 +634,7 @@ def armar():
             sc.view_layers[0].update()
             bocado.location = te.matrix_world @ Vector((1.99, 0, .03))
             bocado.rotation_euler = (.2, math.radians(24), .7)
+        ver(hoja, True)
         hoja.rotation_euler.z = math.radians(-58) * abre
     campanazo = lambda t, a: math.sin((t - a) * 34) * math.exp(-(t - a) * 3.2) if t >= a else 0.0
 
@@ -646,10 +647,11 @@ def armar():
     def timbre(a, lado, lens):
         def f(t, k):
             estado(abre=eout(p01(t, a - .1, .4)))
+            ver(hoja, False)                                                  # al abrirse pasaba por delante de la cámara
             luz(14.3)
             g = campanazo(t, a - .06)
             camp.rotation_euler = (.35 * g, .62 * g, 0)
-            ba.rotation_euler = (0, -1.1 * campanazo(t, a - .02), 0)
+            ba.rotation_euler = (0, -.42 * campanazo(t, a - .02), 0)
             c = camp.location
             encuadrar(cam, (c.x + lado * lerp(1.5, 1.25, k), c.y - lerp(5.6, 5.0, k), c.z - 1.5), (c.x + lado * .12, c.y, c.z - .28), lens=lens, fstop=3.5, roll=lado * 4, foco=(c.x, c.y - .3, c.z - .5))
         return f
