@@ -23,7 +23,7 @@ const Filtros: React.FC<{u: number}> = ({u}) => {
   return (
     <svg width={0} height={0} style={{position: 'absolute'}}>
       <defs>
-        {[['tiza', 5, -1.05, 4.6], ['tizaFina', 3, -0.7, 3.6], ['frotado', 14, -1.15, 4.0]].map(([id, d, b, m]) => (
+        {[['tiza', 5, -1.05, 4.6], ['tizaFina', 3, -0.7, 3.6], ['frotado', 14, -0.62, 3.8]].map(([id, d, b, m]) => (
           <filter key={id as string} id={id as string} x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
             <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves={2} seed={3 + s} result="onda" />
             <feDisplacementMap in="SourceGraphic" in2="onda" scale={d as number} xChannelSelector="R" yChannelSelector="G" result="t" />
@@ -346,7 +346,7 @@ export const Pesado: React.FC<{withAudio?: boolean}> = ({withAudio}) => {
   return (
     <AbsoluteFill style={{background: '#14121c'}}>
       <Filtros u={u} />
-      {u < Q.fede ? <Disco u={u} a={-0.09} i={0} renglones={['¿Qué es lo más', 'pesado de un', 'gimnasio?']} size={122} escribe={0.16} y={190} />
+      {u < Q.fede ? <Disco u={u} a={-0.09} i={0} renglones={['¿Qué es lo más', 'pesado de un', 'gimnasio?']} size={112} escribe={0.16} y={186} />
         : u < Q.d1 ? <Fede u={u} />
         : u < Q.d2 ? <Disco u={u} a={Q.d1 - 0.08} i={1} renglones={['¿Quién pagó?']} size={142} />
         : u < Q.d3 ? <Disco u={u} a={Q.d2 - 0.08} i={2} renglones={['¿Quién debe?']} size={142} />

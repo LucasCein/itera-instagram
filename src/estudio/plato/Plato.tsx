@@ -44,7 +44,7 @@ const Vapor: React.FC<{t: number; x: number; y: number; w: number; h: number; o:
           der.push(`${(c + g).toFixed(2)} ${(200 - u * 200).toFixed(1)}`);
           izq.unshift(`${(c - g).toFixed(2)} ${(200 - u * 200).toFixed(1)}`);
         }
-        return <path key={i} d={`M${der.join('L')}L${izq.join('L')}Z`} fill="#FFF4E2" opacity={0.2 + 0.1 * Math.sin(i * 2.3 + t * 0.7)} />;
+        return <path key={i} d={`M${der.join('L')}L${izq.join('L')}Z`} fill="#FFF4E2" opacity={0.42 + 0.14 * Math.sin(i * 2.3 + t * 0.7)} />;
       })}
     </svg>
   </div>
@@ -57,14 +57,14 @@ const PREGUNTAS: [number, string, string][] = [
 const SOLA = Q.tel + 4.15;
 const Pantalla: React.FC<{t: number}> = ({t}) => {
   const h = PREGUNTAS.slice(0, 3).filter(([a]) => t > a).length, pr = PREGUNTAS.slice(3).filter(([a]) => t > a).length;
-  const sola = tw(t, SOLA + 0.1, SOLA + 0.4, 0, 1, E.io);
+  const sola = tw(t, SOLA + 0.1, SOLA + 0.42, 0, 1, E.out);
   const listas = PREGUNTAS.filter(([a], i) => t > a && t < SOLA + i * 0.2).length;
   return (
     <div style={{position: 'absolute', inset: 0, background: '#F6F1E7', color: '#1E2A25', fontFamily: SANS, overflow: 'hidden', borderRadius: 84}}>
       <div style={{background: VERDE, color: '#fff', padding: '30px 50px 30px'}}>
         <div style={{display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: 31}}><span>14:12</span><span style={{fontWeight: 600, fontSize: 28, opacity: 0.85}}>Página de ejemplo</span></div>
         <div style={{position: 'relative', height: 268, marginTop: 26}}>
-          <div style={{position: 'absolute', inset: 0, display: 'flex', gap: 22, opacity: 1 - sola}}>
+          <div style={{position: 'absolute', inset: 0, display: 'flex', gap: 22, opacity: 1 - tw(t, SOLA - 0.1, SOLA + 0.1)}}>
             {[[h, 'por el horario'], [pr, 'por los precios']].map(([n, s]) => (
               <div key={s} style={{flex: 1, opacity: n ? 1 : 0.35}}>
                 <div style={{fontWeight: 800, fontSize: 200, lineHeight: 0.95, letterSpacing: -10}}>{n}</div>
