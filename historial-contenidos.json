@@ -1015,6 +1015,34 @@
         "BUCK"
       ],
       "archivo": "queue/2027-01-10/reel.mp4"
+    },
+    {
+      "fecha": "2027-01-11",
+      "turno": "reel",
+      "titulo": "El plato que se enfría",
+      "proposito": "cotidiano",
+      "serie": "Detrás del mostrador",
+      "cierre": "solucion",
+      "ritmo": "progresivo",
+      "duracion": 29,
+      "estilo": "cine",
+      "tecnica": "3d",
+      "guion": "pausado",
+      "servicio": "comunidad: la vida en el local",
+      "publico": "comercios minoristas",
+      "objetivo": "generar identificación",
+      "concepto": "Un plato de milanesa con puré arriba del mostrador a las 14:10. Suena la puerta, se tapa; suena de nuevo, se tapa; a las 16:40 se come frío y de parado, mirando la vereda",
+      "gancho": "14:10. Un plato servido y nadie que se siente",
+      "mensaje": "Si alguna vez almorzaste a las cinco de la tarde, esto es para vos",
+      "narrativa": "pequeña historia",
+      "direccionArtistica": "Un solo encuadre de mostrador, la luz cruza la mesa, el repasador tapa y destapa",
+      "musica": "Guitarra sola con mucho aire",
+      "cta": "Páginas y respuestas automáticas. Escribinos",
+      "referencias": [
+        "BUCK"
+      ],
+      "archivo": "queue/2027-01-11/reel.mp4",
+      "solucion": "Una página con precios y horarios y respuestas automáticas: la puerta suena menos y el plato se come caliente"
     }
   ]
 }

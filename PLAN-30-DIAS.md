@@ -4,13 +4,12 @@
 
 Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.
 
-**Para qué sirve cada pieza (los dos turnos):** Venta directa 10 · Vida de dueño 8 · Idea práctica 8 · Humor 7 · Proyecto real 6 · Educativo 6 · Ítera por dentro 5 · Consejo tecnológico 5 · Emocional 4 · Crecimiento 2
+**Para qué sirve cada pieza (los dos turnos):** Venta directa 10 · Idea práctica 8 · Humor 7 · Vida de dueño 7 · Proyecto real 6 · Educativo 6 · Ítera por dentro 5 · Consejo tecnológico 5 · Emocional 4 · Crecimiento 2
 
-**Estilos de las 12:00:** Cinematográfico 8 · Proyecto real 2 · Motion tecnológico 2 · Personajes 5 · Experimental 5 · Editorial 5 · 3D conceptual 4
+**Estilos de las 12:00:** Proyecto real 2 · Motion tecnológico 2 · Personajes 5 · Experimental 5 · Editorial 5 · Cinematográfico 7 · 3D conceptual 4
 
 | Día | Video | Para qué | Serie | Técnica | Ritmo | Idea | Cierre |
 |---|---|---|---|---|---|---|---|
-| lun 11-01 | **El plato que se enfría** | Vida de dueño | Detrás del mostrador | 3d | Progresivo, 30 s | Un plato de milanesa con puré arriba del mostrador a las 14:10. Suena la puerta, se tapa; suena de nuevo, se tapa; a las 16:40 se come frío y de parado, mirando la vereda | Páginas y respuestas automáticas. Escribinos |
 | mar 12-01 | **Tu cuaderno** | Proyecto real |  | pantallas | Tecnológico fluido, 24 s | Un cuaderno se arma físicamente mientras se elige cada parte en la tienda real de Curnuta | Mirá el proyecto en nuestra web |
 | mié 13-01 | **Qué pasa cuando tocás «Pagar»** | Educativo |  | ilustracion-2d | Educativo ágil, 26 s | Loop viaja adentro del botón: el recorrido de un pago contado como un viaje en miniatura, con controles, valijas y una aduana que dice que no (con Loop) | Mandáselo a quien siempre pregunta si es seguro |
 | jue 14-01 | **No puedo atender** | Humor |  | 3d | Humor con corte, 15 s | El teléfono del salón vibra, camina por la mesada, pide ayuda y termina en remojo | ¿Cuántos sin leer tenés ahora? |
