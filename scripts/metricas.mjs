@@ -81,8 +81,13 @@ for (const m of medios) {
   piezas.push({...m, tipo: tipoDe(m), corte, horas: Math.round(h), metricas: await medir(m.id, tipoDe(m))});
   hecho[m.id] = corte;
 }
-// Las historias desaparecen a las 24 h: se guarda la última foto antes de que se vayan (hay corridas al mediodía y a la noche).
-for (const m of historias) piezas.push({...m, tipo: 'STORY', corte: 0, horas: Math.round(horas(m)), metricas: await medir(m.id, 'STORY')});
+// Las historias desaparecen a las 24 h: se guarda la última foto antes de que se vayan (hay corridas a la mañana, al mediodía y a la noche).
+for (const m of historias) {
+  const metricas = await medir(m.id, 'STORY');
+  // Adelantos, retrocesos y abandonos por separado.
+  metricas.navegacion = (await medir(m.id, 'STORY por acción', {breakdown: 'story_navigation_action_type'}, ['navigation'])).navigation;
+  piezas.push({...m, tipo: 'STORY', corte: 0, horas: Math.round(horas(m)), metricas});
+}
 
 const foto = JSON.stringify({momento: new Date(ahora).toISOString(), cuenta, piezas, fallas});
 const [clave, iv] = [randomBytes(32), randomBytes(12)];

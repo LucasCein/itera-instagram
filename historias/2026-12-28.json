@@ -1,0 +1,33 @@
+{
+ "h1": {
+  "cuando": "9:00",
+  "tipo": "interaccion",
+  "titulo": "Lunes: ¿qué abrís primero?",
+  "estilo": "natural",
+  "objetivo": "respuestas"
+ },
+ "h2": {
+  "cuando": "12:00",
+  "tipo": "proyecto",
+  "titulo": "La tienda de KHAM en la mano",
+  "estilo": "captura",
+  "objetivo": "mostrar trabajo",
+  "relacion": "2026-12-28-reel"
+ },
+ "h3": {
+  "cuando": "19:00",
+  "tipo": "util",
+  "titulo": "Entró alguien a tu negocio",
+  "estilo": "collage",
+  "objetivo": "visitas al perfil",
+  "relacion": "2026-12-28-carrusel"
+ },
+ "h4": {
+  "cuando": "21:00",
+  "tipo": "interaccion",
+  "titulo": "Son las 23:40",
+  "estilo": "ilustracion",
+  "objetivo": "votos",
+  "sticker": "Encuesta, abajo del «¿Qué hacés?». Opciones: «Le contesto ya» y «Mañana a primera hora»."
+ }
+}

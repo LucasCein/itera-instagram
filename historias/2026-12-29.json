@@ -1,0 +1,41 @@
+{
+ "h1": {
+  "cuando": "9:00",
+  "tipo": "marca",
+  "titulo": "El primer empleado en llegar",
+  "estilo": "natural",
+  "objetivo": "cercanía"
+ },
+ "h2": {
+  "cuando": "12:00",
+  "tipo": "proyecto",
+  "titulo": "Así nació el fantasma",
+  "estilo": "captura",
+  "objetivo": "detrás de escena",
+  "relacion": "2026-12-28-carrusel"
+ },
+ "h3": {
+  "cuando": "19:00",
+  "tipo": "util",
+  "titulo": "El cartel del WhatsApp",
+  "estilo": "cartel",
+  "objetivo": "guardar",
+  "secuencia": "Aviso de feriado"
+ },
+ "h4": {
+  "cuando": "19:00",
+  "tipo": "util",
+  "titulo": "Mensaje de ausencia, paso a paso",
+  "estilo": "cartel",
+  "objetivo": "guardar",
+  "secuencia": "Aviso de feriado"
+ },
+ "h5": {
+  "cuando": "19:00",
+  "tipo": "util",
+  "titulo": "Copiate este texto",
+  "estilo": "cartel",
+  "objetivo": "capturas",
+  "secuencia": "Aviso de feriado"
+ }
+}

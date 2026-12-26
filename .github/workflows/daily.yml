@@ -2,15 +2,16 @@ name: Publicación diaria en Instagram
 
 on:
   schedule:
-    - cron: '0 15 * * *'   # 12:00 de Argentina: imagen + Reel
+    - cron: '0 12 * * *'   # 9:00 de Argentina: historias de la mañana
+    - cron: '0 15 * * *'   # 12:00 de Argentina: Reel + historias
     - cron: '40 15 * * *'  # respaldo por si GitHub atrasa o saltea (no duplica)
     - cron: '20 16 * * *'  # respaldo
-    - cron: '0 22 * * *'   # 19:00 de Argentina: segundo Reel
+    - cron: '0 22 * * *'   # 19:00 de Argentina: publicación del feed + historias
     - cron: '40 22 * * *'  # respaldo
     - cron: '20 23 * * *'  # respaldo
   push:
     branches: [main]
-    paths: ['publicar-ahora.txt']   # cambiar este archivo publica ya el contenido de hoy (imagen + Reel)
+    paths: ['publicar-ahora.txt']   # cambiar este archivo publica ya lo que toca a esta hora
   workflow_dispatch:
     inputs:
       day:
@@ -19,7 +20,7 @@ on:
       turno:
         description: 'Turno'
         type: choice
-        options: [mediodia, tarde, noche]
+        options: [manana, mediodia, tarde, noche]
         default: mediodia
       prueba:
         description: 'Solo prueba: arma el contenido sin publicar y lo deja en la rama previews'

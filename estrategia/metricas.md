@@ -7,6 +7,9 @@ cifrados en `metricas/` y solo se abren con la clave que está en los archivos d
 **Cómo se leen.** `node scripts/metricas-leer.mjs` arma la tabla en `/mnt/project-files/metricas/` y la cruza con pilar, serie, formato, técnica,
 ritmo, duración y tipo de gancho del historial.
 
+**Publicaciones e historias.** Después, `node scripts/metricas-feed.mjs` escribe `resumen-feed.md`: guardados y envíos por tipo y estilo, abandonos por historia
+y cuánta gente llega al final de cada secuencia. Las historias solo se pueden medir mientras están vivas (24 h).
+
 | Se mira | Cuenta | Para |
 |---|---|---|
 | Envíos | compartidos ÷ alcance | entretenimiento, emocional |
@@ -25,4 +28,5 @@ repetir con otra idea, qué cambiar, qué probar. Los cambios de `config.json` s
 
 ## Decisiones tomadas con datos
 
+- 26/12/2026: publicaciones a las 19:00 e historias en tres horarios, por criterio; se revisa con datos a fin de enero.
 - 26/12/2026: porcentajes iniciales pedidos por Lucas. Todavía no hay datos propios suficientes.

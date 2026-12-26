@@ -26,5 +26,26 @@
     "primeraLinea": 125,
     "hashtags": 5
   },
-  "metricas": {"cortesHoras": [24, 72, 168], "minimoPorGrupo": 5}
+  "metricas": {"cortesHoras": [24, 72, 168], "minimoPorGrupo": 5},
+  "publicaciones": {
+    "porSemana": [3, 4],
+    "horario": "19:00",
+    "ancho": 1080,
+    "alto": 1350,
+    "mezcla": {"educativo": 30, "proyecto": 25, "conceptual": 20, "humor": 15, "venta": 10},
+    "margenError": 13,
+    "laminas": [4, 8],
+    "hashtags": 5,
+    "primeraLinea": 125,
+    "puntaje": {"originalidad": 20, "interes": 20, "guardar": 20, "visual": 20, "marca": 10, "comercial": 10},
+    "puntajeMinimo": 70
+  },
+  "historias": {
+    "porDia": [3, 6],
+    "horarios": ["9:00", "12:00", "19:00"],
+    "ancho": 1080,
+    "alto": 1920,
+    "mezcla": {"util": 25, "interaccion": 25, "proyecto": 25, "venta": 20, "marca": 5},
+    "margenAviso": 13
+  }
 }
