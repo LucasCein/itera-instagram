@@ -12,6 +12,7 @@ import {Regalo, REG_FPS, REG_DUR} from './estudio/regalo/Regalo';
 import {Festiva} from './historias/Festiva';
 import {FestivaCollage} from './historias/FestivaCollage';
 import {Historia} from './historias/Historia';
+import {Portada} from './portada/Portada';
 import {Cuarta, CUA_DUR} from './estudio/cuarta/Cuarta';
 import {Carrito, CARRITO_DUR} from './estudio/carrito/Carrito';
 import {Bruno, BRUNO_DUR} from './estudio/bruno/Bruno';
@@ -157,6 +158,7 @@ export const Root = () => (
     <Composition id="VidrieraV2" component={VidrieraV2} width={1080} height={1920} fps={V2_FPS} durationInFrames={V2_DURATION} defaultProps={{dir: "estudio/vidriera2", withAudio: true}} />
     <Still id="ObjetoCollage" component={ObjetoCollage} width={1000} height={1000} defaultProps={{name: 'mano'}} />
     <Still id="EstiloMuestra" component={EstiloMuestra} width={1080} height={1920} defaultProps={{estilo: 'diario', label: true}} />
+    <Still id="Portada" component={Portada} width={1080} height={1920} defaultProps={{fondo: "", titulo: ["Portada"], letra: "sans" as const}} />
     <Still id="Post" component={Post} width={1080} height={1350} defaultProps={samplePost} />
   </>
 );

@@ -2,7 +2,8 @@
 //   queue/AAAA-MM-DD/reel.json + reel.txt   (escenas del Reel + texto de la publicación)
 //   queue/AAAA-MM-DD/post.json + post.txt   (diseño de la imagen + texto)
 //   queue/AAAA-MM-DD/post.jpg              (opcional: imagen ya hecha, por ejemplo de una fecha festiva; se usa en vez del diseño)
-//   queue/AAAA-MM-DD/reel2.json + reel2.txt (segundo Reel, se publica a la noche)
+//   queue/AAAA-MM-DD/reel2.json + reel2.txt (segundo Reel, a la noche: apagado desde el 26/12/2026, solo con REELS_POR_DIA=2)
+//   queue/AAAA-MM-DD/portada.jpg           (portada del Reel de las 12:00: scripts/portada.mjs)
 //   queue/AAAA-MM-DD/reel3.json + reel3.txt (tercer Reel, se publica a la tarde, 16:00)
 //   queue/AAAA-MM-DD/historia1.jpg y historia2.jpg (historias, 1080×1920, sin stickers: 12:00 y 19:00)
 // SLOT=mediodia publica la imagen y reel.json; SLOT=tarde publica reel3.json; SLOT=noche publica reel2.json.
@@ -99,7 +100,11 @@ async function reel(name, idx) {
     console.log(`Publicando video producido: ${dir}/${name}.mp4`);
     mkdirSync('out', {recursive: true});
     copyFileSync(`${dir}/${name}.mp4`, `out/${day}-${name}.mp4`); // así también queda para TikTok
-    run('node', ['scripts/publish.mjs', 'reel', `${dir}/${name}.mp4`, txt, ...yes]);
+    // Portada elegida (scripts/portada.mjs): portada.jpg para el Reel de las 12:00, portada2.jpg para el de las 19:00.
+    const tapa = `${dir}/${name === 'reel' ? 'portada' : name.replace('reel', 'portada')}.jpg`;
+    const PORTADA = existsSync(tapa) ? `https://raw.githubusercontent.com/${repo}/${process.env.GITHUB_SHA || branch}/${tapa}` : '';
+    const modo = publish ? '--yes' : process.env.IG_ACCESS_TOKEN ? '--validar' : null;
+    run('node', ['scripts/publish.mjs', 'reel', `${dir}/${name}.mp4`, txt, ...(modo ? [modo] : [])], {PORTADA, MINIATURA: '1800'});
     record(`- ${day} ${name}`);
     return;
   }
@@ -195,6 +200,8 @@ async function reel(name, idx) {
 }
 if (slot === 'mediodia') await reel('reel', 0);
 else if (slot === 'tarde') await reel('reel3', 2);
-else await reel('reel2', 1);
+// Lucas (26/12/2026): un solo Reel por día, el de las 12:00. A la noche sale la historia. Para volver a dos: variable REELS_POR_DIA=2.
+else if (process.env.REELS_POR_DIA === '2') await reel('reel2', 1);
+else console.log('Un Reel por día: a la noche sale solo la historia.');
 
 console.log(log.length ? log.join('\n') : 'Nada nuevo para publicar.');

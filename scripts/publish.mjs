@@ -1,9 +1,11 @@
 // Publica en Instagram con la API oficial (inicio de sesión unificado / Facebook Login, token de usuario del sistema).
 // Uso:
-//   node scripts/publish.mjs reel  <archivo.mp4> <caption.txt> [--yes]
+//   node scripts/publish.mjs reel  <archivo.mp4> <caption.txt> [--yes|--validar]
+//       PORTADA=<url pública .jpg>  portada del Reel · MINIATURA=<ms>  cuadro del video si no hay portada (sin nada: el primero)
+//       Si Instagram rechaza la portada, el Reel sale igual, sin ella.
 //   node scripts/publish.mjs image <url_publica.jpg> <caption.txt> [--yes]
 //   node scripts/publish.mjs story <url_publica.jpg> [--yes|--validar]
-// Sin --yes no publica nada (modo prueba). --validar le hace revisar la imagen a Instagram, sin publicarla.
+// Sin --yes no publica nada (modo prueba). --validar le hace revisar el contenido a Instagram, sin publicarlo.
 // Las historias no llevan texto ni stickers: la API de Meta no los admite.
 // Secretos (variables de entorno): IG_USER_ID, IG_ACCESS_TOKEN
 import {readFileSync, statSync} from 'node:fs';
@@ -33,31 +35,46 @@ const api = async (path, params = {}, method = 'POST') => {
   return json;
 };
 
-let containerId;
-if (kind === 'image') {
-  ({id: containerId} = await api(`${IG_USER_ID}/media`, {image_url: media, caption}));
-} else if (kind === 'story') {
-  ({id: containerId} = await api(`${IG_USER_ID}/media`, {media_type: 'STORIES', image_url: media}));
-} else {
+async function crear(tapa) {
+  if (kind === 'image') return (await api(`${IG_USER_ID}/media`, {image_url: media, caption})).id;
+  if (kind === 'story') return (await api(`${IG_USER_ID}/media`, {media_type: 'STORIES', image_url: media})).id;
   // Reel: subida directa del archivo (no hace falta URL pública)
-  ({id: containerId} = await api(`${IG_USER_ID}/media`, {media_type: 'REELS', upload_type: 'resumable', caption, share_to_feed: 'true'}));
-  const res = await fetch(`https://rupload.facebook.com/ig-api-upload/${V}/${containerId}`, {
+  const {id} = await api(`${IG_USER_ID}/media`, {media_type: 'REELS', upload_type: 'resumable', caption, share_to_feed: 'true', ...tapa});
+  const res = await fetch(`https://rupload.facebook.com/ig-api-upload/${V}/${id}`, {
     method: 'POST',
     headers: {Authorization: `OAuth ${IG_ACCESS_TOKEN}`, offset: '0', file_size: String(statSync(media).size)},
     body: readFileSync(media),
   });
   const up = await res.json();
   if (!up.success) throw new Error('Falló la subida del video: ' + JSON.stringify(up));
+  return id;
 }
-console.log('Contenedor:', containerId);
 
 let listo = false;
-for (let i = 0; i < 30 && !listo; i++) {
-  const {status_code} = await api(containerId, {fields: 'status_code'}, 'GET');
-  console.log('Estado:', status_code);
-  if (status_code === 'FINISHED') { listo = true; break; }
-  if (status_code === 'ERROR' || status_code === 'EXPIRED') throw new Error('Instagram rechazó el contenido: ' + status_code);
-  await new Promise((r) => setTimeout(r, 20000));
+async function preparar(tapa) {
+  const id = await crear(tapa);
+  console.log('Contenedor:', id);
+  for (let i = 0; i < 30 && !listo; i++) {
+    const {status_code} = await api(id, {fields: 'status_code'}, 'GET');
+    console.log('Estado:', status_code);
+    if (status_code === 'FINISHED') { listo = true; break; }
+    if (status_code === 'ERROR' || status_code === 'EXPIRED') throw new Error('Instagram rechazó el contenido: ' + status_code);
+    await new Promise((r) => setTimeout(r, 20000));
+  }
+  return id;
+}
+
+const {PORTADA, MINIATURA} = process.env;
+const tapa = kind !== 'reel' ? {} : PORTADA ? {cover_url: PORTADA} : MINIATURA ? {thumb_offset: MINIATURA} : {};
+let containerId;
+try {
+  containerId = await preparar(tapa);
+  if (kind === 'reel') console.log('Portada:', JSON.stringify(tapa));
+} catch (e) {
+  // Todavía no se publicó nada: solo se prepara de nuevo, sin portada.
+  if (!Object.keys(tapa).length || flag === '--validar') throw e;
+  console.log(`::warning::No se pudo usar la portada (${e.message}). Sigo sin ella.`);
+  containerId = await preparar({});
 }
 if (flag === '--validar') {
   if (!listo) throw new Error('Instagram no terminó de revisar el contenido.');
