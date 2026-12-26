@@ -5,8 +5,7 @@
   "titulo": "Audio de 2:47",
   "estilo": "tipografia",
   "objetivo": "que se reconozcan en el problema",
-  "secuencia": "El pedido en audio",
-  "espera": "Prueba del ajuste del 26/12: no se aprueba hasta que Lucas dé el OK"
+  "secuencia": "El pedido en audio"
  },
  "h2": {
   "cuando": "12:00",
@@ -14,8 +13,7 @@
   "titulo": "¿Y si ya te llegara así?",
   "estilo": "ticket",
   "objetivo": "mostrar la solución",
-  "secuencia": "El pedido en audio",
-  "espera": "Prueba del ajuste del 26/12: no se aprueba hasta que Lucas dé el OK"
+  "secuencia": "El pedido en audio"
  },
  "h3": {
   "cuando": "12:00",
@@ -24,8 +22,7 @@
   "estilo": "grabacion",
   "objetivo": "demostrar con un proyecto real",
   "secuencia": "El pedido en audio",
-  "video": true,
-  "espera": "Prueba del ajuste del 26/12: no se aprueba hasta que Lucas dé el OK"
+  "video": true
  },
  "h4": {
   "cuando": "12:00",
@@ -35,7 +32,6 @@
   "objetivo": "consultas",
   "secuencia": "El pedido en audio",
   "cta": "contanos por acá",
-  "participa": true,
-  "espera": "Prueba del ajuste del 26/12: no se aprueba hasta que Lucas dé el OK"
+  "participa": true
  }
 }

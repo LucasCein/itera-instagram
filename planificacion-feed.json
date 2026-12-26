@@ -42,8 +42,7 @@
     "comercial": 13
    },
    "estado": "aprobado",
-   "pieza": "hierro",
-   "espera": "Prueba del ajuste del 26/12: no se aprueba hasta que Lucas dé el OK"
+   "pieza": "hierro"
   },
   {
    "fecha": "2027-01-11",
@@ -65,30 +64,6 @@
     "comercial": 10
    },
    "estado": "aprobado"
-  },
-  {
-   "fecha": "2027-01-13",
-   "turno": "carrusel",
-   "titulo": "Un cuaderno, 4 decisiones",
-   "mezcla": "tecnologia",
-   "estilo": "cuaderno escolar",
-   "servicio": "ecommerce: productos personalizados",
-   "objetivo": "mostrar trabajo",
-   "concepto": "La tienda de Curnuta contada en sus propias hojas: cada lámina es una hoja del cuaderno y una pregunta que la página resuelve sola",
-   "gancho": "Tapa de cuaderno con etiqueta escolar: alumna, Curnuta; materia, tienda online",
-   "cta": "tarea: anotá las preguntas que se repiten",
-   "relacion": "2027-01-12-reel",
-   "puntaje": {
-    "originalidad": 18,
-    "interes": 16,
-    "guardar": 12,
-    "visual": 19,
-    "marca": 9,
-    "comercial": 12
-   },
-   "estado": "aprobado",
-   "pieza": "cuaderno",
-   "espera": "Prueba del ajuste del 26/12: no se aprueba hasta que Lucas dé el OK"
   },
   {
    "fecha": "2027-01-15",
