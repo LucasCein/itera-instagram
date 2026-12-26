@@ -37,7 +37,7 @@ const camara = (t: number): number[] => {
   if (t >= Q.no) return claves(t, [[Q.no, BAN - 250, -500, 0.86], [Q.noVuelve, BAN - 330, -430, 0.98], [Q.noNegocio, BAN - 420, -400, 1.02]]);
   return claves(t, [
     [0, 10, -330, 1.5], [Q.toca, 0, -330, 1.62], [Q.sale, 0, -330, 1.5], [Q.sale + 0.62, 420, -470, 0.95], [Q.garita, GAR - 120, -470, 0.92], [Q.barrera, GAR - 210, -430, 1.04], [Q.barrera + 0.3, GAR - 180, -430, 1.0],
-    [Q.banco, BAN - 260, -520, 0.84], [Q.sella - 0.15, BAN - 250, -500, 0.88], [Q.sella + 0.12, BAN - 400, -400, 1.06], [Q.vuelve, BAN - 420, -400, 1.02], [Q.negocio, NEG + 60, -560, 0.86], [Q.escribe + 0.2, NEG - 60, -480, 1.05], [Q.stock - 0.1, NEG - 50, -480, 1.06], [Q.stock + 0.3, NEG + 130, -560, 1.02], [Q.no, NEG + 130, -560, 1.05],
+    [Q.banco, BAN - 260, -520, 0.84], [8.05, BAN - 230, -520, 0.88], [9.0, BAN - 75, -610, 1.14], [Q.sella - 0.4, BAN - 70, -615, 1.2], [Q.sella - 0.12, BAN - 300, -480, 0.96], [Q.sella + 0.12, BAN - 400, -400, 1.06], [Q.vuelve, BAN - 420, -400, 1.02], [Q.negocio, NEG + 60, -560, 0.86], [Q.escribe + 0.2, NEG - 60, -480, 1.05], [Q.stock - 0.1, NEG - 50, -480, 1.06], [Q.stock + 0.3, NEG + 130, -560, 1.02], [Q.no, NEG + 130, -560, 1.05],
   ]);
 };
 
@@ -135,19 +135,19 @@ const Escena: React.FC<{t: number}> = ({t}) => {
               <g transform={`translate(${px} ${40})`}><Compra t={u} fase={px / 62} dir={dir} corre={lluvia && u >= Q.noVuelve ? 0.45 : corre} salto={Math.max(0, salto0) + festeja} aplasta={aplasta} animo={lluvia && u > s ? -1 : 1} sello={u >= s ? (lluvia ? 'no' : 'si') : null} brazoAlto={festeja > 0 ? 1 : 0} parpadea={(u * 0.6) % 1 < 0.05} mira={corre < 0.3 && !lluvia && u < Q.sella ? [0.6, -1] : [1, 0]} /></g>
             )}
             {!lluvia && <Globo k={t < Q.barrera - 0.05 ? t - Q.gl1 : 0} x={GAR - 440} y={-690} w={560} texto={['¿Esta tarjeta', 'es tuya?']} cola={190} />}
-            {!lluvia && <Globo k={t < Q.sella - 0.35 ? t - Q.gl2 : 0} x={BAN - 180} y={-1000} m={1.45} w={440} texto={['¿Alcanza?']} cola={120} />}
+            {!lluvia && <Globo k={t < Q.sella - 0.35 ? t - Q.gl2 : 0} x={BAN - 90} y={-1000} m={1.35} w={440} texto={['¿Alcanza?']} cola={120} />}
             {!!lluvia && <Globo k={t < Q.noNegocio ? t - Q.noSella - 0.1 : 0} x={BAN - 180} y={-1000} m={1.45} w={400} texto={['Hoy no.']} cola={120} color="#DCE4EA" />}
             {fin && (() => {
               // al final: la compra vuelve al botón y frena el segundo toque
               const e = tw(u, Q.ok + 0.1, Q.ok + 0.55, 0, 1, suave), c = tw(u, Q.freno, Q.freno + 0.3, 0, 1, E.back);
               const v0 = Q.telefono + 0.15, v1 = Q.ok - 0.28, vx = tw(u, v0, v1, -800, -230, suave), q = tw(u, v1, Q.ok, 0, 1, suave);
               const espera = t < Q.ok ? tw(t, v0, v0 + 0.5, 0, 0.42, E.io) + 0.05 * Math.abs(Math.sin(t * 11)) : 0.42;
-              const baja = tw(t, Q.freno - 0.35, Q.freno + 0.05, espera, 1, E.io), reb = tw(t, Q.freno + 0.05, Q.freno + 0.3, 0, 1, E.back), idea = Math.sin(t * 5) * 6;
+              const baja = tw(t, Q.freno - 0.35, Q.freno + 0.05, espera, 1, E.io), reb = tw(t, Q.freno + 0.05, Q.freno + 0.3, 0, 1, E.back), idea = Math.sin(t * 5) * 6, otra = Math.max(0, Math.sin((t - 22.6) * 7)) * (t > 22.6 && t < 23.95 ? 1 : 0);
               return <g>
                 {u >= v0 && u < Q.ok && <g transform={`translate(${vx + 230 * q} ${40 - 260 * q - Math.sin(q * Math.PI) * 170}) scale(${1 - 0.7 * q})`}><Compra t={u} fase={vx / 62} corre={1} sello="si" /></g>}
                 {e > 0 && <g transform={`translate(${-100 * e} ${-220 - 80 * e - Math.sin(e * Math.PI) * 190}) scale(${0.3 + 0.52 * e})`}><Compra t={u} fase={u * 11} corre={e < 1 ? 1 : 0} salto={0} sello="si" brazoAlto={0} valija={false} mira={[1, -0.4]} parpadea={(u * 0.5) % 1 < 0.05} /></g>}
-                <g transform={`translate(${330 + 250 * (1 - baja) + 60 * reb} ${-330 + 700 * (1 - baja) + 70 * reb + idea}) rotate(${-16 + 8 * reb})`}><Pulgar /></g>
-                {c > 0 && <g transform={`translate(150 -640) scale(${c}) rotate(${5 + Math.sin(u * 9) * 1.5})`}><path d="M-120 60 L-150 210" stroke={K.mostazaS} strokeWidth={18} strokeLinecap="round" /><Vol d={rect(-215, -92, 400, 164, 16)} c={K.coral} s={K.coralS} l="#FFD0B4" dy={-10} /><text x={-15} y={28} textAnchor="middle" fontFamily="Anton" fontSize={94} fill="#FFF6E1">¡YA SALÍ!</text></g>}
+                <g transform={`translate(${250 + 330 * (1 - baja) + 95 * reb + otra * -46} ${-215 + 330 * (1 - baja) + 40 * reb + idea * 0.6}) rotate(${-58 + 10 * reb})`}><Pulgar /></g>
+                {c > 0 && <g transform={`translate(150 -640) scale(${c}) rotate(${5 + Math.sin(u * 9) * 1.5 + otra * Math.sin(u * 40) * 9})`}><path d="M-120 60 L-150 210" stroke={K.mostazaS} strokeWidth={18} strokeLinecap="round" /><Vol d={rect(-215, -92, 400, 164, 16)} c={K.coral} s={K.coralS} l="#FFD0B4" dy={-10} /><text x={-15} y={28} textAnchor="middle" fontFamily="Anton" fontSize={94} fill="#FFF6E1">¡YA SALÍ!</text></g>}
               </g>;
             })()}
             {enTel && t < Q.sale + 0.1 && (() => { const b = tw(t, 0, Q.toca, 0, 1, E.io), v = tw(t, Q.toca + 0.15, Q.toca + 0.55, 0, 1, E.io); return <g transform={`translate(${70 + 90 * (1 - b) + 420 * v} ${-190 + 120 * (1 - b) + 520 * v}) rotate(${-14})`}><Pulgar /></g>; })()}
