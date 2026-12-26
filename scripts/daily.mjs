@@ -1,15 +1,15 @@
 // Tarea diaria: arma y publica el Reel y la publicación del día que estén en queue/AAAA-MM-DD/.
 //   queue/AAAA-MM-DD/reel.json + reel.txt   (escenas del Reel + texto de la publicación)
-//   queue/AAAA-MM-DD/post.json + post.txt   (diseño de la imagen + texto)
-//   queue/AAAA-MM-DD/post.jpg              (opcional: imagen ya hecha, por ejemplo de una fecha festiva; se usa en vez del diseño)
+//   queue/AAAA-MM-DD/carrusel-1.jpg… o post.jpg + post.txt (publicación del feed, 19:00, tres o cuatro por semana)
 //   queue/AAAA-MM-DD/reel2.json + reel2.txt (segundo Reel, a la noche: apagado desde el 26/12/2026, solo con REELS_POR_DIA=2)
 //   queue/AAAA-MM-DD/portada.jpg           (portada del Reel de las 12:00: scripts/portada.mjs)
 //   queue/AAAA-MM-DD/reel3.json + reel3.txt (tercer Reel, se publica a la tarde, 16:00)
-//   queue/AAAA-MM-DD/historia1.jpg y historia2.jpg (historias, 1080×1920, sin stickers: 12:00 y 19:00)
-// SLOT=mediodia publica la imagen y reel.json; SLOT=tarde publica reel3.json; SLOT=noche publica reel2.json.
+//   queue/AAAA-MM-DD/historia1.jpg…       (historias, 1080×1920, sin stickers: 9:00, 12:00 y 19:00, según historias/DIA.json)
+// SLOT=manana: historias. SLOT=mediodia: historias y Reel. SLOT=noche: publicación del feed e historias.
 // Publica solo si AUTO_PUBLISH=true. Si no, arma todo y no sube nada (modo prueba).
 import {existsSync, mkdirSync, copyFileSync, appendFileSync, readFileSync, writeFileSync, readdirSync, rmSync} from 'node:fs';
 import {execFileSync, spawnSync} from 'node:child_process';
+import {aprobada, historias, laminas} from './contenido/feed.mjs';
 
 const run = (cmd, args, env = {}) => execFileSync(cmd, args, {stdio: 'inherit', env: {...process.env, ...env}});
 const day = process.env.DAY || new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Argentina/Buenos_Aires'}).format(new Date());
@@ -22,12 +22,11 @@ const branch = process.env.GITHUB_REF_NAME || 'main';
 console.log(`Día ${day} · ${publish ? 'PUBLICANDO' : 'modo prueba'}`);
 run('node', ['scripts/check.mjs']);
 if (!existsSync(dir)) { console.log(`No hay contenido en ${dir}. Nada que hacer.`); process.exit(0); }
-mkdirSync(`media/${day}`, {recursive: true});
 const log = [];
-// Turno: si no viene, se deduce de la hora de Argentina (antes de 14 = mediodía, antes de 17:30 = tarde, después = noche).
+// Turno: si no viene, se deduce de la hora de Argentina (antes de 11:30 = mañana, antes de 14 = mediodía, antes de 17:30 = tarde, después = noche).
 const hourAR = Number(new Intl.DateTimeFormat('en-US', {timeZone: 'America/Argentina/Buenos_Aires', hour: 'numeric', hourCycle: 'h23'}).format(new Date()));
 const minAR = hourAR * 60 + Number(new Intl.DateTimeFormat('en-US', {timeZone: 'America/Argentina/Buenos_Aires', minute: 'numeric'}).format(new Date()));
-const slot = process.env.SLOT || (minAR < 14 * 60 ? 'mediodia' : minAR < 17 * 60 + 30 ? 'tarde' : 'noche');
+const slot = process.env.SLOT || (minAR < 11 * 60 + 30 ? 'manana' : minAR < 14 * 60 ? 'mediodia' : minAR < 17 * 60 + 30 ? 'tarde' : 'noche');
 // Evita publicar dos veces lo mismo (hay corridas de respaldo por si GitHub atrasa el horario).
 const done = existsSync('published.md') ? readFileSync('published.md', 'utf8').split('\n') : [];
 const already = (name) => done.some((l) => l === `- ${day} ${name}` || l.startsWith(`- ${day} ${name}:`));
@@ -42,52 +41,44 @@ const record = (line) => {
 };
 console.log('Turno:', slot);
 // GitHub a veces arranca los horarios con muchas horas de atraso: si una corrida programada llega fuera de horario, no publica.
-if (process.env.GITHUB_EVENT_NAME === 'schedule' && !(hourAR >= 12 && hourAR < 14) && !(hourAR >= 19 && hourAR < 22)) {
+if (process.env.GITHUB_EVENT_NAME === 'schedule' && !(hourAR >= 9 && hourAR < 11) && !(hourAR >= 12 && hourAR < 14) && !(hourAR >= 19 && hourAR < 22)) {
   console.log(`Corrida programada fuera de horario (${hourAR} h en Argentina): no publico nada.`);
   process.exit(0);
 }
 
-// 1. Publicación de imagen
-if (slot === 'mediodia' && already('imagen')) console.log('La imagen de hoy ya estaba publicada.');
-else if (slot === 'mediodia' && (existsSync(`${dir}/post.json`) || existsSync(`${dir}/post.jpg`))) {
-  const jpg = `media/${day}/post.jpg`;
-  if (existsSync(`${dir}/post.jpg`)) copyFileSync(`${dir}/post.jpg`, jpg);
-  else {
-    // La imagen rota de estilo por día (Lucas, 21/12): se le pasa la fecha a la plantilla.
-    mkdirSync('out', {recursive: true});
-    const postProps = `out/${day}-post.props.json`;
-    writeFileSync(postProps, JSON.stringify({...JSON.parse(readFileSync(`${dir}/post.json`, 'utf8')), dia: day}));
-    run('npx', ['remotion', 'still', 'src/index.ts', 'Post', jpg, `--props=${postProps}`, '--image-format=jpeg', '--jpeg-quality=92', ...chrome]);
+// 1. Publicación del feed, a las 19:00 (estrategia/publicaciones.md): carrusel-1.jpg, carrusel-2.jpg… o post.jpg, con post.txt.
+// Va separada del Reel de las 12:00 para que no compitan. Solo sale lo revisado (revisar-feed.mjs DIA --aprobar).
+// Si falla, avisa y sigue con las historias; como no queda registrada, la corrida de respaldo la vuelve a intentar.
+const enCola = (f) => `https://raw.githubusercontent.com/${repo}/${process.env.GITHUB_SHA || branch}/${dir}/${f}`; // con el commit exacto no hay caché vieja
+const modoIG = publish ? '--yes' : process.env.IG_ACCESS_TOKEN ? '--validar' : null;
+const intentar = (nombre, args, registro) => {
+  try {
+    run('node', [...args, ...(modoIG ? [modoIG] : [])]);
+  } catch (e) {
+    console.log(`::error::Falló ${nombre} del ${day}: ${e.message}`);
+    return;
   }
-  if (publish) {
-    // Instagram necesita la imagen en una URL pública: la subimos al repo.
-    run('git', ['add', jpg]);
-    run('git', ['commit', '-m', `Imagen del ${day}`]);
-    run('git', ['push']);
-    await new Promise((r) => setTimeout(r, 15000));
-  }
-  const url = `https://raw.githubusercontent.com/${repo}/${branch}/${jpg}`;
-  run('node', ['scripts/publish.mjs', 'image', url, `${dir}/post.txt`, ...yes]);
-  record(`- ${day} imagen: ${url}`);
+  record(registro);
+};
+if (slot === 'noche') {
+  const tapas = laminas(day);
+  const piezas = tapas.length ? tapas : existsSync(`${dir}/post.jpg`) ? ['post.jpg'] : [];
+  if (already('imagen') || already('carrusel')) console.log('La publicación de hoy ya salió.');
+  else if (!piezas.length) console.log('Hoy no hay publicación en el feed.');
+  else if (!aprobada(day, ...piezas, 'post.txt')) console.log(`::error::La publicación de ${day} no está revisada o cambió después de la revisión: no la publico.`);
+  else if (tapas.length) intentar('el carrusel', ['scripts/publicar-carrusel.mjs', `${dir}/post.txt`, ...tapas.map(enCola)], `- ${day} carrusel`);
+  else intentar('la imagen', ['scripts/publish.mjs', 'image', enCola('post.jpg'), `${dir}/post.txt`], `- ${day} imagen: ${enCola('post.jpg')}`);
 }
 
-// 2. Historia: historia1.jpg a las 12:00 y historia2.jpg a las 19:00. Si falla, avisa pero no frena el Reel;
-// como no queda registrada, la corrida de respaldo la vuelve a intentar.
-const historia = {mediodia: 'historia1', noche: 'historia2'}[slot];
-if (historia && already(historia)) console.log(`${historia} de hoy ya estaba publicada.`);
-else if (historia && !existsSync(`${dir}/${historia}.jpg`)) console.log(`::warning::No hay ${historia}.jpg para ${day}: no publico historia en este turno.`);
-else if (historia) {
-  // El archivo ya está en el repo; con el commit exacto en la URL no hay caché vieja.
-  const url = `https://raw.githubusercontent.com/${repo}/${process.env.GITHUB_SHA || branch}/${dir}/${historia}.jpg`;
-  const modo = publish ? '--yes' : process.env.IG_ACCESS_TOKEN ? '--validar' : null;
-  let ok = false;
-  try {
-    run('node', ['scripts/publish.mjs', 'story', url, ...(modo ? [modo] : [])]);
-    ok = true;
-  } catch (e) {
-    console.log(`::error::Falló ${historia} del ${day}: ${e.message}`);
-  }
-  if (ok) record(`- ${day} ${historia}`);
+// 2. Historias (estrategia/historias.md): salen a la mañana, al mediodía y a la noche según el "cuando" de historias/DIA.json.
+// Si la corrida de la mañana no llegó, las suyas salen con las del mediodía.
+const turnos = slot === 'mediodia' ? ['manana', 'mediodia'] : [slot];
+const deEsteTurno = historias(day).filter((h) => turnos.includes(h.turno));
+if (!deEsteTurno.length) console.log(`${slot === 'tarde' ? '' : '::warning::'}No hay historias de ${day} para este turno.`);
+for (const h of deEsteTurno) {
+  if (already(h.nombre)) console.log(`${h.nombre} de hoy ya estaba publicada.`);
+  else if (!aprobada(day, h.archivo)) console.log(`::error::${h.archivo} de ${day} no está revisada o cambió después de la revisión: no la publico.`);
+  else intentar(h.nombre, ['scripts/publish.mjs', 'story', enCola(h.archivo)], `- ${day} ${h.nombre}`);
 }
 
 // 3. Reel
@@ -204,10 +195,11 @@ async function reel(name, idx) {
   run('node', ['scripts/publish.mjs', 'reel', mp4, `${dir}/${name}.txt`, ...yes]);
   record(`- ${day} ${name}`);
 }
-if (slot === 'mediodia') await reel('reel', 0);
+if (slot === 'manana') console.log('A la mañana salen solo historias.');
+else if (slot === 'mediodia') await reel('reel', 0);
 else if (slot === 'tarde') await reel('reel3', 2);
-// Lucas (26/12/2026): un solo Reel por día, el de las 12:00. A la noche sale la historia. Para volver a dos: variable REELS_POR_DIA=2.
+// Lucas (26/12/2026): un solo Reel por día, el de las 12:00. A la noche salen la publicación y las historias. Para volver a dos: variable REELS_POR_DIA=2.
 else if (process.env.REELS_POR_DIA === '2') await reel('reel2', 1);
-else console.log('Un Reel por día: a la noche sale solo la historia.');
+else console.log('Un Reel por día: a la noche salen la publicación y las historias.');
 
 console.log(log.length ? log.join('\n') : 'Nada nuevo para publicar.');

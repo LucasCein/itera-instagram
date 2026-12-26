@@ -30,7 +30,11 @@
     }
    ],
    "fuerzaVelo": 0.35
-  }
+  },
+  "tipo": "marca",
+  "titulo": "El único que descansa en serio",
+  "estilo": "foto",
+  "objetivo": "cercanía"
  },
  "h2": {
   "cuando": "19:00",
@@ -60,6 +64,17 @@
    ],
    "topLista": 1400,
    "fuerzaVelo": 0.4
-  }
+  },
+  "tipo": "util",
+  "titulo": "Tres cosas para mirar en tu página",
+  "estilo": "foto",
+  "objetivo": "ayudar"
+ },
+ "h3": {
+  "cuando": "9:00",
+  "tipo": "interaccion",
+  "titulo": "¿Cuál te hicieron mil veces?",
+  "estilo": "tipografia",
+  "objetivo": "respuestas"
  }
 }

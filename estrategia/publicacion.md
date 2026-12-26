@@ -22,10 +22,5 @@ falta. Volver a dos Reels: variable `REELS_POR_DIA=2`. Reglas anteriores: `/mnt/
 
 - Lucas quiere que se juegue con las fechas festivas: Reel, imagen e historias del día tienen que hablar de la fecha.
   La imagen festiva se hace con escenas propias (`Festiva` + `historias/festivas.json`) o en collage
-  (`FestivaCollage` + `scripts/estudio/festivas_recortes.py`) y va en `queue/DIA/post.jpg`.
-- Dos historias por día (`historias/DIA.json` + `node scripts/historias.mjs DIA --foto`), como imágenes (Lucas no las quiere en video).
-  Se publican solas, sin stickers (Lucas, 22/12): `queue/DIA/historia1.jpg` a las 12:00 y `historia2.jpg` a las 19:00.
-  Cada una se ve completa sin sticker ni hueco vacío; una puede invitar a responder por mensaje y la otra es útil, de marca o de la fecha. No repetir idea ni fondo de los días previos.
-- **Imagen diaria e historias (Lucas, 22/12):** siguen la misma mezcla de «Comunidad antes que venta». De cada 7 imágenes, como
-  mucho 2 venden; las demás son una frase que un comerciante compartiría, una idea para guardar, humor o un dato útil. De las dos
-  historias del día, como mucho una habla de Ítera. Nunca repetir el tema del Reel del mismo día.
+  (`FestivaCollage` + `scripts/estudio/festivas_recortes.py`) y va en `queue/DIA/post.jpg` y sale a las 19:00.
+- Publicaciones del feed e historias: `publicaciones.md` e `historias.md` (desde el 26/12/2026 reemplazan la imagen diaria y las dos historias por día).
