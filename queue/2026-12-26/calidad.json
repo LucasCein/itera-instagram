@@ -1,13 +1,13 @@
 {
- "video": "8dbc6581147eb015",
- "aprobado": false,
- "fecha": "2026-12-26 08:33",
- "nota": "Lucas, 26/12: «no me gusta nada». No se publica",
+ "video": "ba9444c3fd532f14",
+ "aprobado": true,
+ "fecha": "2026-12-26 08:34",
+ "nota": "Visto en hoja cada medio segundo y comparado con la referencia. Se rehízo el agua del final (deformaba el teléfono), se sacó el velo oscuro y se movieron los rótulos que tapaban el teléfono",
  "medidas": {
-  "duracion": 21.5,
+  "duracion": 25.21,
   "cuadros": 24.0,
-  "volumen": -15.7,
-  "pico": -1.6
+  "volumen": -16.2,
+  "pico": -1.0
  },
  "errores": [],
  "avisos": []
