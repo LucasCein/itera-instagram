@@ -1621,17 +1621,52 @@
    "id": "2027-01-06-imagen",
    "creado": "2026-12-24",
    "publicado": null,
-   "archivo": "queue/2027-01-06/carrusel-1.jpg",
+   "archivo": "queue-backlog/retiradas-2026-12-26/2027-01-06-post.jpg",
+   "estado": "descartado",
+   "laminas": 1,
+   "descripcion": "Ya dejé los zapatos, el pastito y el agua. 🐪 Ahora falta la lista.\n\n¿Vos qué le pediste a los Reyes para tu negocio? Contanos en los comentarios. Con el punto 2 capaz te podemos dar una mano. 😉\n\nFeliz Día de Reyes de parte de Ítera. 💜\n\n#diadereyes #reyesmagos #pymesargentinas #emprendedores",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26",
+    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
+   },
+   "festiva": true,
+   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/."
+  },
+  {
+   "fecha": "2027-01-06",
+   "turno": "carrusel",
+   "titulo": "Falta hierro",
+   "mezcla": "tecnologia",
+   "estilo": "panorama 3D",
+   "servicio": "software: compras y stock",
+   "objetivo": "mostrar capacidad técnica",
+   "concepto": "Una sola varilla de hierro atraviesa las seis láminas y va del faltante a la obra pasando por las pantallas reales del sistema de Ceyba",
+   "gancho": "Una malla de hierro con un pedazo arrancado: FALTA HIERRO",
+   "cta": "¿qué te enterás siempre tarde?",
+   "puntaje": {
+    "originalidad": 19,
+    "interes": 16,
+    "guardar": 11,
+    "visual": 20,
+    "marca": 9,
+    "comercial": 13
+   },
    "estado": "programado",
+   "id": "2027-01-06-carrusel",
+   "creado": "2026-12-26",
+   "publicado": null,
+   "recursos": [
+    "src/feed/piezas/hierro.tsx"
+   ],
+   "archivo": "queue/2027-01-06/carrusel-1.jpg",
    "laminas": 6,
    "descripcion": "Una obra se puede frenar por una malla de hierro que nadie avisó que faltaba. 🏗️\n\nEste es el sistema que hicimos para Ceyba, una constructora de Salta. El mismo dato viaja solo: del depósito a la orden de compra, de la orden a la obra y de ahí al vencimiento del cheque. Nadie lo copia de una planilla a otra.\n\nLo que ves es el demo, con datos inventados. Los de verdad se quedan en la empresa.\n\nEn tu negocio capaz no es hierro. ¿Qué es eso de lo que siempre te enterás tarde?\n\n#constructoras #sistemasamedida #stock #pymesargentinas #salta",
    "revision": {
     "resultado": "aprobado",
     "fecha": "2026-12-26",
-    "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real y los videos enteros, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas»"
-   },
-   "festiva": true,
-   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/."
+    "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas»"
+   }
   },
   {
    "fecha": "2027-01-07",

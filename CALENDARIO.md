@@ -4,7 +4,7 @@
 
 Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 por semana. Historias a las 9:00, 12:00, 19:00. Es una guía móvil: si aparece una idea mejor, se cambia.
 
-**Mezcla de publicaciones e historias:** tecnologia 24 % (objetivo 35) · educacion 26 % (objetivo 25) · humor 17 % (objetivo 20) · venta 24 % (objetivo 15) · emocional 10 % (objetivo 5)
+**Mezcla de publicaciones e historias:** tecnologia 24 % (objetivo 35) · educacion 27 % (objetivo 25) · humor 17 % (objetivo 20) · venta 24 % (objetivo 15) · emocional 7 % (objetivo 5)
 
 | Día | Reel | Publicación | Historias |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 p
 | dom 03-01 | **Página dos**<br>web: visibilidad en Google · programado |  | 9:00 Le cambio la tapa<br>12:00 Misma heladería, dos diseños |
 | lun 04-01 | **El primer ticket**<br>comunidad: emprender · programado | **Preguntale esto a quien te haga la web**<br>carrusel, educacion · aprobado |  |
 | mar 05-01 | **Mesa cuatro**<br>software: comandas y pedidos · programado |  |  |
-| mié 06-01 | **Los zapatos**<br>comunidad: Reyes · programado | **Zapatos en la puerta**<br>imagen, emocional · programado |  |
+| mié 06-01 | **Los zapatos**<br>comunidad: Reyes · programado | **Falta hierro**<br>carrusel, tecnologia · programado |  |
 | jue 07-01 | **Ahora te lo paso**<br>comunidad: humor de negocio · programado |  |  |
 | vie 08-01 | **La dirección y el terreno**<br>web: dominio y hosting · programado | **Está abierto. ¿Y cómo entro?**<br>imagen, humor · programado |  |
 | sáb 09-01 | **La luz de la ventana**<br>idea práctica: fotos de producto · programado |  |  |
