@@ -4,7 +4,7 @@
 //   queue/AAAA-MM-DD/reel2.json + reel2.txt (segundo Reel, a la noche: apagado desde el 26/12/2026, solo con REELS_POR_DIA=2)
 //   queue/AAAA-MM-DD/portada.jpg           (portada del Reel de las 12:00: scripts/portada.mjs)
 //   queue/AAAA-MM-DD/reel3.json + reel3.txt (tercer Reel, se publica a la tarde, 16:00)
-//   queue/AAAA-MM-DD/historia1.jpg…       (historias, 1080×1920, sin stickers: 9:00, 12:00 y 19:00, según historias/DIA.json)
+//   queue/AAAA-MM-DD/historia1.jpg o .mp4…       (historias, 1080×1920, sin stickers: 9:00, 12:00 y 19:00, según historias/DIA.json)
 // SLOT=manana: historias. SLOT=mediodia: historias y Reel. SLOT=noche: publicación del feed e historias.
 // Publica solo si AUTO_PUBLISH=true. Si no, arma todo y no sube nada (modo prueba).
 import {existsSync, mkdirSync, copyFileSync, appendFileSync, readFileSync, writeFileSync, readdirSync, rmSync} from 'node:fs';
@@ -47,7 +47,7 @@ if (process.env.GITHUB_EVENT_NAME === 'schedule' && !(hourAR >= 9 && hourAR < 11
 }
 
 // 1. Publicación del feed, a las 19:00 (estrategia/publicaciones.md): carrusel-1.jpg, carrusel-2.jpg… o post.jpg, con post.txt.
-// Va separada del Reel de las 12:00 para que no compitan. Solo sale lo revisado (revisar-feed.mjs DIA --aprobar).
+// Va separada del Reel de las 12:00 para que no compitan. Solo sale lo revisado (revisar-feed.mjs DIA --aprobar); la vista previa valida también lo que falta aprobar.
 // Si falla, avisa y sigue con las historias; como no queda registrada, la corrida de respaldo la vuelve a intentar.
 const enCola = (f) => `https://raw.githubusercontent.com/${repo}/${process.env.GITHUB_SHA || branch}/${dir}/${f}`; // con el commit exacto no hay caché vieja
 const modoIG = publish ? '--yes' : process.env.IG_ACCESS_TOKEN ? '--validar' : null;
@@ -65,7 +65,7 @@ if (slot === 'noche') {
   const piezas = tapas.length ? tapas : existsSync(`${dir}/post.jpg`) ? ['post.jpg'] : [];
   if (already('imagen') || already('carrusel')) console.log('La publicación de hoy ya salió.');
   else if (!piezas.length) console.log('Hoy no hay publicación en el feed.');
-  else if (!aprobada(day, ...piezas, 'post.txt')) console.log(`::error::La publicación de ${day} no está revisada o cambió después de la revisión: no la publico.`);
+  else if (publish && !aprobada(day, ...piezas, 'post.txt')) console.log(`::error::La publicación de ${day} no está revisada o cambió después de la revisión: no la publico.`);
   else if (tapas.length) intentar('el carrusel', ['scripts/publicar-carrusel.mjs', `${dir}/post.txt`, ...tapas.map(enCola)], `- ${day} carrusel`);
   else intentar('la imagen', ['scripts/publish.mjs', 'image', enCola('post.jpg'), `${dir}/post.txt`], `- ${day} imagen: ${enCola('post.jpg')}`);
 }
@@ -77,8 +77,8 @@ const deEsteTurno = historias(day).filter((h) => turnos.includes(h.turno));
 if (!deEsteTurno.length) console.log(`${slot === 'tarde' ? '' : '::warning::'}No hay historias de ${day} para este turno.`);
 for (const h of deEsteTurno) {
   if (already(h.nombre)) console.log(`${h.nombre} de hoy ya estaba publicada.`);
-  else if (!aprobada(day, h.archivo)) console.log(`::error::${h.archivo} de ${day} no está revisada o cambió después de la revisión: no la publico.`);
-  else intentar(h.nombre, ['scripts/publish.mjs', 'story', enCola(h.archivo)], `- ${day} ${h.nombre}`);
+  else if (publish && !aprobada(day, h.archivo)) console.log(`::error::${h.archivo} de ${day} no está revisada o cambió después de la revisión: no la publico.`);
+  else intentar(h.nombre, ['scripts/publish.mjs', 'story', h.archivo.endsWith('.mp4') ? `${dir}/${h.archivo}` : enCola(h.archivo)], `- ${day} ${h.nombre}`);
 }
 
 // 3. Reel

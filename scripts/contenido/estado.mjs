@@ -19,7 +19,7 @@ for (let i = 0; i < dias; i++) {
     if (!c) falta.push('revisión'); else if (c.aprobado !== true) falta.push(c.aprobado === false ? 'RECHAZADO' : 'aprobar');
   }
   // Imagen y carrusel no salen todos los días: solo se informa. Las historias, sí.
-  const historias = existsSync(cola) ? readdirSync(cola).filter((f) => /^historia\d+\.jpg$/.test(f)).length : 0;
+  const historias = existsSync(cola) ? readdirSync(cola).filter((f) => /^historia\d+\.(jpg|mp4)$/.test(f)).length : 0;
   faltas += falta.length ? 1 : 0;
   const p = hist[dia] ?? plan[dia];
   console.log(`${dia} ${falta.length ? '✗' : '✓'} ${p?.titulo ?? '(sin idea)'} [${hist[dia] ? hist[dia].estado : plan[dia]?.estado ?? '—'}]${falta.length ? ' · falta: ' + falta.join(', ') : ''} · historias ${historias} · imagen ${hay('post.jpg') || hay('post.json') ? 'sí' : 'no'}`);

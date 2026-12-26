@@ -1,14 +1,7 @@
 {
- "h1": {
-  "cuando": "9:00",
-  "tipo": "marca",
-  "titulo": "El primer empleado en llegar",
-  "estilo": "natural",
-  "objetivo": "cercanía"
- },
  "h2": {
   "cuando": "12:00",
-  "tipo": "proyecto",
+  "mezcla": "educacion",
   "titulo": "Así nació el fantasma",
   "estilo": "captura",
   "objetivo": "detrás de escena",
@@ -16,7 +9,7 @@
  },
  "h3": {
   "cuando": "19:00",
-  "tipo": "util",
+  "mezcla": "educacion",
   "titulo": "El cartel del WhatsApp",
   "estilo": "cartel",
   "objetivo": "guardar",
@@ -24,7 +17,7 @@
  },
  "h4": {
   "cuando": "19:00",
-  "tipo": "util",
+  "mezcla": "educacion",
   "titulo": "Mensaje de ausencia, paso a paso",
   "estilo": "cartel",
   "objetivo": "guardar",
@@ -32,7 +25,7 @@
  },
  "h5": {
   "cuando": "19:00",
-  "tipo": "util",
+  "mezcla": "educacion",
   "titulo": "Copiate este texto",
   "estilo": "cartel",
   "objetivo": "capturas",

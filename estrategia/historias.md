@@ -1,44 +1,58 @@
 # Historias
 
-Pedido de Lucas del 26/12/2026 (01:27). Son para estar cerca, conversar y abrir la puerta a una consulta. Números en `config.json` → `historias`.
+Pedidos de Lucas del 26/12/2026 (01:27 y **ajuste de las 08:11, que manda donde difieran**). Son para estar cerca, conversar, mostrar lo que hacemos y abrir la
+puerta a una consulta. Pueden vender más que el feed. Mezcla común con las publicaciones: `publicaciones.md`. Números en `config.json` → `historias`.
 
 ## Cuándo y cuánto
 
-- De tres a seis por día, a las 9:00, 12:00 y 19:00. Mejor tres buenas que seis de relleno. En feriados, livianas.
-- Mezcla de la semana: 25 % útil, 25 % interacción, 25 % proyectos y detrás de escena, 20 % venta, 5 % marca.
-- No todos los días son iguales. Dos o tres veces por semana, una **secuencia** de dos a cuatro con principio y final (campo `secuencia`):
-  comercial (situación → cuenta → propuesta), educativa (problema → pasos → algo para copiar) o de confianza (cómo se hizo).
+- **Tres o cuatro por día**, a las 9:00, 12:00 y 19:00. Dos o tres si hay poco para contar. Cinco o seis solo con una secuencia, una demostración o un lanzamiento.
+  Sin relleno: si una no tiene función (conversar, demostrar, dar confianza o conseguir una consulta), no va.
+- Todos los días hay al menos una que invita a responder (`participa`) o a consultar (`venta`).
+- **Tres o cuatro días por semana, una secuencia comercial** (campo `secuencia`): problema → solución posible → demostración concreta → invitación. No siempre en
+  ese orden: también puede empezar por la demostración, por una pregunta o por el error. Los otros días, una sola historia comercial directa.
 
 | Día | Reel | Feed, 19:00 | Historias, idea de arranque |
 |---|---|---|---|
-| lun | transformación | carrusel educativo | pregunta corta, adelanto del carrusel |
-| mar | humor | | secuencia útil, detrás de escena |
-| mié | educación | proyecto | demostración, secuencia comercial |
-| jue | automatización | | comparación, A o B |
-| vie | emocional | publicidad conceptual | comunidad, un proyecto |
-| sáb | impacto | humor, si hay | livianas |
-| dom | libre | | resumen, pregunta para la semana |
+| lun | transformación | educativo | pregunta corta · función de un proyecto · **secuencia comercial** |
+| mar | humor | | grabación de pantalla · humor con el tema del Reel · A o B |
+| mié | educación | tecnología | cómo se resolvió algo · **secuencia comercial** |
+| jue | automatización | | comparación manual y automática · pregunta · consulta directa |
+| vie | emocional | humor o venta | **secuencia comercial** con demostración · elegir entre dos diseños |
+| sáb | impacto | humor, si hay | dos o tres, livianas |
+| dom | libre | | un proyecto de cerca · pregunta para la semana |
 
-Es una guía: manda `planificacion.json` (los Reels ya tienen su propio plan) y lo que esté pasando.
+Es una guía: manda `planificacion.json` y lo que esté pasando.
 
 ## Cómo son
 
-- Alternar **diseñadas** (tipografía, collage, ticket, cartel) y **naturales** (una foto y dos renglones, una captura). Nunca tres seguidas del mismo estilo.
-- 1080×1920. Arriba 250 px y abajo 340 px libres: ahí van el nombre de la cuenta y la barra para responder.
-- Una sola idea, se entiende en tres segundos. El logo no hace falta en todas.
+- Alternar **diseñadas** (tipografía, collage, ticket, cartel) y **naturales**: grabación de pantalla de un proyecto real, una captura con dos renglones, un antes y después,
+  una decisión de diseño, una pregunta corta. Al menos una natural por día. Nunca tres seguidas del mismo estilo.
+- 1080×1920. Arriba 250 px y abajo 340 px libres: ahí van el nombre de la cuenta y la barra para responder. Una sola idea, se entiende en tres segundos.
 - **Nada de botones, encuestas o cajas dibujadas:** la gente los toca y no pasa nada. Las que salen solas invitan a contestar por mensaje («con una letra»).
-- Detrás de escena: solo lo que pasó de verdad. Lo demás se dice: «de ejemplo», «datos ficticios».
-- Venta: variar el ángulo y no ofrecer nada gratis, descuentos ni condiciones que Lucas no haya autorizado.
+- Nada inventado: ni actividades, ni conversaciones, ni «recién terminamos». Los chats y pedidos de muestra dicen «de ejemplo». Ninguna depende de que Lucas o Gastón aparezcan.
+- Con un Reel: no se repite, se sigue. El Reel cuenta la compra abandonada; la historia pregunta dónde abandonan ellos y muestra cómo lo resuelve una tienda real.
+
+**Invitaciones que sirven** (variarlas): «¿Te pasa algo parecido en tu negocio?», «¿Querés saber cómo podrías resolverlo?», «Contanos cómo gestionás hoy tus pedidos», «¿Qué
+mejorarías de tu página?», «Escribinos y vemos qué solución se adapta a tu negocio», «¿Te gustaría implementar algo así?». Nunca descuentos, diagnósticos gratis, garantías ni
+condiciones que Lucas no haya autorizado.
+
+## En video
+
+Instagram acepta historias en video (MP4 H.264, de 3 a 60 segundos) y salen solas igual que las imágenes. Se usan para grabaciones de pantalla:
+
+1. Recorrido en `scripts/feed/recorridos/<nombre>.mjs`: se navega la página pública como un visitante. Sin cargar datos de nadie ni terminar compras.
+2. `node scripts/feed/grabar.mjs <nombre> 390 620` y mirar los cuadros.
+3. Componente en `VIDEOS` de la tanda, con renglones que aparecen, y `"video": true` en la ficha. Entre 8 y 15 segundos, música baja; se entiende sin sonido.
 
 ## Con sticker (a mano)
 
-La API de Instagram no permite stickers, encuestas, enlaces ni música en historias. Hasta dos por semana se preparan con el lugar libre y el campo `sticker`
-en su ficha (qué sticker, dónde y qué texto). `render.mjs` las deja en `/tmp/manuales/`, no en la cola: se le pasan a Lucas con la instrucción y él decide.
-Las automáticas siguen siendo la base (Lucas, 22/12).
+La API de Instagram no permite stickers, encuestas, enlaces ni música de la app. Hasta dos por semana, cuando la función nativa suma de verdad (encuesta, caja de preguntas,
+votación), se preparan con el lugar libre y el campo `sticker` en su ficha (qué sticker, dónde y qué texto). `render.mjs` las deja en `/tmp/manuales/`, no en la cola: se le
+pasan a Lucas con la instrucción y él decide. Las automáticas siguen siendo la base (Lucas, 22/12) y la semana tiene que funcionar sin las manuales.
 
 ## Producción
 
-1. Ficha en `historias/DIA.json`: `cuando`, `tipo`, `titulo`, `estilo`, `objetivo` y, si van, `secuencia`, `relacion`, `cta`, `sticker`.
+1. Ficha en `historias/DIA.json`: `cuando`, `mezcla`, `titulo`, `estilo`, `objetivo` y, si van, `secuencia`, `participa`, `relacion`, `cta`, `video`, `sticker`, `espera`.
    Ese archivo es la memoria de las historias; no se copian al historial general para no tapar los Reels.
 2. Diseño en `src/feed/historias/semana-NN.tsx` (clave `DIA/hN`), sumado en su `index.ts`. Fotos: `scripts/feed/fotos.sh nombre=ID`.
 3. `node scripts/feed/render.mjs historias DIA… --previa`, mirar `/tmp/hoja.jpg`, corregir.
