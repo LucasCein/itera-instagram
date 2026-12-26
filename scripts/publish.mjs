@@ -2,7 +2,8 @@
 // Uso:
 //   node scripts/publish.mjs reel  <archivo.mp4> <caption.txt> [--yes|--validar]
 //       PORTADA=<url pública .jpg>  portada del Reel · MINIATURA=<ms>  cuadro del video si no hay portada (sin nada: el primero)
-//       Si Instagram rechaza la portada, el Reel sale igual, sin ella.
+//       Si la preparación falla, se reintenta con la portada (hasta 3 veces): el 26/12/2026 una falla pasajera de la subida del video
+//       se tomó como rechazo de la portada. Recién después sale sin ella, con el cuadro MINIATURA.
 //   node scripts/publish.mjs image <url_publica.jpg> <caption.txt> [--yes]
 //   node scripts/publish.mjs story <url_publica.jpg | archivo.mp4> [--yes|--validar]
 // Sin --yes no publica nada (modo prueba). --validar le hace revisar el contenido a Instagram, sin publicarlo.
@@ -66,16 +67,25 @@ async function preparar(tapa) {
 }
 
 const {PORTADA, MINIATURA} = process.env;
-const tapa = kind !== 'reel' ? {} : PORTADA ? {cover_url: PORTADA} : MINIATURA ? {thumb_offset: MINIATURA} : {};
+// Todavía no se publica nada: cada intento prepara un contenedor nuevo, y los que fallan se descartan solos.
+const conPortada = {cover_url: PORTADA};
+const conCuadro = MINIATURA ? {thumb_offset: MINIATURA} : {};
+const intentos = kind !== 'reel' ? [{}] : PORTADA ? [conPortada, conPortada, conPortada] : [conCuadro, conCuadro];
+// En la validación no hay plan B: si la portada no entra, tiene que verse como error.
+if (kind === 'reel' && flag !== '--validar') intentos.push(...(PORTADA ? [conCuadro] : []), {});
 let containerId;
-try {
-  containerId = await preparar(tapa);
-  if (kind === 'reel') console.log('Portada:', JSON.stringify(tapa));
-} catch (e) {
-  // Todavía no se publicó nada: solo se prepara de nuevo, sin portada.
-  if (!Object.keys(tapa).length || flag === '--validar') throw e;
-  console.log(`::warning::No se pudo usar la portada (${e.message}). Sigo sin ella.`);
-  containerId = await preparar({});
+for (const [i, tapa] of intentos.entries()) {
+  try {
+    containerId = await preparar(tapa);
+    if (kind === 'reel') console.log(`Portada (intento ${i + 1}):`, JSON.stringify(tapa));
+    if (PORTADA && kind === 'reel' && tapa !== conPortada) console.log('::warning::El Reel sale sin su portada: fallaron todos los intentos con ella.');
+    break;
+  } catch (e) {
+    if (i === intentos.length - 1) throw e;
+    const espera = 20 * (i + 1);
+    console.log(`::warning::Intento ${i + 1} fallido (${e.message}). Reintento en ${espera} s.`);
+    await new Promise((r) => setTimeout(r, espera * 1000));
+  }
 }
 if (flag === '--validar') {
   if (!listo) throw new Error('Instagram no terminó de revisar el contenido.');
