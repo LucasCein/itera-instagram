@@ -1391,7 +1391,7 @@
    "revision": {
     "resultado": "aprobado",
     "fecha": "2026-12-26",
-    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
+    "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real y los videos enteros, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas»"
    }
   },
   {
@@ -1621,14 +1621,14 @@
    "id": "2027-01-06-imagen",
    "creado": "2026-12-24",
    "publicado": null,
-   "archivo": "queue-backlog/retiradas-2026-12-26/2027-01-06-post.jpg",
-   "estado": "descartado",
-   "laminas": 1,
-   "descripcion": "Ya dejé los zapatos, el pastito y el agua. 🐪 Ahora falta la lista.\n\n¿Vos qué le pediste a los Reyes para tu negocio? Contanos en los comentarios. Con el punto 2 capaz te podemos dar una mano. 😉\n\nFeliz Día de Reyes de parte de Ítera. 💜\n\n#diadereyes #reyesmagos #pymesargentinas #emprendedores",
+   "archivo": "queue/2027-01-06/carrusel-1.jpg",
+   "estado": "programado",
+   "laminas": 6,
+   "descripcion": "Una obra se puede frenar por una malla de hierro que nadie avisó que faltaba. 🏗️\n\nEste es el sistema que hicimos para Ceyba, una constructora de Salta. El mismo dato viaja solo: del depósito a la orden de compra, de la orden a la obra y de ahí al vencimiento del cheque. Nadie lo copia de una planilla a otra.\n\nLo que ves es el demo, con datos inventados. Los de verdad se quedan en la empresa.\n\nEn tu negocio capaz no es hierro. ¿Qué es eso de lo que siempre te enterás tarde?\n\n#constructoras #sistemasamedida #stock #pymesargentinas #salta",
    "revision": {
     "resultado": "aprobado",
     "fecha": "2026-12-26",
-    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
+    "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real y los videos enteros, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas»"
    },
    "festiva": true,
    "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/."
@@ -1947,6 +1947,42 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26 03:04",
     "nota": "Visto entero en hoja cada medio segundo y comparado con la referencia; se rehicieron la hora (no se leía de noche) y el rótulo del comienzo. Voz 21 dB sobre la música"
+   }
+  },
+  {
+   "fecha": "2027-01-13",
+   "turno": "carrusel",
+   "titulo": "Un cuaderno, 4 decisiones",
+   "mezcla": "tecnologia",
+   "estilo": "cuaderno escolar",
+   "servicio": "ecommerce: productos personalizados",
+   "objetivo": "mostrar trabajo",
+   "concepto": "La tienda de Curnuta contada en sus propias hojas: cada lámina es una hoja del cuaderno y una pregunta que la página resuelve sola",
+   "gancho": "Tapa de cuaderno con etiqueta escolar: alumna, Curnuta; materia, tienda online",
+   "cta": "tarea: anotá las preguntas que se repiten",
+   "relacion": "2027-01-12-reel",
+   "puntaje": {
+    "originalidad": 18,
+    "interes": 16,
+    "guardar": 12,
+    "visual": 19,
+    "marca": 9,
+    "comercial": 12
+   },
+   "estado": "programado",
+   "id": "2027-01-13-carrusel",
+   "creado": "2026-12-26",
+   "publicado": null,
+   "recursos": [
+    "src/feed/piezas/cuaderno.tsx"
+   ],
+   "archivo": "queue/2027-01-13/carrusel-1.jpg",
+   "laminas": 6,
+   "descripcion": "¿Rayada o cuadriculada? ¿Con qué tapa? ¿Puede ser con la foto de mi perro? 🐶\n\nUn producto personalizado trae preguntas, y casi siempre son las mismas. En la tienda de Curnuta las pusimos adentro de la página: elegís, ves el cuaderno armado y recién ahí lo sumás al carrito.\n\nLa última lámina tiene tarea para cualquier negocio, venda cuadernos o repuestos.\n\n¿Cuál es la pregunta que más te repiten a vos?\n\n#tiendaonline #emprendimientosargentinos #papeleria #productospersonalizados #diseñoweb",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26",
+    "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real y los videos enteros, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas»"
    }
   }
  ]

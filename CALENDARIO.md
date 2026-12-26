@@ -4,7 +4,7 @@
 
 Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 por semana. Historias a las 9:00, 12:00, 19:00. Es una guía móvil: si aparece una idea mejor, se cambia.
 
-**Mezcla de publicaciones e historias:** tecnologia 24 % (objetivo 35) · educacion 27 % (objetivo 25) · humor 17 % (objetivo 20) · venta 24 % (objetivo 15) · emocional 7 % (objetivo 5)
+**Mezcla de publicaciones e historias:** tecnologia 24 % (objetivo 35) · educacion 26 % (objetivo 25) · humor 17 % (objetivo 20) · venta 24 % (objetivo 15) · emocional 10 % (objetivo 5)
 
 | Día | Reel | Publicación | Historias |
 |---|---|---|---|
@@ -18,18 +18,18 @@ Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 p
 | mié 30-12 | **Obra de papel**<br>software: compras y proveedores · programado | **Una constructora en seis pulgadas**<br>carrusel, tecnologia · programado<br>acompaña a 2026-12-30-reel | 9:00 El mismo pedido<br>12:00 Lo que no se ve de una obra<br>19:00 Diez minutos por día<br>19:00 Una tarde entera<br>21:00 ¿Qué te frena la página? (a mano) |
 | jue 31-12 | **Última hoja**<br>marca: fin de año · programado | **Chin chin**<br>imagen, emocional · programado | 9:00 Resumen 2026<br>19:00 Cerrá temprano hoy |
 | vie 01-01 | **Novedades de la versión 2027**<br>software: evolución de un sistema · programado |  | 19:00 Si pudieras dejar una cosa<br>19:00 Algunas que ya se pueden |
-| sáb 02-01 | **El carrito**<br>ecommerce: abandono del carrito · programado | **Bingo de mostrador**<br>imagen, humor · programado | 12:00 Audio de 2:47 (espera OK)<br>12:00 ¿Y si ya te llegara así? (espera OK)<br>12:00 A la cuarta, el precio entra solo (espera OK)<br>12:00 ¿Cómo tomás hoy los pedidos? (espera OK) |
-| dom 03-01 | **Página dos**<br>web: visibilidad en Google · programado |  | 9:00 Le cambio la tapa (espera OK)<br>12:00 Misma heladería, dos diseños (espera OK) |
+| sáb 02-01 | **El carrito**<br>ecommerce: abandono del carrito · programado | **Bingo de mostrador**<br>imagen, humor · programado | 12:00 Audio de 2:47<br>12:00 ¿Y si ya te llegara así?<br>12:00 A la cuarta, el precio entra solo<br>12:00 ¿Cómo tomás hoy los pedidos? |
+| dom 03-01 | **Página dos**<br>web: visibilidad en Google · programado |  | 9:00 Le cambio la tapa<br>12:00 Misma heladería, dos diseños |
 | lun 04-01 | **El primer ticket**<br>comunidad: emprender · programado | **Preguntale esto a quien te haga la web**<br>carrusel, educacion · aprobado |  |
 | mar 05-01 | **Mesa cuatro**<br>software: comandas y pedidos · programado |  |  |
-| mié 06-01 | **Los zapatos**<br>comunidad: Reyes · programado | **Falta hierro**<br>carrusel, tecnologia · espera el OK de Lucas |  |
+| mié 06-01 | **Los zapatos**<br>comunidad: Reyes · programado | **Zapatos en la puerta**<br>imagen, emocional · programado |  |
 | jue 07-01 | **Ahora te lo paso**<br>comunidad: humor de negocio · programado |  |  |
 | vie 08-01 | **La dirección y el terreno**<br>web: dominio y hosting · programado | **Está abierto. ¿Y cómo entro?**<br>imagen, humor · programado |  |
 | sáb 09-01 | **La luz de la ventana**<br>idea práctica: fotos de producto · programado |  |  |
 | dom 10-01 | **Lo pesado**<br>software: cuotas y socios · programado |  |  |
 | lun 11-01 | **El plato que se enfría**<br>comunidad: la vida en el local · programado | **Tu ficha de Google, renglón por renglón**<br>carrusel, educacion · aprobado |  |
 | mar 12-01 | **Tu cuaderno**<br>ecommerce: productos personalizados · programado |  |  |
-| mié 13-01 |  | **Un cuaderno, 4 decisiones**<br>carrusel, tecnologia · espera el OK de Lucas<br>acompaña a 2027-01-12-reel |  |
+| mié 13-01 |  | **Un cuaderno, 4 decisiones**<br>carrusel, tecnologia · programado<br>acompaña a 2027-01-12-reel |  |
 | jue 14-01 |  |  |  |
 | vie 15-01 | **La pregunta repetida**<br>idea práctica: respuestas frecuentes · aprobado | **Se busca**<br>imagen, venta · aprobado |  |
 | sáb 16-01 | **Vendía zapatos que no tenía**<br>ecommerce: probar antes de invertir · aprobado |  |  |
