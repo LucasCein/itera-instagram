@@ -96,6 +96,12 @@ async function reel(name, idx) {
   // Video ya producido (estándar audiovisual): queue/DIA/reel.mp4 (12:00, completo) y reel2.mp4 (19:00, versión corta),
   // cada uno con su .txt. Se publica tal cual, sin renderizar.
   if (existsSync(`${dir}/${name}.mp4`)) {
+    // Revisión (scripts/calidad.py): un Reel rechazado no sale. Si falta la revisión o el video cambió, sale pero avisa.
+    if (name === 'reel') {
+      const c = existsSync(`${dir}/calidad.json`) ? JSON.parse(readFileSync(`${dir}/calidad.json`, 'utf8')) : null;
+      if (c?.aprobado === false) { console.log(`::error::El Reel de ${day} está rechazado en la revisión (${c.nota}): no lo publico.`); return; }
+      if (c?.aprobado !== true) console.log(`::warning::El Reel de ${day} no tiene la revisión aprobada (scripts/calidad.py).`);
+    }
     const txt = existsSync(`${dir}/${name}.txt`) ? `${dir}/${name}.txt` : `${dir}/reel.txt`;
     console.log(`Publicando video producido: ${dir}/${name}.mp4`);
     mkdirSync('out', {recursive: true});

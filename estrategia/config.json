@@ -1,0 +1,30 @@
+{
+  "_leer": "Números y listas que usan los scripts. El porqué de cada cosa está en los .md de esta carpeta. Cada formato tiene su sección.",
+  "reels": {
+    "porDia": 1,
+    "horario": "12:00",
+    "vigenciaDesde": "2027-01-12",
+    "pilares": {"entretenimiento": 35, "demostracion": 25, "educacion": 20, "emocional": 10, "venta": 10},
+    "margenAviso": 7,
+    "margenError": 12,
+    "series": ["Dos negocios, dos destinos", "Si este negocio fuera nuestro", "Cosas que solo entiende un emprendedor", "La venta que nunca ocurrió", "Detrás de cada negocio", "La tecnología que no estás aprovechando", "Hecho por Ítera"],
+    "secciones": ["Detrás del mostrador", "Diccionario de mostrador", "Lo resolvés hoy", "En criollo", "La primera vez", "Puertas adentro", "La cuadra"],
+    "formatos": ["clasico", "historia", "comparacion", "humor", "desafio", "transformacion", "emocional", "cliente", "marca", "futuro", "personajes"],
+    "cierres": ["logo", "pregunta", "guardar", "compartir", "seguir", "consulta", "solucion", "ninguno"],
+    "tiposGancho": ["situacion", "contraste", "misterio", "pregunta", "accion", "afirmacion", "objeto"],
+    "puntaje": {"gancho": 20, "retencion": 20, "relevancia": 20, "originalidad": 15, "compartible": 15, "audiovisual": 10},
+    "puntajeMinimo": 70,
+    "duracion": {"min": 8, "max": 60}
+  },
+  "calidad": {
+    "ancho": 1080, "alto": 1920,
+    "volumen": [-17.5, -13],
+    "picoMaximo": -0.5,
+    "negroMaximo": 0.1,
+    "quietoMaximo": 3,
+    "silencioMaximo": 3.5,
+    "primeraLinea": 125,
+    "hashtags": 5
+  },
+  "metricas": {"cortesHoras": [24, 72, 168], "minimoPorGrupo": 5}
+}
