@@ -18,5 +18,5 @@
  "2027-01-11": {"seg": 1, "titulo": ["14:10.", "Ya se enfrió"], "letra": "sans", "size": 168, "sombra": "36,18,8", "zoom": 1.15, "y": -360},
  "2027-01-12": {"seg": 1.0, "titulo": ["Este cuaderno", "no existe"], "letra": "serif", "size": 178, "sombra": "20,60,110", "y": -330, "zoom": 1},
  "2027-01-13": {"seg": 2.42, "titulo": ["¿Quién corre", "cuando pagás?"], "letra": "sans", "size": 126, "sombra": "8,20,40", "y": -200, "zoom": 1.1},
- "2027-01-14": {"seg": 4.6, "titulo": ["La gran", "migración"], "letra": "serif", "size": 200, "sombra": "70,14,42", "y": -330, "zoom": 1.1}
+ "2027-01-14": {"seg": 2.85, "titulo": ["La gran", "migración"], "letra": "serif", "size": 200, "sombra": "70,14,42", "y": -330, "zoom": 1.1}
 }

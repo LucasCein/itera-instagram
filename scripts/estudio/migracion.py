@@ -222,7 +222,7 @@ class Agua:
             self.gotas.append((o, a, r.uniform(.25, .5) * v, v * r.uniform(1.4, 2.0), r.uniform(.018, .065), r.uniform(.3, .75)))
 
     def poner(self, t, zumbido):
-        """t: segundos desde el impacto (negativo: quieta). zumbido: amplitud de la vibración del final."""
+        """t: segundos desde el impacto (negativo: quieta). zumbido: segundos desde que empezó a vibrar bajo el agua (-1: no vibra)."""
         x, y = self.v[:, 0], self.v[:, 1]
         r = np.hypot(x - 0, y)
         an = np.arctan2(y, x)
@@ -235,8 +235,10 @@ class Agua:
                 k = math.sin(math.pi * min(1, t / .55))
                 z += (.85 + .20 * np.sin(11 * an + 1) + .08 * np.sin(23 * an)) * k * np.exp(-((r - .55 - 1.5 * t) / .14) ** 2)
                 z -= .8 * k * np.exp(-(r / (.45 + t)) ** 4)
-        if zumbido:
-            z += .020 * zumbido * np.sin(26 * r - 60 * t) * np.exp(-r * .8)
+        if zumbido >= 0:                                                      # anillos suaves que salen del teléfono y se abren
+            w = zumbido
+            tren = np.clip((3.2 * w - r) / .5, 0, 1) * np.clip((r - 3.2 * (w - .5)) / .5, 0, 1)
+            z += .017 * tren * np.sin(11 * r - 35 * w) * np.exp(-r * .30)
         self.v[:, 2] = np.where(r > RP * .985, 0, z)
         self.ob.data.vertices.foreach_set('co', self.v.ravel())
         self.ob.data.update()
@@ -415,7 +417,7 @@ def main():
                 h = math.sin(v * 2.4) * math.exp(-v * 1.1)
                 p = Vector((CX + .14 * h, CY + .05, lerp(AGUA - .15, fondo, k)))
                 tiem = (1 if F + .55 <= t and ((t - F - .55) % 1.5) < .5 else 0)
-                M = Matrix.Translation(p + Vector((.02 * tiem * math.sin(t * 70), 0, 0))) @ Matrix.Rotation(math.radians(-65 + 75 * k + 1.5 * tiem * math.sin(t * 90)), 4, 'Z') @ Matrix.Rotation(math.radians(25 * (1 - k) + 14 * h), 4, 'X')
+                M = Matrix.Translation(p + Vector((.04 * tiem * math.sin(t * 70), 0, 0))) @ Matrix.Rotation(math.radians(-65 + 75 * k + 3 * tiem * math.sin(t * 90)), 4, 'Z') @ Matrix.Rotation(math.radians(25 * (1 - k) + 14 * h), 4, 'X')
                 nuevo = bool(tiem)
             if t < E:
                 k = u / (E - D)
@@ -425,7 +427,7 @@ def main():
                 cenital(cam, (CX, CY - .05, AGUA - .6), 7.6 - 1.0 * eio(k), 4 - 7 * k, 50, 4.0)
         tel['root'].matrix_world = M
         pantalla(n, nuevo)
-        zum = 1.0 if t >= F + .55 and ((t - F - .55) % 1.5) < .7 else 0
+        zum = (t - F - .55) % 1.5 if t >= F + .55 else -1
         agua.poner(t - TOCA if t >= D else -1 - t, zum)
         v = max(0, t - TOCA)
         for i, (o, d, a, g, s) in enumerate(petalos):
