@@ -529,7 +529,7 @@
   },
   {
    "fecha": "2026-12-26",
-   "turno": "reel",
+   "turno": "descartado",
    "titulo": "A horario",
    "estilo": "3d-conceptual",
    "servicio": "software: turnos",
@@ -545,24 +545,25 @@
    "referencias": [
     "Studio Dumbar"
    ],
-   "archivo": "queue/2026-12-26/reel.mp4",
-   "id": "2026-12-26-reel",
+   "archivo": "queue-backlog/2026-12-26-a-horario/reel.mp4",
+   "id": "2026-12-26-reel-descartado",
    "creado": "2026-12-22",
    "publicado": null,
    "descripcion": "Demorado. Cancelado. No vino. ¿Así está tu agenda de turnos? 🚆\n\nCon un sistema de reservas a medida, tus clientes eligen su horario solos y reciben el recordatorio. Vos abrís el día y ya sabés quién viene, a qué hora y para qué.\n\nSirve para estética, peluquería, consultorios, canchas y cualquier negocio que trabaje con turnos. Escribinos por DM y lo pensamos para el tuyo.\n\n#turnosonline #centrodeestetica #pymesargentinas #sistemasamedida #emprendedores",
    "guion": "Demorado. Cancelado. No vino. ¿Así está tu agenda de turnos? Con un sistema a medida, tus clientes reservan solos y reciben el recordatorio. Y vos, atendés a horario. Tu negocio, a horario. Ítera.",
-   "portada": "queue/2026-12-26/portada.jpg",
+   "portada": "queue-backlog/2026-12-26-a-horario/portada.jpg",
    "recursos": [
     "src/estudio/estacion",
     "locucion/estacion.json"
    ],
    "revision": {
-    "resultado": "aprobado",
-    "fecha": "2026-12-26 01:37",
-    "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar"
+    "resultado": "rechazado",
+    "fecha": "2026-12-26 08:33",
+    "nota": "Lucas, 26/12: «no me gusta nada». No se publica"
    },
-   "estado": "programado",
-   "locucion": "Demorado. Cancelado. No vino. ¿Así está tu agenda de turnos? Con un sistema a medida, tus clientes reservan solos y reciben el recordatorio. Y vos, atendés a horario. Tu negocio, a horario. Ítera."
+   "estado": "descartado",
+   "locucion": "Demorado. Cancelado. No vino. ¿Así está tu agenda de turnos? Con un sistema a medida, tus clientes reservan solos y reciben el recordatorio. Y vos, atendés a horario. Tu negocio, a horario. Ítera.",
+   "nota": "No sale: a Lucas no le gustó (26/12/2026). No repetir el cartel de estación ni este tratamiento."
   },
   {
    "fecha": "2026-12-26",
@@ -596,8 +597,65 @@
    "descripcion": "3 preguntas antes de abrir tu tienda online 🛒\n\n1. ¿Qué vas a vender primero?\n2. ¿Cómo vas a cobrar?\n3. ¿Cómo vas a enviar o entregar?\n\nCon eso, nosotros armamos la tienda. Escribinos TIENDA.\n\n#tiendaonline #ecommerce #emprendedores #ventasonline #pymes"
   },
   {
-   "fecha": "2026-12-27",
+   "fecha": "2026-12-26",
    "turno": "reel",
+   "titulo": "No puedo atender",
+   "proposito": "humor",
+   "cierre": "pregunta",
+   "ritmo": "humor-corte",
+   "duracion": 25,
+   "estilo": "personajes",
+   "tecnica": "3d",
+   "guion": "pausado",
+   "caso": "Vero, salón de uñas",
+   "servicio": "automatización: consultas",
+   "publico": "centros de estética",
+   "objetivo": "generar identificación",
+   "concepto": "Documental de naturaleza susurrado: el teléfono de un salón migra a fuerza de vibrar, llega al borde, cae al agua y sigue sonando",
+   "gancho": "Un teléfono camina solo entre esmaltes y alguien lo narra en susurros",
+   "mensaje": "Contestar mensajes también es trabajo, aunque nadie lo cuente",
+   "narrativa": "situación humorística",
+   "direccionArtistica": "Salón de uñas pastel filmado como documental: cámara escondida, toma aérea, teleobjetivo",
+   "musica": "Jazz con escobillas, casi nada",
+   "cta": "¿Cuántos sin leer tenés ahora?",
+   "referencias": [
+    "BUCK · Dunkin' Munchkins"
+   ],
+   "archivo": "queue/2026-12-26/reel.mp4",
+   "formato": "clasico",
+   "voz": "off",
+   "pilar": "entretenimiento",
+   "serie": "Cosas que solo entiende un emprendedor",
+   "tipoGancho": "situacion",
+   "apuesta": "nuevo",
+   "puntaje": {
+    "gancho": 18,
+    "retencion": 16,
+    "relevancia": 16,
+    "originalidad": 12,
+    "compartible": 14,
+    "audiovisual": 9
+   },
+   "estado": "programado",
+   "creado": "2026-12-26",
+   "id": "2026-12-26-reel",
+   "publicado": null,
+   "descripcion": "Martes, once de la mañana. El teléfono inicia su migración. 💅📱\n\nLleva treinta y dos mensajes, avanza un centímetro por cada uno y nadie lo puede atender: hay dos manos esmaltándose.\n\nSi trabajás con las manos ocupadas, ya sabés cómo termina.\n\nContanos: ¿cuántos sin leer tenés ahora? Sin mentir.\n\n(Vero y su salón son un ejemplo. Ningún teléfono fue lastimado de verdad.)\n\n#salondeuñas #manicura #emprendedoras #humor #iteraconsultora",
+   "locucion": "Martes, once de la mañana. El teléfono de Vero… inicia su migración. Cada mensaje lo empuja un centímetro. Lleva treinta y dos. Ella lo ve pasar. Pero tiene las dos manos ocupadas. El borde. El agua. Y por fin… silencio. ¿Cuántos sin leer tenés ahora?",
+   "portada": "queue/2026-12-26/portada.jpg",
+   "recursos": [
+    "src/estudio/migracion",
+    "locucion/migracion.json"
+   ],
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26 08:34",
+    "nota": "Visto en hoja cada medio segundo y comparado con la referencia. Se rehízo el agua del final (deformaba el teléfono), se sacó el velo oscuro y se movieron los rótulos que tapaban el teléfono"
+   }
+  },
+  {
+   "fecha": "2026-12-27",
+   "turno": "descartado",
    "titulo": "La misma palabra",
    "estilo": "editorial",
    "servicio": "web: primera impresión",
@@ -614,7 +672,7 @@
     "Studio Dumbar",
     "ManvsMachine"
    ],
-   "archivo": "queue/2026-12-27/reel.mp4",
+   "archivo": "queue-backlog/2026-12-27-la-misma-palabra/reel.mp4",
    "tecnica": "3d",
    "guion": "pausado",
    "proposito": "educativo",
@@ -622,11 +680,11 @@
    "ritmo": "editorial-minimal",
    "duracion": 20,
    "pilar": "educacion",
-   "id": "2026-12-27-reel",
+   "id": "2026-12-27-reel-descartado",
    "creado": "2026-12-22",
    "publicado": null,
    "descripcion": "La palabra es la misma. ¿A cuál le creés? 👀\n\nCartón mojado, chapa oxidada, plástico, bronce: «confianza» se escribe igual en todas, pero no dice lo mismo.\n\nCon tu página web pasa igual. Antes de leer una línea, la persona ya se hizo una idea de vos. Por eso importa cómo está hecha: que cargue bien, que se vea bien en el celular y que hable como vos.\n\n¿La tuya de qué material sería hoy? Contanos.\n\n#paginaweb #diseñoweb #profesionales #marcapersonal #pymesargentinas",
-   "portada": "queue/2026-12-27/portada.jpg",
+   "portada": "queue-backlog/2026-12-27-la-misma-palabra/portada.jpg",
    "recursos": [
     "src/estudio/palabra",
     "locucion/palabra.json"
@@ -636,8 +694,9 @@
     "fecha": "2026-12-26 01:37",
     "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar"
    },
-   "estado": "programado",
-   "locucion": "Confianza. ¿Le creés? ¿Y a esta? Es la misma palabra. Lo que cambia es cómo está hecha. Con tu página web pasa igual. Antes de leerte, ya se hicieron una idea de vos. Que sea la correcta. Ítera."
+   "estado": "descartado",
+   "locucion": "Confianza. ¿Le creés? ¿Y a esta? Es la misma palabra. Lo que cambia es cómo está hecha. Con tu página web pasa igual. Antes de leerte, ya se hicieron una idea de vos. Que sea la correcta. Ítera.",
+   "nota": "No sale (26/12/2026): mensaje abstracto y nunca se ve una página web."
   },
   {
    "fecha": "2026-12-27",
@@ -669,6 +728,62 @@
    "creado": "2026-12-17",
    "publicado": null,
    "descripcion": "En Ítera hablás directo con quien hace tu proyecto 🤝\n\nSin intermediarios ni vueltas: nos contás tu negocio, te proponemos algo simple y lo hacemos con vos. Y si después querés cambiar algo, nos escribís.\n\nEscribinos HOLA.\n\n#emprendedores #pymes #paginaweb #sistemas #itera"
+  },
+  {
+   "fecha": "2026-12-27",
+   "turno": "reel",
+   "titulo": "Qué pasa cuando tocás «Pagar»",
+   "proposito": "educativo",
+   "cierre": "compartir",
+   "ritmo": "educativo-agil",
+   "duracion": 24,
+   "estilo": "motion-tech",
+   "tecnica": "ilustracion-2d",
+   "guion": "dinamico",
+   "servicio": "ecommerce: integraciones de pagos",
+   "publico": "comercios minoristas",
+   "objetivo": "educar",
+   "concepto": "La compra es un ticket con patas que sale corriendo del botón: dos puertas, un sello y la vuelta con el sí; con el no, nada se anota",
+   "gancho": "Un dedo toca Pagar y del botón sale alguien corriendo",
+   "mensaje": "Recién con el sí se anota el pedido y baja el stock",
+   "narrativa": "explicación educativa",
+   "direccionArtistica": "Cuento ilustrado de noche: faroles, banco con ojos, garita y negocio con toldo",
+   "musica": "Funk liviano con órgano",
+   "cta": "Mandáselo al que toca Pagar dos veces",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": "queue/2026-12-27/reel.mp4",
+   "formato": "clasico",
+   "voz": "off",
+   "pilar": "educacion",
+   "serie": "La tecnología que no estás aprovechando",
+   "tipoGancho": "misterio",
+   "apuesta": "nuevo",
+   "puntaje": {
+    "gancho": 15,
+    "retencion": 17,
+    "relevancia": 15,
+    "originalidad": 13,
+    "compartible": 9,
+    "audiovisual": 9
+   },
+   "estado": "programado",
+   "creado": "2026-12-26",
+   "id": "2026-12-27-reel",
+   "publicado": null,
+   "descripcion": "Tocás «Pagar» y te quedás mirando la ruedita. Del otro lado, alguien salió corriendo. 🏃\n\n1️⃣ Se revisa que la tarjeta sea tuya.\n2️⃣ El banco se fija si alcanza y contesta sí o no.\n3️⃣ Recién con el sí se anota el pedido y se descuenta del stock.\n\n¿Y si dice que no? No se anota nada: ni pedido, ni una unidad menos.\n\nPor eso, en una tienda bien conectada, el cobro, el pedido y el stock nunca se contradicen.\n\nMandáselo al que toca Pagar dos veces. (Sí, ese.)\n\n#comercio #tiendaonline #emprendedores #comofunciona #iteraconsultora",
+   "locucion": "Tocás Pagar. Y mientras vos mirás la ruedita, alguien sale corriendo. Primera puerta: ¿esta tarjeta es tuya? Segunda: ¿alcanza? El banco mira, piensa… y sella. Vuelve con el sí. Recién ahí tu compra queda anotada, y se descuenta del stock. ¿Y si el banco dice que no? No se anota nada. Todo eso, en lo que dura la ruedita. Mandáselo al que toca Pagar dos veces.",
+   "portada": "queue/2026-12-27/portada.jpg",
+   "recursos": [
+    "src/estudio/pagar",
+    "locucion/pagar.json"
+   ],
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26 02:07",
+    "nota": "Visto entero en hoja cada medio segundo y comparado con la referencia; se corrigieron el dedo del final, la espera del banco y dos globos. Voz 19 dB sobre la música"
+   }
   },
   {
    "fecha": "2026-12-28",
@@ -1831,119 +1946,6 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26 03:04",
     "nota": "Visto entero en hoja cada medio segundo y comparado con la referencia; se rehicieron la hora (no se leía de noche) y el rótulo del comienzo. Voz 21 dB sobre la música"
-   }
-  },
-  {
-   "fecha": "2027-01-13",
-   "turno": "reel",
-   "titulo": "Qué pasa cuando tocás «Pagar»",
-   "proposito": "educativo",
-   "cierre": "compartir",
-   "ritmo": "educativo-agil",
-   "duracion": 24,
-   "estilo": "motion-tech",
-   "tecnica": "ilustracion-2d",
-   "guion": "dinamico",
-   "servicio": "ecommerce: integraciones de pagos",
-   "publico": "comercios minoristas",
-   "objetivo": "educar",
-   "concepto": "La compra es un ticket con patas que sale corriendo del botón: dos puertas, un sello y la vuelta con el sí; con el no, nada se anota",
-   "gancho": "Un dedo toca Pagar y del botón sale alguien corriendo",
-   "mensaje": "Recién con el sí se anota el pedido y baja el stock",
-   "narrativa": "explicación educativa",
-   "direccionArtistica": "Cuento ilustrado de noche: faroles, banco con ojos, garita y negocio con toldo",
-   "musica": "Funk liviano con órgano",
-   "cta": "Mandáselo al que toca Pagar dos veces",
-   "referencias": [
-    "Ordinary Folk"
-   ],
-   "archivo": "queue/2027-01-13/reel.mp4",
-   "formato": "clasico",
-   "voz": "off",
-   "pilar": "educacion",
-   "serie": "La tecnología que no estás aprovechando",
-   "tipoGancho": "misterio",
-   "apuesta": "nuevo",
-   "puntaje": {
-    "gancho": 15,
-    "retencion": 17,
-    "relevancia": 15,
-    "originalidad": 13,
-    "compartible": 9,
-    "audiovisual": 9
-   },
-   "estado": "programado",
-   "creado": "2026-12-26",
-   "id": "2027-01-13-reel",
-   "publicado": null,
-   "descripcion": "Tocás «Pagar» y te quedás mirando la ruedita. Del otro lado, alguien salió corriendo. 🏃\n\n1️⃣ Se revisa que la tarjeta sea tuya.\n2️⃣ El banco se fija si alcanza y contesta sí o no.\n3️⃣ Recién con el sí se anota el pedido y se descuenta del stock.\n\n¿Y si dice que no? No se anota nada: ni pedido, ni una unidad menos.\n\nPor eso, en una tienda bien conectada, el cobro, el pedido y el stock nunca se contradicen.\n\nMandáselo al que toca Pagar dos veces. (Sí, ese.)\n\n#comercio #tiendaonline #emprendedores #comofunciona #iteraconsultora",
-   "locucion": "Tocás Pagar. Y mientras vos mirás la ruedita, alguien sale corriendo. Primera puerta: ¿esta tarjeta es tuya? Segunda: ¿alcanza? El banco mira, piensa… y sella. Vuelve con el sí. Recién ahí tu compra queda anotada, y se descuenta del stock. ¿Y si el banco dice que no? No se anota nada. Todo eso, en lo que dura la ruedita. Mandáselo al que toca Pagar dos veces.",
-   "portada": "queue/2027-01-13/portada.jpg",
-   "recursos": [
-    "src/estudio/pagar",
-    "locucion/pagar.json"
-   ],
-   "revision": {
-    "resultado": "aprobado",
-    "fecha": "2026-12-26 02:07",
-    "nota": "Visto entero en hoja cada medio segundo y comparado con la referencia; se corrigieron el dedo del final, la espera del banco y dos globos. Voz 19 dB sobre la música"
-   }
-  },
-  {
-   "fecha": "2027-01-14",
-   "turno": "reel",
-   "titulo": "No puedo atender",
-   "proposito": "humor",
-   "cierre": "pregunta",
-   "ritmo": "humor-corte",
-   "duracion": 25,
-   "estilo": "personajes",
-   "tecnica": "3d",
-   "guion": "pausado",
-   "caso": "Vero, salón de uñas",
-   "servicio": "automatización: consultas",
-   "publico": "centros de estética",
-   "objetivo": "generar identificación",
-   "concepto": "Documental de naturaleza susurrado: el teléfono de un salón migra a fuerza de vibrar, llega al borde, cae al agua y sigue sonando",
-   "gancho": "Un teléfono camina solo entre esmaltes y alguien lo narra en susurros",
-   "mensaje": "Contestar mensajes también es trabajo, aunque nadie lo cuente",
-   "narrativa": "situación humorística",
-   "direccionArtistica": "Salón de uñas pastel filmado como documental: cámara escondida, toma aérea, teleobjetivo",
-   "musica": "Jazz con escobillas, casi nada",
-   "cta": "¿Cuántos sin leer tenés ahora?",
-   "referencias": [
-    "BUCK · Dunkin' Munchkins"
-   ],
-   "archivo": "queue/2027-01-14/reel.mp4",
-   "formato": "clasico",
-   "voz": "off",
-   "pilar": "entretenimiento",
-   "serie": "Cosas que solo entiende un emprendedor",
-   "tipoGancho": "situacion",
-   "apuesta": "nuevo",
-   "puntaje": {
-    "gancho": 18,
-    "retencion": 16,
-    "relevancia": 16,
-    "originalidad": 12,
-    "compartible": 14,
-    "audiovisual": 9
-   },
-   "estado": "programado",
-   "creado": "2026-12-26",
-   "id": "2027-01-14-reel",
-   "publicado": null,
-   "descripcion": "Martes, once de la mañana. El teléfono inicia su migración. 💅📱\n\nLleva treinta y dos mensajes, avanza un centímetro por cada uno y nadie lo puede atender: hay dos manos esmaltándose.\n\nSi trabajás con las manos ocupadas, ya sabés cómo termina.\n\nContanos: ¿cuántos sin leer tenés ahora? Sin mentir.\n\n(Vero y su salón son un ejemplo. Ningún teléfono fue lastimado de verdad.)\n\n#salondeuñas #manicura #emprendedoras #humor #iteraconsultora",
-   "locucion": "Martes, once de la mañana. El teléfono de Vero… inicia su migración. Cada mensaje lo empuja un centímetro. Lleva treinta y dos. Ella lo ve pasar. Pero tiene las dos manos ocupadas. El borde. El agua. Y por fin… silencio. ¿Cuántos sin leer tenés ahora?",
-   "portada": "queue/2027-01-14/portada.jpg",
-   "recursos": [
-    "src/estudio/migracion",
-    "locucion/migracion.json"
-   ],
-   "revision": {
-    "resultado": "aprobado",
-    "fecha": "2026-12-26 03:46",
-    "nota": "Visto en hoja cada medio segundo y comparado con la referencia. Se rehízo el agua del final (deformaba el teléfono), se sacó el velo oscuro y se movieron los rótulos que tapaban el teléfono"
    }
   }
  ]
