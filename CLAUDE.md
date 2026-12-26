@@ -209,7 +209,7 @@ saturación y sofisticación sin aburrimiento.»
 - **Voz:** natural, argentina, con ganas; ni lenta, ni robótica, ni solemne. Frases cortas, palabras de todos los días,
   información de a poco y un remate que no se veía venir.
 - **Sonido:** impactos, clics, ambiente y movimientos que correspondan a algo que se ve, sincronizados con la voz y el corte. La
-  música sigue tranquila y muy por debajo de la voz («Música y mezcla»); nada de zumbidos ni soplidos constantes.
+  música tiene onda y ritmo, pero siempre de fondo y por debajo de la voz («Música y mezcla»); nada de zumbidos ni soplidos constantes.
 - **Emoción no es lentitud:** una historia puede contarse con una secuencia de detalles y cambios de perspectiva.
 
 **Qué miramos de otros** (técnicas, nunca su diseño ni su contenido; notas y fuentes en `referencias-creativas.md`): Daniel
@@ -266,7 +266,7 @@ la acción, referencias utilizadas y archivo final.
 - No repetir el mismo mensaje comercial dentro de las últimas diez publicaciones.
 - No repetir ganchos ni composiciones recientes.
 - No reutilizar el mismo storyboard cambiando solo el texto.
-- No usar siempre el mismo tipo de música (siempre tranquila y muy por debajo de la voz: ver «Música y mezcla» en el estándar).
+- No usar siempre el mismo tipo de música: marketinera, que pegue con el video y nunca tape la voz (ver «Música y mezcla» en el estándar).
 - No promocionar constantemente el mismo servicio.
 
 Solo se exceptúa una campaña deliberada de varias piezas relacionadas, con el motivo escrito en el campo `excepcion`.

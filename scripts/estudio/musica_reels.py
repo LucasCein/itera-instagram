@@ -1,0 +1,41 @@
+"""Qué música lleva cada Reel de las 12:00 y dónde cambia. Un estilo por video, nunca el mismo dos días seguidos.
+
+  python3 scripts/estudio/musica_reels.py 2027-01-10 VIDEO.mp4 SALIDA.mp4     (VIDEO: el render o queue/DIA/reel.mp4; la imagen no se toca)
+
+Cada fila: (public/estudio/<x>, carpeta de voz, voces id@segundo, estilo, partes, frenos). Las partes y los frenos salen de los tiempos
+del video: la música sube cuando llega la solución o el giro y se calla justo antes del remate.
+"""
+import subprocess
+import sys
+
+import mezclar as M
+from itera3d.musica import guardar, musica
+
+REELS = {
+    '2026-12-26': ('estacion', 'estacion', 'e1@.3 e2@4.7 e3@7.2 e4@12.7 e5@17', 'funk', [(0, 1), (4.7, 2), (7.2, 3)], [6.75]),
+    '2026-12-27': ('palabra', 'palabra', 'p1@.3 p2@1.7 p3@5 p4@9.6 p5@15.4', 'beat', [(0, 1), (5, 2), (9.6, 3)], [15.0]),
+    '2026-12-28': ('cuarta', 'cuarta2', 'k1@.2 k2@7.9 k3@13.55 k4@18.2', 'latino', [(0, 2), (7.9, 3)], [7.45]),
+    '2026-12-29': ('bruno', 'bruno', 'b1@.2 b2@10.15 b3@15.25 b4@23.35', 'acustico', [(0, 2), (15.25, 3)], [14.75]),
+    '2026-12-30': ('obra', 'obra', 'o1@.4 o2@5.8 o3@9.7 o4@15.8 o5@22 o6@25.3', 'curioso', [(0, 2), (5.8, 1), (9.7, 2), (15.8, 3)], [15.2]),
+    '2026-12-31': ('ultima', 'ultima', 'u1@.35 u2@1.8 u3@10.4 u4@14.9 u5@18.9', 'emotivo', [(0, 1), (2.7, 2), (18.55, 3)], [12.6]),
+    '2027-01-01': ('novedades', 'novedades', 'n1@.3 n2@4.15 n3@7.25 n4@11 n5@14.6 n6@19', 'tech', [(0, 2), (11, 3)], [18.55]),
+    '2027-01-02': ('carrito', 'carrito', 'c1@.5 c2@3.2 c3@7.2 c4@13.7 c5@18.1', 'jazz', [(0, 1), (3.2, 2), (18.1, 3)], [17.5]),
+    '2027-01-03': ('pagina', 'pagina', 'g1@.2 g2@3 g3@5.15 g4@12.35 g5@20.2 g6@23.45', 'lofi', [(0, 1), (5.15, 2), (12.35, 3)], [11.9]),
+    '2027-01-04': ('ticket', 'ticket', 'k1@.25 k2@4.85 k3@8.6 k4@16.5 k5@19.5 ../ticket2/k6@23 ../ticket2/k7@28.1', 'acustico', [(0, 1), (8.6, 2), (16.5, 1), (22.8, 3)], []),
+    '2027-01-05': ('mesa', '.', 'mesa/m1@.12 mesa/m2@4.5 mesa/m3@8 mesa2/p1@11.55 mesa2/p2@15.35', 'fanfarria', [(0, 3), (11.45, 1)], [10.25]),
+    '2027-01-06': ('zapatos', 'zapatos', 'z1@.35 z2@4.3 z3@6.95 z4@9.95 z5@13.6 z6@18.8 z7@24.2', 'emotivo', [(0, 1), (4, 2), (18.5, 3)], []),
+    '2027-01-07': ('diccionario', 'diccionario', 'd1@.15 d2@4.7 d3@5.25 d4@11.7 d5@17.2 d6@21.2', 'jazz', [(0, 1), (5.25, 2), (11.7, 3)], [4.5, 11.2]),
+    '2027-01-08': ('direccion', 'direccion', 'c1@.25 c2@4.15 c3@6.35 c4@9.55 c5@13.35 c6@17.05 c7@20.1', 'curioso', [(0, 1), (4.0, 2), (20.0, 3)], [17.0]),
+    '2027-01-09': ('luz', 'luz', 'l1@.12 l2@2.7 l3@7.95', 'latino', [(0, 2), (7.95, 3)], []),
+    '2027-01-10': ('pesado', 'pesado', 'g1@.12 g2@2 g3@5.27 g4@10.45 g5@12.8 g6@18.05', 'beat', [(0, 2), (12.72, 3)], [10.42]),
+    '2027-01-11': ('plato', 'plato', 'p1@.35 p2@4.12 p3@5.85 p4@9 p5@12.65 p6@17.55 p7@24', 'lofi', [(0, 1), (5.85, 2), (17.55, 3)], [17.05]),
+}
+
+if __name__ == '__main__':
+    dia, video, salida = sys.argv[1:]
+    x, voz, ids, estilo, partes, frenos = REELS[dia]
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout.strip().strip(','))
+    pistas = f'public/estudio/{x}'
+    guardar(musica(estilo, dur, partes, frenos, seed=int(dia[-2:])), f'{pistas}/musica.wav')
+    ok = M.mezclar(video, salida, pistas, f'public/locucion/{voz}', [(i.split('@')[0], float(i.split('@')[1])) for i in ids.split()])
+    sys.exit(0 if ok >= M.MINIMO else 1)

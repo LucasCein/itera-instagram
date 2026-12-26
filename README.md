@@ -12,7 +12,7 @@ Todos los días este repositorio arma y publica en **@iteraconsultora**:
 - **12:00**: 1 publicación de imagen + 1 historia (`historia1.jpg`) + 1 Reel animado (`reel`).
 - **19:00**: 1 historia (`historia2.jpg`) + un segundo Reel animado (`reel2`).
 
-Los Reels llevan el presentador de Ítera, voz en off y música chill de fondo (rota entre las pistas de `public/music`).
+Los Reels llevan el presentador de Ítera, voz en off y música propia de fondo (rota entre las bases `public/music/base-*.mp3`).
 
 ## Cómo funciona
 1. El contenido de cada día está en `queue/AAAA-MM-DD/`:
