@@ -750,7 +750,7 @@
    "fecha": "2026-12-28",
    "turno": "carrusel",
    "titulo": "El cliente fantasma",
-   "mezcla": "educativo",
+   "mezcla": "educacion",
    "estilo": "collage",
    "servicio": "diagnóstico: probar tu propio negocio",
    "objetivo": "guardados",
@@ -935,7 +935,7 @@
    "fecha": "2026-12-30",
    "turno": "carrusel",
    "titulo": "Una constructora en seis pulgadas",
-   "mezcla": "proyecto",
+   "mezcla": "tecnologia",
    "estilo": "plano",
    "servicio": "web: constructora",
    "objetivo": "mostrar trabajo",
@@ -1046,7 +1046,7 @@
    "fecha": "2026-12-31",
    "turno": "imagen",
    "titulo": "Chin chin",
-   "mezcla": "fecha",
+   "mezcla": "emocional",
    "estilo": "collage",
    "servicio": "fecha especial",
    "objetivo": "cercanía",
@@ -1064,7 +1064,8 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
-   }
+   },
+   "festiva": true
   },
   {
    "fecha": "2027-01-01",
@@ -1145,7 +1146,7 @@
    "fecha": "2027-01-01",
    "turno": "imagen",
    "titulo": "Página 1 de 365",
-   "mezcla": "fecha",
+   "mezcla": "emocional",
    "estilo": "collage-papel",
    "servicio": "fecha especial",
    "objetivo": "cercanía",
@@ -1155,15 +1156,17 @@
    "id": "2027-01-01-imagen",
    "creado": "2026-12-24",
    "publicado": null,
-   "archivo": "queue/2027-01-01/post.jpg",
-   "estado": "programado",
+   "archivo": "queue-backlog/retiradas-2026-12-26/2027-01-01-post.jpg",
+   "estado": "descartado",
    "laminas": 1,
    "descripcion": "Página 1 de 365. Hoy se escribe con siesta y sobras de la heladera. 😴\n\nMañana seguimos con las ideas. ¿Qué te gustaría cambiar en tu negocio este año? Te leemos en los comentarios.\n\nFeliz año nuevo de parte de Ítera. 💜\n\n#felizañonuevo #2027 #pymesargentinas #emprendedores",
    "revision": {
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
-   }
+   },
+   "festiva": true,
+   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/."
   },
   {
    "fecha": "2027-01-02",
@@ -1493,7 +1496,7 @@
    "fecha": "2027-01-06",
    "turno": "imagen",
    "titulo": "Zapatos en la puerta",
-   "mezcla": "fecha",
+   "mezcla": "emocional",
    "estilo": "collage",
    "servicio": "fecha especial",
    "objetivo": "cercanía",
@@ -1503,15 +1506,17 @@
    "id": "2027-01-06-imagen",
    "creado": "2026-12-24",
    "publicado": null,
-   "archivo": "queue/2027-01-06/post.jpg",
-   "estado": "programado",
+   "archivo": "queue-backlog/retiradas-2026-12-26/2027-01-06-post.jpg",
+   "estado": "descartado",
    "laminas": 1,
    "descripcion": "Ya dejé los zapatos, el pastito y el agua. 🐪 Ahora falta la lista.\n\n¿Vos qué le pediste a los Reyes para tu negocio? Contanos en los comentarios. Con el punto 2 capaz te podemos dar una mano. 😉\n\nFeliz Día de Reyes de parte de Ítera. 💜\n\n#diadereyes #reyesmagos #pymesargentinas #emprendedores",
    "revision": {
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
-   }
+   },
+   "festiva": true,
+   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/."
   },
   {
    "fecha": "2027-01-07",
@@ -1607,7 +1612,7 @@
    "fecha": "2027-01-08",
    "turno": "imagen",
    "titulo": "Está abierto. ¿Y cómo entro?",
-   "mezcla": "conceptual",
+   "mezcla": "humor",
    "estilo": "foto-3d",
    "servicio": "web: botón para escribir",
    "objetivo": "recordación",

@@ -7,6 +7,8 @@ import {Lamina, SANS} from '../base';
 
 for (const [family, archivo] of [['Gochi Hand', 'gochihand'], ['Caveat', 'caveat'], ['Permanent Marker', 'permanentmarker'], ['Reenie Beanie', 'reeniebeanie']] as const) loadFont({family, url: staticFile(`fonts/${archivo}.woff2`)});
 export type Historias = Record<string, Lamina>;
+/** Historias en video, a 30 cuadros por segundo (Instagram acepta de 3 a 60 segundos). */
+export type HistoriasVideo = Record<string, {cuadros: number; C: React.FC}>;
 export const foto = (n: string) => staticFile(`estudio/feed/fotos/${n}.jpg`);
 
 export const Fondo: React.FC<{src: string; pos?: string; escala?: number; origen?: string; filtro?: string; children?: React.ReactNode}> = ({src, pos = '50% 50%', escala = 1, origen = '50% 50%', filtro, children}) => (

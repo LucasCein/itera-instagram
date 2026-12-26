@@ -27,25 +27,32 @@
     "hashtags": 5
   },
   "metricas": {"cortesHoras": [24, 72, 168], "minimoPorGrupo": 5},
+  "contenido": {
+    "_leer": "Mezcla de publicaciones e historias juntas (Lucas, 26/12/2026, 08:11). Los Reels tienen la suya en reels.pilares.",
+    "mezcla": {"tecnologia": 35, "educacion": 25, "humor": 20, "venta": 15, "emocional": 5},
+    "margenAviso": 7,
+    "margenError": 14
+  },
   "publicaciones": {
     "porSemana": [3, 4],
     "horario": "19:00",
     "ancho": 1080,
     "alto": 1350,
-    "mezcla": {"educativo": 30, "proyecto": 25, "conceptual": 20, "humor": 15, "venta": 10},
-    "margenError": 13,
+    "tecnologiaPorSemana": 1,
     "laminas": [4, 8],
     "hashtags": 5,
     "primeraLinea": 125,
-    "puntaje": {"originalidad": 20, "interes": 20, "guardar": 20, "visual": 20, "marca": 10, "comercial": 10},
+    "puntaje": {"originalidad": 20, "interes": 20, "guardar": 15, "visual": 20, "marca": 10, "comercial": 15},
     "puntajeMinimo": 70
   },
   "historias": {
-    "porDia": [3, 6],
+    "porDia": [3, 4],
+    "minimo": 2,
+    "maximo": 6,
     "horarios": ["9:00", "12:00", "19:00"],
     "ancho": 1080,
     "alto": 1920,
-    "mezcla": {"util": 25, "interaccion": 25, "proyecto": 25, "venta": 20, "marca": 5},
-    "margenAviso": 13
+    "video": {"segundos": [3, 60], "megas": 100},
+    "secuenciasComerciales": [3, 4]
   }
 }

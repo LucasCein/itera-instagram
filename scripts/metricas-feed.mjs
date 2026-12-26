@@ -48,7 +48,7 @@ writeFileSync(`${dir}/resumen-feed.md`, ['# Publicaciones e historias', '',
   '| Día | Historia | Horas | Alcance | Respuestas | Abandonos | Adelantos |', '|---|---|---|---|---|---|---|',
   ...historias.map((p) => `| ${p.dia} | ${p.h?.titulo ?? 'sin identificar'} | ${p.horas} | ${n(p.metricas.reach)} | ${n(p.metricas.replies)} | ${n(salidas(p.metricas, 'tap_exit'))} | ${n(salidas(p.metricas, 'tap_forward'))} |`), '',
   ...(sec.length ? ['## Secuencias', '', '| Secuencia | Historias | Alcance de la primera | De la última | Llegan al final |', '|---|---|---|---|---|', ...sec, ''] : []),
-  ...tabla('Historias por tipo (medianas)', historias, 'tipo', ['reach', 'replies', 'profile_visits'], ['Alcance', 'Respuestas', 'Visitas']),
+  ...tabla('Historias por tipo (medianas)', historias, 'mezcla', ['reach', 'replies', 'profile_visits'], ['Alcance', 'Respuestas', 'Visitas']),
   'Si casi todo dice «sin dato», a la conexión le falta el permiso de estadísticas de Meta (instagram_manage_insights): hasta entonces solo hay me gusta y comentarios.', '',
   'Las consultas por mensaje y WhatsApp no llegan por la API: preguntarle a Lucas cuántas hubo y de dónde vinieron.', ''].join('\n'));
 console.log(`${feed.length} publicaciones, ${historias.length} historias. ${dir}/resumen-feed.md`);

@@ -1,0 +1,21 @@
+{
+ "h1": {
+  "cuando": "9:00",
+  "mezcla": "tecnologia",
+  "titulo": "Le cambio la tapa",
+  "estilo": "grabacion",
+  "objetivo": "mostrar una función de un proyecto real",
+  "video": true,
+  "participa": true,
+  "espera": "Prueba del ajuste del 26/12: no se aprueba hasta que Lucas dé el OK"
+ },
+ "h2": {
+  "cuando": "12:00",
+  "mezcla": "tecnologia",
+  "titulo": "Misma heladería, dos diseños",
+  "estilo": "comparacion",
+  "objetivo": "respuestas",
+  "participa": true,
+  "espera": "Prueba del ajuste del 26/12: no se aprueba hasta que Lucas dé el OK"
+ }
+}

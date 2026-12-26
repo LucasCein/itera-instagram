@@ -4,7 +4,7 @@
 //       PORTADA=<url pública .jpg>  portada del Reel · MINIATURA=<ms>  cuadro del video si no hay portada (sin nada: el primero)
 //       Si Instagram rechaza la portada, el Reel sale igual, sin ella.
 //   node scripts/publish.mjs image <url_publica.jpg> <caption.txt> [--yes]
-//   node scripts/publish.mjs story <url_publica.jpg> [--yes|--validar]
+//   node scripts/publish.mjs story <url_publica.jpg | archivo.mp4> [--yes|--validar]
 // Sin --yes no publica nada (modo prueba). --validar le hace revisar el contenido a Instagram, sin publicarlo.
 // Las historias no llevan texto ni stickers: la API de Meta no los admite.
 // Secretos (variables de entorno): IG_USER_ID, IG_ACCESS_TOKEN
@@ -37,9 +37,10 @@ const api = async (path, params = {}, method = 'POST') => {
 
 async function crear(tapa) {
   if (kind === 'image') return (await api(`${IG_USER_ID}/media`, {image_url: media, caption})).id;
-  if (kind === 'story') return (await api(`${IG_USER_ID}/media`, {media_type: 'STORIES', image_url: media})).id;
-  // Reel: subida directa del archivo (no hace falta URL pública)
-  const {id} = await api(`${IG_USER_ID}/media`, {media_type: 'REELS', upload_type: 'resumable', caption, share_to_feed: 'true', ...tapa});
+  if (kind === 'story' && !media.endsWith('.mp4')) return (await api(`${IG_USER_ID}/media`, {media_type: 'STORIES', image_url: media})).id;
+  // Videos: subida directa del archivo (no hace falta URL pública)
+  const datos = kind === 'story' ? {media_type: 'STORIES'} : {media_type: 'REELS', caption, share_to_feed: 'true', ...tapa};
+  const {id} = await api(`${IG_USER_ID}/media`, {...datos, upload_type: 'resumable'});
   const res = await fetch(`https://rupload.facebook.com/ig-api-upload/${V}/${id}`, {
     method: 'POST',
     headers: {Authorization: `OAuth ${IG_ACCESS_TOKEN}`, offset: '0', file_size: String(statSync(media).size)},

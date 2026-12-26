@@ -1,7 +1,9 @@
-Ya dejé los zapatos, el pastito y el agua. 🐪 Ahora falta la lista.
+Una obra se puede frenar por una malla de hierro que nadie avisó que faltaba. 🏗️
 
-¿Vos qué le pediste a los Reyes para tu negocio? Contanos en los comentarios. Con el punto 2 capaz te podemos dar una mano. 😉
+Este es el sistema que hicimos para Ceyba, una constructora de Salta. El mismo dato viaja solo: del depósito a la orden de compra, de la orden a la obra y de ahí al vencimiento del cheque. Nadie lo copia de una planilla a otra.
 
-Feliz Día de Reyes de parte de Ítera. 💜
+Lo que ves es el demo, con datos inventados. Los de verdad se quedan en la empresa.
 
-#diadereyes #reyesmagos #pymesargentinas #emprendedores
+En tu negocio capaz no es hierro. ¿Qué es eso de lo que siempre te enterás tarde?
+
+#constructoras #sistemasamedida #stock #pymesargentinas #salta

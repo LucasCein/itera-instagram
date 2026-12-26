@@ -54,12 +54,6 @@ const Fantasma: React.FC = () => (
 );
 
 /* ---------- 29/12 · martes ---------- */
-const Mate: React.FC = () => (
-  <Fondo src={foto('mate')} pos="50% 50%">
-    <Renglon size={66} style={{left: 72, top: 290, width: 700}}>El primer empleado<br />en llegar.</Renglon>
-    <Renglon size={50} fondo="#141018" color="#fff" style={{left: 72, top: 1430}}>Nunca pidió aumento.</Renglon>
-  </Fondo>
-);
 const Detras: React.FC = () => (
   <AbsoluteFill style={{background: '#17131F', overflow: 'hidden', color: '#fff'}}>
     <Caja x={72} y={258} w={940} style={{fontWeight: 760, fontSize: 74, lineHeight: 1.02, letterSpacing: -3.4}}>Así nació el fantasma<br />de ayer.</Caja>
@@ -172,15 +166,6 @@ const Ticket: React.FC = () => (
     <Grano />
   </AbsoluteFill>
 );
-const Palabra: React.FC = () => (
-  <AbsoluteFill style={{background: CREMA}}>
-    <Caja x={72} y={270} w={900} style={{fontWeight: 600, fontSize: 60, lineHeight: 1.1, letterSpacing: -2, color: T}}>2026 en una palabra.<br />La nuestra:</Caja>
-    <div style={{position: 'absolute', left: 58, top: 700, fontFamily: SERIF, fontStyle: 'italic', fontSize: 306, letterSpacing: -13, lineHeight: 0.9, color: V}}>arrancar</div>
-    <Caja x={72} y={1130} w={860} style={{fontWeight: 600, fontSize: 60, lineHeight: 1.14, letterSpacing: -2, color: T}}>¿Y la tuya?<br />Contestanos con una sola.</Caja>
-    <Marca color={T} size={48} style={{position: 'absolute', left: 72, top: 1476}} />
-    <Grano o={0.1} />
-  </AbsoluteFill>
-);
 const Brindis: React.FC = () => (
   <Fondo src={foto('estrellitas')} pos="50% 50%">
     <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 58%, rgba(6,10,20,.88) 70%)'}} />
@@ -191,12 +176,6 @@ const Brindis: React.FC = () => (
 );
 
 /* ---------- 1/1 · viernes ---------- */
-const Primero: React.FC = () => (
-  <Fondo src={foto('mates')} pos="50% 60%">
-    <Renglon size={62} style={{left: 72, top: 290, width: 860}}>1° de enero.<br />Todos los sistemas</Renglon>
-    <Renglon size={62} style={{left: 72, top: 460, width: 860}}>funcionando.</Renglon>
-  </Fondo>
-);
 const UnaTarea: React.FC = () => (
   <AbsoluteFill style={{background: '#FF7A59'}}>
     <Caja x={72} y={270} w={940} style={{fontWeight: 820, fontSize: 134, lineHeight: 0.93, letterSpacing: -8, color: T}}>Si en 2027 pudieras dejar de hacer una sola cosa…</Caja>
@@ -241,8 +220,8 @@ const Caja2: React.FC = () => (
 export const historias: Historias = {
   '2026-12-27/h3': Preguntas,
   '2026-12-28/h1': Persiana, '2026-12-28/h2': Kham, '2026-12-28/h3': Fantasma, '2026-12-28/h4': Encuesta,
-  '2026-12-29/h1': Mate, '2026-12-29/h2': Detras, '2026-12-29/h3': Feriado1, '2026-12-29/h4': Feriado2, '2026-12-29/h5': Feriado3,
+  '2026-12-29/h2': Detras, '2026-12-29/h3': Feriado1, '2026-12-29/h4': Feriado2, '2026-12-29/h5': Feriado3,
   '2026-12-30/h1': MismoPedido, '2026-12-30/h2': Interno, '2026-12-30/h3': Cuenta, '2026-12-30/h4': Tarde, '2026-12-30/h5': Caja2,
-  '2026-12-31/h1': Ticket, '2026-12-31/h2': Palabra, '2026-12-31/h3': Brindis,
-  '2027-01-01/h1': Primero, '2027-01-01/h2': UnaTarea, '2027-01-01/h3': Algunas,
+  '2026-12-31/h1': Ticket, '2026-12-31/h3': Brindis,
+  '2027-01-01/h2': UnaTarea, '2027-01-01/h3': Algunas,
 };
