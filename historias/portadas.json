@@ -15,5 +15,8 @@
  "2027-01-08": {"seg": 3, "titulo": ["¿Tu web", "es tuya?"], "letra": "anton", "size": 208, "sombra": "18,58,66", "zoom": 1.1, "y": -260},
  "2027-01-09": {"seg": 0.6, "titulo": ["Misma taza,", "otra foto"], "letra": "sans", "size": 160, "sombra": "44,28,18", "y": -70, "zoom": 1},
  "2027-01-10": {"seg": 3.7, "titulo": ["Lo más pesado", "del gimnasio"], "letra": "tiza", "size": 128, "sombra": "22,16,44", "zoom": 1.2, "y": -300},
- "2027-01-11": {"seg": 1, "titulo": ["14:10.", "Ya se enfrió"], "letra": "sans", "size": 168, "sombra": "36,18,8", "zoom": 1.15, "y": -360}
+ "2027-01-11": {"seg": 1, "titulo": ["14:10.", "Ya se enfrió"], "letra": "sans", "size": 168, "sombra": "36,18,8", "zoom": 1.15, "y": -360},
+ "2027-01-12": {"seg": 1.0, "titulo": ["Este cuaderno", "no existe"], "letra": "serif", "size": 178, "sombra": "20,60,110", "y": -330, "zoom": 1},
+ "2027-01-13": {"seg": 2.42, "titulo": ["¿Quién corre", "cuando pagás?"], "letra": "sans", "size": 126, "sombra": "8,20,40", "y": -200, "zoom": 1.1},
+ "2027-01-14": {"seg": 4.6, "titulo": ["La gran", "migración"], "letra": "serif", "size": 200, "sombra": "70,14,42", "y": -330, "zoom": 1.1}
 }

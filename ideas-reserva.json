@@ -1003,38 +1003,6 @@
    }
   },
   {
-   "titulo": "Cerramos a las ocho",
-   "pilar": "entretenimiento",
-   "serie": "Cosas que solo entiende un emprendedor",
-   "proposito": "humor",
-   "cierre": "compartir",
-   "ritmo": "humor-corte",
-   "duracion": 11,
-   "estilo": "editorial",
-   "servicio": "comunidad: humor de local",
-   "publico": "comercios minoristas",
-   "objetivo": "alcance orgánico",
-   "concepto": "«Cerramos a las ocho: frase que activa a los clientes de las 19:58». El reloj tipográfico avanza y la puerta no se cierra nunca",
-   "gancho": "19:58. Entra alguien «a mirar nomás»",
-   "mensaje": "El último cliente siempre llega cuando ya barriste",
-   "narrativa": "humor",
-   "direccionArtistica": "Entrada de diccionario con reloj tipográfico, papel mostaza",
-   "musica": "Reloj suave y contrabajo",
-   "cta": "Mandáselo a tu compañero de turno",
-   "referencias": [
-    "Studio Dumbar"
-   ],
-   "seccion": "Diccionario de mostrador",
-   "puntaje": {
-    "gancho": 18,
-    "retencion": 16,
-    "relevancia": 15,
-    "originalidad": 10,
-    "compartible": 15,
-    "audiovisual": 8
-   }
-  },
-  {
    "titulo": "El mozo de los sistemas",
    "pilar": "educacion",
    "serie": "La tecnología que no estás aprovechando",
@@ -1064,37 +1032,6 @@
     "originalidad": 10,
     "compartible": 8,
     "audiovisual": 8
-   }
-  },
-  {
-   "titulo": "Lo que cuesta la bolsa",
-   "pilar": "educacion",
-   "proposito": "idea",
-   "cierre": "guardar",
-   "ritmo": "progresivo",
-   "duracion": 20,
-   "estilo": "editorial",
-   "servicio": "idea práctica: calcular el costo real",
-   "publico": "comercios minoristas",
-   "objetivo": "educar",
-   "concepto": "Un precio de venta al que se le van restando la bolsa, la comisión de la tarjeta, el envío y la etiqueta, hasta ver qué queda",
-   "gancho": "Lo vendiste a 10.000. ¿Cuánto te quedó?",
-   "mensaje": "Anotá una vez todos los gastos chicos de un producto y sumalos al costo",
-   "narrativa": "demostración paso a paso",
-   "direccionArtistica": "Ticket larguísimo sobre papel gris, un número que baja",
-   "musica": "Piano con pulso",
-   "cta": "Guardalo",
-   "referencias": [
-    "Studio Dumbar"
-   ],
-   "seccion": "Lo resolvés hoy",
-   "puntaje": {
-    "gancho": 18,
-    "retencion": 16,
-    "relevancia": 18,
-    "originalidad": 11,
-    "compartible": 13,
-    "audiovisual": 7
    }
   },
   {
@@ -1381,23 +1318,6 @@
     "originalidad": 12,
     "compartible": 11,
     "audiovisual": 9
-   }
-  },
-  {
-   "titulo": "Si esta veterinaria fuera nuestra",
-   "pilar": "demostracion",
-   "serie": "Si este negocio fuera nuestro",
-   "formato": "desafio",
-   "concepto": "Un perro cuenta la visita: la libreta que siempre se olvida, la vacuna que nadie recuerda y qué cambia cuando el recordatorio llega solo",
-   "gancho": "Me llevaron a vacunarme dos veces. En la misma semana",
-   "nota": "El perro no es el de «La cuadra»",
-   "puntaje": {
-    "gancho": 18,
-    "retencion": 17,
-    "relevancia": 17,
-    "originalidad": 14,
-    "compartible": 14,
-    "audiovisual": 8
    }
   },
   {
