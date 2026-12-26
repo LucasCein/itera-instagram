@@ -23,28 +23,6 @@
    "estado": "aprobado"
   },
   {
-   "fecha": "2027-01-06",
-   "turno": "carrusel",
-   "titulo": "Falta hierro",
-   "mezcla": "tecnologia",
-   "estilo": "panorama 3D",
-   "servicio": "software: compras y stock",
-   "objetivo": "mostrar capacidad técnica",
-   "concepto": "Una sola varilla de hierro atraviesa las seis láminas y va del faltante a la obra pasando por las pantallas reales del sistema de Ceyba",
-   "gancho": "Una malla de hierro con un pedazo arrancado: FALTA HIERRO",
-   "cta": "¿qué te enterás siempre tarde?",
-   "puntaje": {
-    "originalidad": 19,
-    "interes": 16,
-    "guardar": 11,
-    "visual": 20,
-    "marca": 9,
-    "comercial": 13
-   },
-   "estado": "aprobado",
-   "pieza": "hierro"
-  },
-  {
    "fecha": "2027-01-11",
    "turno": "carrusel",
    "titulo": "Tu ficha de Google, renglón por renglón",

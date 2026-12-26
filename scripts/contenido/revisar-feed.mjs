@@ -90,7 +90,7 @@ for (const dia of dias) {
     writeFileSync(dir + 'revision-feed.json', JSON.stringify({fecha: hoy, nota, aprobadas: Object.fromEntries(todo.map((f) => [f, huella(dia, f)]))}, null, 1) + '\n');
     // La publicación pasa del plan al historial, con lo que ya se sabe.
     const i = planFeed.plan.findIndex((p) => p.fecha === dia);
-    let h = historial.producciones.find((p) => p.fecha === dia && FEED.includes(p.turno));
+    let h = historial.producciones.find((p) => p.fecha === dia && FEED.includes(p.turno) && p.estado !== 'descartado');
     if (post.length && !h) {
       if (i < 0) throw new Error(`${dia}: la publicación no está en ${PLAN}`);
       const {pieza, ...ficha} = planFeed.plan.splice(i, 1)[0];
