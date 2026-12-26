@@ -1,13 +1,13 @@
 {
- "video": "d085ea337fc8af4a",
+ "video": "f3e7357f73f77faf",
  "aprobado": true,
- "fecha": "2026-12-26 08:29",
- "nota": "Visto entero en hoja cada medio segundo y comparado con la referencia; se corrigieron el dedo del final, la espera del banco y dos globos. Voz 19 dB sobre la música",
+ "fecha": "2026-12-26 01:37",
+ "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar",
  "medidas": {
-  "duracion": 24.29,
+  "duracion": 27.5,
   "cuadros": 24.0,
-  "volumen": -15.6,
-  "pico": -1.5
+  "volumen": -15.3,
+  "pico": -1.4
  },
  "errores": [],
  "avisos": []

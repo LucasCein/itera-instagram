@@ -1,0 +1,43 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Tu cliente te mira desde el celular",
+   "highlight": "celular",
+   "seconds": 3.5,
+   "say": "Tu próximo cliente te va a mirar desde el celular. ¿Tu web está lista?",
+   "visual": "browser"
+  },
+  {
+   "type": "bigtext",
+   "text": "Si se ve mal, |se va.",
+   "seconds": 2.5,
+   "say": "Si se ve chiquita o desordenada, se va."
+  },
+  {
+   "type": "compare",
+   "title": "Web vieja vs |web nueva",
+   "beforeLabel": "Hoy",
+   "afterLabel": "Con Ítera",
+   "before": [
+    "Letra chiquita",
+    "Botones imposibles",
+    "Tarda en abrir"
+   ],
+   "after": [
+    "Se lee fácil",
+    "Un toque y te escribe",
+    "Abre rápido"
+   ],
+   "seconds": 5,
+   "say": "Una web pensada para el celular se lee fácil, abre rápido y con un toque te escriben."
+  },
+  {
+   "type": "cta",
+   "text": "Tu web, |lista para el celular.",
+   "sub": "Escribinos WEB",
+   "seconds": 3,
+   "say": "Escribinos web por mensaje."
+  }
+ ]
+}
