@@ -30,9 +30,9 @@ Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 p
 | sáb 09-01 | **La luz de la ventana**<br>programado |  |  |
 | dom 10-01 | **Lo pesado**<br>programado |  |  |
 | lun 11-01 | **El plato que se enfría**<br>programado | **Tu ficha de Google, renglón por renglón**<br>carrusel, educativo · aprobado |  |
-| mar 12-01 | **Tu cuaderno**<br>aprobado |  |  |
-| mié 13-01 | **Qué pasa cuando tocás «Pagar»**<br>aprobado | **Un cuaderno, cuatro decisiones**<br>carrusel, proyecto · aprobado<br>acompaña a 2027-01-12-reel |  |
-| jue 14-01 | **No puedo atender**<br>aprobado |  |  |
+| mar 12-01 | **Tu cuaderno**<br>programado |  |  |
+| mié 13-01 | **Qué pasa cuando tocás «Pagar»**<br>programado | **Un cuaderno, cuatro decisiones**<br>carrusel, proyecto · aprobado<br>acompaña a 2027-01-12-reel |  |
+| jue 14-01 | **No puedo atender**<br>programado |  |  |
 | vie 15-01 | **La pregunta repetida**<br>aprobado | **Se busca**<br>imagen, conceptual · aprobado |  |
 | sáb 16-01 | **Vendía zapatos que no tenía**<br>aprobado |  |  |
 | dom 17-01 | **La copia de la llave**<br>aprobado |  |  |

@@ -35,15 +35,15 @@ export const Migracion: React.FC<{audio?: boolean}> = ({audio}) => {
     <AbsoluteFill style={{background: '#000'}}>
       <Secuencia dir="estudio/migracion/frames" f={f} />
       <Vineta fuerza={0.42} color="50,10,28" />
-      <Rotulo t={t} a={0.5} b={2.5} uno="Salón de Vero" dos="Martes, 11:02 · caso de ejemplo" />
+      <Rotulo t={t} a={0.5} b={2.5} uno="Salón de Vero" dos="Martes, 11:02 · caso de ejemplo" y={1420} />
       <Rotulo t={t} a={3.0} b={6.25} uno="Teléfono de salón" dos="Telephonus vibrans" it />
-      <Rotulo t={t} a={7.0} b={11.2} uno="Avance: 1 cm por mensaje" dos={`Sin leer: ${t < Q.cenital + 1.9 ? 30 : t < Q.cenital + 3.7 ? 31 : 32}`} y={330} />
+      <Rotulo t={t} a={7.0} b={11.2} uno="Avance: 1 cm por mensaje" dos={`Sin leer: ${t < Q.cenital + 1.9 ? 30 : t < Q.cenital + 3.7 ? 31 : 32}`} y={1420} />
       <Rotulo t={t} a={13.4} b={16.05} uno="Vero" dos="Esmaltando. No puede atender." y={1225} />
       {t >= p && (
         <div style={{position: 'absolute', left: 60, right: 60, top: 250, textAlign: 'center', fontFamily: SER, fontWeight: 700, fontSize: 122, lineHeight: 0.98, letterSpacing: -2, color: TINTA, textShadow: HALO, opacity: tw(t, p, p + 0.35), transform: `translateY(${tw(t, p, p + 0.6, 34, 0)}px)`}}>¿Cuántos sin leer<br />tenés ahora?</div>
       )}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1400, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, opacity: tw(t, p + 0.7, p + 1.1), filter: 'drop-shadow(0 3px 10px rgba(16,60,62,.7))'}}>
-        <svg viewBox="0 0 48 48" width={62} height={62}><g fill="none" stroke="#FFF9F2" strokeWidth={8} strokeLinejoin="round"><path d={ISO_A} /><path d={ISO_B} /></g></svg><span style={{fontFamily: SANS, fontWeight: 700, fontSize: 58, letterSpacing: -2, color: '#FFF9F2'}}>Ítera</span>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1400, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, opacity: tw(t, p + 0.7, p + 1.1), filter: 'drop-shadow(0 0 16px rgba(255,240,240,.8))'}}>
+        <svg viewBox="0 0 48 48" width={62} height={62}><g fill="none" stroke={TINTA} strokeWidth={8} strokeLinejoin="round"><path d={ISO_A} /><path d={ISO_B} /></g></svg><span style={{fontFamily: SANS, fontWeight: 700, fontSize: 58, letterSpacing: -2, color: TINTA}}>Ítera</span>
       </div>
       {audio && <><Audio src={staticFile('estudio/migracion/fx.wav')} />{Object.entries(Q.voz).map(([v, a]) => <Sequence key={v} from={Math.round((a as number) * 24)}><Audio src={staticFile(`locucion/migracion/${v}.wav`)} /></Sequence>)}</>}
     </AbsoluteFill>
