@@ -24,7 +24,7 @@ export const Compra: React.FC<{fase?: number; dir?: 1 | -1; corre?: number; salt
     const g = Math.max(-12, Math.min(70, alza * 0.6)) + (salto > 40 ? 24 : 0);
     return (
       <g key={String(atras)}>
-        <Miembro p={[cad, codo(cad, pie, 78, 1), pie]} w={27} c={atras ? '#22395A' : '#35557F'} s={K.tinta} l={atras ? undefined : '#86AEDB'} />
+        <Miembro p={[cad, codo(cad, pie, 66 + 12 * corre, 1), pie]} w={27} c={atras ? '#22395A' : '#35557F'} s={K.tinta} l={atras ? undefined : '#86AEDB'} />
         <g transform={`translate(${pie[0]} ${pie[1]}) rotate(${g})`}><Vol d="M-26 -30 Q-32 12 -24 16 L52 16 Q60 -4 38 -10 Q20 -16 16 -32Z" c={atras ? '#A9423C' : K.coral} s={K.coralS} l={atras ? undefined : '#FFB596'} dx={-6} dy={-6} b={4} /></g>
       </g>
     );
@@ -175,8 +175,8 @@ export const Banco: React.FC<{t: number; sello: number; mira: P; piensa: number;
     {/* brazo que sella */}
     <Vol d="M-250 -900 H-520 Q-560 -900 -560 -860 V-820 H-500 V-846 H-250Z" c="#4C6A8C" s={K.tinta} l="#B0D0EE" dy={-10} />
     <g transform={`translate(-530 ${-830 + 0 * t})`}>
-      <path d={`M0 -10 V${90 + sello * 330}`} stroke={K.tinta} strokeWidth={34} /><path d={`M-6 -10 V${90 + sello * 330}`} stroke="#7E9DBF" strokeWidth={14} />
-      <g transform={`translate(0 ${sello * 330})`}><Vol d="M-40 70 H40 L56 150 H112 V206 H-112 V150 H-56Z" c={K.mostaza} s={K.mostazaS} l="#FFF0B8" dx={-12} dy={-10} /><rect x={-104} y={204} width={208} height={26} rx={6} fill={no ? K.no : K.si} /></g>
+      <path d={`M0 -10 V${90 + sello * 405}`} stroke={K.tinta} strokeWidth={34} /><path d={`M-6 -10 V${90 + sello * 405}`} stroke="#7E9DBF" strokeWidth={14} />
+      <g transform={`translate(0 ${sello * 405})`}><Vol d="M-40 70 H40 L56 150 H112 V206 H-112 V150 H-56Z" c={K.mostaza} s={K.mostazaS} l="#FFF0B8" dx={-12} dy={-10} /><rect x={-104} y={204} width={208} height={26} rx={6} fill={no ? K.no : K.si} /></g>
     </g>
     <Farol t={t} x={500} y={-690} />
   </g>
@@ -194,11 +194,11 @@ export const Negocio: React.FC<{t: number; escribe: number; vuela: number; stock
       const sale = i === 4 ? vuela : 0;
       return <g key={i} transform={`translate(${-330 + i * 165 + sale * 60} ${-590 - Math.sin(sale * Math.PI) * 120 + sale * 420}) rotate(${osc(t + i, 2, 2) + sale * 40}) scale(${1 - sale * 0.75})`} opacity={sale > 0.96 ? 0 : 1}><path d="M0 -84 V-106 Q0 -122 12 -118" stroke={K.tinta} strokeWidth={6} fill="none" opacity={sale ? 0 : 1} /><Remera c="#3E7FC1" s="#1E4272" /></g>;
     })}
-    {/* cartel de stock que gira */}
-    <g transform="translate(300 -410)"><Vol d={rect(-125, -66, 250, 148, 16)} c="#33475F" s={K.tinta} l="#9CC0E0" dy={-8} /><text x={-42} y={26} textAnchor="middle" fontFamily="'DM Sans', sans-serif" fontWeight={700} fontSize={36} fill={K.crema}>Quedan</text><g transform={`translate(72 8) scale(1 ${Math.abs(Math.cos(giro * Math.PI))})`}><rect x={-36} y={-52} width={72} height={104} rx={10} fill={K.crema} /><text y={33} textAnchor="middle" fontFamily="Anton" fontSize={88} fill={giro > 0.5 ? K.coral : K.tinta}>{giro > 0.5 ? stock - 1 : stock}</text></g></g>
     {/* mostrador y libro */}
     <Vol d={rect(-490, -270, 980, 270, 10)} c="#8E4B52" s="#3A1830" l="#E9969A" dx={-24}>{[-360, -120, 120, 360].map((x) => <path key={x} d={rect(x - 100, -205, 200, 170, 8)} fill="none" stroke="#5B2740" strokeWidth={9} />)}</Vol>
     <Vol d={rect(-520, -306, 1040, 48, 12)} c={K.mostaza} s={K.mostazaS} l="#FFF0B8" dy={-12} />
+    {/* cartel de stock que gira */}
+    <g transform="translate(70 -128) scale(1.12)"><Vol d={rect(-125, -66, 250, 148, 16)} c="#33475F" s={K.tinta} l="#9CC0E0" dy={-8} /><text x={-42} y={26} textAnchor="middle" fontFamily="'DM Sans', sans-serif" fontWeight={700} fontSize={36} fill={K.crema}>Quedan</text><g transform={`translate(72 8) scale(1 ${Math.abs(Math.cos(giro * Math.PI))})`}><rect x={-36} y={-52} width={72} height={104} rx={10} fill={K.crema} /><text y={33} textAnchor="middle" fontFamily="Anton" fontSize={88} fill={giro > 0.5 ? K.coral : K.tinta}>{giro > 0.5 ? stock - 1 : stock}</text></g></g>
     <g transform="translate(-170 -300)">
       <Vol d="M-250 0 L-222 -252 Q-110 -282 0 -244 Q110 -282 222 -252 L250 0 Q120 -30 0 8 Q-120 -30 -250 0Z" c="#FFFBEE" s="#CDB48E" l="#FFF" dx={-8} dy={-8}><path d="M0 -250 V10" stroke="#CDB48E" strokeWidth={8} /></Vol>
       <g fontFamily="Caveat" fontWeight={700} fill="#1F3E86"><text x={-196} y={-190} fontSize={43} fill={K.coralS}>Pedidos</text>

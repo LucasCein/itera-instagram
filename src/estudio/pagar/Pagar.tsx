@@ -28,7 +28,7 @@ const claves = (t: number, k: Clave[], e = E.io) => {
 const suave = (x: number) => x;
 
 // ------------------------------------------------------------------ recorrido
-const RUTA: Clave[] = [[Q.sale, 60], [Q.sale + 0.62, 560], [Q.garita, GAR - 420], [Q.barrera + 0.15, GAR - 420], [Q.banco, SELLO], [Q.vuelve, SELLO], [Q.negocio, NEG + 330], [Q.no, NEG + 330]];
+const RUTA: Clave[] = [[Q.sale, 60], [Q.sale + 0.62, 560], [Q.garita, GAR - 420], [Q.barrera + 0.15, GAR - 420], [Q.banco, SELLO], [Q.vuelve, SELLO], [Q.negocio, NEG + 385], [Q.no, NEG + 385]];
 const RUTA_NO: Clave[] = [[Q.no, SELLO], [Q.noVuelve, SELLO], [Q.noNegocio, SELLO - 330], [Q.telefono, SELLO - 420]];
 
 const camara = (t: number): number[] => {
@@ -37,7 +37,7 @@ const camara = (t: number): number[] => {
   if (t >= Q.no) return claves(t, [[Q.no, BAN - 250, -500, 0.86], [Q.noVuelve, BAN - 330, -430, 0.98], [Q.noNegocio, BAN - 420, -400, 1.02]]);
   return claves(t, [
     [0, 10, -330, 1.5], [Q.toca, 0, -330, 1.62], [Q.sale, 0, -330, 1.5], [Q.sale + 0.62, 420, -470, 0.95], [Q.garita, GAR - 120, -470, 0.92], [Q.barrera, GAR - 210, -430, 1.04], [Q.barrera + 0.3, GAR - 180, -430, 1.0],
-    [Q.banco, BAN - 260, -520, 0.84], [Q.sella - 0.15, BAN - 250, -500, 0.88], [Q.sella + 0.12, BAN - 400, -400, 1.06], [Q.vuelve, BAN - 420, -400, 1.02], [Q.negocio, NEG + 60, -560, 0.86], [Q.escribe + 0.2, NEG - 90, -470, 1.08], [Q.stock - 0.1, NEG - 90, -470, 1.08], [Q.stock + 0.3, NEG + 130, -560, 1.02], [Q.no, NEG + 130, -560, 1.05],
+    [Q.banco, BAN - 260, -520, 0.84], [Q.sella - 0.15, BAN - 250, -500, 0.88], [Q.sella + 0.12, BAN - 400, -400, 1.06], [Q.vuelve, BAN - 420, -400, 1.02], [Q.negocio, NEG + 60, -560, 0.86], [Q.escribe + 0.2, NEG - 60, -480, 1.05], [Q.stock - 0.1, NEG - 50, -480, 1.06], [Q.stock + 0.3, NEG + 130, -560, 1.02], [Q.no, NEG + 130, -560, 1.05],
   ]);
 };
 
@@ -85,8 +85,8 @@ const Postes: React.FC<{t: number}> = ({t}) => (
 const Frente: React.FC<{cx: number; t: number}> = ({cx, t}) => (
   <g transform={`translate(${540 - cx * 1.5} 1560)`} style={{filter: 'blur(9px)'}}>{Array.from({length: 26}, (_, i) => { const x = -3400 + i * 420; return Math.abs(x - cx * 1.5) < 1100 && <g key={i} transform={`translate(${x} 0) rotate(${Math.sin(t * 1.4 + i) * 2})`}><path d="M-120 400 C-110 180 -150 60 -190 -20 C-110 20 -80 100 -70 170 C-60 40 -20 -60 30 -120 C20 -10 0 90 10 180 C40 90 90 40 150 20 C90 100 70 200 80 400Z" fill="#050F1D" /></g>; })}</g>
 );
-const Globo: React.FC<{k: number; x: number; y: number; w: number; texto: string[]; cola: number; color?: string}> = ({k, x, y, w, texto, cola, color = K.crema}) => k <= 0 ? null : (
-  <g transform={`translate(${x} ${y}) scale(${tw(k, 0, 0.26, 0.2, 1, E.back)}) rotate(${-2.5 + Math.sin(k * 5) * 0.7})`} opacity={tw(k, 0, 0.1)}>
+const Globo: React.FC<{k: number; x: number; y: number; w: number; m?: number; texto: string[]; cola: number; color?: string}> = ({k, x, y, w, m = 1, texto, cola, color = K.crema}) => k <= 0 ? null : (
+  <g transform={`translate(${x} ${y}) scale(${tw(k, 0, 0.26, 0.2, 1, E.back) * m}) rotate(${-2.5 + Math.sin(k * 5) * 0.7})`} opacity={tw(k, 0, 0.1)}>
     <Vol d={`M${-w / 2 + 40} ${-60 - texto.length * 74} H${w / 2 - 40} q40 0 40 40 v${texto.length * 74 - 10} q0 40 -40 40 H${cola + 34} L${cola + 6} 66 L${cola - 30} 10 H${-w / 2 + 40} q-40 0 -40 -40 v${-(texto.length * 74 - 10)} q0 -40 40 -40Z`} c={color} s={K.cremaS} l="#FFF" dy={-10} />
     {texto.map((l, i) => <text key={l} y={-(texto.length - 1 - i) * 78 - 22} textAnchor="middle" fontFamily="Gochi Hand" fontSize={86} fill={K.tinta}>{l}</text>)}
   </g>
@@ -134,15 +134,18 @@ const Escena: React.FC<{t: number}> = ({t}) => {
             {!fin && t >= Q.sale - 0.05 && !(lluvia && t >= Q.noNegocio) && (
               <g transform={`translate(${px} ${40})`}><Compra t={u} fase={px / 62} dir={dir} corre={lluvia && u >= Q.noVuelve ? 0.45 : corre} salto={Math.max(0, salto0) + festeja} aplasta={aplasta} animo={lluvia && u > s ? -1 : 1} sello={u >= s ? (lluvia ? 'no' : 'si') : null} brazoAlto={festeja > 0 ? 1 : 0} parpadea={(u * 0.6) % 1 < 0.05} mira={corre < 0.3 && !lluvia && u < Q.sella ? [0.6, -1] : [1, 0]} /></g>
             )}
-            {!lluvia && <Globo k={t < Q.barrera - 0.05 ? t - Q.gl1 : 0} x={GAR - 330} y={-790 + 160} w={560} texto={['¿Esta tarjeta', 'es tuya?']} cola={90} />}
-            {!lluvia && <Globo k={t < Q.sella - 0.35 ? t - Q.gl2 : 0} x={BAN - 110} y={-990} w={470} texto={['¿Alcanza?']} cola={120} />}
-            {!!lluvia && <Globo k={t < Q.noNegocio ? t - Q.noSella - 0.1 : 0} x={BAN - 60} y={-990} w={440} texto={['Hoy no.']} cola={120} color="#DCE4EA" />}
+            {!lluvia && <Globo k={t < Q.barrera - 0.05 ? t - Q.gl1 : 0} x={GAR - 440} y={-690} w={560} texto={['¿Esta tarjeta', 'es tuya?']} cola={190} />}
+            {!lluvia && <Globo k={t < Q.sella - 0.35 ? t - Q.gl2 : 0} x={BAN - 180} y={-1000} m={1.45} w={440} texto={['¿Alcanza?']} cola={120} />}
+            {!!lluvia && <Globo k={t < Q.noNegocio ? t - Q.noSella - 0.1 : 0} x={BAN - 180} y={-1000} m={1.45} w={400} texto={['Hoy no.']} cola={120} color="#DCE4EA" />}
             {fin && (() => {
               // al final: la compra vuelve al botón y frena el segundo toque
               const e = tw(u, Q.ok + 0.1, Q.ok + 0.55, 0, 1, suave), c = tw(u, Q.freno, Q.freno + 0.3, 0, 1, E.back);
-              const baja = tw(t, Q.freno - 0.35, Q.freno + 0.05, 0, 1, E.io), reb = tw(t, Q.freno + 0.05, Q.freno + 0.3, 0, 1, E.back), idea = Math.sin(t * 5) * 6;
+              const v0 = Q.telefono + 0.15, v1 = Q.ok - 0.28, vx = tw(u, v0, v1, -800, -230, suave), q = tw(u, v1, Q.ok, 0, 1, suave);
+              const espera = t < Q.ok ? tw(t, v0, v0 + 0.5, 0, 0.42, E.io) + 0.05 * Math.abs(Math.sin(t * 11)) : 0.42;
+              const baja = tw(t, Q.freno - 0.35, Q.freno + 0.05, espera, 1, E.io), reb = tw(t, Q.freno + 0.05, Q.freno + 0.3, 0, 1, E.back), idea = Math.sin(t * 5) * 6;
               return <g>
-                {e > 0 && <g transform={`translate(${-430 + 330 * e} ${40 - 340 * e - Math.sin(e * Math.PI) * 130}) scale(${1 - 0.18 * e})`}><Compra t={u} fase={u * 11} corre={e < 1 ? 1 : 0} salto={0} sello="si" brazoAlto={0} valija={false} mira={[1, -0.4]} parpadea={(u * 0.5) % 1 < 0.05} /></g>}
+                {u >= v0 && u < Q.ok && <g transform={`translate(${vx + 230 * q} ${40 - 260 * q - Math.sin(q * Math.PI) * 170}) scale(${1 - 0.7 * q})`}><Compra t={u} fase={vx / 62} corre={1} sello="si" /></g>}
+                {e > 0 && <g transform={`translate(${-100 * e} ${-220 - 80 * e - Math.sin(e * Math.PI) * 190}) scale(${0.3 + 0.52 * e})`}><Compra t={u} fase={u * 11} corre={e < 1 ? 1 : 0} salto={0} sello="si" brazoAlto={0} valija={false} mira={[1, -0.4]} parpadea={(u * 0.5) % 1 < 0.05} /></g>}
                 <g transform={`translate(${330 + 250 * (1 - baja) + 60 * reb} ${-330 + 700 * (1 - baja) + 70 * reb + idea}) rotate(${-16 + 8 * reb})`}><Pulgar /></g>
                 {c > 0 && <g transform={`translate(150 -640) scale(${c}) rotate(${5 + Math.sin(u * 9) * 1.5})`}><path d="M-120 60 L-150 210" stroke={K.mostazaS} strokeWidth={18} strokeLinecap="round" /><Vol d={rect(-215, -92, 400, 164, 16)} c={K.coral} s={K.coralS} l="#FFD0B4" dy={-10} /><text x={-15} y={28} textAnchor="middle" fontFamily="Anton" fontSize={94} fill="#FFF6E1">¡YA SALÍ!</text></g>}
               </g>;
@@ -161,7 +164,7 @@ const Escena: React.FC<{t: number}> = ({t}) => {
 /** Recuadro que recuerda lo que ve la persona mientras tanto. */
 const Ruedita: React.FC<{t: number}> = ({t}) => {
   const k = tw(t, Q.sale + 0.8, Q.sale + 1.1, 0, 1, E.back) * (1 - tw(t, Q.telefono - 0.2, Q.telefono));
-  return k <= 0 ? null : <div style={{position: 'absolute', left: 60, top: 226, display: 'flex', alignItems: 'center', gap: 20, padding: '14px 30px 14px 18px', borderRadius: 60, background: 'rgba(8,20,38,.82)', transform: `scale(${k})`, transformOrigin: 'left center'}}>
+  return k <= 0 ? null : <div style={{position: 'absolute', left: 60, top: 1480, display: 'flex', alignItems: 'center', gap: 20, padding: '14px 30px 14px 18px', borderRadius: 60, background: 'rgba(8,20,38,.82)', transform: `scale(${k})`, transformOrigin: 'left center'}}>
     <svg width={64} height={64}><g transform="translate(32 32)"><Rueda t={t} r={23} c={K.luz} w={8} /></g></svg><span style={{fontFamily: SANS, fontWeight: 600, fontSize: 36, color: '#FFF6E1'}}>Lo que ves vos</span></div>;
 };
 const Final: React.FC<{t: number}> = ({t}) => t < Q.final ? null : (
