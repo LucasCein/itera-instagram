@@ -649,13 +649,13 @@
    ],
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-26 03:46",
+    "fecha": "2026-12-26 08:34",
     "nota": "Visto en hoja cada medio segundo y comparado con la referencia. Se rehízo el agua del final (deformaba el teléfono), se sacó el velo oscuro y se movieron los rótulos que tapaban el teléfono"
    }
   },
   {
    "fecha": "2026-12-27",
-   "turno": "reel",
+   "turno": "descartado",
    "titulo": "La misma palabra",
    "estilo": "editorial",
    "servicio": "web: primera impresión",
@@ -672,7 +672,7 @@
     "Studio Dumbar",
     "ManvsMachine"
    ],
-   "archivo": "queue/2026-12-27/reel.mp4",
+   "archivo": "queue-backlog/2026-12-27-la-misma-palabra/reel.mp4",
    "tecnica": "3d",
    "guion": "pausado",
    "proposito": "educativo",
@@ -680,11 +680,11 @@
    "ritmo": "editorial-minimal",
    "duracion": 20,
    "pilar": "educacion",
-   "id": "2026-12-27-reel",
+   "id": "2026-12-27-reel-descartado",
    "creado": "2026-12-22",
    "publicado": null,
    "descripcion": "La palabra es la misma. ¿A cuál le creés? 👀\n\nCartón mojado, chapa oxidada, plástico, bronce: «confianza» se escribe igual en todas, pero no dice lo mismo.\n\nCon tu página web pasa igual. Antes de leer una línea, la persona ya se hizo una idea de vos. Por eso importa cómo está hecha: que cargue bien, que se vea bien en el celular y que hable como vos.\n\n¿La tuya de qué material sería hoy? Contanos.\n\n#paginaweb #diseñoweb #profesionales #marcapersonal #pymesargentinas",
-   "portada": "queue/2026-12-27/portada.jpg",
+   "portada": "queue-backlog/2026-12-27-la-misma-palabra/portada.jpg",
    "recursos": [
     "src/estudio/palabra",
     "locucion/palabra.json"
@@ -694,8 +694,9 @@
     "fecha": "2026-12-26 01:37",
     "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar"
    },
-   "estado": "programado",
-   "locucion": "Confianza. ¿Le creés? ¿Y a esta? Es la misma palabra. Lo que cambia es cómo está hecha. Con tu página web pasa igual. Antes de leerte, ya se hicieron una idea de vos. Que sea la correcta. Ítera."
+   "estado": "descartado",
+   "locucion": "Confianza. ¿Le creés? ¿Y a esta? Es la misma palabra. Lo que cambia es cómo está hecha. Con tu página web pasa igual. Antes de leerte, ya se hicieron una idea de vos. Que sea la correcta. Ítera.",
+   "nota": "No sale (26/12/2026): mensaje abstracto y nunca se ve una página web."
   },
   {
    "fecha": "2026-12-27",
@@ -727,6 +728,62 @@
    "creado": "2026-12-17",
    "publicado": null,
    "descripcion": "En Ítera hablás directo con quien hace tu proyecto 🤝\n\nSin intermediarios ni vueltas: nos contás tu negocio, te proponemos algo simple y lo hacemos con vos. Y si después querés cambiar algo, nos escribís.\n\nEscribinos HOLA.\n\n#emprendedores #pymes #paginaweb #sistemas #itera"
+  },
+  {
+   "fecha": "2026-12-27",
+   "turno": "reel",
+   "titulo": "Qué pasa cuando tocás «Pagar»",
+   "proposito": "educativo",
+   "cierre": "compartir",
+   "ritmo": "educativo-agil",
+   "duracion": 24,
+   "estilo": "motion-tech",
+   "tecnica": "ilustracion-2d",
+   "guion": "dinamico",
+   "servicio": "ecommerce: integraciones de pagos",
+   "publico": "comercios minoristas",
+   "objetivo": "educar",
+   "concepto": "La compra es un ticket con patas que sale corriendo del botón: dos puertas, un sello y la vuelta con el sí; con el no, nada se anota",
+   "gancho": "Un dedo toca Pagar y del botón sale alguien corriendo",
+   "mensaje": "Recién con el sí se anota el pedido y baja el stock",
+   "narrativa": "explicación educativa",
+   "direccionArtistica": "Cuento ilustrado de noche: faroles, banco con ojos, garita y negocio con toldo",
+   "musica": "Funk liviano con órgano",
+   "cta": "Mandáselo al que toca Pagar dos veces",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": "queue/2026-12-27/reel.mp4",
+   "formato": "clasico",
+   "voz": "off",
+   "pilar": "educacion",
+   "serie": "La tecnología que no estás aprovechando",
+   "tipoGancho": "misterio",
+   "apuesta": "nuevo",
+   "puntaje": {
+    "gancho": 15,
+    "retencion": 17,
+    "relevancia": 15,
+    "originalidad": 13,
+    "compartible": 9,
+    "audiovisual": 9
+   },
+   "estado": "programado",
+   "creado": "2026-12-26",
+   "id": "2026-12-27-reel",
+   "publicado": null,
+   "descripcion": "Tocás «Pagar» y te quedás mirando la ruedita. Del otro lado, alguien salió corriendo. 🏃\n\n1️⃣ Se revisa que la tarjeta sea tuya.\n2️⃣ El banco se fija si alcanza y contesta sí o no.\n3️⃣ Recién con el sí se anota el pedido y se descuenta del stock.\n\n¿Y si dice que no? No se anota nada: ni pedido, ni una unidad menos.\n\nPor eso, en una tienda bien conectada, el cobro, el pedido y el stock nunca se contradicen.\n\nMandáselo al que toca Pagar dos veces. (Sí, ese.)\n\n#comercio #tiendaonline #emprendedores #comofunciona #iteraconsultora",
+   "locucion": "Tocás Pagar. Y mientras vos mirás la ruedita, alguien sale corriendo. Primera puerta: ¿esta tarjeta es tuya? Segunda: ¿alcanza? El banco mira, piensa… y sella. Vuelve con el sí. Recién ahí tu compra queda anotada, y se descuenta del stock. ¿Y si el banco dice que no? No se anota nada. Todo eso, en lo que dura la ruedita. Mandáselo al que toca Pagar dos veces.",
+   "portada": "queue/2026-12-27/portada.jpg",
+   "recursos": [
+    "src/estudio/pagar",
+    "locucion/pagar.json"
+   ],
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26 02:07",
+    "nota": "Visto entero en hoja cada medio segundo y comparado con la referencia; se corrigieron el dedo del final, la espera del banco y dos globos. Voz 19 dB sobre la música"
+   }
   },
   {
    "fecha": "2026-12-28",
@@ -1884,62 +1941,6 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26 03:04",
     "nota": "Visto entero en hoja cada medio segundo y comparado con la referencia; se rehicieron la hora (no se leía de noche) y el rótulo del comienzo. Voz 21 dB sobre la música"
-   }
-  },
-  {
-   "fecha": "2027-01-13",
-   "turno": "reel",
-   "titulo": "Qué pasa cuando tocás «Pagar»",
-   "proposito": "educativo",
-   "cierre": "compartir",
-   "ritmo": "educativo-agil",
-   "duracion": 24,
-   "estilo": "motion-tech",
-   "tecnica": "ilustracion-2d",
-   "guion": "dinamico",
-   "servicio": "ecommerce: integraciones de pagos",
-   "publico": "comercios minoristas",
-   "objetivo": "educar",
-   "concepto": "La compra es un ticket con patas que sale corriendo del botón: dos puertas, un sello y la vuelta con el sí; con el no, nada se anota",
-   "gancho": "Un dedo toca Pagar y del botón sale alguien corriendo",
-   "mensaje": "Recién con el sí se anota el pedido y baja el stock",
-   "narrativa": "explicación educativa",
-   "direccionArtistica": "Cuento ilustrado de noche: faroles, banco con ojos, garita y negocio con toldo",
-   "musica": "Funk liviano con órgano",
-   "cta": "Mandáselo al que toca Pagar dos veces",
-   "referencias": [
-    "Ordinary Folk"
-   ],
-   "archivo": "queue/2027-01-13/reel.mp4",
-   "formato": "clasico",
-   "voz": "off",
-   "pilar": "educacion",
-   "serie": "La tecnología que no estás aprovechando",
-   "tipoGancho": "misterio",
-   "apuesta": "nuevo",
-   "puntaje": {
-    "gancho": 15,
-    "retencion": 17,
-    "relevancia": 15,
-    "originalidad": 13,
-    "compartible": 9,
-    "audiovisual": 9
-   },
-   "estado": "programado",
-   "creado": "2026-12-26",
-   "id": "2027-01-13-reel",
-   "publicado": null,
-   "descripcion": "Tocás «Pagar» y te quedás mirando la ruedita. Del otro lado, alguien salió corriendo. 🏃\n\n1️⃣ Se revisa que la tarjeta sea tuya.\n2️⃣ El banco se fija si alcanza y contesta sí o no.\n3️⃣ Recién con el sí se anota el pedido y se descuenta del stock.\n\n¿Y si dice que no? No se anota nada: ni pedido, ni una unidad menos.\n\nPor eso, en una tienda bien conectada, el cobro, el pedido y el stock nunca se contradicen.\n\nMandáselo al que toca Pagar dos veces. (Sí, ese.)\n\n#comercio #tiendaonline #emprendedores #comofunciona #iteraconsultora",
-   "locucion": "Tocás Pagar. Y mientras vos mirás la ruedita, alguien sale corriendo. Primera puerta: ¿esta tarjeta es tuya? Segunda: ¿alcanza? El banco mira, piensa… y sella. Vuelve con el sí. Recién ahí tu compra queda anotada, y se descuenta del stock. ¿Y si el banco dice que no? No se anota nada. Todo eso, en lo que dura la ruedita. Mandáselo al que toca Pagar dos veces.",
-   "portada": "queue/2027-01-13/portada.jpg",
-   "recursos": [
-    "src/estudio/pagar",
-    "locucion/pagar.json"
-   ],
-   "revision": {
-    "resultado": "aprobado",
-    "fecha": "2026-12-26 02:07",
-    "nota": "Visto entero en hoja cada medio segundo y comparado con la referencia; se corrigieron el dedo del final, la espera del banco y dos globos. Voz 19 dB sobre la música"
    }
   }
  ]

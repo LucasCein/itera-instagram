@@ -1,12 +1,12 @@
 {
- "video": "6a70ad0da2a4b416",
+ "video": "d085ea337fc8af4a",
  "aprobado": true,
- "fecha": "2026-12-26 01:37",
- "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar",
+ "fecha": "2026-12-26 08:43",
+ "nota": "Visto entero en hoja cada medio segundo y comparado con la referencia; se corrigieron el dedo del final, la espera del banco y dos globos. Voz 19 dB sobre la música",
  "medidas": {
-  "duracion": 20.0,
+  "duracion": 24.29,
   "cuadros": 24.0,
-  "volumen": -16.6,
+  "volumen": -15.6,
   "pico": -1.5
  },
  "errores": [],
