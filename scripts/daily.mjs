@@ -82,6 +82,11 @@ for (const h of deEsteTurno) {
 }
 
 // 3. Reel
+// Si la portada no entra, Instagram usa el mismo cuadro del video con el que se hizo (en milisegundos).
+const cuadroPortada = (dia, nombre) => {
+  const seg = nombre === 'reel' && existsSync('historias/portadas.json') ? JSON.parse(readFileSync('historias/portadas.json', 'utf8'))[dia]?.seg : null;
+  return String(Math.round((seg ?? 1.8) * 1000));
+};
 async function reel(name, idx) {
   if (already(name)) { console.log(`${name} de hoy ya estaba publicado.`); return; }
   // Video ya producido (estándar audiovisual): queue/DIA/reel.mp4 (12:00, completo) y reel2.mp4 (19:00, versión corta),
@@ -101,7 +106,7 @@ async function reel(name, idx) {
     const tapa = `${dir}/${name === 'reel' ? 'portada' : name.replace('reel', 'portada')}.jpg`;
     const PORTADA = existsSync(tapa) ? `https://raw.githubusercontent.com/${repo}/${process.env.GITHUB_SHA || branch}/${tapa}` : '';
     const modo = publish ? '--yes' : process.env.IG_ACCESS_TOKEN ? '--validar' : null;
-    run('node', ['scripts/publish.mjs', 'reel', `${dir}/${name}.mp4`, txt, ...(modo ? [modo] : [])], {PORTADA, MINIATURA: '1800'});
+    run('node', ['scripts/publish.mjs', 'reel', `${dir}/${name}.mp4`, txt, ...(modo ? [modo] : [])], {PORTADA, MINIATURA: cuadroPortada(day, name)});
     record(`- ${day} ${name}`);
     return;
   }

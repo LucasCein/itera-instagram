@@ -15,7 +15,8 @@ cambian con el tema. Pocos emojis y nada de frases de folleto.
 scripts/contenido/plataformas.mjs DIA` escribe `tiktok.txt` y `shorts.txt`. TikTok lo sube Lucas a mano; Shorts espera a que exista el canal
 y él lo autorice.
 
-**Si algo falla.** Portada rechazada: sale sin portada. Reel rechazado en la revisión: no sale. Corrida cortada: la de respaldo sigue desde lo que
+**Si algo falla.** La subida falla o rechaza la portada: tres intentos con ella y recién después sale sin portada, con el mismo cuadro del video. Para probar toda la
+cola sin publicar: «portadas» en `vista-previa.txt`. Reel rechazado en la revisión: no sale. Corrida cortada: la de respaldo sigue desde lo que
 falta. Volver a dos Reels: variable `REELS_POR_DIA=2`. Reglas anteriores: `/mnt/project-files/respaldos/` y el historial de git.
 
 ## Fechas festivas e historias (Lucas, 22/12/2026)

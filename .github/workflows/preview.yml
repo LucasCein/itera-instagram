@@ -2,6 +2,7 @@ name: Vista previa (sin publicar)
 
 # Cambiar vista-previa.txt arma un Reel con voz SIN publicarlo y lo deja en la rama previews.
 # Formato del archivo (una línea): DIA TURNO [FORMATO]   ej: 2026-12-16 noche guia
+# «portadas [DIA…]» en cambio le hace validar a Instagram cada Reel con su portada (sin días: toda la cola).
 on:
   push:
     branches: [main]
@@ -16,19 +17,28 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - run: echo "PEDIDO=$(head -1 vista-previa.txt)" >> $GITHUB_ENV
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: npm ci
+      - name: Validar portadas
+        if: startsWith(env.PEDIDO, 'portadas')
+        env:
+          IG_USER_ID: '17841446735165840'
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: node scripts/validar-portadas.mjs ${PEDIDO#portadas}
       - name: Leer pedido
+        if: ${{ !startsWith(env.PEDIDO, 'portadas') }}
         run: |
           read DAY SLOT FORMAT < vista-previa.txt
           echo "DAY=$DAY" >> $GITHUB_ENV
           echo "SLOT=$SLOT" >> $GITHUB_ENV
           echo "FORMAT=$FORMAT" >> $GITHUB_ENV
       - name: Armar sin publicar
+        if: ${{ !startsWith(env.PEDIDO, 'portadas') }}
         env:
           AUTO_PUBLISH: 'false'
           IG_USER_ID: '17841446735165840'
@@ -37,6 +47,7 @@ jobs:
           GEMINI_VOICE: ${{ vars.GEMINI_VOICE }}
         run: node scripts/daily.mjs
       - name: Probar el permiso de métricas (no guarda nada)
+        if: ${{ !startsWith(env.PEDIDO, 'portadas') }}
         continue-on-error: true
         env:
           IG_USER_ID: '17841446735165840'
