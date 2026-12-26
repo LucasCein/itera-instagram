@@ -10,7 +10,7 @@ import {aprobada, historias as historiasDe, huella, laminas} from './feed.mjs';
 const args = process.argv.slice(2);
 const dias = args.filter((a) => /^\d{4}-\d\d-\d\d$/.test(a));
 const iA = args.indexOf('--aprobar');
-const {publicaciones: P, historias: H} = config;
+const {publicaciones: P, historias: H, contenido: C} = config;
 const errores = [], avisos = [];
 const hoy = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Argentina/Buenos_Aires'}).format(new Date());
 const mas = (f, n) => new Date(Date.parse(f) + n * 864e5).toISOString().slice(0, 10);
@@ -43,7 +43,15 @@ for (const dia of dias) {
     if (statSync(dir + f).size > 8e6) err(`${f} pesa más de 8 MB`);
   };
   post.forEach((f) => mirar(f, P.ancho, P.alto));
-  hist.forEach((h) => mirar(h.archivo, H.ancho, H.alto));
+  const mirarVideo = (f) => {
+    const d = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,width,height,avg_frame_rate:format=duration,size', '-of', 'json', dir + f], {encoding: 'utf8'}));
+    const v = d.streams.find((x) => x.width), [a, b] = v.avg_frame_rate.split('/').map(Number), [min, max] = H.video.segundos;
+    if (v.width !== H.ancho || v.height !== H.alto) err(`${f} mide ${v.width}×${v.height} y tiene que medir ${H.ancho}×${H.alto}`);
+    if (v.codec_name !== 'h264' || a / b < 23 || a / b > 60) err(`${f}: tiene que ser H.264, de 23 a 60 cuadros por segundo`);
+    if (d.format.duration < min || d.format.duration > max) err(`${f} dura ${d.format.duration} s (Instagram acepta de ${min} a ${max})`);
+    if (d.format.size > H.video.megas * 1e6) err(`${f} pesa más de ${H.video.megas} MB`);
+  };
+  hist.forEach((h) => (h.archivo.endsWith('.mp4') ? mirarVideo(h.archivo) : mirar(h.archivo, H.ancho, H.alto)));
   if (lam.length) {
     if (lam.some((f, i) => f !== `carrusel-${i + 1}.jpg`)) err('faltan láminas: la numeración del carrusel tiene que ser corrida');
     if (lam.length < 2 || lam.length > 10) err(`el carrusel tiene ${lam.length} láminas (Instagram acepta de 2 a 10)`);
@@ -60,14 +68,22 @@ for (const dia of dias) {
     const previos = historial.producciones.filter((p) => FEED.includes(p.turno) && p.fecha < dia).slice(-5);
     for (const p of previos) if (p.descripcion && e.length && etiquetas(p.descripcion).sort().join() === [...e].sort().join()) avi(`mismos hashtags que «${p.titulo}»`);
   }
-  if (hist.length < H.porDia[0] || hist.length > H.porDia[1]) avi(`${hist.length} historias (lo habitual: ${H.porDia.join(' a ')}; mejor menos que de relleno)`);
-  for (const h of hist) if (!h.tipo) avi(`${h.nombre} no tiene ficha en historias/${dia}.json`);
+  if (hist.length > H.maximo) err(`${hist.length} historias (máximo ${H.maximo})`);
+  else if (hist.length < H.minimo || (hist.length > H.porDia[1] && !hist.some((h) => h.secuencia))) avi(`${hist.length} historias (lo habitual: ${H.porDia.join(' a ')}; más, solo con una secuencia que lo valga)`);
+  for (const h of hist) if (!h.mezcla) avi(`${h.nombre} no tiene ficha en historias/${dia}.json`);
   const todo = [...post, ...(post.length ? ['post.txt'] : []), ...hist.map((h) => h.archivo)];
-  const imagenes = todo.filter((f) => f.endsWith('.jpg'));
+  const imagenes = todo.filter((f) => /\.(jpg|mp4)$/.test(f)).map((f) => {
+    if (f.endsWith('.jpg')) return dir + f;
+    const tira = `/tmp/${dia}-${f}.jpg`; // el video se ve en la hoja como una tira de cuatro momentos; igual hay que mirarlo entero
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', dir + f, '-vf', 'thumbnail=60,scale=540:-1,tile=2x2', '-frames:v', '1', tira]);
+    return tira;
+  });
   if (iA < 0 && imagenes.length) {
-    try { execFileSync('montage', ['-label', '%f', ...imagenes.map((f) => dir + f), '-resize', '520x', '-geometry', '+8+8', '-tile', '6x', `/tmp/hoja-${dia}.jpg`]); console.log(`/tmp/hoja-${dia}.jpg`); } catch { avi('no pude armar la hoja (falta ImageMagick)'); }
+    try { execFileSync('montage', ['-label', '%f', ...imagenes, '-resize', '520x', '-geometry', '+8+8', '-tile', '6x', `/tmp/hoja-${dia}.jpg`]); console.log(`/tmp/hoja-${dia}.jpg`); } catch { avi('no pude armar la hoja (falta ImageMagick)'); }
     console.log(`${dia}: ${post.length ? (lam.length ? `carrusel de ${lam.length}` : 'imagen') : 'sin publicación'}, ${hist.length} historias. ${todo.every((f) => aprobada(dia, f)) ? 'Aprobado.' : 'Falta mirar y aprobar: ' + todo.filter((f) => !aprobada(dia, f)).join(', ')}`);
   }
+  const espera = [...hist, ...(post.length ? planFeed.plan.filter((p) => p.fecha === dia) : [])].filter((x) => x.espera);
+  if (iA >= 0 && espera.length) err(`espera una respuesta y no se puede aprobar: ${espera.map((x) => `«${x.titulo}»`).join(', ')}. Con el OK de Lucas, se borra el campo «espera»`);
   if (iA >= 0 && todo.length && !errores.length) {
     const nota = args[iA + 1] && !/^\d{4}-/.test(args[iA + 1]) ? args[iA + 1] : null;
     if (!nota) throw new Error('Falta la nota: --aprobar "qué miraste y contra qué lo comparaste"');
@@ -104,11 +120,12 @@ for (const p of planFeed.plan) {
   if (p.fecha < hoy) avisos.push(`«${p.titulo}» quedó en el plan con fecha pasada`);
 }
 const nuevas = feed.filter((p) => p.mezcla); // las anteriores al 26/12/2026 no tienen ficha
+const libres = nuevas.filter((p) => !p.festiva);
 nuevas.forEach((p, i) => {
   const antes = nuevas.slice(Math.max(0, i - 20), i);
   const a = antes.at(-1);
   if (a && a.fecha === p.fecha) errores.push(`${p.fecha}: dos publicaciones el mismo día`);
-  if (a && p.mezcla !== 'fecha' && a.mezcla === p.mezcla) errores.push(`«${a.titulo}» y «${p.titulo}»: dos seguidas de «${p.mezcla}»`);
+  if (a && !p.festiva && !a.festiva && a.mezcla === p.mezcla) errores.push(`«${a.titulo}» y «${p.titulo}»: dos seguidas de «${p.mezcla}»`);
   if (a && a.estilo === p.estilo) errores.push(`«${a.titulo}» y «${p.titulo}»: mismo estilo seguido (${p.estilo})`);
   for (const b of antes) if (parecido(b.concepto + ' ' + b.gancho, p.concepto + ' ' + p.gancho) > 0.5) errores.push(`«${p.titulo}» se parece a «${b.titulo}»`);
   if (a?.cta && a.cta === p.cta) avisos.push(`«${a.titulo}» y «${p.titulo}» cierran igual`);
@@ -117,19 +134,18 @@ nuevas.forEach((p, i) => {
     if (p.relacion !== (r.id ?? `${r.fecha}-reel`) && parecido(r.concepto + ' ' + r.gancho, p.concepto + ' ' + p.gancho) > 0.45) avisos.push(`«${p.titulo}» se parece al Reel «${r.titulo}» del ${r.fecha}: cambiarla o anotar la relación`);
   }
 });
-const mes = nuevas.filter((p) => p.mezcla !== 'fecha').slice(-13);
-const pct = (lista, campo, k) => Math.round(100 * lista.filter((p) => p[campo] === k).length / Math.max(1, lista.length));
-const lineaMezcla = (lista, campo, metas, margen, donde) => Object.entries(metas).map(([k, m]) => {
-  const v = pct(lista, campo, k);
-  if (lista.length >= 10 && Math.abs(v - m) > margen) donde.push(`Mezcla de ${campo === 'tipo' ? 'historias' : 'publicaciones'}: ${k} ${v} % (objetivo ${m} %)`);
+// Mezcla de publicaciones e historias juntas (config.contenido): lo de la última semana y todo lo que viene.
+const conFicha = todasHistorias.filter((h) => h.mezcla);
+const cerca = (f) => f >= mas(hoy, -7) && f <= mas(hoy, 30);
+const juntas = [...nuevas.filter((p) => cerca(p.fecha)), ...conFicha.filter((h) => cerca(h.dia))];
+const pct = (lista, k) => Math.round(100 * lista.filter((p) => p.mezcla === k).length / Math.max(1, lista.length));
+for (const p of juntas) if (!(p.mezcla in C.mezcla)) errores.push(`«${p.titulo}»: mezcla «${p.mezcla}» (van: ${Object.keys(C.mezcla).join(', ')})`);
+const lineaMezcla = Object.entries(C.mezcla).map(([k, m]) => {
+  const v = pct(juntas, k);
+  if (juntas.length >= 20 && Math.abs(v - m) > C.margenAviso) (Math.abs(v - m) > C.margenError ? errores : avisos).push(`Mezcla: ${k} ${v} % (objetivo ${m} %)`);
   return `${k} ${v} % (objetivo ${m})`;
 }).join(' · ');
-const mPub = lineaMezcla(mes, 'mezcla', P.mezcla, P.margenError, errores);
-const conFicha = todasHistorias.filter((h) => h.tipo);
-const ultimas = conFicha.slice(-28);
-const mHis = lineaMezcla(ultimas, 'tipo', H.mezcla, H.margenAviso, avisos);
 conFicha.forEach((h, i) => {
-  if (!(h.tipo in H.mezcla)) errores.push(`${h.id}: tipo «${h.tipo}»`);
   for (const b of conFicha.slice(Math.max(0, i - 40), i)) if (b.titulo === h.titulo) errores.push(`${h.id} repite el título de ${b.id}`);
   const [x, y] = conFicha.slice(Math.max(0, i - 2), i);
   if (y && x.estilo === h.estilo && y.estilo === h.estilo && !(h.secuencia && h.secuencia === x.secuencia)) avisos.push(`${h.id}: tres historias seguidas con el estilo «${h.estilo}»`);
@@ -137,7 +153,12 @@ conFicha.forEach((h, i) => {
 // Cadencia de lo que viene
 for (let i = 0; i < 4; i++) {
   const [a, b] = [mas(hoy, i * 7), mas(hoy, i * 7 + 6)];
-  const n = nuevas.filter((p) => p.fecha >= a && p.fecha <= b && p.mezcla !== 'fecha').length;
+  const n = libres.filter((p) => p.fecha >= a && p.fecha <= b).length;
+  if (n && nuevas.filter((p) => p.fecha >= a && p.fecha <= b && p.mezcla === 'tecnologia').length < P.tecnologiaPorSemana) avisos.push(`Del ${a} al ${b} ninguna publicación muestra tecnología o un proyecto`);
+  const dias = new Set(conFicha.filter((h) => h.dia >= a && h.dia <= b).map((h) => h.dia));
+  const comerciales = new Set(conFicha.filter((h) => dias.has(h.dia) && h.secuencia && h.mezcla === 'venta').map((h) => h.dia));
+  if (dias.size >= 5 && comerciales.size < H.secuenciasComerciales[0]) avisos.push(`Del ${a} al ${b} hay secuencia comercial en ${comerciales.size} días (de ${H.secuenciasComerciales.join(' a ')})`);
+  for (const d of dias) if (!conFicha.some((h) => h.dia === d && (h.participa || h.mezcla === 'venta'))) avisos.push(`${d}: ninguna historia invita a responder ni a consultar`);
   if (n > P.porSemana[1]) avisos.push(`Del ${a} al ${b} hay ${n} publicaciones (de ${P.porSemana.join(' a ')} por semana)`);
   else if (n < P.porSemana[0] - 1) avisos.push(`Del ${a} al ${b} hay ${n} publicaciones previstas`);
 }
@@ -151,15 +172,15 @@ for (let i = -3; i < 30; i++) {
   const r = reels.find((x) => x.fecha === f), p = feed.find((x) => x.fecha === f);
   const hs = todasHistorias.filter((h) => h.dia === f);
   const publicadas = existsSync(raiz + 'published.md') ? readFileSync(raiz + 'published.md', 'utf8') : '';
-  const his = hs.map((h) => `${h.cuando} ${h.titulo ?? 'historia'}${h.sticker ? ' (a mano)' : publicadas.includes(`- ${h.id.slice(0, 10)} ${h.id.slice(11)}\n`) ? ' ✓' : ''}`).join('<br>');
-  filas.push(`| ${corta(f)} | ${r ? `**${r.titulo}**<br>${r.servicio} · ${estadoDe(r)}` : ''} | ${p ? `**${p.titulo}**<br>${p.turno}, ${p.mezcla ?? 'anterior'} · ${estadoDe(p)}${p.relacion ? `<br>acompaña a ${p.relacion}` : ''}` : ''} | ${his} |`);
+  const his = hs.map((h) => `${h.cuando} ${h.titulo ?? 'historia'}${h.espera ? ' (espera OK)' : h.sticker ? ' (a mano)' : publicadas.includes(`- ${h.id.slice(0, 10)} ${h.id.slice(11)}\n`) ? ' ✓' : ''}`).join('<br>');
+  filas.push(`| ${corta(f)} | ${r ? `**${r.titulo}**<br>${r.servicio} · ${estadoDe(r)}` : ''} | ${p ? `**${p.titulo}**<br>${p.turno}, ${p.mezcla ?? 'anterior'} · ${p.espera ? 'espera el OK de Lucas' : estadoDe(p)}${p.relacion ? `<br>acompaña a ${p.relacion}` : ''}` : ''} | ${his} |`);
 }
 // Qué cuenta cada Reel: para que la publicación y las historias del día lo acompañen sin repetirlo.
 const temas = reels.filter((r) => r.fecha >= hoy && r.fecha < mas(hoy, 30)).sort((a, b) => a.fecha.localeCompare(b.fecha))
   .map((r) => `- **${corta(r.fecha)} · ${r.titulo}** (${r.fecha}-reel · ${r.publico}): ${r.concepto}. *Idea que deja:* ${r.mensaje}.`.replace(/([.?!»])\./g, '$1'));
 writeFileSync(raiz + 'CALENDARIO.md', ['# Calendario de Ítera', '', '<!-- Generado por scripts/contenido/revisar-feed.mjs. No editar a mano. -->', '',
   `Reel todos los días a las ${config.reels.horario}. Publicaciones del feed a las ${P.horario}, de ${P.porSemana.join(' a ')} por semana. Historias a las ${H.horarios.join(', ')}. Es una guía móvil: si aparece una idea mejor, se cambia.`, '',
-  `**Publicaciones:** ${mPub}`, '', `**Historias (últimas ${ultimas.length}):** ${mHis}`, '', '| Día | Reel | Publicación | Historias |', '|---|---|---|---|', ...filas, '',
+  `**Mezcla de publicaciones e historias:** ${lineaMezcla}`, '', '| Día | Reel | Publicación | Historias |', '|---|---|---|---|', ...filas, '',
   '## Qué cuenta cada Reel', '', 'Para que la publicación y las historias lo acompañen con otro ángulo, sin repetir su frase ni su escena.', '', ...temas, ''].join('\n'));
 
 avisos.forEach((a) => console.log('aviso: ' + a));

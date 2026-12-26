@@ -19,7 +19,7 @@ export const laminas = (dia) => archivos(dia, /^carrusel-\d+\.jpg$/);
 /** Historias que salen solas, con su turno según historias/DIA.json. Sin ese archivo: la primera al mediodía y la segunda a la noche. */
 export const historias = (dia) => {
   const datos = existsSync(`${raiz}historias/${dia}.json`) ? leer(`historias/${dia}.json`) : {};
-  return archivos(dia, /^historia\d+\.jpg$/).map((f, i) => {
+  return archivos(dia, /^historia\d+\.(jpg|mp4)$/).map((f, i) => {
     const n = f.match(/\d+/)[0];
     const h = datos[`h${n}`];
     return {nombre: `historia${n}`, archivo: f, turno: h?.cuando ? turnoDe(h.cuando) : i ? 'noche' : 'mediodia', ...h};

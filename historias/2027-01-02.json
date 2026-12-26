@@ -1,0 +1,41 @@
+{
+ "h1": {
+  "cuando": "12:00",
+  "mezcla": "venta",
+  "titulo": "Audio de 2:47",
+  "estilo": "tipografia",
+  "objetivo": "que se reconozcan en el problema",
+  "secuencia": "El pedido en audio",
+  "espera": "Prueba del ajuste del 26/12: no se aprueba hasta que Lucas dé el OK"
+ },
+ "h2": {
+  "cuando": "12:00",
+  "mezcla": "venta",
+  "titulo": "¿Y si ya te llegara así?",
+  "estilo": "ticket",
+  "objetivo": "mostrar la solución",
+  "secuencia": "El pedido en audio",
+  "espera": "Prueba del ajuste del 26/12: no se aprueba hasta que Lucas dé el OK"
+ },
+ "h3": {
+  "cuando": "12:00",
+  "mezcla": "tecnologia",
+  "titulo": "A la cuarta, el precio entra solo",
+  "estilo": "grabacion",
+  "objetivo": "demostrar con un proyecto real",
+  "secuencia": "El pedido en audio",
+  "video": true,
+  "espera": "Prueba del ajuste del 26/12: no se aprueba hasta que Lucas dé el OK"
+ },
+ "h4": {
+  "cuando": "12:00",
+  "mezcla": "venta",
+  "titulo": "¿Cómo tomás hoy los pedidos?",
+  "estilo": "tipografia",
+  "objetivo": "consultas",
+  "secuencia": "El pedido en audio",
+  "cta": "contanos por acá",
+  "participa": true,
+  "espera": "Prueba del ajuste del 26/12: no se aprueba hasta que Lucas dé el OK"
+ }
+}

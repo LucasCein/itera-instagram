@@ -1,22 +1,16 @@
 {
- "h1": {
-  "cuando": "12:00",
-  "tipo": "marca",
-  "titulo": "Todos los sistemas funcionando",
-  "estilo": "natural",
-  "objetivo": "cercanía"
- },
  "h2": {
   "cuando": "19:00",
-  "tipo": "interaccion",
+  "mezcla": "venta",
   "titulo": "Si pudieras dejar una cosa",
   "estilo": "tipografia",
   "objetivo": "respuestas",
-  "secuencia": "Dejar de hacerlo a mano"
+  "secuencia": "Dejar de hacerlo a mano",
+  "participa": true
  },
  "h3": {
   "cuando": "19:00",
-  "tipo": "venta",
+  "mezcla": "venta",
   "titulo": "Algunas que ya se pueden",
   "estilo": "tipografia",
   "objetivo": "consultas",

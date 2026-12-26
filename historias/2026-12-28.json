@@ -1,14 +1,15 @@
 {
  "h1": {
   "cuando": "9:00",
-  "tipo": "interaccion",
+  "mezcla": "humor",
   "titulo": "Lunes: ¿qué abrís primero?",
   "estilo": "natural",
-  "objetivo": "respuestas"
+  "objetivo": "respuestas",
+  "participa": true
  },
  "h2": {
   "cuando": "12:00",
-  "tipo": "proyecto",
+  "mezcla": "tecnologia",
   "titulo": "La tienda de KHAM en la mano",
   "estilo": "captura",
   "objetivo": "mostrar trabajo",
@@ -16,7 +17,7 @@
  },
  "h3": {
   "cuando": "19:00",
-  "tipo": "util",
+  "mezcla": "educacion",
   "titulo": "Entró alguien a tu negocio",
   "estilo": "collage",
   "objetivo": "visitas al perfil",
@@ -24,10 +25,11 @@
  },
  "h4": {
   "cuando": "21:00",
-  "tipo": "interaccion",
+  "mezcla": "humor",
   "titulo": "Son las 23:40",
   "estilo": "ilustracion",
   "objetivo": "votos",
-  "sticker": "Encuesta, abajo del «¿Qué hacés?». Opciones: «Le contesto ya» y «Mañana a primera hora»."
+  "sticker": "Encuesta, abajo del «¿Qué hacés?». Opciones: «Le contesto ya» y «Mañana a primera hora».",
+  "participa": true
  }
 }
