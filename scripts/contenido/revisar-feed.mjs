@@ -152,11 +152,15 @@ for (let i = -3; i < 30; i++) {
   const hs = todasHistorias.filter((h) => h.dia === f);
   const publicadas = existsSync(raiz + 'published.md') ? readFileSync(raiz + 'published.md', 'utf8') : '';
   const his = hs.map((h) => `${h.cuando} ${h.titulo ?? 'historia'}${h.sticker ? ' (a mano)' : publicadas.includes(`- ${h.id.slice(0, 10)} ${h.id.slice(11)}\n`) ? ' ✓' : ''}`).join('<br>');
-  filas.push(`| ${corta(f)} | ${r ? `**${r.titulo}**<br>${estadoDe(r)}` : ''} | ${p ? `**${p.titulo}**<br>${p.turno}, ${p.mezcla ?? 'anterior'} · ${estadoDe(p)}${p.relacion ? `<br>acompaña a ${p.relacion}` : ''}` : ''} | ${his} |`);
+  filas.push(`| ${corta(f)} | ${r ? `**${r.titulo}**<br>${r.servicio} · ${estadoDe(r)}` : ''} | ${p ? `**${p.titulo}**<br>${p.turno}, ${p.mezcla ?? 'anterior'} · ${estadoDe(p)}${p.relacion ? `<br>acompaña a ${p.relacion}` : ''}` : ''} | ${his} |`);
 }
+// Qué cuenta cada Reel: para que la publicación y las historias del día lo acompañen sin repetirlo.
+const temas = reels.filter((r) => r.fecha >= hoy && r.fecha < mas(hoy, 30)).sort((a, b) => a.fecha.localeCompare(b.fecha))
+  .map((r) => `- **${corta(r.fecha)} · ${r.titulo}** (${r.fecha}-reel · ${r.publico}): ${r.concepto}. *Idea que deja:* ${r.mensaje}.`.replace(/([.?!»])\./g, '$1'));
 writeFileSync(raiz + 'CALENDARIO.md', ['# Calendario de Ítera', '', '<!-- Generado por scripts/contenido/revisar-feed.mjs. No editar a mano. -->', '',
   `Reel todos los días a las ${config.reels.horario}. Publicaciones del feed a las ${P.horario}, de ${P.porSemana.join(' a ')} por semana. Historias a las ${H.horarios.join(', ')}. Es una guía móvil: si aparece una idea mejor, se cambia.`, '',
-  `**Publicaciones:** ${mPub}`, '', `**Historias (últimas ${ultimas.length}):** ${mHis}`, '', '| Día | Reel | Publicación | Historias |', '|---|---|---|---|', ...filas, ''].join('\n'));
+  `**Publicaciones:** ${mPub}`, '', `**Historias (últimas ${ultimas.length}):** ${mHis}`, '', '| Día | Reel | Publicación | Historias |', '|---|---|---|---|', ...filas, '',
+  '## Qué cuenta cada Reel', '', 'Para que la publicación y las historias lo acompañen con otro ángulo, sin repetir su frase ni su escena.', '', ...temas, ''].join('\n'));
 
 avisos.forEach((a) => console.log('aviso: ' + a));
 errores.forEach((e) => console.log('ERROR: ' + e));
