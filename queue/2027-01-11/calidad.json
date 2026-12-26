@@ -1,0 +1,14 @@
+{
+ "video": "c6c5e31256275e5c",
+ "aprobado": true,
+ "fecha": "2026-12-26 01:37",
+ "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar. Se subió el volumen 2 dB",
+ "medidas": {
+  "duracion": 29.23,
+  "cuadros": 24.0,
+  "volumen": -16.1,
+  "pico": -1.1
+ },
+ "errores": [],
+ "avisos": []
+}

@@ -36,6 +36,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_VOICE: ${{ vars.GEMINI_VOICE }}
         run: node scripts/daily.mjs
+      - name: Probar el permiso de métricas (no guarda nada)
+        continue-on-error: true
+        env:
+          IG_USER_ID: '17841446735165840'
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: node scripts/metricas.mjs --prueba
       - name: Guardar vista previa
         run: |
           git config user.name "itera-bot"

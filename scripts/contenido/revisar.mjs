@@ -1,21 +1,18 @@
-// Control de repetición de contenidos (reglas en CLAUDE.md, «Reglas contra la repetición»).
+// Control del plan de Reels: variedad, mezcla y puntaje (reglas en estrategia/; números en estrategia/config.json).
 //   node scripts/contenido/revisar.mjs            revisa historial + plan y regenera PLAN-30-DIAS.md
 //   node scripts/contenido/revisar.mjs --ultimas  muestra las últimas 20 producciones
-import {existsSync, readFileSync, writeFileSync} from 'node:fs';
-import {fileURLToPath} from 'node:url';
+import {writeFileSync} from 'node:fs';
+import {cfg, leer, parecido, puntos, raiz} from './comun.mjs';
 
-const raiz = fileURLToPath(new URL('../../', import.meta.url));
-const leer = (f) => JSON.parse(readFileSync(raiz + f, 'utf8'));
-const historial = leer('historial-contenidos.json').producciones;
+// Lo descartado (por ejemplo, los Reels de las 19:00 desde el 26/12/2026) queda en el historial pero no cuenta.
+const historial = leer('historial-contenidos.json').producciones.filter((p) => p.estado !== 'descartado' && ['reel', 'reel2', 'reel3'].includes(p.turno));
 const plan = leer('planificacion.json').plan;
-// Plan propio del Reel de las 19:00 (nivel intermedio); se controla junto con el de las 12:00.
-const plan2 = existsSync(raiz + 'planificacion-reel2.json') ? leer('planificacion-reel2.json').plan : [];
 
 const ESTILOS = ['motion-tech', 'editorial', '3d-conceptual', 'cine', 'personajes', 'experimental', 'showcase'];
 const CAMPOS = ['fecha', 'turno', 'titulo', 'estilo', 'servicio', 'publico', 'objetivo', 'concepto', 'gancho', 'mensaje',
   'narrativa', 'direccionArtistica', 'musica', 'cta', 'referencias'];
-// El control entró en vigencia con este pedido; lo publicado antes queda solo como antecedente.
-const DESDE = '2026-12-22';
+// Lo producido antes queda solo como antecedente: se compara contra eso, pero no se vuelve a juzgar.
+const DESDE = cfg.vigenciaDesde;
 // La técnica es cómo está hecha la animación. Desde el 29/12 cambia todos los días (Lucas: «el estilo me refiero a la animación en sí»).
 const TECNICAS = ['3d', 'collage-foto', 'ilustracion-2d', 'tipografia', 'papel-stop-motion', 'pantallas', 'trazo'];
 const DESDE_TECNICA = '2026-12-29';
@@ -23,12 +20,9 @@ const DESDE_TECNICA = '2026-12-29';
 // Comunidad antes que venta (Lucas, 22/12/2026): para qué sirve la pieza, a qué serie pertenece y cómo termina.
 const PROPOSITOS = {emocional: 'Emocional', cotidiano: 'Vida de dueño', humor: 'Humor', consejo: 'Consejo tecnológico', idea: 'Idea práctica', educativo: 'Educativo',
   crecimiento: 'Crecimiento', proyecto: 'Proyecto real', detras: 'Ítera por dentro', venta: 'Venta directa'};
-const SERIES = ['Detrás del mostrador', 'Diccionario de mostrador', 'Lo resolvés hoy', 'En criollo', 'La primera vez', 'Puertas adentro', 'La cuadra'];
-// Formatos nuevos con potencial viral (Lucas, 26/12/2026): se suman a los de siempre («clasico»), no los reemplazan.
-const FORMATOS = ['clasico', 'historia', 'comparacion', 'humor', 'desafio', 'transformacion', 'emocional', 'cliente', 'marca', 'futuro', 'personajes'];
+const {series: SERIES, secciones: SECCIONES, formatos: FORMATOS, cierres: CIERRES} = cfg;
 const VOCES = ['off', 'dialogo', 'sin-voz'];
 const DESDE_FORMATO = '2027-01-15';
-const CIERRES = ['logo', 'pregunta', 'guardar', 'compartir', 'seguir', 'consulta', 'solucion'];
 // Los sentimentales cierran con lo que haría Ítera (Lucas, 23/12/2026): al menos 2 de cada 3.
 const SENTIMENTAL = (p) => ['emocional', 'cotidiano', 'crecimiento'].includes(p.proposito);
 // Ritmo de edición (Lucas, 22/12/2026): la edición rápida es una alternativa, no una obligación. Se controla la variedad.
@@ -39,26 +33,14 @@ const DESDE_COMUNIDAD = '2027-01-03';
 
 if (process.argv.includes('--ultimas')) {
   for (const p of historial.slice(-20)) {
-    console.log(`${p.fecha} ${p.turno.padEnd(5)} ${p.estilo.padEnd(13)} ${p.titulo}\n    ${p.proposito ? PROPOSITOS[p.proposito] + (p.serie ? ` (${p.serie})` : '') + ' · ' : ''}${p.servicio} · ${p.publico} · ${p.objetivo} · ${p.narrativa}\n    Gancho: ${p.gancho}\n    Mensaje: ${p.mensaje}`);
+    console.log(`${p.fecha} ${p.turno.padEnd(5)} ${p.estilo.padEnd(13)} ${p.titulo}\n    ${p.proposito ? PROPOSITOS[p.proposito] + (p.serie || p.seccion ? ` (${p.serie ?? p.seccion})` : '') + ' · ' : ''}${p.servicio} · ${p.publico} · ${p.objetivo} · ${p.narrativa}\n    Gancho: ${p.gancho}\n    Mensaje: ${p.mensaje}`);
   }
   process.exit(0);
 }
 
-const VACIAS = new Set('para como esta este esto pero cuando donde desde sobre entre tiene hace solo sola todo toda todos cada quien negocio tu'.split(' '));
-const palabras = (t) => new Set(
-  t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !VACIAS.has(w)),
-);
-const parecido = (a, b) => {
-  const [x, y] = [palabras(a), palabras(b)];
-  if (!x.size || !y.size) return 0;
-  const comunes = [...x].filter((w) => y.has(w)).length;
-  // Piso de 5: dos palabras en común en una frase muy corta no son una repetición.
-  return comunes / Math.max(5, Math.min(x.size, y.size));
-};
-
 const errores = [];
 const avisos = [];
-const todas = [...historial, ...plan, ...plan2].sort((a, b) => (a.fecha + a.turno).localeCompare(b.fecha + b.turno));
+const todas = [...historial, ...plan].sort((a, b) => (a.fecha + a.turno).localeCompare(b.fecha + b.turno));
 const nombre = (p) => `${p.fecha} ${p.turno} «${p.titulo}»`;
 
 const vistas = new Set();
@@ -71,7 +53,6 @@ todas.forEach((p, i) => {
   if (p.fecha < DESDE || p.excepcion) return;
 
   const previas = todas.slice(0, i);
-  // Los turnos se controlan juntos: es el orden en que los ve quien sigue la cuenta.
   if (previas.length >= 2 && previas.slice(-2).every((q) => q.estilo === p.estilo)) {
     errores.push(`${nombre(p)}: tercer «${p.estilo}» consecutivo`);
   }
@@ -101,7 +82,7 @@ todas.forEach((p, i) => {
   if (p.turno === 'reel' && p.fecha >= DESDE_FORMATO) {
     if (!FORMATOS.includes(p.formato)) errores.push(`${nombre(p)}: falta «formato» (${FORMATOS.join(', ')})`);
     if (!VOCES.includes(p.voz)) errores.push(`${nombre(p)}: falta «voz» (${VOCES.join(', ')})`);
-    if (p.duracion < 8 || p.duracion > 60) errores.push(`${nombre(p)}: dura ${p.duracion} s (entre 8 y 60)`);
+    if (p.duracion < cfg.duracion.min || p.duracion > cfg.duracion.max) errores.push(`${nombre(p)}: dura ${p.duracion} s (entre ${cfg.duracion.min} y ${cfg.duracion.max})`);
     if (p.formato !== 'clasico' && turno.at(-1)?.formato === p.formato) errores.push(`${nombre(p)}: mismo formato («${p.formato}») que el día anterior`);
     const siete = [...turno.slice(-6).filter((q) => q.formato), p];
     if (siete.length === 7) {
@@ -124,8 +105,9 @@ todas.forEach((p, i) => {
     }
     if (p.personaje && !['presentador', 'loop', 'duo'].includes(p.personaje)) errores.push(`${nombre(p)}: «personaje» desconocido (presentador, loop o duo)`);
     if (p.personaje && previas.slice(-4).some((q) => q.personaje)) avisos.push(`${nombre(p)}: el presentador o Loop ya aparecieron hace menos de cinco publicaciones`);
-    if (p.serie && !SERIES.includes(p.serie)) avisos.push(`${nombre(p)}: serie nueva «${p.serie}»: sumala a CLAUDE.md y a revisar.mjs`);
-    if (p.serie && previas.slice(-3).some((q) => q.serie === p.serie)) errores.push(`${nombre(p)}: la serie «${p.serie}» salió hace menos de cuatro publicaciones`);
+    if (p.serie && !SERIES.includes(p.serie)) errores.push(`${nombre(p)}: serie desconocida «${p.serie}»: sumala a estrategia/series.md y config.json`);
+    if (p.seccion && !SECCIONES.includes(p.seccion)) errores.push(`${nombre(p)}: sección desconocida «${p.seccion}»: sumala a estrategia/series.md y config.json`);
+    if (p.seccion && previas.slice(-3).some((q) => q.seccion === p.seccion)) errores.push(`${nombre(p)}: la sección «${p.seccion}» salió hace menos de cuatro publicaciones`);
     if (p.proposito === 'venta' && previas.at(-1)?.proposito === 'venta') errores.push(`${nombre(p)}: dos ventas directas seguidas`);
     if (p.cierre === 'solucion' && !p.solucion) errores.push(`${nombre(p)}: falta «solucion» (qué hace Ítera para resolverlo)`);
     if (SENTIMENTAL(p)) {
@@ -142,29 +124,47 @@ todas.forEach((p, i) => {
       if (!diez.some((q) => q.cierre === 'logo')) avisos.push(`${nombre(p)}: ningún cierre solo con el logo en 10 publicaciones`);
     }
   }
+  // Estrategia del 26/12/2026: pilares, series, tipo de gancho y puntaje.
+  const ayer = previas.at(-1);
+  if (!(p.pilar in cfg.pilares)) errores.push(`${nombre(p)}: falta «pilar» (${Object.keys(cfg.pilares).join(', ')})`);
+  if (!cfg.tiposGancho.includes(p.tipoGancho)) errores.push(`${nombre(p)}: falta «tipoGancho» (${cfg.tiposGancho.join(', ')})`);
+  else if (ayer?.tipoGancho === p.tipoGancho) errores.push(`${nombre(p)}: mismo tipo de gancho («${p.tipoGancho}») que el día anterior`);
+  if (p.serie && ayer?.serie === p.serie) errores.push(`${nombre(p)}: serie «${p.serie}» dos días seguidos`);
+  if (previas.length >= 2 && previas.slice(-2).every((q) => q.cierre === p.cierre)) errores.push(`${nombre(p)}: tercer cierre «${p.cierre}» seguido`);
+  try {
+    if (puntos(p) < cfg.puntajeMinimo) errores.push(`${nombre(p)}: ${puntos(p)} puntos (mínimo ${cfg.puntajeMinimo})`);
+  } catch (e) { errores.push(e.message); }
   const area = (q) => q.servicio.split(':')[0];
   if (turno.length >= 2 && turno.slice(-2).every((q) => area(q) === area(p))) avisos.push(`${nombre(p)}: tercer video seguido de ${area(p)}`);
 });
 
 if (plan.length < 30) avisos.push(`El plan tiene ${plan.length} días: completalo hasta 30`);
-if (plan2.length && plan2.length < 30) avisos.push(`El plan de las 19:00 tiene ${plan2.length} días: completalo hasta 30`);
+
+// Mezcla de pilares en los próximos 30 días y series sin episodios.
+const mes = plan.slice(0, 30);
+const pct = (k) => Math.round(100 * mes.filter((p) => p.pilar === k).length / mes.length);
+const pilares = Object.entries(cfg.pilares).map(([k, meta]) => {
+  const dif = Math.abs(pct(k) - meta);
+  const linea = `Mezcla: ${k} ${pct(k)} % (objetivo ${meta} %)`;
+  if (dif > cfg.margenError) errores.push(linea);
+  else if (dif > cfg.margenAviso) avisos.push(linea);
+  return `${k} ${pct(k)} % (objetivo ${meta})`;
+}).join(' · ');
+for (const s of SERIES) if (mes.filter((p) => p.serie === s).length < 2) avisos.push(`La serie «${s}» tiene menos de dos episodios en 30 días`);
 
 const NOMBRES = {'motion-tech': 'Motion tecnológico', editorial: 'Editorial', '3d-conceptual': '3D conceptual', cine: 'Cinematográfico', personajes: 'Personajes', experimental: 'Experimental', showcase: 'Proyecto real'};
 const dia = (f) => new Date(f + 'T12:00:00Z').toLocaleDateString('es-AR', {weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC'});
-const mezcla = Object.entries([...plan, ...plan2].reduce((a, p) => ({...a, [p.proposito]: (a[p.proposito] ?? 0) + 1}), {})).sort((a, b) => b[1] - a[1]).map(([e, n]) => `${PROPOSITOS[e] ?? e} ${n}`).join(' · ');
+const mezcla = Object.entries(plan.reduce((a, p) => ({...a, [p.proposito]: (a[p.proposito] ?? 0) + 1}), {})).sort((a, b) => b[1] - a[1]).map(([e, n]) => `${PROPOSITOS[e] ?? e} ${n}`).join(' · ');
 const cuenta = Object.entries(plan.reduce((a, p) => ({...a, [p.estilo]: (a[p.estilo] ?? 0) + 1}), {})).map(([e, n]) => `${NOMBRES[e]} ${n}`).join(' · ');
 writeFileSync(raiz + 'PLAN-30-DIAS.md', [
   '# Plan de Reels de las 12:00', '',
   '<!-- Generado por scripts/contenido/revisar.mjs a partir de planificacion.json. No editar a mano. -->', '',
-  'Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.', '', '**Para qué sirve cada pieza (los dos turnos):** ' + mezcla, '', '**Estilos de las 12:00:** ' + cuenta, '',
-  '| Día | Video | Formato | Para qué | Serie | Técnica | Ritmo | Idea | Cierre |', '|---|---|---|---|---|---|---|---|---|',
-  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${p.formato ?? ''} | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${p.tecnica ?? ''} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto}${p.personaje ? ` (con ${p.personaje === 'loop' ? 'Loop' : p.personaje === 'duo' ? 'el presentador y Loop' : 'el presentador'})` : ''} | ${p.cta} |`), '',
-  ...(plan2.length ? ['## Reel de las 19:00 (nivel intermedio)', '', 'Plan aparte en planificacion-reel2.json; la tarea semanal escribe los reel2.json a partir de acá.', '',
-    '| Día | Video | Para qué | Serie | Estilo | Ritmo | Idea | Cierre |', '|---|---|---|---|---|---|---|---|',
-    ...plan2.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${NOMBRES[p.estilo]} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto}${p.personaje ? ` (con ${p.personaje === 'loop' ? 'Loop' : p.personaje === 'duo' ? 'el presentador y Loop' : 'el presentador'})` : ''} | ${p.cta} |`), ''] : []),
+  'Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.', '', '**Mezcla:** ' + pilares, '', '**Para qué sirve cada pieza:** ' + mezcla, '', '**Estilos:** ' + cuenta, '',
+  '| Día | Video | Pilar | Serie o sección | Formato | Técnica | Ritmo | Idea | Cierre | Puntos |', '|---|---|---|---|---|---|---|---|---|---|',
+  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${p.pilar} | ${[p.serie, p.seccion].filter(Boolean).join(' · ')} | ${p.formato ?? ''} | ${p.tecnica ?? ''} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto}${p.personaje ? ` (con ${p.personaje === 'loop' ? 'Loop' : p.personaje === 'duo' ? 'el presentador y Loop' : 'el presentador'})` : ''} | ${p.cta} | ${puntos(p)} |`), '',
 ].join('\n'));
 
 avisos.forEach((a) => console.log('aviso: ' + a));
 errores.forEach((e) => console.log('ERROR: ' + e));
-console.log(`${historial.length} producciones, ${plan.length} planificadas a las 12:00 y ${plan2.length} a las 19:00: ${errores.length} errores, ${avisos.length} avisos`);
+console.log(`${historial.length} producciones, ${plan.length} planificadas: ${errores.length} errores, ${avisos.length} avisos`);
 process.exit(errores.length ? 1 : 0);
