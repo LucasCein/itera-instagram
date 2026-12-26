@@ -1,8 +1,8 @@
 {
- "2026-12-26": {"seg": 2.85, "titulo": ["La gran", "migración"], "letra": "serif", "size": 200, "sombra": "70,14,42", "y": -330, "zoom": 1.1},
+ "2026-12-26": {"seg": 4.3, "titulo": ["¿Así está", "tu agenda?"], "letra": "sans", "size": 168, "y": 0, "zoom": 1},
  "2026-12-27": {"seg": 6.6, "titulo": ["¿Le creerías", "a este cartel?"], "letra": "serif", "size": 176, "zoom": 1.25, "y": -230, "sombra": "92,30,8"},
  "2026-12-28": {"seg": 4.2, "titulo": ["¿Qué pasa", "con la cuarta?"], "letra": "sans", "size": 150, "sombra": "58,32,14", "zoom": 1.15, "y": -230},
- "2026-12-29": {"seg": 2.42, "titulo": ["¿Quién corre", "cuando pagás?"], "letra": "sans", "size": 126, "sombra": "8,20,40", "y": -200, "zoom": 1.1},
+ "2026-12-29": {"seg": 8, "titulo": ["47 mensajes.", "Son las 8."], "letra": "anton", "size": 178, "sombra": "150,30,20", "y": -210},
  "2026-12-30": {"seg": 10, "titulo": ["Falta un papel", "y se frena todo"], "letra": "anton", "size": 156, "sombra": "24,34,58", "y": -130},
  "2026-12-31": {"seg": 1, "titulo": ["Última hoja", "del año"], "letra": "serif", "size": 200, "sombra": "24,46,32", "y": -200},
  "2027-01-01": {"seg": 0.8, "titulo": ["Tu negocio,", "versión 2027"], "letra": "sans", "size": 156, "sombra": "10,62,62", "y": -200},
@@ -17,6 +17,6 @@
  "2027-01-10": {"seg": 3.7, "titulo": ["Lo más pesado", "del gimnasio"], "letra": "tiza", "size": 128, "sombra": "22,16,44", "zoom": 1.2, "y": -300},
  "2027-01-11": {"seg": 1, "titulo": ["14:10.", "Ya se enfrió"], "letra": "sans", "size": 168, "sombra": "36,18,8", "zoom": 1.15, "y": -360},
  "2027-01-12": {"seg": 1.0, "titulo": ["Este cuaderno", "no existe"], "letra": "serif", "size": 178, "sombra": "20,60,110", "y": -330, "zoom": 1},
- "2027-01-13": {"seg": 8, "titulo": ["47 mensajes.", "Son las 8."], "letra": "anton", "size": 178, "sombra": "150,30,20", "y": -210},
- "2027-01-14": {"seg": 4.3, "titulo": ["¿Así está", "tu agenda?"], "letra": "sans", "size": 168, "y": 0, "zoom": 1}
+ "2027-01-13": {"seg": 2.42, "titulo": ["¿Quién corre", "cuando pagás?"], "letra": "sans", "size": 126, "sombra": "8,20,40", "y": -200, "zoom": 1.1},
+ "2027-01-14": {"seg": 2.85, "titulo": ["La gran", "migración"], "letra": "serif", "size": 200, "sombra": "70,14,42", "y": -330, "zoom": 1.1}
 }
