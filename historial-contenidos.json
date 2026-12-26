@@ -781,7 +781,7 @@
    ],
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-26 02:07",
+    "fecha": "2026-12-26 08:43",
     "nota": "Visto entero en hoja cada medio segundo y comparado con la referencia; se corrigieron el dedo del final, la espera del banco y dos globos. Voz 19 dB sobre la música"
    }
   },
@@ -1685,15 +1685,15 @@
    "proposito": "educativo",
    "cierre": "guardar",
    "ritmo": "progresivo",
-   "duracion": 26,
+   "duracion": 27.6,
    "estilo": "experimental",
    "tecnica": "papel-stop-motion",
    "guion": "dinamico",
    "servicio": "web: dominio y hosting",
    "publico": "profesionales independientes",
    "objetivo": "educar",
-   "concepto": "Un barrio de papel explica una web: el dominio es la dirección, el hosting es el terreno y la página es la casa. Si no renovás la dirección, nadie encuentra la casa",
-   "gancho": "Un sobre con patitas pasa de largo por una casa hermosa sin dirección",
+   "concepto": "La página es una casa de papel y el dominio es la dirección: si está a nombre de otro o vence, la casa sigue ahí y nadie la encuentra",
+   "gancho": "Se cae el cartel con la dirección y el cliente entra en otro negocio: «tu página web puede no ser tuya»",
    "mensaje": "Fijate a nombre de quién está tu dominio y cuándo vence",
    "narrativa": "explicación educativa",
    "direccionArtistica": "Barrio de cartulina con cartero, vereda y luz de siesta",
@@ -1717,11 +1717,12 @@
    ],
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-26 01:37",
-    "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar"
+    "fecha": "2026-12-26 08:51",
+    "nota": "Rehecho el 26/12: empieza por el problema, sin la parte del hosting, voz nueva y rótulos sobre tira violeta. Visto en hoja cada medio segundo"
    },
    "estado": "programado",
-   "locucion": "Esta casa es hermosa. Y no la encuentra nadie. Tu página web es una casa. El hosting es el terreno: donde está parada. Y el dominio es la dirección. Con eso te encuentran. Pero la dirección no se compra para siempre: se renueva. Si te olvidás… la puede usar otro. Fijate hoy: ¿a nombre de quién está? ¿Y cuándo vence?"
+   "locucion": "Ojo: tu página web puede no ser tuya. Pensala como una casa. Te la hicieron, quedó hermosa. Pero la dirección va aparte. Esa que termina en punto com, punto ar. Con eso te encuentran. ¿Y a nombre de quién está? Capaz, del que te la hizo. O capaz venció, y no te enteraste. Si la perdés, la casa sigue ahí. Pero no la encuentra nadie. Fijate hoy: a nombre de quién está, y cuándo vence. Y mandáselo a alguien que tenga página.",
+   "tipoGancho": "afirmacion"
   },
   {
    "fecha": "2027-01-08",

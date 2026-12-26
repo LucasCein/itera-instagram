@@ -1,16 +1,15 @@
-Tu página puede estar perfecta y que igual no la encuentre nadie. 🏠
+Tu página web puede no ser tuya. 🏠
 
 En criollo:
-🏠 La página web es la casa.
-🌱 El hosting es el terreno donde está parada.
-📍 El dominio (tunegocio.com.ar) es la dirección.
+🏠 La página es la casa.
+📍 El dominio (tunegocio.com.ar) es la dirección. Va aparte.
 
-Y la dirección se renueva. Si se vence y nadie la renueva a tiempo, la puede registrar otra persona.
+Si la dirección está a nombre de otro, o se vence y nadie la renueva, la casa sigue ahí. Pero nadie la encuentra. Y después de un tiempo, la puede registrar otra persona.
 
 Fijate hoy dos cosas:
 1. ¿A nombre de quién está? Tendría que estar a tu nombre o al de tu empresa.
 2. ¿Cuándo vence? Si termina en .ar, lo buscás en nic.ar.
 
-Guardalo, y mandáselo a quien te hizo la página: «¿el dominio está a mi nombre?».
+Guardalo, y mandáselo a alguien que tenga página.
 
 #paginaweb #dominio #emprendedoresargentinos #tecnologiaencriollo #pymesargentinas

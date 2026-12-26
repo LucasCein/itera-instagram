@@ -1,0 +1,30 @@
+{
+ "voice": "Puck",
+ "style": "Un vecino simpático que te avisa algo importante en la vereda, en voz baja y con picardía. La primera frase es una advertencia que da curiosidad. Después ágil, claro y cercano, sin tono publicitario ni de maestro. Español rioplatense con acento porteño natural.",
+ "lines": [
+  {
+   "id": "d1",
+   "text": "Ojo: tu página web puede no ser tuya."
+  },
+  {
+   "id": "d2",
+   "text": "Pensala como una casa. Te la hicieron, quedó hermosa."
+  },
+  {
+   "id": "d3",
+   "text": "Pero la dirección va aparte. Esa que termina en punto com, punto ar. Con eso te encuentran."
+  },
+  {
+   "id": "d4",
+   "text": "¿Y a nombre de quién está? Capaz, del que te la hizo. O capaz venció, y no te enteraste."
+  },
+  {
+   "id": "d5",
+   "text": "Si la perdés, la casa sigue ahí. Pero no la encuentra nadie."
+  },
+  {
+   "id": "d6",
+   "text": "Fijate hoy: a nombre de quién está, y cuándo vence. Y mandáselo a alguien que tenga página."
+  }
+ ]
+}
