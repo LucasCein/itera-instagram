@@ -1,0 +1,19 @@
+{
+ "2026-12-26": {"seg": 4.3, "titulo": ["¿Así está", "tu agenda?"], "letra": "sans", "size": 168, "y": 0, "zoom": 1},
+ "2026-12-27": {"seg": 6.6, "titulo": ["¿Le creerías", "a este cartel?"], "letra": "serif", "size": 176, "zoom": 1.25, "y": -230, "sombra": "92,30,8"},
+ "2026-12-28": {"seg": 4.2, "titulo": ["¿Qué pasa", "con la cuarta?"], "letra": "sans", "size": 150, "sombra": "58,32,14", "zoom": 1.15, "y": -230},
+ "2026-12-29": {"seg": 8, "titulo": ["47 mensajes.", "Son las 8."], "letra": "anton", "size": 178, "sombra": "150,30,20", "y": -210},
+ "2026-12-30": {"seg": 10, "titulo": ["Falta un papel", "y se frena todo"], "letra": "anton", "size": 156, "sombra": "24,34,58", "y": -130},
+ "2026-12-31": {"seg": 1, "titulo": ["Última hoja", "del año"], "letra": "serif", "size": 200, "sombra": "24,46,32", "y": -200},
+ "2027-01-01": {"seg": 0.8, "titulo": ["Tu negocio,", "versión 2027"], "letra": "sans", "size": 156, "sombra": "10,62,62", "y": -200},
+ "2027-01-02": {"seg": 4.5, "titulo": ["Me dijo", "que volvía"], "letra": "serif", "size": 206, "sombra": "12,12,18", "y": -190},
+ "2027-01-03": {"seg": 4.1, "titulo": ["¿Aparecés", "en Google?"], "letra": "sans", "size": 168, "y": -170},
+ "2027-01-04": {"seg": 4, "titulo": ["Tu primera", "venta"], "letra": "sans", "size": 190, "sombra": "44,26,14", "y": -150},
+ "2027-01-05": {"seg": 4, "titulo": ["¡Se voló", "la comanda!"], "letra": "anton", "size": 190, "sombra": "110,26,18", "zoom": 1.3, "y": -620},
+ "2027-01-06": {"seg": 5, "titulo": ["Reyes,", "para grandes"], "letra": "serif", "size": 186, "sombra": "14,16,32", "y": -190},
+ "2027-01-07": {"seg": 1.2, "titulo": ["«Ahora»", "no existe"], "letra": "libro", "size": 210, "sombra": "120,22,18", "y": -130},
+ "2027-01-08": {"seg": 3, "titulo": ["¿Tu web", "es tuya?"], "letra": "anton", "size": 208, "sombra": "18,58,66", "zoom": 1.1, "y": -260},
+ "2027-01-09": {"seg": 0.6, "titulo": ["Misma taza,", "otra foto"], "letra": "sans", "size": 160, "sombra": "44,28,18", "y": -70, "zoom": 1},
+ "2027-01-10": {"seg": 3.7, "titulo": ["Lo más pesado", "del gimnasio"], "letra": "tiza", "size": 128, "sombra": "22,16,44", "zoom": 1.2, "y": -300},
+ "2027-01-11": {"seg": 1, "titulo": ["14:10.", "Ya se enfrió"], "letra": "sans", "size": 168, "sombra": "36,18,8", "zoom": 1.15, "y": -360}
+}
