@@ -1,0 +1,12 @@
+{
+  "voice": "Puck",
+  "style": "Alguien que cuenta un secreto divertido de cómo funciona algo, con ritmo ágil, curioso y cómplice, casi como un cuento de aventuras corto; juega con las voces de las preguntas. Nada de tono de locutor. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {"id": "p1", "text": "Tocás Pagar. Y mientras vos mirás la ruedita, alguien sale corriendo."},
+    {"id": "p2", "text": "Primera puerta: ¿esta tarjeta es tuya?"},
+    {"id": "p3", "text": "Segunda: ¿alcanza? El banco mira, piensa… y sella."},
+    {"id": "p4", "text": "Vuelve con el sí. Recién ahí tu compra queda anotada, y se descuenta del stock."},
+    {"id": "p5", "text": "¿Y si el banco dice que no? No se anota nada."},
+    {"id": "p6", "text": "Todo eso, en lo que dura la ruedita. Mandáselo al que toca Pagar dos veces."}
+  ]
+}

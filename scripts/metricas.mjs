@@ -33,7 +33,9 @@ const leerValor = (m) => m.total_value?.breakdowns ? {total: m.total_value.value
 // Pide todas juntas; si una no existe para ese tipo, de a una, y anota la que falla.
 async function medir(id, tipo, extra = {}, lista = POR_TIPO[tipo]) {
   const pedir = async (metric) => Object.fromEntries((await api(`${id}/insights`, {metric, ...extra})).data.map((m) => [m.name, leerValor(m)]));
-  try { return await pedir(lista.join(',')); } catch { /* de a una */ }
+  try { return await pedir(lista.join(',')); } catch (e) {
+    if (/^10 /.test(e.message)) { fallas[`${tipo}: todas`] = 'el token no tiene instagram_manage_insights'; return Object.fromEntries(lista.map((m) => [m, null])); }
+  }
   const r = {};
   for (const m of lista) {
     try { Object.assign(r, await pedir(m)); } catch (e) { r[m] = null; fallas[`${tipo} ${m}`] = e.message.slice(0, 140); }
@@ -41,10 +43,13 @@ async function medir(id, tipo, extra = {}, lista = POR_TIPO[tipo]) {
   return r;
 }
 
+// «Me gusta» y comentarios vienen con la publicación aunque el token no tenga permiso de estadísticas.
+const conBasicas = (m, r) => ({...r, likes: r.likes ?? m.like_count ?? null, comments: r.comments ?? m.comments_count ?? null});
+
 const ahora = Date.now();
 const horas = (m) => (ahora - Date.parse(m.timestamp)) / 36e5;
 const tipoDe = (m) => ({REELS: 'REELS', STORY: 'STORY'})[m.media_product_type] ?? 'FEED';
-const campos = 'id,caption,media_type,media_product_type,timestamp,permalink';
+const campos = 'id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count';
 const medios = (await api(`${IG_USER_ID}/media`, {fields: campos, limit: '50'})).data;
 const historias = await api(`${IG_USER_ID}/stories`, {fields: campos}).then((r) => r.data, (e) => { fallas['historias'] = e.message.slice(0, 140); return []; });
 
@@ -78,7 +83,7 @@ for (const m of medios) {
   // El corte más alto que ya cumplió. Lo publicado antes de empezar a medir entra una sola vez, con sus horas reales.
   const corte = [...config.metricas.cortesHoras].reverse().find((c) => h >= c);
   if (!corte || (hecho[m.id] ?? 0) >= corte) continue;
-  piezas.push({...m, tipo: tipoDe(m), corte, horas: Math.round(h), metricas: await medir(m.id, tipoDe(m))});
+  piezas.push({...m, tipo: tipoDe(m), corte, horas: Math.round(h), metricas: conBasicas(m, await medir(m.id, tipoDe(m)))});
   hecho[m.id] = corte;
 }
 // Las historias desaparecen a las 24 h: se guarda la última foto antes de que se vayan (hay corridas a la mañana, al mediodía y a la noche).

@@ -26,6 +26,9 @@ import {Pesado, PESADO_DUR} from './estudio/pesado/Pesado';
 import {Luz, LUZ_DUR} from './estudio/luz/Luz';
 import {Zapatos, ZAPATOS_DUR} from './estudio/zapatos/Zapatos';
 import {Plato, PLATO_DUR} from './estudio/plato/Plato';
+import {Cuaderno, CUADERNO_DUR} from './estudio/cuaderno/Cuaderno';
+import {Migracion, MIGRACION_DUR} from './estudio/migracion/Migracion';
+import {Pagar, PAGAR_DUR} from './estudio/pagar/Pagar';
 import {Mesa, MESA_DUR} from './estudio/mesa/Mesa';
 import {Ticket, TICKET_DUR} from './estudio/ticket/Ticket';
 import {Palabra, PAL_DUR} from './estudio/palabra/Palabra';
@@ -122,6 +125,9 @@ export const Root = () => (
     <Composition id="Plato" component={Plato} width={1080} height={1920} fps={24} durationInFrames={PLATO_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Luz" component={Luz} width={1080} height={1920} fps={24} durationInFrames={LUZ_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Zapatos" component={Zapatos} width={1080} height={1920} fps={24} durationInFrames={ZAPATOS_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Cuaderno" component={Cuaderno} width={1080} height={1920} fps={24} durationInFrames={CUADERNO_DUR} />
+    <Composition id="Migracion" component={Migracion} width={1080} height={1920} fps={24} durationInFrames={MIGRACION_DUR} />
+    <Composition id="Pagar" component={Pagar} width={1080} height={1920} fps={24} durationInFrames={PAGAR_DUR} />
     <Composition id="Mesa" component={Mesa} width={1080} height={1920} fps={24} durationInFrames={MESA_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Ticket" component={Ticket} width={1080} height={1920} fps={24} durationInFrames={TICKET_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Palabra" component={Palabra} width={1080} height={1920} fps={24} durationInFrames={PAL_DUR} defaultProps={{withAudio: true}} />

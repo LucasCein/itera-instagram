@@ -1,0 +1,11 @@
+{
+  "voice": "Puck",
+  "style": "Narrador de documental de naturaleza que susurra cerca del micrófono para no espantar al animal: grave, fascinado, solemne en serio y por eso gracioso, con pausas de suspenso. Nunca se ríe. Español rioplatense con acento porteño natural.",
+  "lines": [
+    {"id": "v1", "text": "Martes, once de la mañana. El teléfono de Vero… inicia su migración."},
+    {"id": "v2", "text": "Cada mensaje lo empuja un centímetro. Lleva treinta y dos."},
+    {"id": "v3", "text": "Ella lo ve pasar. Pero tiene las dos manos ocupadas."},
+    {"id": "v4", "text": "El borde. El agua. Y por fin… silencio."},
+    {"id": "v5", "text": "¿Cuántos sin leer tenés ahora?"}
+  ]
+}

@@ -22,6 +22,10 @@ y cuánta gente llega al final de cada secuencia. Las historias solo se pueden m
 **Límites.** Instagram no entrega por Reel el alcance en no seguidores, la curva de retención ni los seguidores ganados: el primero y el último se
 miran por día y para toda la cuenta. Las consultas no se pueden contar solas. Lo que falta se escribe «sin dato»; no se estima.
 
+**Qué deja leer hoy la conexión** (comprobado el 26/12/2026): «me gusta», comentarios, seguidores y cantidad de publicaciones. Alcance, vistas, retención,
+guardados, envíos y visitas al perfil contestan «sin permiso» (falta `instagram_manage_insights`). Hasta que Lucas lo habilite, esas columnas dicen «sin
+dato» y las conclusiones de retención y envíos se toman del ranking manual. Cuando esté, no hay que tocar nada: se empieza a llenar solo.
+
 **Cómo se decide.** A las 24 h se mira si algo está roto, a las 72 h cómo arrancó, a los 7 días se evalúa contra el objetivo de su pilar. Se comparan
 medianas y hacen falta al menos cinco videos de un grupo para sacar una conclusión. Lo que tuvo publicidad se analiza aparte. Los domingos: qué
 repetir con otra idea, qué cambiar, qué probar. Los cambios de `config.json` se anotan acá abajo con fecha y motivo.

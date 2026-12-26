@@ -1,0 +1,27 @@
+{
+  "voice": "Puck",
+  "style": "Tono cálido, seguro y curioso, como quien muestra un truco de magia con las manos; empieza intrigante, se acelera en la lista y termina con una sonrisa satisfecha. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {
+      "id": "c1",
+      "text": "Este cuaderno todavía no existe."
+    },
+    {
+      "id": "c2",
+      "text": "Primero, alguien elige las hojas: rayadas, cuadriculadas, punteadas o lisas."
+    },
+    {
+      "id": "c3",
+      "text": "Después, la tapa: una de la colección, o una imagen suya."
+    },
+    {
+      "id": "c4",
+      "text": "Y lo compra ahí mismo, a la hora que sea."
+    },
+    {
+      "id": "c5",
+      "text": "Es la tienda que hicimos para Curnuta. Ahora sí: este cuaderno existe."
+    }
+  ],
+  "version": 2
+}
