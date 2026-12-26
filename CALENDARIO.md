@@ -13,7 +13,7 @@ Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 p
 | mié 23-12 | **Hecha a mano**<br>web: diseño a medida · publicado |  | 12:00 historia ✓<br>19:00 historia ✓ |
 | jue 24-12 | **Regalate tiempo**<br>software: a medida · publicado |  | 12:00 historia ✓<br>19:00 historia ✓ |
 | vie 25-12 | **Tu vidriera no cierra**<br>ecommerce: ventas fuera de horario · publicado |  | 12:00 historia ✓<br>19:00 historia ✓ |
-| sáb 26-12 | **A horario**<br>software: turnos · programado |  | 12:00 historia<br>19:00 historia |
+| sáb 26-12 | **A horario**<br>software: turnos · descartado |  | 12:00 historia<br>19:00 historia |
 | dom 27-12 | **La misma palabra**<br>web: primera impresión · programado |  | 9:00 ¿Cuál te hicieron mil veces?<br>12:00 El único que descansa en serio<br>19:00 Tres cosas para mirar en tu página |
 | lun 28-12 | **La cuarta gorra**<br>ecommerce: catálogo mayorista · programado | **El cliente fantasma**<br>carrusel, educativo · programado | 9:00 Lunes: ¿qué abrís primero?<br>12:00 La tienda de KHAM en la mano<br>19:00 Entró alguien a tu negocio<br>21:00 Son las 23:40 (a mano) |
 | mar 29-12 | **Bruno tiene una panadería**<br>ecommerce: pedidos anticipados · programado |  | 9:00 El primer empleado en llegar<br>12:00 Así nació el fantasma<br>19:00 El cartel del WhatsApp<br>19:00 Mensaje de ausencia, paso a paso<br>19:00 Copiate este texto |
