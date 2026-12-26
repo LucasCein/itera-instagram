@@ -25,7 +25,9 @@
       "referencias": [
         "Ordinary Folk"
       ],
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-01-13",
@@ -52,7 +54,9 @@
       "referencias": [
         "Ordinary Folk"
       ],
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-01-14",
@@ -79,7 +83,9 @@
       "referencias": [
         "BUCK · Dunkin' Munchkins"
       ],
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-01-15",
@@ -106,31 +112,36 @@
       "referencias": [
         "BUCK"
       ],
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-01-16",
       "turno": "reel",
-      "titulo": "Letra chica",
+      "titulo": "Vendía zapatos que no tenía",
+      "formato": "marca",
+      "voz": "off",
       "proposito": "educativo",
       "cierre": "guardar",
-      "ritmo": "editorial-minimal",
-      "duracion": 10,
-      "estilo": "editorial",
-      "tecnica": "tipografia",
+      "ritmo": "progresivo",
+      "duracion": 28,
+      "estilo": "experimental",
+      "tecnica": "collage-foto",
       "guion": "dinamico",
-      "servicio": "confianza: errores al contratar software",
-      "publico": "pymes en crecimiento",
-      "objetivo": "educar",
-      "concepto": "Un contrato se lee con marcador: cinco cosas para preguntar antes de firmar, también con nosotros",
-      "gancho": "Lupa sobre una letra diminuta",
-      "mensaje": "Preguntá esto antes de contratar a cualquiera",
-      "narrativa": "explicación educativa",
-      "direccionArtistica": "Documento impreso, marcador fluorescente, notas al margen",
-      "musica": "Lápiz y papel, piano mínimo",
-      "cta": "Guardalo",
+      "servicio": "ecommerce: probar antes de invertir",
+      "publico": "emprendedores que recién empiezan",
+      "objetivo": "alcance orgánico",
+      "concepto": "Un hombre entra a una zapatería, le saca fotos a los pares y los publica en internet sin haber comprado ninguno: si alguien pedía uno, volvía y lo pagaba a precio completo. Así probó la idea que terminó siendo Zappos",
+      "gancho": "Vendía zapatos. No tenía ni un par",
+      "mensaje": "Antes de comprar mercadería, averiguá si alguien la quiere",
+      "narrativa": "caso real con giro",
+      "direccionArtistica": "Investigación sobre una pared: fotos con flash, tickets, hilo y cinta; el hilo termina armando la vidriera",
+      "musica": "Beat con piano y 808",
+      "cta": "Guardalo para tu próxima idea",
       "referencias": [
-        "Studio Dumbar"
+        "https://fortune.com/2012/09/05/nick-swinmurn-zappos-silent-founder + https://www.alexanderjarvis.com/zappos-doing-things-that-dont-scale",
+        "Johnny Harris: primero la prueba"
       ],
       "archivo": null
     },
@@ -160,32 +171,36 @@
         "ManvsMachine"
       ],
       "archivo": null,
-      "solucion": "La otra llave: un usuario propio para cada persona del equipo en el sistema, y el dueño ve el día desde donde esté"
+      "solucion": "La otra llave: un usuario propio para cada persona del equipo en el sistema, y el dueño ve el día desde donde esté",
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-01-18",
       "turno": "reel",
-      "titulo": "De la servilleta",
-      "proposito": "detras",
-      "serie": "Puertas adentro",
+      "titulo": "La cuadra 1: La contraseña",
+      "formato": "personajes",
+      "voz": "dialogo",
+      "serie": "La cuadra",
+      "proposito": "humor",
       "cierre": "pregunta",
-      "ritmo": "editorial-minimal",
-      "duracion": 12,
-      "estilo": "cine",
-      "tecnica": "trazo",
-      "guion": "pausado",
-      "servicio": "confianza: proceso de trabajo",
-      "publico": "pymes",
-      "objetivo": "generar confianza",
-      "concepto": "El dibujo de una servilleta de café crece hasta volverse el sistema construido",
-      "gancho": "Birome que dibuja sobre una servilleta",
-      "mensaje": "Todo arranca con una charla y un dibujo",
-      "narrativa": "pequeña historia",
-      "direccionArtistica": "Bar notable, luz lateral, tinta que toma volumen",
-      "musica": "Bandoneón lejano, notas sueltas",
-      "cta": "¿Qué idea tenés anotada por ahí?",
+      "ritmo": "humor-corte",
+      "duracion": 24,
+      "estilo": "personajes",
+      "tecnica": "papel-stop-motion",
+      "guion": "dinamico",
+      "servicio": "software: accesos ordenados",
+      "publico": "comercios minoristas",
+      "objetivo": "generar identificación",
+      "concepto": "Tito necesita la clave del wifi de su propia ferretería. La sabe Nico, que se la dijo a Beba, que la anotó en el cuaderno con un dibujito para que no la entienda nadie. Ni ella. El perro duerme sobre el papel donde estaba escrita",
+      "gancho": "«¿Quién sabe la clave?» Silencio en toda la cuadra",
+      "mensaje": "Todos conocemos un local donde la contraseña es una leyenda",
+      "narrativa": "comedia de enredos",
+      "direccionArtistica": "Cuadra de cartón con marionetas de papel, luz de siesta, carteles pintados a mano",
+      "musica": "Tuba, banjo y palmas",
+      "cta": "¿Quién la sabe en tu local?",
       "referencias": [
-        "BUCK · J.P. Morgan"
+        "BUCK · The return of stop motion"
       ],
       "archivo": null
     },
@@ -215,7 +230,9 @@
         "BUCK · personajes"
       ],
       "archivo": null,
-      "solucion": "Turnos online con cupo y lista de espera: la clase se llena sola y nadie queda afuera sin saber"
+      "solucion": "Turnos online con cupo y lista de espera: la clase se llena sola y nadie queda afuera sin saber",
+      "formato": "historia",
+      "voz": "off"
     },
     {
       "fecha": "2027-01-20",
@@ -242,32 +259,35 @@
       "referencias": [
         "FutureDeluxe"
       ],
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-01-21",
       "turno": "reel",
-      "titulo": "Edición de las 8",
+      "titulo": "¿Tenés en 42?",
+      "formato": "comparacion",
+      "voz": "sin-voz",
       "proposito": "venta",
       "cierre": "consulta",
       "ritmo": "retencion",
-      "duracion": 12,
-      "estilo": "editorial",
-      "tecnica": "tipografia",
-      "guion": "pausado",
-      "servicio": "automatización: reportes",
-      "publico": "distribuidoras",
+      "duracion": 18,
+      "estilo": "motion-tech",
+      "tecnica": "pantallas",
+      "guion": "dinamico",
+      "servicio": "ecommerce: stock por talle a la vista",
+      "publico": "tiendas de ropa",
       "objetivo": "conseguir clientes",
-      "concepto": "Cada mañana sale un diario impreso sobre tu propio negocio: tapa, clima de caja y clasificados de stock",
-      "gancho": "Rotativa que imprime «Se vendió todo lo de verano»",
-      "mensaje": "Las noticias de tu negocio, listas con el café",
-      "narrativa": "metáfora visual",
-      "direccionArtistica": "Diario impreso, rotativa, mesa de desayuno",
-      "musica": "Cuerdas pulsadas alegres, muy bajas",
-      "cta": "REPORTE",
+      "concepto": "Pantalla partida, la misma persona y la misma pregunta a dos zapaterías. A la izquierda, el mensaje espera mientras cambia la luz del día; a la derecha, toca el 42, paga y ya está eligiendo medias. Cuando llega la respuesta de la izquierda, el otro par ya está puesto",
+      "gancho": "Dos zapaterías. El mismo mensaje. Las 11:03",
+      "mensaje": "La respuesta que llega a las seis de la tarde le habla a alguien que ya compró",
+      "narrativa": "simulación en paralelo",
+      "direccionArtistica": "Dos celulares reales sobre dos mesas, una sola luz de sol que recorre las dos; rótulo «simulación»",
+      "musica": "Arpegio electrónico con bombo suave",
+      "cta": "Escribinos «talles»",
       "referencias": [
-        "Studio Dumbar",
-        "BUCK"
+        "Revid 2026: poco texto y pantalla grabada"
       ],
       "archivo": null
     },
@@ -297,7 +317,9 @@
         "BUCK · Dunkin'"
       ],
       "archivo": null,
-      "solucion": "Un sistema de pedidos donde cada caja avisa sola: preparada, en camino, entregada"
+      "solucion": "Un sistema de pedidos donde cada caja avisa sola: preparada, en camino, entregada",
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-01-23",
@@ -325,7 +347,9 @@
       "referencias": [
         "BUCK · collage"
       ],
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-01-24",
@@ -353,60 +377,67 @@
         "BUCK"
       ],
       "archivo": null,
-      "solucion": "Un sistema donde cada factura se carga cuando llega: el domingo la mesa queda para dibujar"
+      "solucion": "Un sistema donde cada factura se carga cuando llega: el domingo la mesa queda para dibujar",
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-01-25",
       "turno": "reel",
-      "titulo": "Dos sillas",
-      "proposito": "detras",
-      "serie": "Puertas adentro",
-      "cierre": "logo",
-      "ritmo": "editorial-minimal",
-      "duracion": 16,
-      "estilo": "cine",
+      "titulo": "La cuadra 2: El sistema de Nico",
+      "formato": "personajes",
+      "voz": "dialogo",
+      "serie": "La cuadra",
+      "proposito": "humor",
+      "cierre": "seguir",
+      "ritmo": "progresivo",
+      "duracion": 30,
+      "estilo": "personajes",
       "tecnica": "papel-stop-motion",
-      "guion": "pausado",
-      "servicio": "confianza: equipo tecnológico",
-      "publico": "pymes",
-      "objetivo": "generar confianza",
-      "concepto": "Una mesa, dos sillas y un mate: de un lado vos, del otro quien hace tu proyecto",
-      "gancho": "Dos sillas vacías frente a frente",
-      "mensaje": "Hablás con quien lo hace",
-      "narrativa": "publicidad emocional",
-      "direccionArtistica": "Patio de trabajo a la tarde, objetos que cuentan a las personas",
-      "musica": "Criolla y silencio",
-      "cta": "Seguinos",
+      "guion": "dinamico",
+      "servicio": "software: hecho a medida del local",
+      "publico": "comercios minoristas",
+      "objetivo": "reconocimiento de marca",
+      "concepto": "Nico le automatiza el kiosco a Beba con una soga, dos baldes y un timbre. Funciona hermoso hasta que entra el segundo cliente. Beba atiende a los dos sin levantar la vista del cuaderno",
+      "gancho": "«Tía, te automaticé el kiosco»",
+      "mensaje": "Antes de automatizar algo hay que mirar cómo trabaja el que atiende",
+      "narrativa": "máquina que se complica",
+      "direccionArtistica": "La misma cuadra de cartón, de tarde, con un mecanismo de sogas y poleas en cadena",
+      "musica": "Pizzicato, marimba y chasquidos",
+      "cta": "Seguí la cuadra",
       "referencias": [
-        "BUCK"
+        "Máquinas de efecto en cadena"
       ],
       "archivo": null
     },
     {
       "fecha": "2027-01-26",
       "turno": "reel",
-      "titulo": "Una llave, una cerradura",
+      "titulo": "La tinta se levanta",
+      "formato": "transformacion",
+      "voz": "off",
       "proposito": "venta",
       "cierre": "consulta",
       "ritmo": "retencion",
-      "duracion": 14,
-      "estilo": "3d-conceptual",
+      "duracion": 16,
+      "estilo": "experimental",
       "tecnica": "trazo",
       "guion": "dinamico",
-      "servicio": "software: genérico vs. a medida",
-      "publico": "empresas de servicios",
-      "objetivo": "educar",
-      "concepto": "Cien llaves iguales no abren; una se talla mirando la cerradura por dentro y gira",
-      "gancho": "Macro del interior de una cerradura",
-      "mensaje": "Lo genérico entra a medias; lo tuyo abre",
-      "narrativa": "comparación",
-      "direccionArtistica": "Corte de cerradura en bronce, viruta metálica, macro",
-      "musica": "Metales suaves tipo kalimba",
-      "cta": "Escribinos",
+      "servicio": "software: del cuaderno al sistema",
+      "publico": "distribuidoras",
+      "objetivo": "demostrar capacidad técnica",
+      "concepto": "Pongamos que Elsa reparte bebidas y todo pasa por su cuaderno. Una hoja llena de pedidos, flechas y tachones. La tinta se despega del papel, se estira en una sola línea y se acomoda hasta ser una pantalla que anda, con los mismos pedidos y la misma letra que se vuelve prolija",
+      "gancho": "Esta hoja maneja una distribuidora entera",
+      "mensaje": "Tu forma de trabajar ya está en ese cuaderno: le damos una pantalla",
+      "narrativa": "transformación en un solo movimiento",
+      "direccionArtistica": "Macro de papel rayado y birome azul que se vuelve interfaz «de ejemplo»",
+      "musica": "Funk con bajo y guitarra cortada",
+      "cta": "Escribinos «cuaderno»",
       "referencias": [
-        "FutureDeluxe"
+        "Ordinary Folk"
       ],
-      "archivo": null
+      "archivo": null,
+      "caso": "Elsa, reparto de bebidas"
     },
     {
       "fecha": "2027-01-27",
@@ -432,7 +463,9 @@
       "referencias": [
         "Ordinary Folk"
       ],
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-01-28",
@@ -458,7 +491,9 @@
       "referencias": [
         "Studio Dumbar"
       ],
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-01-29",
@@ -484,32 +519,35 @@
       "referencias": [
         "FutureDeluxe"
       ],
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "sin-voz"
     },
     {
       "fecha": "2027-01-30",
       "turno": "reel",
-      "titulo": "La agenda de Marta",
-      "proposito": "venta",
-      "cierre": "consulta",
+      "titulo": "Kiosco 2046",
+      "formato": "futuro",
+      "voz": "off",
+      "proposito": "humor",
+      "cierre": "logo",
       "ritmo": "tech-fluido",
       "duracion": 24,
-      "estilo": "experimental",
-      "tecnica": "papel-stop-motion",
+      "estilo": "motion-tech",
+      "tecnica": "ilustracion-2d",
       "guion": "dinamico",
-      "caso": "Marta, kinesióloga",
-      "servicio": "automatización: recordatorios",
-      "publico": "profesionales independientes",
-      "objetivo": "generar identificación",
-      "concepto": "Pongamos que Marta es kinesióloga y su agenda de papel tiene tantas flechas y tachones que se vuelve un laberinto; un recordatorio encuentra la salida",
-      "gancho": "Un laberinto hecho con tachones",
-      "mensaje": "Los recordatorios salen solos y la agenda se vuelve a leer",
-      "narrativa": "caso de ejemplo con nombre",
-      "direccionArtistica": "Papel recortado en capas con sombras largas, birome azul y corrector",
-      "musica": "Kalimba suave",
-      "cta": "AGENDA",
+      "servicio": "experiencia: qué cambia y qué no",
+      "publico": "comercios minoristas",
+      "objetivo": "alcance orgánico",
+      "concepto": "Un kiosco imaginado dentro de veinte años: la heladera avisa lo que falta, el alfajor llega volando y la puerta te saluda por el nombre. Todo impecable, hasta que alguien pide fiado y del mostrador flotante sale el cuaderno de siempre",
+      "gancho": "Año 2046. Buenas, ¿qué vas a llevar?",
+      "mensaje": "Hay cosas de un kiosco que no las cambia ni el futuro",
+      "narrativa": "paseo futurista con remate",
+      "direccionArtistica": "Neón cálido de barrio, lluvia fina y mucho detalle para volver a mirar; rótulo «imaginado»",
+      "musica": "Lo-fi con rhodes",
+      "cta": "Ítera",
       "referencias": [
-        "BUCK · papel"
+        "FutureDeluxe"
       ],
       "archivo": null
     },
@@ -538,31 +576,35 @@
       "referencias": [
         "Studio Dumbar"
       ],
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-02-01",
       "turno": "reel",
-      "titulo": "El botón que faltaba",
+      "titulo": "Quiero comprarte y no puedo",
+      "formato": "cliente",
+      "voz": "off",
       "proposito": "consejo",
       "cierre": "guardar",
       "ritmo": "educativo-agil",
-      "duracion": 26,
+      "duracion": 28,
       "estilo": "motion-tech",
       "tecnica": "pantallas",
       "guion": "dinamico",
-      "servicio": "web: captación de clientes",
-      "publico": "empresas de servicios",
+      "servicio": "desarrollo web: recorrido de compra",
+      "publico": "comercios minoristas",
       "objetivo": "educar",
-      "concepto": "Recorrido de cerca por una página demo que explica todo y no dice cómo pedir presupuesto, hasta que aparece un solo botón y se ordena alrededor",
-      "gancho": "Una página perfecta sin ninguna salida",
-      "mensaje": "Una página, una sola cosa para hacer: que se vea sin buscarla",
-      "narrativa": "demostración",
-      "direccionArtistica": "Pantalla en macro con luz de atardecer, verde y crema",
-      "musica": "Synth cálido con silencios",
-      "cta": "Guardalo y mirá tu página",
+      "concepto": "23:40, en la cama, con la tarjeta en la mano. Vemos lo que ve el cliente: el precio dice «consultar», el botón queda tapado, le piden una cuenta, se vuelve a cargar. Después, la misma compra en una página de ejemplo que no estorba. Al final, una prueba de cinco pasos para hacer en la propia web",
+      "gancho": "Hola. Soy tu cliente y te quiero pagar",
+      "mensaje": "Comprate a vos mismo desde el celular y anotá dónde te trabás",
+      "narrativa": "primera persona del cliente",
+      "direccionArtistica": "Cámara subjetiva, manos y pantalla en penumbra, velador cálido",
+      "musica": "Contrabajo que camina y clarinete",
+      "cta": "Guardala y hacé la prueba",
       "referencias": [
-        "Ordinary Folk"
+        "Revid 2026: el punto de vista en primera persona"
       ],
       "archivo": null
     },
@@ -591,7 +633,9 @@
       ],
       "turno": "reel",
       "archivo": null,
-      "solucion": "Un formulario de pedidos: qué, cuánto y para qué día, sin escuchar cuatro minutos"
+      "solucion": "Un formulario de pedidos: qué, cuánto y para qué día, sin escuchar cuatro minutos",
+      "formato": "humor",
+      "voz": "off"
     },
     {
       "fecha": "2027-02-03",
@@ -618,7 +662,9 @@
         "FutureDeluxe"
       ],
       "turno": "reel",
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-02-04",
@@ -646,34 +692,38 @@
       ],
       "turno": "reel",
       "archivo": null,
-      "solucion": "La tienda online sigue tomando pedidos con el local cerrado y avisa cuándo se entregan"
+      "solucion": "La tienda online sigue tomando pedidos con el local cerrado y avisa cuándo se entregan",
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-02-05",
       "turno": "reel",
-      "titulo": "El recorrido de Ramiro",
+      "titulo": "Qué le haríamos a una ferretería",
+      "formato": "desafio",
+      "voz": "off",
       "proposito": "venta",
       "cierre": "consulta",
       "ritmo": "tech-fluido",
-      "duracion": 20,
+      "duracion": 30,
       "estilo": "experimental",
       "tecnica": "trazo",
       "guion": "dinamico",
-      "caso": "Ramiro, inmobiliaria",
-      "servicio": "web: fichas de propiedades",
-      "publico": "inmobiliarias",
-      "objetivo": "conseguir clientes",
-      "concepto": "Pongamos que Ramiro tiene una inmobiliaria: una sola línea dibuja el plano de un dos ambientes, sale por la puerta y se vuelve el mapa de las seis visitas del día, un garabato imposible; con la ficha completa en la web, el garabato se estira hasta ser una sola visita",
-      "gancho": "Un plano dibujado de un trazo del que se escapa la línea por la puerta",
-      "mensaje": "Una ficha completa ahorra las visitas que no iban a ningún lado",
-      "narrativa": "transformación sorprendente",
-      "direccionArtistica": "Papel de arquitecto azul, tiza blanca y un solo color para Ramiro",
-      "musica": "Contrabajo pellizcado, muy espaciado",
-      "cta": "INMUEBLES",
+      "servicio": "software: catálogo y búsqueda de repuestos",
+      "publico": "comercios minoristas",
+      "objetivo": "demostrar capacidad técnica",
+      "concepto": "Pongamos que Rubén tiene una ferretería: dibujada en isométrico, con miles de cajoncitos, y solo él sabe qué hay en cada uno. En treinta segundos la abrimos por capas: buscar por foto, saber qué queda y encargar lo que falta, sin mover un solo cajón de lugar",
+      "gancho": "Cuatro mil tornillos y una sola persona que sabe dónde están",
+      "mensaje": "Lo que sabe una sola persona se puede ordenar para que lo encuentre cualquiera",
+      "narrativa": "desafío contra reloj",
+      "direccionArtistica": "Corte isométrico a línea que se llena de color por capas, con reloj en pantalla",
+      "musica": "Latino suave con nylon y congas",
+      "cta": "¿Qué rubro sigue? Escribinos el tuyo",
       "referencias": [
-        "Ordinary Folk"
+        "Cortes isométricos ilustrados"
       ],
-      "archivo": null
+      "archivo": null,
+      "caso": "Rubén, ferretería"
     },
     {
       "fecha": "2027-02-06",
@@ -699,7 +749,9 @@
       "referencias": [
         "BUCK"
       ],
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-02-07",
@@ -726,32 +778,37 @@
       "referencias": [
         "FutureDeluxe"
       ],
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-02-08",
       "turno": "reel",
-      "titulo": "El único abierto",
+      "titulo": "La cuadra 3: El único abierto",
+      "formato": "personajes",
+      "voz": "dialogo",
+      "serie": "La cuadra",
       "proposito": "cotidiano",
       "cierre": "solucion",
-      "solucion": "Página web con horario especial para feriados",
       "ritmo": "cine-emocional",
-      "duracion": 25,
+      "duracion": 36,
       "estilo": "cine",
       "tecnica": "papel-stop-motion",
       "guion": "pausado",
-      "servicio": "web: horarios de feriado",
+      "servicio": "desarrollo web: horarios al día",
+      "solucion": "Página web con el horario de los feriados siempre actualizado",
       "publico": "comercios minoristas",
       "objetivo": "generar identificación",
-      "concepto": "Lunes de Carnaval: una cuadra de cartón con todas las persianas bajas y una sola ventanita encendida; la única clienta del día da tres vueltas a la manzana porque no sabía que estaba abierto, hasta que el cartel de la web se lo dice",
-      "gancho": "Una cuadra entera a oscuras y una sola luz prendida",
-      "mensaje": "Abrir en feriado sirve si la gente se entera",
-      "narrativa": "pequeña historia",
-      "direccionArtistica": "Cartón corrugado, papel vegetal iluminado desde adentro, noche azul de verano",
-      "musica": "Armónica muy lejana",
-      "cta": "Escribinos",
+      "concepto": "Lunes de Carnaval: toda la cuadra de cartón con las persianas bajas y una ventanita encendida, la de Beba. Alguien da tres vueltas a la manzana porque no sabía que estaba abierto; el perro la va a buscar a la esquina y la trae",
+      "gancho": "Un feriado, una cuadra entera cerrada y una luz",
+      "mensaje": "Abrir un feriado sirve si alguien se entera",
+      "narrativa": "cuento de una cuadra",
+      "direccionArtistica": "La cuadra de noche, cartón con lucecitas reales y papel picado en el piso",
+      "musica": "Piano que crece con cuerdas",
+      "cta": "Escribinos y que se enteren",
       "referencias": [
-        "BUCK"
+        "BUCK · The return of stop motion"
       ],
       "archivo": null
     },
@@ -780,7 +837,9 @@
       "referencias": [
         "Johnny Harris"
       ],
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "off"
     },
     {
       "fecha": "2027-02-10",
@@ -807,7 +866,9 @@
       "referencias": [
         "Studio Dumbar"
       ],
-      "archivo": null
+      "archivo": null,
+      "formato": "clasico",
+      "voz": "off"
     }
   ]
 }
