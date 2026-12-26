@@ -35,3 +35,6 @@ El control automático compara campos y textos; que dos storyboards no se parezc
 
 Mantener siempre una planificación móvil de 30 días en `planificacion.json`, con conceptos, estilos, servicios y
 públicos distintos. Es una guía: si aparece una idea mejor, se cambia.
+
+`CALENDARIO.md` junta los tres formatos y cuenta de qué trata cada Reel, para que publicaciones e historias lo acompañen desde otro ángulo (Lucas,
+26/12/2026). Si cambia el tema o la fecha de un Reel: `node scripts/contenido/revisar-feed.mjs`, y revisar lo que lo acompañaba (`relacion`).
