@@ -54,8 +54,6 @@ const gain = (x, g) => { for (let i = 0; i < x.length; i++) x[i] *= g; return x;
 const add = (a, b, g = 1) => { for (let i = 0; i < Math.min(a.length, b.length); i++) a[i] += b[i] * g; return a; };
 const sine = (sec, f) => { const x = mk(sec); for (let i = 0; i < x.length; i++) x[i] = Math.sin(2 * Math.PI * f * i / SR); return x; };
 const sweep = (sec, f0, f1, curve = 4) => { const x = mk(sec); let ph = 0; for (let i = 0; i < x.length; i++) { const k = i / x.length; const f = f1 + (f0 - f1) * Math.exp(-k * curve); ph += 2 * Math.PI * f / SR; x[i] = Math.sin(ph); } return x; };
-const saw = (sec, f, det = 0) => { const x = mk(sec); for (let i = 0; i < x.length; i++) x[i] = 2 * ((i * f * (1 + det) / SR) % 1) - 1; return x; };
-const note = (m) => 440 * 2 ** ((m - 69) / 12);
 
 const L = new Float32Array(N), R = new Float32Array(N); // música
 const SL = new Float32Array(N), SRr = new Float32Array(N); // efectos
@@ -69,14 +67,6 @@ function place(bufL, bufR, sig, atSec, g = 1, pan = 0) {
     bufL[j] += sig[i] * gl; bufR[j] += sig[i] * gr;
   }
 }
-
-// ---------- instrumentos ----------
-const kick = (g = 1) => { const s = env(sweep(0.45, 150, 42, 18), 0.16); add(s, env(hp(noiseArr(2000), 2500), 0.004), 0.4); return gain(s, g); };
-const hat = (open) => env(hp(noiseArr(Math.floor((open ? 0.18 : 0.05) * SR)), 8000), open ? 0.06 : 0.014);
-const clap = () => { const n = Math.floor(0.25 * SR); const x = env(bp(noiseArr(n), 900, 3500), 0.06); for (const d of [0.008, 0.017]) { const k = Math.floor(d * SR); const y = env(bp(noiseArr(n - k), 900, 3500), 0.01); for (let i = 0; i < y.length; i++) x[i + k] += y[i] * 0.6; } return gain(x, 0.55); };
-const bass = (m, dur, cut, g) => { const x = saw(dur, note(m)); add(gain(x, 0.6), sine(dur, note(m)), 0.4); const y = lp(x, cut, 2); for (let i = 0; i < y.length; i++) { const t = i / SR; y[i] *= Math.min(1, t / 0.004) * Math.min(1, (dur - t) / 0.04) * Math.exp(-t / (dur * 1.2)) * g; } return y; };
-const pad = (ms, dur, cut, g) => { const x = mk(dur); for (const m of ms) for (const d of [-0.004, 0, 0.005]) add(x, saw(dur, note(m), d), 1 / (ms.length * 3)); const y = lp(x, cut, 1); for (let i = 0; i < y.length; i++) { const t = i / SR; y[i] *= Math.min(1, t / 0.35) * Math.max(0, Math.min(1, (dur - t) / 0.4)) * g; } return y; };
-const pluck = (m, g) => { const x = mk(0.22); const f = note(m); for (let i = 0; i < x.length; i++) { const t = i / SR; x[i] = Math.sign(Math.sin(2 * Math.PI * f * t)) * 0.5 + Math.sin(4 * Math.PI * f * t) * 0.3; } return gain(env(lp(x, 3200), 0.07), g); };
 
 // ---------- efectos ----------
 function fx(kind) {
@@ -116,38 +106,16 @@ lay.forEach((l, i) => {
   for (const [f, k] of cuesFor(s, l.dur)) place(SL, SRr, fx(k), (l.from + f) / FPS, 0.9, k === 'pop' ? 0.1 : 0);
 });
 
-// ---------- música: 120 BPM; tonalidad y progresión cambian según la semilla ----------
-const BEAT = 0.5;
-const key = [0, 2, 5, -3, -2][Math.floor(rnd() * 5)];
-const DARK = [[[45, [57, 60, 64]], [41, [53, 57, 60]]], [[45, [57, 60, 64]], [43, [55, 59, 62]]]][Math.floor(rnd() * 2)];
-const BRIGHT = [
-  [[41, [57, 60, 64, 65]], [43, [59, 62, 67]], [45, [60, 64, 67, 69]], [48, [60, 64, 67, 71]]],
-  [[48, [60, 64, 67, 71]], [45, [60, 64, 67, 69]], [41, [57, 60, 65, 69]], [43, [59, 62, 67, 69]]],
-  [[41, [57, 60, 64, 65]], [48, [60, 64, 67]], [43, [59, 62, 67]], [45, [60, 64, 69]]],
-][Math.floor(rnd() * 3)];
-const modeAt = (sec) => { const fr = sec * FPS; let m = modeOf(scenes[0]); lay.forEach((l, i) => { if (fr >= l.from + 9) m = modeOf(scenes[i]); }); return m; };
-const totalBeats = Math.floor((total / FPS) / BEAT);
-const endBeat = Math.max(4, totalBeats - 3); // acorde final
-for (let bar = 0; bar * 4 < endBeat; bar++) {
-  const b0 = bar * 4;
-  const mode = modeAt(b0 * BEAT + 0.01);
-  const bright = mode === 'dia';
-  const [root, ch] = bright ? BRIGHT[bar % BRIGHT.length] : DARK[bar % DARK.length];
-  place(L, R, pad(ch.map((m) => m + key), BEAT * 4, bright ? 2600 : 1100, bright ? 0.11 : 0.1), b0 * BEAT);
-  for (let b = 0; b < 4 && b0 + b < endBeat; b++) {
-    const bb = b0 + b;
-    if (bar === 0 && b < 2) { place(L, R, bass(root - 12 + key, BEAT * 0.9, 220, 0.35), bb * BEAT); continue; } // entrada suave
-    // Música tranquila (Lucas, 22/12: la anterior era invasiva): sin batería, bajo suave solo en el primer tiempo.
-    if (b === 0) place(L, R, bass(root - 12 + key, BEAT * 3.5, 300, 0.3), bb * BEAT);
-    if (bright) {
-      const arp = ch.slice(-3).map((m) => m + 12 + key);
-      if (b % 2 === 0) place(L, R, pluck(arp[(bar + b / 2) % arp.length], 0.05), bb * BEAT, 1, b ? -0.3 : 0.3);
-    }
-  }
+// ---------- música: base compuesta por nosotros (scripts/estudio/bases.py), con onda y sin tapar la voz (Lucas, 25/12) ----------
+// El Reel puede elegir una con "base" en su JSON (beat, funk, lofi, tech, curioso, acustico, latino, emotivo, jazz, fanfarria); si no, rota por día.
+const BASES = ['tech', 'jazz', 'beat', 'curioso', 'funk', 'emotivo', 'latino', 'acustico', 'lofi', 'fanfarria'];
+const dia = String(seedArg ?? propsFile).match(/\d{4}-\d{2}-\d{2}/)?.[0];
+const base = BASES.includes(props.base) ? props.base : BASES[dia ? Math.floor(Date.parse(dia) / 86400000) % BASES.length : seed % BASES.length];
+{
+  const raw = execFileSync('ffmpeg', ['-v', 'error', '-stream_loop', '-1', '-i', `public/music/base-${base}.mp3`, '-t', String(DUR), '-f', 'f32le', '-ac', '2', '-ar', String(SR), '-'], {maxBuffer: 1 << 29});
+  const pcm = new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
+  for (let i = 0; i < N && i * 2 + 1 < pcm.length; i++) { L[i] = pcm[i * 2]; R[i] = pcm[i * 2 + 1]; }
 }
-const fin = BRIGHT[0][1].map((m) => m + key);
-place(L, R, pad([36 + key + 12, ...fin, fin[1] + 12], BEAT * 7, 3000, 0.15), endBeat * BEAT);
-place(L, R, gain(fx('impact'), 0.12), endBeat * BEAT);
 
 // ---------- voz: envolvente para bajar la música cuando se habla ----------
 const voice = new Float32Array(N);
@@ -161,28 +129,31 @@ lay.forEach((l, i) => {
   const i0 = Math.floor(l.voiceAt / FPS * SR);
   for (let k = 0; k < pcm.length && i0 + k < N; k++) voice[i0 + k] = Math.max(voice[i0 + k], Math.abs(pcm[k]));
 });
-const fxEnv = new Float32Array(N);
-for (let i = 0; i < N; i++) fxEnv[i] = Math.max(Math.abs(SL[i]), Math.abs(SRr[i]));
-const smooth = (x, att, rel) => { const y = new Float32Array(x.length); let v = 0; const a = Math.exp(-1 / (att * SR)), r = Math.exp(-1 / (rel * SR)); for (let i = 0; i < x.length; i++) { const c = x[i] > v ? a : r; v = c * v + (1 - c) * x[i]; y[i] = v; } return y; };
-const vEnv = smooth(voice, 0.02, 0.35), fEnv = smooth(fxEnv, 0.005, 0.2);
-const hasVoice = scenes.some((s) => s.audio);
+const hasVoice = scenes.some((s) => s.audio) && voice.some((v) => v > 0.01);
+const rms = (x, on) => { let a = 0, n = 0; for (let i = 0; i < x.length; i++) if (!on || on[i]) { a += x[i] * x[i]; n++; } return Math.sqrt(a / Math.max(1, n)); };
+// Dónde se habla: se adelanta 0,18 s a cada frase y no vuelve a subir en pausas de menos de 0,7 s.
+const habla = new Uint8Array(N);
+let ultimo = -SR;
+for (let i = 0; i < N; i++) if (voice[i] > 0.02) { habla.fill(1, Math.max(0, i - ultimo < 0.7 * SR ? ultimo : Math.floor(i - 0.18 * SR)), i + 1); ultimo = i; }
+const nVoz = rms(voice, habla), nMus = (rms(L) + rms(R)) / 2 || 1;
+// Música 17 dB por debajo de la voz mientras se habla y 8 dB por debajo en las pausas. Sin voz, a nivel normal.
+const bajo = nVoz * 10 ** (-17 / 20) / nMus, alto = hasVoice ? nVoz * 10 ** (-8 / 20) / nMus : 0.16 / nMus;
+let picoFx = 0;
+for (let i = 0; i < N; i++) picoFx = Math.max(picoFx, Math.abs(SL[i]), Math.abs(SRr[i]));
+const gFx = Math.min(1, (hasVoice ? 0.26 : 0.5) / (picoFx || 1));
 const out = Buffer.alloc(N * 4);
-let peak = 0;
-const mixL = new Float32Array(N), mixR = new Float32Array(N);
+const kB = Math.exp(-1 / (0.05 * SR)), kS = Math.exp(-1 / (0.3 * SR));
+let g = hasVoice && habla[0] ? bajo : alto;
 for (let i = 0; i < N; i++) {
-  const duck = (1 - Math.min(0.55, vEnv[i] * 4)) * (1 - Math.min(0.3, fEnv[i] * 0.6));
-  const musicLevel = hasVoice ? 0.35 : 0.7; // con voz, la música va de fondo
-  const fxLevel = hasVoice ? 0.6 : 0.85;
-  let l = L[i] * duck * musicLevel + SL[i] * fxLevel, r = R[i] * duck * musicLevel + SRr[i] * fxLevel;
+  const meta = hasVoice && habla[i] ? bajo : alto, k = meta < g ? kB : kS;
+  g = k * g + (1 - k) * meta;
   const fo = Math.min(1, (N - i) / (0.8 * SR));
-  l = Math.tanh(l * 1.3 * fo) / Math.tanh(1.3); r = Math.tanh(r * 1.3 * fo) / Math.tanh(1.3);
-  mixL[i] = l; mixR[i] = r; peak = Math.max(peak, Math.abs(l), Math.abs(r));
+  const m = (x, f) => Math.max(-0.95, Math.min(0.95, (x * g + f * gFx) * fo));
+  out.writeInt16LE(Math.round(m(L[i], SL[i]) * 32767), i * 4); out.writeInt16LE(Math.round(m(R[i], SRr[i]) * 32767), i * 4 + 2);
 }
-const norm = (hasVoice ? 0.5 : 0.7) / (peak || 1);
-for (let i = 0; i < N; i++) { out.writeInt16LE(Math.round(mixL[i] * norm * 32767), i * 4); out.writeInt16LE(Math.round(mixR[i] * norm * 32767), i * 4 + 2); }
 const header = Buffer.alloc(44);
 header.write('RIFF', 0); header.writeUInt32LE(36 + out.length, 4); header.write('WAVE', 8); header.write('fmt ', 12);
 header.writeUInt32LE(16, 16); header.writeUInt16LE(1, 20); header.writeUInt16LE(2, 22); header.writeUInt32LE(SR, 24);
 header.writeUInt32LE(SR * 4, 28); header.writeUInt16LE(4, 32); header.writeUInt16LE(16, 34); header.write('data', 36); header.writeUInt32LE(out.length, 40);
 writeFileSync(outFile, Buffer.concat([header, out]));
-console.log('Banda sonora:', outFile, (total / FPS).toFixed(1), 's');
+console.log('Banda sonora:', outFile, (total / FPS).toFixed(1), 's · música:', base);

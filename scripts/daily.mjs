@@ -8,7 +8,7 @@
 // SLOT=mediodia publica la imagen y reel.json; SLOT=tarde publica reel3.json; SLOT=noche publica reel2.json.
 // Publica solo si AUTO_PUBLISH=true. Si no, arma todo y no sube nada (modo prueba).
 import {existsSync, mkdirSync, copyFileSync, appendFileSync, readFileSync, writeFileSync, readdirSync, rmSync} from 'node:fs';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 
 const run = (cmd, args, env = {}) => execFileSync(cmd, args, {stdio: 'inherit', env: {...process.env, ...env}});
 const day = process.env.DAY || new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Argentina/Buenos_Aires'}).format(new Date());
@@ -143,10 +143,13 @@ async function reel(name, idx) {
     console.log('Reel premium · Formato:', pr.format);
     const raw = mp4.replace(/\.mp4$/, '.raw.mp4');
     run('npx', ['remotion', 'render', 'src/index.ts', 'ReelPro', raw, `--props=${tmp}`, '--crf=16', '--audio-bitrate=256k', '--gl=swangle', ...chrome]);
-    // Terminación para Instagram: volumen estándar (-14 LUFS), color en rango de video y arranque rápido.
+    // Terminación para Instagram: volumen estándar, color en rango de video y arranque rápido. Volumen fijo de punta a punta:
+    // loudnorm en una pasada levantaba la música en cada pausa de la voz.
+    const medida = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', raw, '-vn', '-af', 'ebur128', '-f', 'null', '-'], {encoding: 'utf8', maxBuffer: 1 << 27}).stderr || '';
+    const lufs = Number([...medida.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop()?.[1] ?? -14);
     run('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-profile:v', 'high',
       '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-      '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', mp4]);
+      '-af', `volume=${(-14.5 - lufs).toFixed(2)}dB,alimiter=limit=0.84:level=false`, '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', mp4]);
     rmSync(raw, {force: true});
   } catch (e) {
     // Si la plantilla premium falla, no se pierde el día: se arma con la plantilla clásica.
@@ -154,9 +157,9 @@ async function reel(name, idx) {
     pro = false;
   }
   if (!pro) {
-    // Música chill de fondo: si el Reel no eligió una, rota entre las de public/music.
+    // Música de fondo: si el Reel no eligió una, rota entre las bases propias (scripts/estudio/bases.py).
     if (!pr.music) {
-      const tracks = readdirSync('public/music').filter((f) => f.endsWith('.mp3')).sort();
+      const tracks = readdirSync('public/music').filter((f) => f.startsWith('base-') && f.endsWith('.mp3')).sort();
       pr.music = `music/${tracks[n % tracks.length]}`;
       props = props.replace(/\.json$/, '.music.json');
       writeFileSync(props, JSON.stringify(pr));
