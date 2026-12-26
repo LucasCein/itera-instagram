@@ -35,3 +35,8 @@
   registrar otra persona. El vencimiento se consulta en nic.ar. Fuente: guía de Tiendanube sobre NIC Argentina
   (https://www.tiendanube.com/blog/como-registrar-dominio-com-ar-en-nic/). Otras terminaciones tienen otros plazos: por eso el video no da números.
 - El dominio y el hosting se contratan por separado aunque los venda la misma empresa.
+
+## Versión del 26/12/2026 (la que se publica: `Direccion2`)
+
+Análisis pedido por Lucas: arrancaba lento y sonaba técnico. Con los mismos cuadros (`tiempos2.json`) ahora empieza por el problema, el cartel que se
+cae y aparece en otro negocio, y se saca el hosting. Voz en `locucion/direccion2.json`.
