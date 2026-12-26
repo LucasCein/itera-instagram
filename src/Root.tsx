@@ -20,7 +20,7 @@ import {Novedades, NOVEDADES_DUR} from './estudio/novedades/Novedades';
 import {Ultima, ULTIMA_DUR} from './estudio/ultima/Ultima';
 import {Obra, OBRA_DUR} from './estudio/obra/Obra';
 import {Pagina, PAGINA_DUR} from './estudio/pagina/Pagina';
-import {Direccion, DIRECCION_DUR} from './estudio/direccion/Direccion';
+import {Direccion, Direccion2, DIRECCION_DUR, DIRECCION2_DUR} from './estudio/direccion/Direccion';
 import {Diccionario, DICCIONARIO_DUR} from './estudio/diccionario/Diccionario';
 import {Pesado, PESADO_DUR} from './estudio/pesado/Pesado';
 import {Luz, LUZ_DUR} from './estudio/luz/Luz';
@@ -120,6 +120,7 @@ export const Root = () => (
     <Composition id="Obra" component={Obra} width={1080} height={1920} fps={24} durationInFrames={OBRA_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Pagina" component={Pagina} width={1080} height={1920} fps={24} durationInFrames={PAGINA_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Diccionario" component={Diccionario} width={1080} height={1920} fps={24} durationInFrames={DICCIONARIO_DUR} defaultProps={{withAudio: true}} />
+    <Composition id="Direccion2" component={Direccion2} width={1080} height={1920} fps={24} durationInFrames={DIRECCION2_DUR} />
     <Composition id="Direccion" component={Direccion} width={1080} height={1920} fps={24} durationInFrames={DIRECCION_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Pesado" component={Pesado} width={1080} height={1920} fps={24} durationInFrames={PESADO_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Plato" component={Plato} width={1080} height={1920} fps={24} durationInFrames={PLATO_DUR} defaultProps={{withAudio: true}} />
