@@ -1,0 +1,23 @@
+{
+ "h1": {
+  "cuando": "9:00",
+  "tipo": "interaccion",
+  "titulo": "Resumen 2026",
+  "estilo": "ticket",
+  "objetivo": "compartir"
+ },
+ "h2": {
+  "cuando": "12:00",
+  "tipo": "interaccion",
+  "titulo": "2026 en una palabra",
+  "estilo": "tipografia",
+  "objetivo": "respuestas"
+ },
+ "h3": {
+  "cuando": "19:00",
+  "tipo": "marca",
+  "titulo": "Cerrá temprano hoy",
+  "estilo": "foto",
+  "objetivo": "cercanía"
+ }
+}

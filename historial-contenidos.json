@@ -747,6 +747,41 @@
    "descripcion": "¿Cerrás un día entero para contar stock? Probá con diez productos por día 📋\n\n1. Elegí una hora fija, la más tranquila.\n2. Empezá por lo que más se vende.\n3. Si el número no coincide, anotá por qué: se rompió, se regaló, se cargó mal.\n\nDiez por día, de lunes a sábado, son sesenta por semana. Cuando terminás la lista, volvés a empezar.\n\nGuardalo y arrancá hoy.\n\n#stock #inventario #comercios #pymesargentinas #emprendedores"
   },
   {
+   "fecha": "2026-12-28",
+   "turno": "carrusel",
+   "titulo": "El cliente fantasma",
+   "mezcla": "educativo",
+   "estilo": "collage",
+   "servicio": "diagnóstico: probar tu propio negocio",
+   "objetivo": "guardados",
+   "concepto": "Un fantasma con bombín visita tu negocio y le toma cinco pruebas de diez minutos; cierra con el informe para completar",
+   "gancho": "Hoy sos el cliente fantasma de tu propio negocio",
+   "cta": "guardalo y hacelo hoy",
+   "puntaje": {
+    "originalidad": 17,
+    "interes": 18,
+    "guardar": 19,
+    "visual": 17,
+    "marca": 8,
+    "comercial": 7
+   },
+   "estado": "programado",
+   "id": "2026-12-28-carrusel",
+   "creado": "2026-12-26",
+   "publicado": null,
+   "recursos": [
+    "src/feed/piezas/fantasma.tsx"
+   ],
+   "archivo": "queue/2026-12-28/carrusel-1.jpg",
+   "laminas": 7,
+   "descripcion": "Tu negocio, visto por alguien que no sabe nada de vos. 👻\n\nEs el ejercicio más incómodo que podés hacer hoy, y no cuesta un peso: buscarte, escribirte y tratar de comprarte como si fuera la primera vez.\n\nAnotá todo lo que te haga resoplar. Eso mismo le pasa a la gente, solo que no te avisa: se va.\n\n¿Qué fue lo peor que encontró tu fantasma? Contanos, prometemos no juzgar.\n\n#pymesargentinas #comerciantes #atencionalcliente #ventasonline",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26",
+    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
+   }
+  },
+  {
    "fecha": "2026-12-29",
    "turno": "reel",
    "titulo": "Bruno tiene una panadería",
@@ -897,6 +932,42 @@
    "descripcion": "presupuesto_final_FINAL_v7_ESTE_SI.xlsx 📁\n\nTodos tenemos una carpeta que da miedo abrir. Y al cliente siempre le llegó el primero.\n\n¿Cuál es el peor nombre de archivo que tenés guardado? Copialo tal cual en los comentarios. Y mandáselo a esa persona que nombra así los archivos.\n\n#humor #oficina #presupuestos #emprendedores #pymesargentinas"
   },
   {
+   "fecha": "2026-12-30",
+   "turno": "carrusel",
+   "titulo": "Una constructora en seis pulgadas",
+   "mezcla": "proyecto",
+   "estilo": "plano",
+   "servicio": "web: constructora",
+   "objetivo": "mostrar trabajo",
+   "concepto": "La web de Ceyba acotada como un plano de obra: qué decidimos en cada pantalla y por qué",
+   "gancho": "Una constructora en seis pulgadas",
+   "cta": "contanos en cuál falla la tuya",
+   "relacion": "2026-12-30-reel",
+   "puntaje": {
+    "originalidad": 16,
+    "interes": 14,
+    "guardar": 13,
+    "visual": 18,
+    "marca": 10,
+    "comercial": 9
+   },
+   "estado": "programado",
+   "id": "2026-12-30-carrusel",
+   "creado": "2026-12-26",
+   "publicado": null,
+   "recursos": [
+    "src/feed/piezas/ceyba.tsx"
+   ],
+   "archivo": "queue/2026-12-30/carrusel-1.jpg",
+   "laminas": 6,
+   "descripcion": "Alguien busca una constructora mientras hace la cola del banco. Tiene el celular en una mano y diez segundos.\n\nPara esa persona pensamos la web de Ceyba: qué se lee en el primer segundo, por dónde entra cada cliente y qué pasa cuando alguien quiere consultar.\n\nCeyba construye en Salta: obra pública, obra privada y servicios mineros. Se puede ver completa en ceyba.com.ar.\n\nHacé la prueba de la última lámina con la tuya y contanos en qué número se trabó.\n\n#constructora #salta #disenoweb #paginasweb",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26",
+    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
+   }
+  },
+  {
    "fecha": "2026-12-31",
    "turno": "reel",
    "titulo": "Última hoja",
@@ -970,6 +1041,30 @@
    "creado": "2026-12-24",
    "publicado": null,
    "descripcion": "Así se ve una obra cuando todo está en un mismo sistema 🏗️\n\nPara Ceyba, empresa de construcción y minería, desarrollamos un sistema que junta alertas, compras, materiales, fichas por obra y finanzas. Lo que ves es la demo, con datos ficticios.\n\nFeliz año a todos los que construyen algo. Seguinos, que en 2027 mostramos más.\n\n#construccion #constructora #obras #sistemasamedida #feliz2027"
+  },
+  {
+   "fecha": "2026-12-31",
+   "turno": "imagen",
+   "titulo": "Chin chin",
+   "mezcla": "fecha",
+   "estilo": "collage",
+   "servicio": "fecha especial",
+   "objetivo": "cercanía",
+   "concepto": "Collage: brindis de fin de año entre objetos del negocio",
+   "gancho": "Chin chin",
+   "cta": "saludo",
+   "id": "2026-12-31-imagen",
+   "creado": "2026-12-24",
+   "publicado": null,
+   "archivo": "queue/2026-12-31/post.jpg",
+   "estado": "programado",
+   "laminas": 1,
+   "descripcion": "Chin chin. 🥂 Por los pedidos contestados a cualquier hora, las cuentas hechas a mano y las ganas de abrir igual al otro día.\n\nEste año remaste un montón. Hoy cerrá temprano y brindá tranquilo. Feliz fin de año de parte de Ítera. 💜\n\n#felizfindeaño #añonuevo #pymesargentinas #emprendedores",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26",
+    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
+   }
   },
   {
    "fecha": "2027-01-01",
@@ -1047,6 +1142,30 @@
    "descripcion": "Propósito 1: almorzar sentado 🍽️\n\n2. Cobrar a tiempo.\n3. Tomarme un feriado entero.\n4. No contestar mensajes desde la cama.\n\nSi en diciembre cumpliste uno solo, ya es un montón.\n\n¿Cuál es el tuyo? Buen año, de parte de Ítera. 💜\n\n#añonuevo #propositos2027 #emprendedores #comerciantes #pymesargentinas"
   },
   {
+   "fecha": "2027-01-01",
+   "turno": "imagen",
+   "titulo": "Página 1 de 365",
+   "mezcla": "fecha",
+   "estilo": "collage-papel",
+   "servicio": "fecha especial",
+   "objetivo": "cercanía",
+   "concepto": "Collage: primera página del año, con siesta y sobras",
+   "gancho": "Página 1 de 365",
+   "cta": "saludo",
+   "id": "2027-01-01-imagen",
+   "creado": "2026-12-24",
+   "publicado": null,
+   "archivo": "queue/2027-01-01/post.jpg",
+   "estado": "programado",
+   "laminas": 1,
+   "descripcion": "Página 1 de 365. Hoy se escribe con siesta y sobras de la heladera. 😴\n\nMañana seguimos con las ideas. ¿Qué te gustaría cambiar en tu negocio este año? Te leemos en los comentarios.\n\nFeliz año nuevo de parte de Ítera. 💜\n\n#felizañonuevo #2027 #pymesargentinas #emprendedores",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26",
+    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
+   }
+  },
+  {
    "fecha": "2027-01-02",
    "turno": "reel",
    "titulo": "El carrito",
@@ -1121,6 +1240,41 @@
    "creado": "2026-12-24",
    "publicado": null,
    "descripcion": "Entró un pedido en tu tienda online. ¿Y ahora qué? 📦\n\nLo que pasa detrás cuando la tienda está bien conectada:\n1. Se confirma el pago.\n2. Se descuenta del stock, para no vender dos veces lo mismo.\n3. Se arma la etiqueta del envío.\n4. Se avisa al cliente, así no tiene que preguntar.\n\n¿Cuál de estos pasos hacés hoy a mano? Contanos, y seguinos para ver más de lo que no se ve.\n\n#tiendaonline #ecommerce #tiendaderopa #ventasonline #pymesargentinas"
+  },
+  {
+   "fecha": "2027-01-02",
+   "turno": "imagen",
+   "titulo": "Bingo de mostrador",
+   "mezcla": "humor",
+   "estilo": "foto-3d",
+   "servicio": "comunidad: frases de clientes",
+   "objetivo": "compartidos",
+   "concepto": "Un cartón de bingo de los de antes con frases que todo comerciante escucha en el día",
+   "gancho": "Bingo de mostrador",
+   "cta": "¿cuál te falta?",
+   "puntaje": {
+    "originalidad": 16,
+    "interes": 18,
+    "guardar": 18,
+    "visual": 18,
+    "marca": 8,
+    "comercial": 3
+   },
+   "estado": "programado",
+   "id": "2027-01-02-imagen",
+   "creado": "2026-12-26",
+   "publicado": null,
+   "recursos": [
+    "src/feed/piezas/bingo.tsx"
+   ],
+   "archivo": "queue/2027-01-02/post.jpg",
+   "laminas": 1,
+   "descripcion": "Regla única: si te piden «el último precio» antes de las diez de la mañana, cantás línea. 🫘\n\nMandáselo a quien atiende con vos y jueguen el sábado entero. El que completa el cartón elige la música del local.\n\n¿Qué frase falta? Si juntamos ocho, hay segundo cartón.\n\n#comerciantes #atencionalpublico #humorargentino #negociosdebarrio",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26",
+    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
+   }
   },
   {
    "fecha": "2027-01-03",
@@ -1336,6 +1490,30 @@
    "locucion": "¿Y si en Reyes los zapatos los pusiéramos los grandes? El de la obra pide un sábado. La de la cocina, comer sentada. El del kiosco, una siesta. Entera. Y al lado, uno chiquito: que mamá no mire el celu en la cena. La siesta no la podemos traer. Pero que los pedidos se anoten solos, sí. Y que el sábado vuelva a ser sábado."
   },
   {
+   "fecha": "2027-01-06",
+   "turno": "imagen",
+   "titulo": "Zapatos en la puerta",
+   "mezcla": "fecha",
+   "estilo": "collage",
+   "servicio": "fecha especial",
+   "objetivo": "cercanía",
+   "concepto": "Collage de Reyes",
+   "gancho": "Zapatos en la puerta",
+   "cta": "saludo",
+   "id": "2027-01-06-imagen",
+   "creado": "2026-12-24",
+   "publicado": null,
+   "archivo": "queue/2027-01-06/post.jpg",
+   "estado": "programado",
+   "laminas": 1,
+   "descripcion": "Ya dejé los zapatos, el pastito y el agua. 🐪 Ahora falta la lista.\n\n¿Vos qué le pediste a los Reyes para tu negocio? Contanos en los comentarios. Con el punto 2 capaz te podemos dar una mano. 😉\n\nFeliz Día de Reyes de parte de Ítera. 💜\n\n#diadereyes #reyesmagos #pymesargentinas #emprendedores",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26",
+    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
+   }
+  },
+  {
    "fecha": "2027-01-07",
    "turno": "reel",
    "titulo": "Ahora te lo paso",
@@ -1424,6 +1602,41 @@
    },
    "estado": "programado",
    "locucion": "Esta casa es hermosa. Y no la encuentra nadie. Tu página web es una casa. El hosting es el terreno: donde está parada. Y el dominio es la dirección. Con eso te encuentran. Pero la dirección no se compra para siempre: se renueva. Si te olvidás… la puede usar otro. Fijate hoy: ¿a nombre de quién está? ¿Y cuándo vence?"
+  },
+  {
+   "fecha": "2027-01-08",
+   "turno": "imagen",
+   "titulo": "Está abierto. ¿Y cómo entro?",
+   "mezcla": "conceptual",
+   "estilo": "foto-3d",
+   "servicio": "web: botón para escribir",
+   "objetivo": "recordación",
+   "concepto": "Un local con todo menos el picaporte: así es una página sin un botón para escribirte",
+   "gancho": "Está abierto. ¿Y cómo entro?",
+   "cta": "mirá tu página",
+   "puntaje": {
+    "originalidad": 18,
+    "interes": 16,
+    "guardar": 12,
+    "visual": 19,
+    "marca": 8,
+    "comercial": 8
+   },
+   "estado": "programado",
+   "id": "2027-01-08-imagen",
+   "creado": "2026-12-26",
+   "publicado": null,
+   "recursos": [
+    "src/feed/piezas/puerta.tsx"
+   ],
+   "archivo": "queue/2027-01-08/post.jpg",
+   "laminas": 1,
+   "descripcion": "Las luces prendidas, el cartel nuevo, todo limpio. Y nadie puede pasar.\n\nPasa mucho en internet: páginas lindas donde el teléfono está escondido al final, o el botón de WhatsApp lleva a un número que ya no usás.\n\nAbrí la tuya ahora y contá cuántos toques hacen falta para escribirte. Si son más de dos, ahí tenés el picaporte que falta.\n\n#paginasweb #comercioslocales #experienciadeusuario #emprendedoresargentinos",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26",
+    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
+   }
   },
   {
    "fecha": "2027-01-09",

@@ -1,0 +1,42 @@
+{
+ "h1": {
+  "cuando": "9:00",
+  "tipo": "util",
+  "titulo": "El mismo pedido",
+  "estilo": "comparacion",
+  "objetivo": "entender el valor"
+ },
+ "h2": {
+  "cuando": "12:00",
+  "tipo": "proyecto",
+  "titulo": "Lo que no se ve de una obra",
+  "estilo": "captura",
+  "objetivo": "mostrar trabajo",
+  "relacion": "2026-12-30-reel"
+ },
+ "h3": {
+  "cuando": "19:00",
+  "tipo": "venta",
+  "titulo": "Diez minutos por día",
+  "estilo": "foto",
+  "objetivo": "consultas",
+  "secuencia": "La tarde de diez minutos"
+ },
+ "h4": {
+  "cuando": "19:00",
+  "tipo": "venta",
+  "titulo": "Una tarde entera",
+  "estilo": "tipografia",
+  "objetivo": "consultas",
+  "secuencia": "La tarde de diez minutos",
+  "cta": "contanos tu tarea"
+ },
+ "h5": {
+  "cuando": "21:00",
+  "tipo": "interaccion",
+  "titulo": "¿Qué te frena la página?",
+  "estilo": "collage",
+  "objetivo": "consultas",
+  "sticker": "Caja de preguntas, en el medio. Texto de la caja: «Contanos qué te cuesta»."
+ }
+}

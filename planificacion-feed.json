@@ -1,0 +1,196 @@
+{
+ "_leer": "Publicaciones del feed sin publicar todavía (carruseles e imágenes, 19:00). Reglas: estrategia/publicaciones.md. Al aprobar una (revisar-feed.mjs DIA --aprobar) pasa sola a historial-contenidos.json. Las historias se planifican en historias/DIA.json.",
+ "plan": [
+  {
+   "fecha": "2027-01-04",
+   "turno": "carrusel",
+   "titulo": "Preguntale esto a quien te haga la web",
+   "mezcla": "educativo",
+   "estilo": "editorial",
+   "servicio": "confianza: contratar una web",
+   "objetivo": "guardados",
+   "concepto": "Siete preguntas para hacerle a cualquiera antes de contratar, a nosotros también, con la respuesta que tendrías que escuchar",
+   "gancho": "Siete preguntas incómodas",
+   "cta": "guardalas para la reunión",
+   "puntaje": {
+    "originalidad": 15,
+    "interes": 17,
+    "guardar": 19,
+    "visual": 14,
+    "marca": 9,
+    "comercial": 8
+   },
+   "estado": "aprobado"
+  },
+  {
+   "fecha": "2027-01-11",
+   "turno": "carrusel",
+   "titulo": "Tu ficha de Google, renglón por renglón",
+   "mezcla": "educativo",
+   "estilo": "infografia",
+   "servicio": "presencia en Google",
+   "objetivo": "guardados",
+   "concepto": "Una ficha de ejemplo desarmada en piezas sobre una mesa, y qué mira el cliente en cada una",
+   "gancho": "Lo primero que ven de vos no es tu página",
+   "cta": "guardalo y corregí uno",
+   "puntaje": {
+    "originalidad": 14,
+    "interes": 18,
+    "guardar": 19,
+    "visual": 15,
+    "marca": 7,
+    "comercial": 7
+   },
+   "estado": "aprobado"
+  },
+  {
+   "fecha": "2027-01-13",
+   "turno": "carrusel",
+   "titulo": "Un cuaderno, cuatro decisiones",
+   "mezcla": "proyecto",
+   "estilo": "objeto-recortado",
+   "servicio": "ecommerce: productos personalizados",
+   "objetivo": "mostrar trabajo",
+   "concepto": "La tienda de Curnuta contada con sus propios cuadernos: qué elige el cliente y qué resuelve la página sola",
+   "gancho": "¿Cuántas preguntas entran en un cuaderno?",
+   "cta": "mirá el proyecto",
+   "relacion": "2027-01-12-reel",
+   "puntaje": {
+    "originalidad": 15,
+    "interes": 14,
+    "guardar": 13,
+    "visual": 17,
+    "marca": 9,
+    "comercial": 9
+   },
+   "estado": "aprobado"
+  },
+  {
+   "fecha": "2027-01-15",
+   "turno": "imagen",
+   "titulo": "Se busca",
+   "mezcla": "conceptual",
+   "estilo": "afiche",
+   "servicio": "ecommerce: respuesta a tiempo",
+   "objetivo": "compartidos",
+   "concepto": "Un afiche pegado en un poste, como los de mascotas perdidas: se busca al cliente que preguntó el precio y no volvió",
+   "gancho": "Se busca. Preguntó el precio un martes",
+   "cta": "¿lo viste?",
+   "puntaje": {
+    "originalidad": 18,
+    "interes": 17,
+    "guardar": 14,
+    "visual": 17,
+    "marca": 8,
+    "comercial": 6
+   },
+   "estado": "aprobado"
+  },
+  {
+   "fecha": "2027-01-18",
+   "turno": "carrusel",
+   "titulo": "El cajón del WhatsApp",
+   "mezcla": "educativo",
+   "estilo": "foto-cenital",
+   "servicio": "idea práctica: ordenar WhatsApp",
+   "objetivo": "guardados",
+   "concepto": "Un cajón de cocina desordenado que se acomoda lámina a lámina: etiquetas, respuestas rápidas, catálogo y horario",
+   "gancho": "Tu WhatsApp es ese cajón de la cocina",
+   "cta": "guardalo para el domingo",
+   "puntaje": {
+    "originalidad": 17,
+    "interes": 18,
+    "guardar": 18,
+    "visual": 17,
+    "marca": 7,
+    "comercial": 6
+   },
+   "estado": "aprobado"
+  },
+  {
+   "fecha": "2027-01-20",
+   "turno": "carrusel",
+   "titulo": "Un turno, dos toques",
+   "mezcla": "proyecto",
+   "estilo": "grafico-deportivo",
+   "servicio": "turnos: PulsePadel",
+   "objetivo": "mostrar trabajo",
+   "concepto": "La reserva de PulsePadel contada con las líneas de la cancha como guía de lectura",
+   "gancho": "Reservar tendría que tardar menos que elegir la paleta",
+   "cta": "mirá el proyecto",
+   "puntaje": {
+    "originalidad": 15,
+    "interes": 14,
+    "guardar": 12,
+    "visual": 17,
+    "marca": 9,
+    "comercial": 9
+   },
+   "estado": "aprobado",
+   "nota": "La página de PulsePadel bloquea las capturas automáticas: hacen falta capturas de Lucas o contarlo sin pantalla. Si no hay, cambiar por otro proyecto."
+  },
+  {
+   "fecha": "2027-01-22",
+   "turno": "carrusel",
+   "titulo": "Cuatro cosas que hacemos",
+   "mezcla": "venta",
+   "estilo": "ilustracion",
+   "servicio": "servicios de Ítera",
+   "objetivo": "consultas",
+   "concepto": "Cada servicio explicado con un objeto de la ferretería: la vidriera, el mostrador, la caja de herramientas y la polea",
+   "gancho": "No vendemos páginas. Arreglamos esto",
+   "cta": "contanos qué necesitás",
+   "puntaje": {
+    "originalidad": 15,
+    "interes": 14,
+    "guardar": 12,
+    "visual": 16,
+    "marca": 9,
+    "comercial": 10
+   },
+   "estado": "aprobado"
+  },
+  {
+   "fecha": "2027-01-23",
+   "turno": "imagen",
+   "titulo": "Horóscopo del comerciante",
+   "mezcla": "humor",
+   "estilo": "diario-viejo",
+   "servicio": "comunidad: humor de mostrador",
+   "objetivo": "compartidos",
+   "concepto": "La página del horóscopo de un diario viejo, con los signos según el rubro",
+   "gancho": "Ferretería: hoy te van a pedir el tornillito ese",
+   "cta": "¿qué signo sos?",
+   "puntaje": {
+    "originalidad": 17,
+    "interes": 18,
+    "guardar": 17,
+    "visual": 16,
+    "marca": 8,
+    "comercial": 3
+   },
+   "estado": "aprobado"
+  },
+  {
+   "fecha": "2027-01-25",
+   "turno": "carrusel",
+   "titulo": "Museo del mostrador",
+   "mezcla": "conceptual",
+   "estilo": "museo",
+   "servicio": "software: del cuaderno al sistema",
+   "objetivo": "recordación",
+   "concepto": "Una sala de museo con objetos que ya merecen descansar: la birome atada, el talonario, el cuaderno de la caja",
+   "gancho": "Pieza única. Año 2026",
+   "cta": "¿qué pondrías en la vitrina?",
+   "puntaje": {
+    "originalidad": 18,
+    "interes": 16,
+    "guardar": 14,
+    "visual": 18,
+    "marca": 8,
+    "comercial": 8
+   },
+   "estado": "aprobado"
+  }
+ ]
+}
