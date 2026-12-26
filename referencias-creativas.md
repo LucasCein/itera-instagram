@@ -132,3 +132,15 @@ abrir desde este entorno). Son técnicas para adaptar, no estilos para copiar.
   (https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators).
 - Buffer: hacer piezas para mandarle a un amigo concreto y publicar una continuación cuando una funciona
   (https://buffer.com/resources//instagram-algorithms/).
+
+## Formatos que funcionan (leído el 26/12/2026)
+
+- **Revid** (https://www.revid.ai/blog/short-form-video-trends): 176.367 videos de TikTok con más de mil «me gusta» (oct 2025 a oct
+  2026). Humor: mediana de 155 mil vistas; punto de vista en primera persona: 107 mil; sin cara a cámara: 114 mil contra 67 mil con cara.
+  Los de menos de 15 segundos son los que más se comparten por vista. La muestra solo tiene videos que ya habían andado y la empresa
+  vende videos sin cara: es una pista, no una prueba.
+- **SocialPilot** (https://www.socialpilot.co/blog/social-media-content-series-guide): las series funcionan con una premisa que se
+  repite, un personaje que la sostiene y una frecuencia que se cumple. Prueba útil: si no salen seis episodios de la premisa, no alcanza.
+- **Mean CEO** (https://blog.mean.ceo/instagram-reels-trends-december-2026/): textos con un mensaje escondido que obligan a volver a
+  mirar, y trabajos de antes y de ahora lado a lado.
+- No encontramos datos confiables de agencias de desarrollo web en particular. Los números de nuestra cuenta mandan sobre estos.

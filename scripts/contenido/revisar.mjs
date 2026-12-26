@@ -23,7 +23,11 @@ const DESDE_TECNICA = '2026-12-29';
 // Comunidad antes que venta (Lucas, 22/12/2026): para qué sirve la pieza, a qué serie pertenece y cómo termina.
 const PROPOSITOS = {emocional: 'Emocional', cotidiano: 'Vida de dueño', humor: 'Humor', consejo: 'Consejo tecnológico', idea: 'Idea práctica', educativo: 'Educativo',
   crecimiento: 'Crecimiento', proyecto: 'Proyecto real', detras: 'Ítera por dentro', venta: 'Venta directa'};
-const SERIES = ['Detrás del mostrador', 'Diccionario de mostrador', 'Lo resolvés hoy', 'En criollo', 'La primera vez', 'Puertas adentro'];
+const SERIES = ['Detrás del mostrador', 'Diccionario de mostrador', 'Lo resolvés hoy', 'En criollo', 'La primera vez', 'Puertas adentro', 'La cuadra'];
+// Formatos nuevos con potencial viral (Lucas, 26/12/2026): se suman a los de siempre («clasico»), no los reemplazan.
+const FORMATOS = ['clasico', 'historia', 'comparacion', 'humor', 'desafio', 'transformacion', 'emocional', 'cliente', 'marca', 'futuro', 'personajes'];
+const VOCES = ['off', 'dialogo', 'sin-voz'];
+const DESDE_FORMATO = '2027-01-15';
 const CIERRES = ['logo', 'pregunta', 'guardar', 'compartir', 'seguir', 'consulta', 'solucion'];
 // Los sentimentales cierran con lo que haría Ítera (Lucas, 23/12/2026): al menos 2 de cada 3.
 const SENTIMENTAL = (p) => ['emocional', 'cotidiano', 'crecimiento'].includes(p.proposito);
@@ -94,6 +98,17 @@ todas.forEach((p, i) => {
       if (!semana.some((q) => q.caso)) avisos.push(`${nombre(p)}: ningún caso con nombre en 7 días`);
     }
   }
+  if (p.turno === 'reel' && p.fecha >= DESDE_FORMATO) {
+    if (!FORMATOS.includes(p.formato)) errores.push(`${nombre(p)}: falta «formato» (${FORMATOS.join(', ')})`);
+    if (!VOCES.includes(p.voz)) errores.push(`${nombre(p)}: falta «voz» (${VOCES.join(', ')})`);
+    if (p.duracion < 8 || p.duracion > 60) errores.push(`${nombre(p)}: dura ${p.duracion} s (entre 8 y 60)`);
+    if (p.formato !== 'clasico' && turno.at(-1)?.formato === p.formato) errores.push(`${nombre(p)}: mismo formato («${p.formato}») que el día anterior`);
+    const siete = [...turno.slice(-6).filter((q) => q.formato), p];
+    if (siete.length === 7) {
+      const nuevos = siete.filter((q) => q.formato !== 'clasico').length;
+      if (nuevos < 2 || nuevos > 5) errores.push(`${nombre(p)}: ${nuevos} formatos nuevos en 7 días (entre 2 y 5)`);
+    }
+  }
   if (p.fecha >= DESDE_COMUNIDAD) {
     if (!PROPOSITOS[p.proposito]) errores.push(`${nombre(p)}: falta «proposito» (${Object.keys(PROPOSITOS).join(', ')})`);
     if (!CIERRES.includes(p.cierre)) errores.push(`${nombre(p)}: falta «cierre» (${CIERRES.join(', ')})`);
@@ -142,8 +157,8 @@ writeFileSync(raiz + 'PLAN-30-DIAS.md', [
   '# Plan de Reels de las 12:00', '',
   '<!-- Generado por scripts/contenido/revisar.mjs a partir de planificacion.json. No editar a mano. -->', '',
   'Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.', '', '**Para qué sirve cada pieza (los dos turnos):** ' + mezcla, '', '**Estilos de las 12:00:** ' + cuenta, '',
-  '| Día | Video | Para qué | Serie | Técnica | Ritmo | Idea | Cierre |', '|---|---|---|---|---|---|---|---|',
-  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${p.tecnica ?? ''} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto}${p.personaje ? ` (con ${p.personaje === 'loop' ? 'Loop' : p.personaje === 'duo' ? 'el presentador y Loop' : 'el presentador'})` : ''} | ${p.cta} |`), '',
+  '| Día | Video | Formato | Para qué | Serie | Técnica | Ritmo | Idea | Cierre |', '|---|---|---|---|---|---|---|---|---|',
+  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${p.formato ?? ''} | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${p.tecnica ?? ''} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto}${p.personaje ? ` (con ${p.personaje === 'loop' ? 'Loop' : p.personaje === 'duo' ? 'el presentador y Loop' : 'el presentador'})` : ''} | ${p.cta} |`), '',
   ...(plan2.length ? ['## Reel de las 19:00 (nivel intermedio)', '', 'Plan aparte en planificacion-reel2.json; la tarea semanal escribe los reel2.json a partir de acá.', '',
     '| Día | Video | Para qué | Serie | Estilo | Ritmo | Idea | Cierre |', '|---|---|---|---|---|---|---|---|',
     ...plan2.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${PROPOSITOS[p.proposito]} | ${p.serie ?? ''} | ${NOMBRES[p.estilo]} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto}${p.personaje ? ` (con ${p.personaje === 'loop' ? 'Loop' : p.personaje === 'duo' ? 'el presentador y Loop' : 'el presentador'})` : ''} | ${p.cta} |`), ''] : []),

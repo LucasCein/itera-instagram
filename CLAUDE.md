@@ -84,6 +84,7 @@ los días ni con menos de cuatro publicaciones en el medio, y no todo pertenece 
 | **En criollo** | Un concepto de tecnología explicado con un objeto de todos los días | «X es como…», y qué revisar hoy | Guardar o compartir |
 | **La primera vez** | Pequeñas victorias: la primera venta, la primera llave que le das a otro | Un objeto que guarda el recuerdo | Solución o logo |
 | **Puertas adentro** | Cómo trabajamos y qué pensamos, incluso cuando no nos conviene | Primera persona, sin solemnidad | Seguir o pregunta |
+| **La cuadra** | Episodios con Beba, Tito, Nico y el perro (0 ter) | Los mismos personajes de papel en la misma cuadra | Pregunta, seguir o solución |
 
 Si una serie se agota, se cierra y se propone otra (se agrega acá y en `revisar.mjs`).
 
@@ -120,6 +121,64 @@ No vale todo: nada de polémica buscada, promesas falsas, «comentá SÍ», audi
 **Aprender de los datos.** Cuando haya números de los Reels (sin publicidad), se comparan envíos y guardados sobre alcance, y
 tiempo promedio sobre duración. Lo que funciona tiene una continuación con otra idea y otra forma, no una copia; lo que no
 funciona dos veces se cambia. La mezcla y la variedad siguen valiendo.
+
+### 0 ter. Formatos nuevos con potencial viral (pedido de Lucas, 26/12/2026)
+
+**Es un agregado: nada de lo anterior se reemplaza.** Los formatos, series, estilos y estándares de siempre siguen; estos se
+intercalan de a poco para sumar variedad, comunidad y clientes posibles. El público son dueños de negocios, comerciantes y
+emprendedores, no programadores. No hace falta vender en cada video, pero siempre hay una conexión con nuestro rubro.
+
+**Formato (campo `formato` del plan).** Inspiración, no lista cerrada: se investigan y se suman otros.
+
+| `formato` | Qué es | Cuidado |
+|---|---|---|
+| `historia` | Corto animado de un negocio con principio, conflicto y desenlace | Es ficción y se nota |
+| `comparacion` | Dos negocios parecidos, dos decisiones, dos resultados, a la vez en pantalla | Se rotula «simulación»; sin cifras inventadas |
+| `humor` | Exageración, personajes, diálogo, remate inesperado | Nos reímos con el comerciante |
+| `desafio` | «Qué le haríamos a una ferretería»: transformamos un rubro o resolvemos un problema concreto | Solo lo que Ítera hace de verdad |
+| `transformacion` | Antes y después espectacular de una web, un sistema o una tienda | Si no es un proyecto real, dice «de ejemplo» |
+| `emocional` | El esfuerzo, la primera venta, la frustración, el logro chico | Sin frases motivacionales |
+| `cliente` | En primera persona del que quiere comprar y no puede, o puede | El problema es la experiencia, no el comerciante |
+| `marca` | Una decisión real de una empresa y qué puede usar un negocio chico | Dos fuentes en el `CONCEPTO.md`; sin su logo ni sugerir vínculo |
+| `futuro` | Cómo podría ser un negocio en unos años | Se dice que es imaginado |
+| `personajes` | Episodios de «La cuadra» | Ver abajo |
+| `clasico` | Los formatos que ya veníamos haciendo | Siguen siendo la base |
+
+Desde el 15/1, en las 12:00: entre 2 y 5 de cada 7 videos son de formatos nuevos (todo lo que no es `clasico`), sin repetir formato
+dos días seguidos (lo controla `revisar.mjs`). Si aparece un formato nuevo, se agrega acá y en el control.
+
+**«La cuadra»: personajes propios que vuelven.** Una cuadra comercial de barrio, en papel y cartón a 12 cuadros por segundo, con
+diálogos cortos. Cada episodio se entiende solo; el que sigue la serie reconoce manías y guiños.
+
+- **Beba**, la del kiosco: se entera de todo antes que nadie y anota todo en un cuaderno que nadie más entiende.
+- **Tito**, el de la ferretería: «siempre se hizo así». Sabe dónde está cada tornillo, y ese es el problema: lo sabe solo él.
+- **Nico**, el sobrino que «sabe de computación»: con entusiasmo, soluciones de tres cables y una cinta.
+- **Un perro sin nombre**, que duerme en cada local un día distinto y aparece en todos los episodios.
+
+Nadie es el tonto del chiste, no son clientes reales y no venden: si Ítera aparece, es por la puerta y al final. El presentador y
+Loop son otra cosa y no se mezclan. Si después de cuatro episodios no suma envíos ni seguidores, se cambia o se cierra.
+
+**Sonido y voz (campo `voz`).** `off` (español argentino, sigue siendo lo habitual), `dialogo` (los personajes hablan) o `sin-voz`
+(se cuenta con imagen, música y efectos; cada tanto y solo si se entiende igual).
+
+**Duración:** de 8 a 60 segundos, la que pida la historia. Los de más de 35 necesitan un giro antes de la mitad.
+
+**Lenguajes para alternar,** además de los de siempre: isométrico, documental, futurista, interfaz interactiva, corto animado, relato sin diálogos.
+
+**Seis preguntas antes de producir** (se contestan en el `CONCEPTO.md`; si una no tiene respuesta, se cambia la idea):
+1. ¿Por qué alguien frenaría el scroll? 2. ¿Qué da curiosidad en los primeros segundos? 3. ¿Por qué se queda hasta el final?
+4. ¿Por qué se lo manda a un amigo o a un socio? 5. ¿Por qué nos seguiría después? 6. ¿Le interesa a alguien que podría contratarnos?
+El video cumple lo que promete el comienzo.
+
+**Problemas del público para partir de algo real:** falta de tiempo, consultas sin responder, pedidos desordenados, compras
+abandonadas, crecer, tareas repetidas, mala presencia digital, desorganización, todo depende del dueño, no transmitir confianza.
+
+**No se entrega:** texto animado sin historia, diapositivas, escenas largas sin cambios, fondos genéricos, exceso de tarjetas,
+íconos y rectángulos flotantes, guion previsible, publicidad corporativa ni nada con cara de «hecho con IA».
+
+**Mejora continua.** Una vez por mes se miran los formatos que funcionan en Reels, TikTok y Shorts (agencias, tecnología,
+marketing, negocios) y se anotan en `referencias-creativas.md`: se adapta el mecanismo, nunca el contenido. Con métricas se comparan
+retención, envíos, seguidores ganados y consultas, por `formato`. Las ideas que salen del plan van a `ideas-reserva.json`.
 
 ### Antes de cada video (obligatorio)
 
