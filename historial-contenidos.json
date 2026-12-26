@@ -1812,7 +1812,21 @@
     "audiovisual": 9
    },
    "estado": "programado",
-   "creado": "2026-12-26"
+   "creado": "2026-12-26",
+   "id": "2027-01-12-reel",
+   "publicado": null,
+   "descripcion": "Este cuaderno todavía no existe. 📓\n\nPara que exista, alguien elige las hojas, elige la tapa (una de la colección o una imagen suya) y lo compra ahí mismo, sin tener que preguntar nada por mensaje.\n\nEs la tienda online que hicimos para Curnuta, cuadernos con sistema de discos. Lo que ves en las pantallas es la tienda real.\n\nSi lo que vendés se arma a gusto de cada cliente, también se puede elegir y comprar solo.\n\n¿Qué tapa le pondrías vos?\n\n#cuadernos #emprendedores #tiendaonline #hechoamano #iteraconsultora",
+   "locucion": "Este cuaderno todavía no existe. Primero, alguien elige las hojas: rayadas, cuadriculadas, punteadas o lisas. Después, la tapa: una de la colección, o una imagen suya. Y lo compra ahí mismo, a la hora que sea. Es la tienda que hicimos para Curnuta. Ahora sí: este cuaderno existe.",
+   "portada": "queue/2027-01-12/portada.jpg",
+   "recursos": [
+    "src/estudio/cuaderno",
+    "locucion/cuaderno.json"
+   ],
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26 03:04",
+    "nota": "Visto entero en hoja cada medio segundo y comparado con la referencia; se rehicieron la hora (no se leía de noche) y el rótulo del comienzo. Voz 21 dB sobre la música"
+   }
   },
   {
    "fecha": "2027-01-13",
@@ -1854,7 +1868,21 @@
     "audiovisual": 9
    },
    "estado": "programado",
-   "creado": "2026-12-26"
+   "creado": "2026-12-26",
+   "id": "2027-01-13-reel",
+   "publicado": null,
+   "descripcion": "Tocás «Pagar» y te quedás mirando la ruedita. Del otro lado, alguien salió corriendo. 🏃\n\n1️⃣ Se revisa que la tarjeta sea tuya.\n2️⃣ El banco se fija si alcanza y contesta sí o no.\n3️⃣ Recién con el sí se anota el pedido y se descuenta del stock.\n\n¿Y si dice que no? No se anota nada: ni pedido, ni una unidad menos.\n\nPor eso, en una tienda bien conectada, el cobro, el pedido y el stock nunca se contradicen.\n\nMandáselo al que toca Pagar dos veces. (Sí, ese.)\n\n#comercio #tiendaonline #emprendedores #comofunciona #iteraconsultora",
+   "locucion": "Tocás Pagar. Y mientras vos mirás la ruedita, alguien sale corriendo. Primera puerta: ¿esta tarjeta es tuya? Segunda: ¿alcanza? El banco mira, piensa… y sella. Vuelve con el sí. Recién ahí tu compra queda anotada, y se descuenta del stock. ¿Y si el banco dice que no? No se anota nada. Todo eso, en lo que dura la ruedita. Mandáselo al que toca Pagar dos veces.",
+   "portada": "queue/2027-01-13/portada.jpg",
+   "recursos": [
+    "src/estudio/pagar",
+    "locucion/pagar.json"
+   ],
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26 02:07",
+    "nota": "Visto entero en hoja cada medio segundo y comparado con la referencia; se corrigieron el dedo del final, la espera del banco y dos globos. Voz 19 dB sobre la música"
+   }
   },
   {
    "fecha": "2027-01-14",
@@ -1897,7 +1925,17 @@
     "audiovisual": 9
    },
    "estado": "programado",
-   "creado": "2026-12-26"
+   "creado": "2026-12-26",
+   "id": "2027-01-14-reel",
+   "publicado": null,
+   "descripcion": "Martes, once de la mañana. El teléfono inicia su migración. 💅📱\n\nLleva treinta y dos mensajes, avanza un centímetro por cada uno y nadie lo puede atender: hay dos manos esmaltándose.\n\nSi trabajás con las manos ocupadas, ya sabés cómo termina.\n\nContanos: ¿cuántos sin leer tenés ahora? Sin mentir.\n\n(Vero y su salón son un ejemplo. Ningún teléfono fue lastimado de verdad.)\n\n#salondeuñas #manicura #emprendedoras #humor #iteraconsultora",
+   "locucion": "Martes, once de la mañana. El teléfono de Vero… inicia su migración. Cada mensaje lo empuja un centímetro. Lleva treinta y dos. Ella lo ve pasar. Pero tiene las dos manos ocupadas. El borde. El agua. Y por fin… silencio. ¿Cuántos sin leer tenés ahora?",
+   "portada": null,
+   "recursos": [
+    "src/estudio/migracion",
+    "locucion/migracion.json"
+   ],
+   "revision": null
   }
  ]
 }

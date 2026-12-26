@@ -1,0 +1,14 @@
+{
+ "video": "a528eec1d1d68a5b",
+ "aprobado": true,
+ "fecha": "2026-12-26 03:04",
+ "nota": "Visto entero en hoja cada medio segundo y comparado con la referencia; se rehicieron la hora (no se leía de noche) y el rótulo del comienzo. Voz 21 dB sobre la música",
+ "medidas": {
+  "duracion": 22.62,
+  "cuadros": 24.0,
+  "volumen": -15.3,
+  "pico": -1.0
+ },
+ "errores": [],
+ "avisos": []
+}

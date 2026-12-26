@@ -19,7 +19,6 @@ const Palabra: React.FC<{t: number; a: number; b: number; top: number; size?: nu
 );
 export const Cuaderno: React.FC<{audio?: boolean}> = ({audio}) => {
   const f = useCurrentFrame(), t = f / 24;
-  const claro = t >= 13.05 && t < 14.6;
   const L = Q.chas + 0.75;
   return (
     <AbsoluteFill style={{background: '#79B4EC'}}>
@@ -30,7 +29,7 @@ export const Cuaderno: React.FC<{audio?: boolean}> = ({audio}) => {
       <Palabra t={t} a={C.sol - 0.04} b={C.lunares - 0.04} top={232}>la tapa</Palabra>
       <Palabra t={t} a={C.lunares - 0.04} b={C.dibujo - 0.04} top={232}>de la colección</Palabra>
       <Palabra t={t} a={C.dibujo - 0.02} b={Q.compra} top={232}>o la tuya</Palabra>
-      {t >= Q.compra + 0.1 && t < Q.tienda && <div style={{position: 'absolute', left: 0, right: 0, top: 236, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 176, letterSpacing: -9, fontVariantNumeric: 'tabular-nums', color: claro ? CREMA : BORDO, opacity: tw(t, Q.compra + 0.1, Q.compra + 0.3)}}>{relojEn(t, [[Q.compra + 0.1, '13:05'], [13.35, '19:40'], [13.9, '23:52'], [14.45, '06:30'], [15.1, '09:10']])}</div>}
+      {t >= Q.compra + 0.1 && t < Q.tienda && <div style={{position: 'absolute', left: 0, right: 0, top: 236, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 150, lineHeight: 1, letterSpacing: -7, fontVariantNumeric: 'tabular-nums', color: CREMA, opacity: tw(t, Q.compra + 0.1, Q.compra + 0.3)}}><span style={{display: 'inline-block', background: BORDO, borderRadius: 40, padding: '14px 46px 20px 40px', boxShadow: '0 18px 40px rgba(20,10,40,.3)'}}>{relojEn(t, [[Q.compra + 0.1, '13:05'], [13.35, '19:40'], [13.9, '23:52'], [14.45, '06:30'], [15.1, '09:10']])}</span></div>}
       {t >= Q.tienda + 0.35 && t < Q.junta && (
         <div style={{position: 'absolute', left: 0, right: 0, top: 196, textAlign: 'center', color: BORDO, opacity: tw(t, Q.tienda + 0.35, Q.tienda + 0.6), transform: `translateY(${tw(t, Q.tienda + 0.35, Q.tienda + 0.8, 24, 0)}px)`}}>
           <div style={{fontFamily: 'Instrument Serif', fontStyle: 'italic', fontSize: 112, lineHeight: 0.92, letterSpacing: -3}}>Curnuta</div>
@@ -38,7 +37,7 @@ export const Cuaderno: React.FC<{audio?: boolean}> = ({audio}) => {
         </div>
       )}
       <Palabra t={t} a={Q.chas + 0.02} b={99} top={210} size={168} color={CREMA}>Existe.</Palabra>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1330, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: tw(t, L, L + 0.35), transform: `translateY(${tw(t, L, L + 0.5, 26, 0)}px)`}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1352, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: tw(t, L, L + 0.35), transform: `translateY(${tw(t, L, L + 0.5, 26, 0)}px)`}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 20}}>
           <svg viewBox="0 0 48 48" width={86} height={86}><g fill="none" strokeWidth={8} strokeLinejoin="round"><path d={ISO_A} stroke="#663ADA" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - tw(t, L, L + 0.5, 0, 1, E.io)} /><path d={ISO_B} stroke="#382078" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - tw(t, L + 0.12, L + 0.62, 0, 1, E.io)} /></g></svg>
           <span style={{fontFamily: SANS, fontWeight: 700, fontSize: 82, letterSpacing: -3, color: '#1B1036'}}>Ítera</span>
