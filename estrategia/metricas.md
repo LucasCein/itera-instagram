@@ -34,3 +34,6 @@ repetir con otra idea, qué cambiar, qué probar. Los cambios de `config.json` s
 
 - 26/12/2026: publicaciones a las 19:00 e historias en tres horarios, por criterio; se revisa con datos a fin de enero.
 - 26/12/2026: porcentajes iniciales pedidos por Lucas. Todavía no hay datos propios suficientes.
+- 27/12/2026, primer análisis semanal (capturas que pasó Lucas, todo orgánico): los Reels de estudio juntan bastante más vistas que los de plantilla y que las
+  imágenes; se confirma dejar un solo Reel por día. «Qué pasa cuando tocás Pagar» arrancó muy por encima del resto. Es un solo caso: no se concluye, se prueba
+  otro «qué pasa detrás de algo que todos hacemos» con idea y dibujo distintos («Adentro del QR», 17/1). Si también anda, pasa a ser sección fija.

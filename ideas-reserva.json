@@ -1368,6 +1368,22 @@
     "compartible": 11,
     "audiovisual": 6
    }
+  },
+  {
+   "titulo": "La planta de la entrada",
+   "pilar": "emocional",
+   "formato": "clasico",
+   "concepto": "La planta que le regalaron el día que abrió: se seca, la cambian de maceta, le dan otra ventana, y un día tapa el cartel. Años de un negocio contados por una planta",
+   "gancho": "Una planta con moño y tarjeta: «¡Éxitos!»",
+   "nota": "Salió del plan el 27/12 para hacerle lugar a «Adentro del QR»",
+   "puntaje": {
+    "gancho": 14,
+    "retencion": 15,
+    "relevancia": 13,
+    "originalidad": 12,
+    "compartible": 11,
+    "audiovisual": 9
+   }
   }
  ]
 }
