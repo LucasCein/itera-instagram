@@ -1,0 +1,14 @@
+{
+ "video": "ca8778611bf3ff64",
+ "aprobado": true,
+ "fecha": "2026-12-27 11:54",
+ "nota": "Vista la hoja completa y comparada con la referencia: rótulos legibles, relojes coherentes, sin cuadros negros, voz 20 dB sobre la música",
+ "medidas": {
+  "duracion": 27.58,
+  "cuadros": 24.0,
+  "volumen": -15.7,
+  "pico": -1.1
+ },
+ "errores": [],
+ "avisos": []
+}

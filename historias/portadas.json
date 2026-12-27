@@ -17,8 +17,8 @@
  "2027-01-10": {"seg": 3.7, "titulo": ["Lo más pesado", "del gimnasio"], "letra": "tiza", "size": 128, "sombra": "22,16,44", "zoom": 1.2, "y": -300},
  "2027-01-11": {"seg": 1, "titulo": ["14:10.", "Ya se enfrió"], "letra": "sans", "size": 168, "sombra": "36,18,8", "zoom": 1.15, "y": -360},
  "2027-01-12": {"seg": 1.0, "titulo": ["Este cuaderno", "no existe"], "letra": "serif", "size": 178, "sombra": "20,60,110", "y": -330, "zoom": 1},
-  "2027-01-13": {"seg": 24.8, "titulo": ["¿Está anotado o", "lo sabe Raúl?"], "letra": "sans", "size": 140, "sombra": "40,18,6", "y": -420, "zoom": 1},
-  "2027-01-14": {"seg": 1.7, "titulo": ["¿Quién pidió", "tanto cemento?"], "letra": "anton", "size": 158, "sombra": "44,28,14", "y": -260, "zoom": 1},
+  "2027-01-13": {"seg": 22.4, "titulo": ["Todo lo", "sabe Raúl"], "letra": "sans", "size": 190, "sombra": "40,18,6", "y": -330, "zoom": 1},
+  "2027-01-14": {"seg": 1.7, "titulo": ["¿Quién pidió", "tanto cemento?"], "letra": "anton", "size": 148, "sombra": "44,28,14", "y": -40, "zoom": 1},
   "2027-01-15": {"seg": 7.6, "titulo": ["La pregunta", "repetida"], "letra": "anton", "size": 190, "sombra": "40,30,20", "y": -60, "zoom": 1},
   "2027-01-16": {"seg": 2.6, "titulo": ["Vendía zapatos", "que no tenía"], "letra": "anton", "size": 146, "sombra": "4,28,24", "y": -150, "zoom": 1}
 }

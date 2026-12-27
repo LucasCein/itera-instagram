@@ -45,7 +45,8 @@ const Dato: React.FC<{t: number; a: number; y: number; r: number; p: string; d: 
 export const Cemento: React.FC<{audio?: boolean}> = ({audio}) => {
   const f = useCurrentFrame(), t = f / 24, q = ESQ[String(f)];
   const n = Math.round(140 * tw(t, 0, 1.2, 0.06, 1, (x) => x));
-  const z = 1 + 0.27 * tw(t, 11.15, 11.9, 0, 1, E.io);
+  const z = 1 + 0.27 * tw(t, 11.15, 11.9, 0, 1, E.io) + 0.09 * tw(t, 14.6, 17.35, 0, 1, (x) => x);
+  const pesos = Math.round((1652000 * tw(t, 14.8, 16.3, 0, 1, E.out)) / 11800) * 11800; // sube de a una bolsa
   const fin = tw(t, Q.cierre, Q.cierre + 0.45, 0, 1, E.io);
   const g = String(cuadro(t)).padStart(4, '0');
   return (
@@ -71,7 +72,7 @@ export const Cemento: React.FC<{audio?: boolean}> = ({audio}) => {
       <Llamado t={t} a={Q.lejos + 1.9} x={210} y={775} r={1.5} de="La obra" dice="Fijate en el cuaderno" />
       <Dato t={t} a={11.55} y={1090} r={-1} p="¿Quién las pidió?" d="El equipo de obra" />
       <Dato t={t} a={13.0} y={1290} r={0.8} p="¿Para qué obra?" d="Complejo Residencial Lomas" />
-      <Dato t={t} a={14.75} y={1490} r={-0.8} p="¿Cuánto salieron?" d="$ 1.652.000" />
+      <Dato t={t} a={14.75} y={1490} r={-0.8} p="¿Cuánto salieron?" d={`$ ${pesos.toLocaleString('es-AR')}`} />
       {t >= Q.tel + 0.7 && t < Q.etiqueta && <div style={{position: 'absolute', left: 0, right: 0, top: 112, textAlign: 'center', opacity: tw(t, Q.tel + 0.7, Q.tel + 1)}}><span style={{fontFamily: SANS, fontWeight: 600, fontSize: 38, letterSpacing: -0.6, color: '#fff', background: 'rgba(24,26,30,.82)', borderRadius: 40, padding: '14px 32px 16px'}}>Sistema real de Ceyba · datos de ejemplo</span></div>}
       {fin > 0 && (
         <div style={{position: 'absolute', left: 0, right: 0, top: 108, textAlign: 'center', opacity: fin, transform: `translateY(${(1 - fin) * -40}px)`, color: '#fff', textShadow: '0 6px 26px rgba(60,36,12,.65)', fontFamily: SANS}}>
@@ -80,7 +81,7 @@ export const Cemento: React.FC<{audio?: boolean}> = ({audio}) => {
             <span style={{fontWeight: 700, fontSize: 112, letterSpacing: -4.6}}>Ítera</span>
           </div>
           <div style={{fontWeight: 700, fontSize: 62, letterSpacing: -2.2, marginTop: -4}}>Sistemas a medida</div>
-          <div style={{position: 'absolute', left: 215, width: 650, top: 1100, background: NARANJA, borderRadius: 60, padding: '20px 48px 24px', fontWeight: 800, fontSize: 70, letterSpacing: -2.4, textShadow: 'none', boxShadow: '0 18px 34px rgba(80,40,10,.4)', transform: `scale(${tw(t, Q.cierre + 0.35, Q.cierre + 0.65, 0.7, 1, E.back)})`}}>Escribinos «obra»</div>
+          <div style={{position: 'absolute', left: 190, width: 700, whiteSpace: 'nowrap', top: 1110, background: NARANJA, borderRadius: 60, padding: '20px 48px 24px', fontWeight: 800, fontSize: 70, letterSpacing: -2.4, textShadow: 'none', boxShadow: '0 18px 34px rgba(80,40,10,.4)', transform: `scale(${tw(t, Q.cierre + 0.35, Q.cierre + 0.65, 0.7, 1, E.back)})`}}>Escribinos «obra»</div>
         </div>
       )}
       {audio && <><Audio src={staticFile(`${D}/fx.wav`)} />{Object.entries(Q.voz).map(([v, a]) => <Sequence key={v} from={Math.round((a as number) * 24)}><Audio src={staticFile(`locucion/cemento/${v}.wav`)} /></Sequence>)}</>}

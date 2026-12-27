@@ -2069,10 +2069,14 @@
    "creado": "2026-12-27",
    "id": "2027-01-13-reel",
    "publicado": null,
-   "portada": null,
+   "portada": "queue/2027-01-13/portada.jpg",
    "descripcion": "Todo negocio tiene un Raúl. 🔩\n\nEs quien sabe dónde está cada cosa. Funciona perfecto, hasta que sale a almorzar.\n\nNo hace falta cambiar a Raúl. Hace falta que lo que sabe esté anotado: un número en cada cajón, y ese número cargado en el sistema. El que atiende lo busca y va derecho.\n\nEmpezá por los diez productos que más te piden.\n\nEtiquetá al Raúl de tu negocio. 👇\n\n#ferreteria #comerciantes #stock #negocios #iteraconsultora",
    "locucion": "Un tornillo raro. Dos ferreterías. ¡Arranca el reloj! En la de arriba, el que sabe dónde está es Raúl. Y Raúl salió a almorzar. Acá no. Acá tampoco. Acá hay... bisagras. En la de abajo lo buscan en la pantalla: cajón doscientos catorce. Listo. No es memoria. Es un número en cada cajón, y ese número en el sistema. ¿Y en tu local? ¿Está anotado... o lo sabe Raúl?",
-   "revision": null
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-27 11:54",
+    "nota": "Vista la hoja completa y comparada con la referencia: rótulos legibles, relojes coherentes, sin cuadros negros, voz 20 dB sobre la música"
+   }
   },
   {
    "titulo": "140 bolsas de cemento",
@@ -2124,10 +2128,14 @@
    "creado": "2026-12-27",
    "id": "2027-01-14-reel",
    "publicado": null,
-   "portada": null,
+   "portada": "queue/2027-01-14/portada.jpg",
    "descripcion": "Ciento cuarenta bolsas de cemento. ¿Quién las pidió? ¿Para qué obra? ¿Cuánto salieron? 🏗️\n\nEs parte del sistema que hicimos para Ceyba, una constructora: cada compra queda unida a quien la pidió, a la obra y a su precio. Tocás la orden y está todo.\n\nLo que ves es la demo, con datos de ejemplo.\n\nSi en tu empresa la respuesta es «preguntale a Martín», escribinos «obra» y lo charlamos.\n\n#construccion #constructoras #sistemasdegestion #pymes #iteraconsultora",
    "locucion": "Ciento cuarenta bolsas de cemento. ¿Quién las pidió? ¿Para qué obra? ¿Cuánto salieron? En muchas empresas, eso son cuatro llamados y un cuaderno. En el sistema que hicimos para Ceyba, una constructora, es un toque. Las pidió el equipo de obra. Son para el Complejo Lomas. Salieron un millón seiscientos cincuenta y dos mil. ¿Y vos? ¿A cuántos tenés que llamar para saberlo?",
-   "revision": null
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-27 12:08",
+    "nota": "Vista la hoja completa y comparada con la referencia: pantalla real con rótulo de datos de ejemplo, sin tramos quietos ni cuadros negros, voz 18 dB sobre la música"
+   }
   },
   {
    "fecha": "2027-01-15",

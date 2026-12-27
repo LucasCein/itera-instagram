@@ -1,0 +1,14 @@
+{
+ "video": "a0e8956e36ba6b04",
+ "aprobado": true,
+ "fecha": "2026-12-27 12:08",
+ "nota": "Vista la hoja completa y comparada con la referencia: pantalla real con rótulo de datos de ejemplo, sin tramos quietos ni cuadros negros, voz 18 dB sobre la música",
+ "medidas": {
+  "duracion": 21.58,
+  "cuadros": 24.0,
+  "volumen": -15.4,
+  "pico": -1.3
+ },
+ "errores": [],
+ "avisos": []
+}
