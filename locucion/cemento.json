@@ -1,0 +1,31 @@
+{
+  "voice": "Puck",
+  "style": "Tono de documental ágil, curioso y directo, con peso; las preguntas suenan a apuro de oficina, y las respuestas salen simples y rápidas, casi con alivio. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {
+      "id": "b1",
+      "text": "Ciento cuarenta bolsas de cemento."
+    },
+    {
+      "id": "b2",
+      "text": "¿Quién las pidió? ¿Para qué obra? ¿Cuánto salieron?"
+    },
+    {
+      "id": "b3",
+      "text": "En muchas empresas, eso son cuatro llamados y un cuaderno."
+    },
+    {
+      "id": "b4",
+      "text": "En el sistema que hicimos para Ceyba, una constructora, es un toque."
+    },
+    {
+      "id": "b5",
+      "text": "Las pidió el equipo de obra. Son para el Complejo Lomas. Salieron un millón seiscientos cincuenta y dos mil."
+    },
+    {
+      "id": "b6",
+      "text": "¿Y vos? ¿A cuántos tenés que llamar para saberlo?"
+    }
+  ],
+  "version": 1
+}
