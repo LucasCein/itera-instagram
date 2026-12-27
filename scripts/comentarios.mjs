@@ -27,14 +27,19 @@ const huella = (id) => createHash('sha256').update(id).digest('hex').slice(0, 16
 
 const respondidos = new Set(existsSync(RESPONDIDOS) ? JSON.parse(readFileSync(RESPONDIDOS, 'utf8')) : []);
 const desde = Date.now() - 7 * 864e5;
-const medios = (await api(`${IG_USER_ID}/media`, {fields: 'id,comments_count', limit: '30'})).data.filter((m) => m.comments_count > 0);
+const medios = (await api(`${IG_USER_ID}/media`, {fields: 'id,timestamp,comments_count', limit: '30'})).data.filter((m) => m.comments_count > 0);
 let [leidos, mandados, fallidos] = [0, 0, 0];
 for (const m of medios) {
+  const dia = new Date(Date.parse(m.timestamp) - 3 * 36e5).toISOString().slice(0, 10); // fecha de Argentina
+  const valen = palabras.filter((p) => !p.dias || p.dias.includes(dia));
+  if (!valen.length) continue;
   const {data} = await api(`${m.id}/comments`, {fields: 'id,text,timestamp,from', limit: '50'});
   for (const c of data) {
     leidos++;
     if (Date.parse(c.timestamp) < desde || c.from?.id === IG_USER_ID || respondidos.has(huella(c.id))) continue;
-    const p = palabras.find((x) => limpiar(c.text).includes(limpiar(x.palabra)));
+    // Solo comentarios cortos: «¡qué linda obra hicieron el año pasado!» no es un pedido.
+    const texto = limpiar(c.text);
+    const p = texto.trim().split(' ').length <= 5 && valen.find((x) => texto.includes(limpiar(x.palabra)));
     if (!p) continue;
     try {
       await api(`${IG_USER_ID}/messages`, {}, {recipient: {comment_id: c.id}, message: {text: p.mensaje}});

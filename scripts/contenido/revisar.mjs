@@ -1,7 +1,7 @@
 // Control del plan de Reels: variedad, mezcla y puntaje (reglas en estrategia/; números en estrategia/config.json).
 //   node scripts/contenido/revisar.mjs            revisa historial + plan y regenera PLAN-30-DIAS.md
 //   node scripts/contenido/revisar.mjs --ultimas  muestra las últimas 20 producciones
-import {writeFileSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {cfg, leer, parecido, puntos, raiz} from './comun.mjs';
 
 // Lo descartado (por ejemplo, los Reels de las 19:00 desde el 26/12/2026) queda en el historial pero no cuenta.
@@ -163,6 +163,16 @@ writeFileSync(raiz + 'PLAN-30-DIAS.md', [
   '| Día | Video | Pilar | Serie o sección | Formato | Técnica | Ritmo | Idea | Cierre | Puntos |', '|---|---|---|---|---|---|---|---|---|---|',
   ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${p.pilar} | ${[p.serie, p.seccion].filter(Boolean).join(' · ')} | ${p.formato ?? ''} | ${p.tecnica ?? ''} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto}${p.personaje ? ` (con ${p.personaje === 'loop' ? 'Loop' : p.personaje === 'duo' ? 'el presentador y Loop' : 'el presentador'})` : ''} | ${p.cta} | ${puntos(p)} |`), '',
 ].join('\n'));
+
+// Toda pieza que pide comentar una palabra tiene su respuesta automática cargada (comentarios.json).
+const respuestas = leer('comentarios.json').palabras;
+for (const d of readdirSync(raiz + 'queue').filter((x) => x >= '2026-12-28')) for (const t of ['reel.txt', 'post.txt']) {
+  const f = `${raiz}queue/${d}/${t}`;
+  if (!existsSync(f)) continue;
+  for (const [, palabra] of readFileSync(f, 'utf8').matchAll(/coment[áa](?:me|nos)? «([^»]+)»/gi)) {
+    if (!respuestas.some((r) => r.palabra === palabra.toLowerCase() && r.dias?.includes(d))) errores.push(`${d} ${t}: pide comentar «${palabra}» y no hay respuesta en comentarios.json`);
+  }
+}
 
 avisos.forEach((a) => console.log('aviso: ' + a));
 errores.forEach((e) => console.log('ERROR: ' + e));
