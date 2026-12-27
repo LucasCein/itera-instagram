@@ -1,6 +1,44 @@
 {
- "_leer": "Palabras que, comentadas en un Reel o publicación, reciben un mensaje privado (scripts/comentarios.mjs). «activo» en false: no se manda nada. «prueba» solo funciona a pedido, desde vista-previa.txt.",
+ "_leer": "Palabras que, comentadas en una pieza, reciben un mensaje privado (scripts/comentarios.mjs). «dias»: piezas en las que vale. «activo» en false: no se manda. «prueba» solo funciona a pedido, desde vista-previa.txt.",
  "palabras": [
-  {"palabra": "prueba itera", "activo": false, "prueba": true, "mensaje": "¡Hola! Esta es una prueba del mensaje automático de Ítera. Si te llegó, funciona 🙌"}
+  {
+   "palabra": "mayorista",
+   "dias": [
+    "2026-12-28"
+   ],
+   "activo": false,
+   "mensaje": "¡Hola! Gracias por comentar 🙌 Hacemos tiendas online que pasan solas a precio mayorista, como la del video. Para contarte cómo sería la tuya: ¿qué vendés y desde qué cantidad hacés precio? Este primer mensaje es automático; lo que nos contestes lo leemos nosotros."
+  },
+  {
+   "palabra": "encargos",
+   "dias": [
+    "2026-12-29"
+   ],
+   "activo": false,
+   "mensaje": "¡Hola! Gracias por comentar 🙌 Hacemos páginas donde el cliente elige qué quiere, cuánto y para cuándo, y a vos te llega la lista ordenada. Para contarte cómo sería la tuya: ¿qué vendés y por dónde te piden hoy? Este primer mensaje es automático; lo que nos contestes lo leemos nosotros."
+  },
+  {
+   "palabra": "obra",
+   "dias": [
+    "2026-12-30",
+    "2027-01-14"
+   ],
+   "activo": false,
+   "mensaje": "¡Hola! Gracias por comentar 🙌 Hacemos sistemas para constructoras: compras, remitos y stock de cada obra en un solo lugar. Para pensarlo con tu caso: ¿cuántas obras manejás y dónde anotás las compras hoy? Este primer mensaje es automático; lo que nos contestes lo leemos nosotros."
+  },
+  {
+   "palabra": "club",
+   "dias": [
+    "2027-01-10"
+   ],
+   "activo": false,
+   "mensaje": "¡Hola! Gracias por comentar 🙌 Hacemos sistemas para gimnasios y clubes: cuotas, avisos de vencimiento y asistencia. Para contarte cómo sería el tuyo: ¿cuántos socios tenés y cómo llevás las cuotas hoy? Este primer mensaje es automático; lo que nos contestes lo leemos nosotros."
+  },
+  {
+   "palabra": "prueba itera",
+   "activo": false,
+   "prueba": true,
+   "mensaje": "¡Hola! Esta es una prueba del mensaje automático de Ítera. Si te llegó, funciona 🙌"
+  }
  ]
 }

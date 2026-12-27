@@ -20,6 +20,11 @@ historia lo pide; el límite es 60. Los de más de 35 necesitan un giro antes de
 Pregunta, reflexión, remate, invitación a seguir, guardar, mandárselo a alguien, solución, consulta, o **ningún pedido** (`ninguno`). La marca
 no siempre es un logo final: puede ser la vidriera, una etiqueta o la caja que aparece en la escena. Nunca un anuncio pegado en los últimos segundos.
 
+**Comentá una palabra (Lucas, 27/12/2026: «Quiero que en cada video que pida mandar algún mensaje en los comentarios pase lo del mensaje
+automático»).** Si una pieza pide una palabra, el texto dice «Comentá «palabra» y te escribimos por privado» y la palabra se carga en
+`comentarios.json` con su día y su mensaje: qué hacemos, una pregunta fácil de contestar y el aviso de que el primer mensaje es automático. Sin
+precios ni cosas gratis que Lucas no haya aprobado. Solo cuando el cierre es `consulta`; en TikTok y Shorts no hay respuesta automática y se dice «escribinos».
+
 ## Guiones (Lucas, 22/12/2026)
 
 - **Dinámicos** (`guion: dinamico`, al menos la mitad): como los primeros Reels, con la calidad nueva. Pregunta o dato en los

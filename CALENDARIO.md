@@ -11,7 +11,7 @@ Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 p
 | jue 24-12 | **Regalate tiempo**<br>software: a medida · publicado |  | 12:00 historia ✓<br>19:00 historia ✓ |
 | vie 25-12 | **Tu vidriera no cierra**<br>ecommerce: ventas fuera de horario · publicado |  | 12:00 historia ✓<br>19:00 historia ✓ |
 | sáb 26-12 | **No puedo atender**<br>automatización: consultas · publicado |  | 12:00 historia ✓<br>19:00 historia ✓ |
-| dom 27-12 | **Qué pasa cuando tocás «Pagar»**<br>ecommerce: integraciones de pagos · publicado |  | 9:00 ¿Cuál te hicieron mil veces? ✓<br>12:00 El único que descansa en serio ✓<br>19:00 Tres cosas para mirar en tu página |
+| dom 27-12 | **Qué pasa cuando tocás «Pagar»**<br>ecommerce: integraciones de pagos · publicado |  | 9:00 ¿Cuál te hicieron mil veces? ✓<br>12:00 El único que descansa en serio ✓<br>19:00 Tres cosas para mirar en tu página ✓ |
 | lun 28-12 | **La cuarta gorra**<br>ecommerce: catálogo mayorista · programado | **El cliente fantasma**<br>carrusel, educacion · programado | 9:00 Lunes: ¿qué abrís primero?<br>12:00 La tienda de KHAM en la mano<br>19:00 Entró alguien a tu negocio<br>21:00 Son las 23:40 (a mano) |
 | mar 29-12 | **Bruno tiene una panadería**<br>ecommerce: pedidos anticipados · programado |  | 12:00 Así nació el fantasma<br>19:00 El cartel del WhatsApp<br>19:00 Mensaje de ausencia, paso a paso<br>19:00 Copiate este texto |
 | mié 30-12 | **Obra de papel**<br>software: compras y proveedores · programado | **Una constructora en seis pulgadas**<br>carrusel, tecnologia · programado<br>acompaña a 2026-12-30-reel | 9:00 El mismo pedido<br>12:00 Lo que no se ve de una obra<br>19:00 Diez minutos por día<br>19:00 Una tarde entera<br>21:00 ¿Qué te frena la página? (a mano) |
