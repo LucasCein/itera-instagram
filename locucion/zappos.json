@@ -1,0 +1,31 @@
+{
+  "voice": "Puck",
+  "style": "Narrador de investigación, intrigante y con humor seco; baja la voz en los datos, acelera en la jugada y termina con un consejo claro, de igual a igual. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Vendía zapatos. No tenía ni un par."
+    },
+    {
+      "id": "h2",
+      "text": "Mil novecientos noventa y nueve. Nick Suínmern entra a una zapatería, les saca fotos a los pares y los publica en internet."
+    },
+    {
+      "id": "h3",
+      "text": "Si alguien compraba uno, volvía al local, lo pagaba a precio completo y lo mandaba."
+    },
+    {
+      "id": "h4",
+      "text": "Ganancia: ninguna. Pero quería saber una sola cosa: si la gente compraba zapatos sin probárselos."
+    },
+    {
+      "id": "h5",
+      "text": "Compraban. Esa página terminó siendo Zapos, y en dos mil nueve la compró Amazon."
+    },
+    {
+      "id": "h6",
+      "text": "Antes de llenar el depósito, publicá tres fotos, por encargo. Y mirá quién pregunta."
+    }
+  ],
+  "version": 1
+}
