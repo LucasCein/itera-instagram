@@ -1,0 +1,6 @@
+{
+ "_leer": "Palabras que, comentadas en un Reel o publicación, reciben un mensaje privado (scripts/comentarios.mjs). «activo» en false: no se manda nada. «prueba» solo funciona a pedido, desde vista-previa.txt.",
+ "palabras": [
+  {"palabra": "prueba itera", "activo": false, "prueba": true, "mensaje": "¡Hola! Esta es una prueba del mensaje automático de Ítera. Si te llegó, funciona 🙌"}
+ ]
+}

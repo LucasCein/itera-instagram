@@ -2,6 +2,7 @@ name: Vista previa (sin publicar)
 
 # Cambiar vista-previa.txt arma un Reel con voz SIN publicarlo y lo deja en la rama previews.
 # Formato del archivo (una línea): DIA TURNO [FORMATO]   ej: 2026-12-16 noche guia
+# «comentarios» manda la respuesta de prueba a quien comentó «prueba itera» (comentarios.json).
 # «portadas [DIA…]» en cambio le hace validar a Instagram cada Reel con su portada (sin días: toda la cola).
 on:
   push:
@@ -30,15 +31,21 @@ jobs:
           IG_USER_ID: '17841446735165840'
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: node scripts/validar-portadas.mjs ${PEDIDO#portadas}
+      - name: Probar la respuesta por privado a comentarios
+        if: startsWith(env.PEDIDO, 'comentarios')
+        env:
+          IG_USER_ID: '17841446735165840'
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: node scripts/comentarios.mjs --prueba
       - name: Leer pedido
-        if: ${{ !startsWith(env.PEDIDO, 'portadas') }}
+        if: ${{ !startsWith(env.PEDIDO, 'portadas') && !startsWith(env.PEDIDO, 'comentarios') }}
         run: |
           read DAY SLOT FORMAT < vista-previa.txt
           echo "DAY=$DAY" >> $GITHUB_ENV
           echo "SLOT=$SLOT" >> $GITHUB_ENV
           echo "FORMAT=$FORMAT" >> $GITHUB_ENV
       - name: Armar sin publicar
-        if: ${{ !startsWith(env.PEDIDO, 'portadas') }}
+        if: ${{ !startsWith(env.PEDIDO, 'portadas') && !startsWith(env.PEDIDO, 'comentarios') }}
         env:
           AUTO_PUBLISH: 'false'
           IG_USER_ID: '17841446735165840'
@@ -47,7 +54,7 @@ jobs:
           GEMINI_VOICE: ${{ vars.GEMINI_VOICE }}
         run: node scripts/daily.mjs
       - name: Probar el permiso de métricas (no guarda nada)
-        if: ${{ !startsWith(env.PEDIDO, 'portadas') }}
+        if: ${{ !startsWith(env.PEDIDO, 'portadas') && !startsWith(env.PEDIDO, 'comentarios') }}
         continue-on-error: true
         env:
           IG_USER_ID: '17841446735165840'
