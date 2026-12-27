@@ -27,6 +27,10 @@ import {Luz, LUZ_DUR} from './estudio/luz/Luz';
 import {Zapatos, ZAPATOS_DUR} from './estudio/zapatos/Zapatos';
 import {Plato, PLATO_DUR} from './estudio/plato/Plato';
 import {Cuaderno, CUADERNO_DUR} from './estudio/cuaderno/Cuaderno';
+import {Palitos, PALITOS_DUR} from './estudio/palitos/Palitos';
+import {Cemento, CEMENTO_DUR} from './estudio/cemento/Cemento';
+import {Raul, RAUL_DUR} from './estudio/raul/Raul';
+import {Zappos, ZAPPOS_DUR} from './estudio/zappos/Zappos';
 import {Migracion, MIGRACION_DUR} from './estudio/migracion/Migracion';
 import {Pagar, PAGAR_DUR} from './estudio/pagar/Pagar';
 import {Mesa, MESA_DUR} from './estudio/mesa/Mesa';
@@ -127,6 +131,10 @@ export const Root = () => (
     <Composition id="Luz" component={Luz} width={1080} height={1920} fps={24} durationInFrames={LUZ_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Zapatos" component={Zapatos} width={1080} height={1920} fps={24} durationInFrames={ZAPATOS_DUR} defaultProps={{withAudio: true}} />
     <Composition id="Cuaderno" component={Cuaderno} width={1080} height={1920} fps={24} durationInFrames={CUADERNO_DUR} />
+    <Composition id="Palitos" component={Palitos} width={1080} height={1920} fps={24} durationInFrames={PALITOS_DUR} />
+    <Composition id="Cemento" component={Cemento} width={1080} height={1920} fps={24} durationInFrames={CEMENTO_DUR} />
+    <Composition id="Raul" component={Raul} width={1080} height={1920} fps={24} durationInFrames={RAUL_DUR} />
+    <Composition id="Zappos" component={Zappos} width={1080} height={1920} fps={24} durationInFrames={ZAPPOS_DUR} />
     <Composition id="Migracion" component={Migracion} width={1080} height={1920} fps={24} durationInFrames={MIGRACION_DUR} />
     <Composition id="Pagar" component={Pagar} width={1080} height={1920} fps={24} durationInFrames={PAGAR_DUR} />
     <Composition id="Mesa" component={Mesa} width={1080} height={1920} fps={24} durationInFrames={MESA_DUR} defaultProps={{withAudio: true}} />

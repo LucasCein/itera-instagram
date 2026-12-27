@@ -1289,54 +1289,6 @@
    }
   },
   {
-   "titulo": "Dos peluquerías, un feriado",
-   "pilar": "demostracion",
-   "serie": "Dos negocios, dos destinos",
-   "formato": "comparacion",
-   "concepto": "La misma tarde de feriado en dos peluquerías: en una el teléfono suena sobre la mesa del asado; en la otra los turnos se acomodan solos mientras se da vuelta la carne",
-   "gancho": "Dos dueñas, un asado. Un teléfono que no para",
-   "puntaje": {
-    "gancho": 16,
-    "retencion": 16,
-    "relevancia": 19,
-    "originalidad": 11,
-    "compartible": 13,
-    "audiovisual": 8
-   }
-  },
-  {
-   "titulo": "Dos ferreterías y un tornillo",
-   "pilar": "entretenimiento",
-   "serie": "Dos negocios, dos destinos",
-   "formato": "comparacion",
-   "concepto": "El mismo tornillo raro buscado en dos ferreterías: recorrido de laberinto contra línea recta, en vista aérea",
-   "gancho": "Un tornillo. Dos ferreterías. Arranca el reloj",
-   "puntaje": {
-    "gancho": 18,
-    "retencion": 18,
-    "relevancia": 17,
-    "originalidad": 12,
-    "compartible": 11,
-    "audiovisual": 9
-   }
-  },
-  {
-   "titulo": "Si esta pileta fuera nuestra",
-   "pilar": "demostracion",
-   "serie": "Si este negocio fuera nuestro",
-   "formato": "desafio",
-   "concepto": "Un club de barrio en enero: carnets de cartón mojados, la revisación y la fila; se reemplaza una sola cosa",
-   "gancho": "Un carnet de cartón, una pileta y un problema obvio",
-   "puntaje": {
-    "gancho": 17,
-    "retencion": 15,
-    "relevancia": 15,
-    "originalidad": 13,
-    "compartible": 12,
-    "audiovisual": 9
-   }
-  },
-  {
    "titulo": "Caso 002: el turno de las 17",
    "pilar": "entretenimiento",
    "serie": "La venta que nunca ocurrió",
@@ -1384,22 +1336,6 @@
     "originalidad": 13,
     "compartible": 14,
     "audiovisual": 9
-   }
-  },
-  {
-   "titulo": "Leé esto como lo lee tu cliente",
-   "pilar": "educacion",
-   "serie": "La tecnología que no estás aprovechando",
-   "formato": "cliente",
-   "concepto": "La página de un negocio vista con el celular al sol, con una mano y 4 % de batería",
-   "gancho": "4 % de batería, el sol de frente y una sola mano",
-   "puntaje": {
-    "gancho": 17,
-    "retencion": 16,
-    "relevancia": 19,
-    "originalidad": 13,
-    "compartible": 12,
-    "audiovisual": 8
    }
   },
   {
