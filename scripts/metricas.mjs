@@ -83,8 +83,10 @@ for (const m of medios) {
   // El corte más alto que ya cumplió. Lo publicado antes de empezar a medir entra una sola vez, con sus horas reales.
   const corte = [...config.metricas.cortesHoras].reverse().find((c) => h >= c);
   if (!corte || (hecho[m.id] ?? 0) >= corte) continue;
-  piezas.push({...m, tipo: tipoDe(m), corte, horas: Math.round(h), metricas: conBasicas(m, await medir(m.id, tipoDe(m)))});
-  hecho[m.id] = corte;
+  const metricas = conBasicas(m, await medir(m.id, tipoDe(m)));
+  piezas.push({...m, tipo: tipoDe(m), corte, horas: Math.round(h), metricas});
+  // Sin estadísticas (falta de permiso o falla) el corte no se da por hecho: se vuelve a medir en la próxima corrida.
+  if (metricas.reach !== null && metricas.reach !== undefined) hecho[m.id] = corte;
 }
 // Las historias desaparecen a las 24 h: se guarda la última foto antes de que se vayan (hay corridas a la mañana, al mediodía y a la noche).
 for (const m of historias) {
