@@ -36,12 +36,9 @@
   },
   {
    "palabra": "prueba itera",
-   "activo": true,
+   "activo": false,
    "prueba": true,
-   "mensaje": "¡Hola! Esta es una prueba del mensaje automático de Ítera. Si te llegó, funciona 🙌",
-   "dias": [
-    "2026-12-27"
-   ]
+   "mensaje": "¡Hola! Esta es una prueba del mensaje automático de Ítera. Si te llegó, funciona 🙌"
   }
  ]
 }
