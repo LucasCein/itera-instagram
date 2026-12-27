@@ -47,7 +47,7 @@ def bolsa(n, base, banda, texto=None, tinta='#FFFFFF'):
                 if b[2] - b[0] < 980:
                     break
                 px -= 10
-            centrado(d, W, 640 + i * 520, t, f, tinta)
+            centrado(d, W, 680 + i * 460, t, f, tinta)
         centrado(d, W, 235, 'CEMENTO PORTLAND', fuente('anton', 74), '#3A322A')
         centrado(d, W, 1570, '50 kg', fuente('anton', 90), '#3A322A')
     else:
