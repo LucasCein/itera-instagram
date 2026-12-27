@@ -1,0 +1,1 @@
+{"nombre": "cemento", "script": "scripts/estudio/cemento.py", "antes": ["python scripts/estudio/cemento_tex.py"], "total": 518, "partes": 6, "w": 810, "h": 1440, "samples": 20}

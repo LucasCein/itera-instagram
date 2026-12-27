@@ -1,0 +1,14 @@
+{
+ "video": "a4e7eae662464b77",
+ "aprobado": true,
+ "fecha": "2026-12-27 11:32",
+ "nota": "Vista la hoja completa y comparada con la referencia: preguntas legibles, los palitos se cuentan, voz 18 dB sobre la música",
+ "medidas": {
+  "duracion": 16.79,
+  "cuadros": 24.0,
+  "volumen": -15.7,
+  "pico": -1.5
+ },
+ "errores": [],
+ "avisos": []
+}

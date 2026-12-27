@@ -8,11 +8,10 @@ Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 p
 
 | Día | Reel | Publicación | Historias |
 |---|---|---|---|
-| mié 23-12 | **Hecha a mano**<br>web: diseño a medida · publicado |  | 12:00 historia ✓<br>19:00 historia ✓ |
 | jue 24-12 | **Regalate tiempo**<br>software: a medida · publicado |  | 12:00 historia ✓<br>19:00 historia ✓ |
 | vie 25-12 | **Tu vidriera no cierra**<br>ecommerce: ventas fuera de horario · publicado |  | 12:00 historia ✓<br>19:00 historia ✓ |
-| sáb 26-12 | **No puedo atender**<br>automatización: consultas · programado |  | 12:00 historia<br>19:00 historia |
-| dom 27-12 | **Qué pasa cuando tocás «Pagar»**<br>ecommerce: integraciones de pagos · programado |  | 9:00 ¿Cuál te hicieron mil veces?<br>12:00 El único que descansa en serio<br>19:00 Tres cosas para mirar en tu página |
+| sáb 26-12 | **No puedo atender**<br>automatización: consultas · publicado |  | 12:00 historia ✓<br>19:00 historia ✓ |
+| dom 27-12 | **Qué pasa cuando tocás «Pagar»**<br>ecommerce: integraciones de pagos · programado |  | 9:00 ¿Cuál te hicieron mil veces? ✓<br>12:00 El único que descansa en serio<br>19:00 Tres cosas para mirar en tu página |
 | lun 28-12 | **La cuarta gorra**<br>ecommerce: catálogo mayorista · programado | **El cliente fantasma**<br>carrusel, educacion · programado | 9:00 Lunes: ¿qué abrís primero?<br>12:00 La tienda de KHAM en la mano<br>19:00 Entró alguien a tu negocio<br>21:00 Son las 23:40 (a mano) |
 | mar 29-12 | **Bruno tiene una panadería**<br>ecommerce: pedidos anticipados · programado |  | 12:00 Así nació el fantasma<br>19:00 El cartel del WhatsApp<br>19:00 Mensaje de ausencia, paso a paso<br>19:00 Copiate este texto |
 | mié 30-12 | **Obra de papel**<br>software: compras y proveedores · programado | **Una constructora en seis pulgadas**<br>carrusel, tecnologia · programado<br>acompaña a 2026-12-30-reel | 9:00 El mismo pedido<br>12:00 Lo que no se ve de una obra<br>19:00 Diez minutos por día<br>19:00 Una tarde entera<br>21:00 ¿Qué te frena la página? (a mano) |
@@ -29,10 +28,10 @@ Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 p
 | dom 10-01 | **Lo pesado**<br>software: cuotas y socios · programado |  |  |
 | lun 11-01 | **El plato que se enfría**<br>comunidad: la vida en el local · programado | **Tu ficha de Google, renglón por renglón**<br>carrusel, educacion · aprobado |  |
 | mar 12-01 | **Tu cuaderno**<br>ecommerce: productos personalizados · programado |  |  |
-| mié 13-01 |  | **Un cuaderno, 4 decisiones**<br>carrusel, tecnologia · programado<br>acompaña a 2027-01-12-reel |  |
-| jue 14-01 |  |  |  |
-| vie 15-01 | **La pregunta repetida**<br>idea práctica: respuestas frecuentes · aprobado | **Se busca**<br>imagen, venta · aprobado |  |
-| sáb 16-01 | **Vendía zapatos que no tenía**<br>ecommerce: probar antes de invertir · aprobado |  |  |
+| mié 13-01 | **Lo sabe Raúl**<br>sistema: stock y ubicaciones · programado | **Un cuaderno, 4 decisiones**<br>carrusel, tecnologia · programado<br>acompaña a 2027-01-12-reel |  |
+| jue 14-01 | **140 bolsas de cemento**<br>software: compras y gestión por obra · programado |  |  |
+| vie 15-01 | **La pregunta repetida**<br>idea práctica: respuestas frecuentes · programado | **Se busca**<br>imagen, venta · aprobado |  |
+| sáb 16-01 | **Vendía zapatos que no tenía**<br>ecommerce: probar antes de invertir · programado |  |  |
 | dom 17-01 | **La copia de la llave**<br>comunidad: crecer con otros · aprobado |  |  |
 | lun 18-01 | **La cuadra 1: La contraseña**<br>software: accesos ordenados · aprobado | **El cajón del WhatsApp**<br>carrusel, educacion · aprobado |  |
 | mar 19-01 | **El turno de las diez**<br>comunidad: clases y turnos · aprobado |  |  |
@@ -41,12 +40,12 @@ Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 p
 | vie 22-01 | **Memorias de una caja**<br>comunidad: el trabajo que no se ve · aprobado | **Cuatro cosas que hacemos**<br>carrusel, venta · aprobado |  |
 | sáb 23-01 | **¿Cómo le cobro sin quedar mal?**<br>idea práctica: cobranzas · aprobado | **Horóscopo del comerciante**<br>imagen, humor · aprobado |  |
 | dom 24-01 | **Domingo, 21:15**<br>comunidad: la vida en casa · aprobado |  |  |
+| lun 25-01 | **La cuadra 2: El sistema de Nico**<br>software: hecho a medida del local · aprobado | **Anatomía de un botón**<br>carrusel, educacion · aprobado |  |
 
 ## Qué cuenta cada Reel
 
 Para que la publicación y las historias lo acompañen con otro ángulo, sin repetir su frase ni su escena.
 
-- **sáb 26-12 · No puedo atender** (2026-12-26-reel · centros de estética): Documental de naturaleza susurrado: el teléfono de un salón migra a fuerza de vibrar, llega al borde, cae al agua y sigue sonando. *Idea que deja:* Contestar mensajes también es trabajo, aunque nadie lo cuente.
 - **dom 27-12 · Qué pasa cuando tocás «Pagar»** (2026-12-27-reel · comercios minoristas): La compra es un ticket con patas que sale corriendo del botón: dos puertas, un sello y la vuelta con el sí; con el no, nada se anota. *Idea que deja:* Recién con el sí se anota el pedido y baja el stock.
 - **lun 28-12 · La cuarta gorra** (2026-12-28-reel · mayoristas): Caen tres gorras; con la cuarta se dan vuelta todas las etiquetas: la función real de la tienda de KHAM contada como un truco. *Idea que deja:* Combinás cuatro o más y pasás sin preguntar a precio mayorista.
 - **mar 29-12 · Bruno tiene una panadería** (2026-12-29-reel · restaurantes y panaderías): Un panadero de ejemplo hornea de madrugada y contesta pedidos con las manos llenas de harina; con una página de encargos, el pan ya sale con nombre. *Idea que deja:* Los encargos llegan ordenados y vos seguís horneando.
@@ -64,6 +63,8 @@ Para que la publicación y las historias lo acompañen con otro ángulo, sin rep
 - **dom 10-01 · Lo pesado** (2027-01-10-reel · gimnasios y clubes): Una barra se carga con discos que dicen cuotas, altas, asistencias; al sacarlos se levanta con un dedo. *Idea que deja:* Lo pesado tiene que estar en la barra, no en la administración.
 - **lun 11-01 · El plato que se enfría** (2027-01-11-reel · comercios minoristas): Un plato de milanesa con puré arriba del mostrador a las 14:10. Suena la puerta, se tapa; suena de nuevo, se tapa; a las 16:40 se come frío y de parado, mirando la vereda. *Idea que deja:* Si alguna vez almorzaste a las cinco de la tarde, esto es para vos.
 - **mar 12-01 · Tu cuaderno** (2027-01-12-reel · marcas de producto): Un cuaderno de discos estalla en el aire y se vuelve a armar con lo que elige el cliente: hojas, tapa y un dibujo propio; la tienda real de Curnuta en el teléfono y la notebook. *Idea que deja:* Si se arma a gusto del cliente, también se puede elegir y comprar solo.
+- **mié 13-01 · Lo sabe Raúl** (2027-01-13-reel · ferreterías y comercios con mucho stock): Dos maquetas de ferretería buscan el mismo tornillo: en la de arriba el que sabe dónde está salió a almorzar y el ovillo rojo se enreda entre cajones; en la de abajo lo buscan en la pantalla y el hilo queda recto. *Idea que deja:* No es memoria: es un número en cada cajón, y ese número en el sistema.
+- **jue 14-01 · 140 bolsas de cemento** (2027-01-14-reel · constructoras y empresas con compras): Ciento cuarenta bolsas caen contadas sobre dos pallets; tres traen impresas las preguntas que nadie sabe contestar, y el sistema de Ceyba las responde con un toque (demo con datos de ejemplo). *Idea que deja:* Cada compra unida a quien la pidió, a la obra y a su precio.
 - **vie 15-01 · La pregunta repetida** (2027-01-15-reel · pymes): Una semana haciendo palitos en un papel cada vez que te preguntan lo mismo; las tres con más palitos van fijadas en tu perfil y en las respuestas rápidas. *Idea que deja:* Anotá qué te preguntan siete días y contestalo una sola vez.
 - **sáb 16-01 · Vendía zapatos que no tenía** (2027-01-16-reel · emprendedores que recién empiezan): Un hombre entra a una zapatería, le saca fotos a los pares y los publica en internet sin haber comprado ninguno: si alguien pedía uno, volvía y lo pagaba a precio completo. Así probó la idea que terminó siendo Zappos. *Idea que deja:* Antes de comprar mercadería, averiguá si alguien la quiere.
 - **dom 17-01 · La copia de la llave** (2027-01-17-reel · pymes en crecimiento): El cerrajero talla una copia de la llave del local: es para la primera persona que va a abrir cuando no estés. La viruta cae y el llavero pasa de una mano a otra. *Idea que deja:* Un día le das la llave a alguien y dormís igual.
@@ -74,3 +75,4 @@ Para que la publicación y las historias lo acompañen con otro ángulo, sin rep
 - **vie 22-01 · Memorias de una caja** (2027-01-22-reel · distribuidoras): Una caja narra en primera persona quién la armó, quién la cargó y quién la esperaba. *Idea que deja:* Detrás de cada paquete hay alguien que lo cerró con cuidado.
 - **sáb 23-01 · ¿Cómo le cobro sin quedar mal?** (2027-01-23-reel · empresas de servicios): Pongamos que Julián hizo el trabajo hace un mes y no le pagaron: borra y reescribe el mensaje veinte veces. Aparece uno corto, amable y con fecha, listo para copiar. *Idea que deja:* Cobrar no es molestar: decí cuánto, de qué trabajo y para cuándo.
 - **dom 24-01 · Domingo, 21:15** (2027-01-24-reel · pymes): La mesa de la cocina un domingo a la noche: de un lado las facturas de la semana, del otro los lápices de una nena que dibuja. Al guardar todo, una factura tiene un dibujo atrás: el local, con la familia en la puerta. *Idea que deja:* El negocio también se hace en la mesa de la cocina.
+- **lun 25-01 · La cuadra 2: El sistema de Nico** (2027-01-25-reel · comercios minoristas): Nico le automatiza el kiosco a Beba con una soga, dos baldes y un timbre. Funciona hermoso hasta que entra el segundo cliente. Beba atiende a los dos sin levantar la vista del cuaderno. *Idea que deja:* Antes de automatizar algo hay que mirar cómo trabaja el que atiende.

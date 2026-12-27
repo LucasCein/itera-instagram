@@ -1,0 +1,9 @@
+Ciento cuarenta bolsas de cemento. ¿Quién las pidió? ¿Para qué obra? ¿Cuánto salieron? 🏗️
+
+Es parte del sistema que hicimos para Ceyba, una constructora: cada compra queda unida a quien la pidió, a la obra y a su precio. Tocás la orden y está todo.
+
+Lo que ves es la demo, con datos de ejemplo.
+
+Si en tu empresa la respuesta es «preguntale a Martín», escribinos «obra» y lo charlamos.
+
+#construccion #constructoras #sistemasdegestion #pymes #iteraconsultora
