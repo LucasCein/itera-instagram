@@ -1,0 +1,15 @@
+Tu página web puede no ser tuya. 🏠
+
+En criollo:
+🏠 La página es la casa.
+📍 El dominio (tunegocio.com.ar) es la dirección. Va aparte.
+
+Si la dirección está a nombre de otro, o se vence y nadie la renueva, la casa sigue ahí. Pero nadie la encuentra. Y después de un tiempo, la puede registrar otra persona.
+
+Fijate hoy dos cosas:
+1. ¿A nombre de quién está? Tendría que estar a tu nombre o al de tu empresa.
+2. ¿Cuándo vence? Si termina en .ar, lo buscás en nic.ar.
+
+Guardalo, y mandáselo a alguien que tenga página.
+
+#paginaweb #dominio #emprendedoresargentinos #tecnologiaencriollo #pymesargentinas

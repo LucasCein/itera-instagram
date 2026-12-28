@@ -1,0 +1,31 @@
+{
+  "voice": "Puck",
+  "style": "Vendedor de sastrería elegante y seco, humor inglés, muy serio diciendo un disparate. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {
+      "id": "t1",
+      "text": "Esta panadería tiene un traje impecable."
+    },
+    {
+      "id": "t2",
+      "text": "El problema es que era de otro."
+    },
+    {
+      "id": "t3",
+      "text": "Le sobran mangas, le aprieta en la puerta, y el botón que más usa le quedó en la espalda."
+    },
+    {
+      "id": "t4",
+      "text": "Así se siente un sistema armado para cualquiera."
+    },
+    {
+      "id": "t5",
+      "text": "El que se adapta, sos vos."
+    },
+    {
+      "id": "t6",
+      "text": "Nosotros, primero, tomamos las medidas."
+    }
+  ],
+  "version": 1
+}

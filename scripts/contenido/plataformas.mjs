@@ -9,7 +9,8 @@ for (const dia of process.argv.slice(2)) {
   if (!existsSync(f)) { console.log(`${dia}: no hay reel.txt`); continue; }
   const original = readFileSync(f, 'utf8').trim();
   const tags = original.match(/#[\p{L}\d_]+/gu) ?? [];
-  const cuerpo = original.replace(/#[\p{L}\d_]+/gu, '').replace(/por DM/g, 'por mensaje').trim();
+  // La cuenta de Instagram del cliente no existe con ese nombre en otras redes: queda el nombre sin el @.
+  const cuerpo = original.replace(/ \(@[\w.]+\)/g, '').replace(/#[\p{L}\d_]+/gu, '').replace(/por DM/g, 'por mensaje').trim();
   const [gancho] = cuerpo.split('\n');
   writeFileSync(`${raiz}queue/${dia}/tiktok.txt`, `${cuerpo}\n\n${tags.slice(0, 5).join(' ')}\n`);
   // Shorts: primera línea = título de hasta 100 caracteres, que es lo que se busca y se lee.
