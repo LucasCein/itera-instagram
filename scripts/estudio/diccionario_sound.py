@@ -54,6 +54,13 @@ fx.add(fx.tap(), Q['logo'], 0.35)
 fx.add(fx.golpe(58, 0.35), Q['marzo'] + 0.52, 0.55)
 fx.add(fx.golpe(70, 0.3), Q['anio'] + 0.04, 0.5)
 
+fx.add(roce(0.12, 800, 0.8, 0.003), Q['ver'] + 0.14, 0.6)                          # la tira del link
+fx.add(fx.golpe(75, 0.25), Q['ver'] + 0.16, 0.5)
+fx.add(roce(0.5, 1500, 1.0, 0.2), Q['link'], 0.2)
+fx.add(fx.tap(), Q['sea'] + 0.14, 0.5)
+fx.add(fx.ding(1175), Q['sea'] + 0.32, 0.16)
+fx.add(fx.ding(1568), Q['sea'] + 0.44, 0.14)
+
 ACORDES = [(36, 60, 64, 67), (43, 59, 62, 67), (41, 60, 65, 69), (43, 59, 65, 67)]
 musica = musica_calma(Q['dur'], ACORDES, timbre='nylon', paso=0.95, seed=72, desde=0.5)
 print(guardar_pistas(fx, musica, os.path.join(RAIZ, 'public', 'estudio', 'diccionario')))

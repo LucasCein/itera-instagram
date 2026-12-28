@@ -1,13 +1,13 @@
 {
- "video": "4b458e75f6cdf67d",
+ "video": "c8413a5ebf9497ac",
  "aprobado": true,
- "fecha": "2026-12-27 23:21",
- "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo.",
+ "fecha": "2026-12-28 00:31",
+ "nota": "Visto entero cada medio segundo y a tamaño completo: se sumaron dos planos al depósito, se corrigió la tabla recortada y el rótulo del camión. Voz 18 dB sobre la música",
  "medidas": {
-  "duracion": 29.23,
+  "duracion": 25.83,
   "cuadros": 24.0,
-  "volumen": -16.1,
-  "pico": -1.1,
+  "volumen": -15.4,
+  "pico": -1.4,
   "cambiosArranque": 7
  },
  "errores": [],

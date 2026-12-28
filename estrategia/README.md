@@ -9,20 +9,22 @@ Un tema por archivo. Se lee lo que hace falta para la tarea, no todo.
 | 3. Series y formatos | `series.md` | |
 | 4. Tendencias, ideas y puntaje | `tendencias.md`, `ideas.md` | `scripts/contenido/ideas.mjs` |
 | 5. Calendario | `planificacion.json` → `PLAN-30-DIAS.md` | `scripts/contenido/revisar.mjs` |
-| 6. Guion, gancho y ritmo | `guion.md`, **`visualizaciones.md`** (siempre) | |
-| 7. Dirección de arte y animación | `arte.md`, `../estandares/ESTANDAR_AUDIOVISUAL.md` | `scripts/estudio/`, `src/estudio/` |
+| 6. Guion, gancho y ritmo | `guion.md` (siempre) | |
+| 7. Lenguaje, arte y animación | `lenguajes.md`, `arte.md`, `../estandares/ESTANDAR_AUDIOVISUAL.md` | `lenguajes.mjs`, `scripts/estudio/`, `src/estudio/` |
 | 8. Voz, música y mezcla | `audio.md` | `locucion/`, `musica_reels.py`, `mezclar.py` |
 | 9. Calidad | `calidad.md` | `scripts/calidad.py`, `ritmo.py`, `comparar.sh` |
 | 10. Portada, textos y publicación | `publicacion.md` | `scripts/portada.mjs`, `plataformas.mjs`, `daily.mjs` |
 | 11. Memoria y estados | `memoria.md` | `memoria.mjs`, `estado.mjs` |
 | 12. Métricas y ajustes | `metricas.md` | `scripts/metricas.mjs`, `metricas-leer.mjs` |
 
+Qué cambió el 28/12 y por qué: `OPTIMIZACION-2026-12-28.md`.
+
 Publicaciones e historias: `publicaciones.md`, `historias.md`, `scripts/contenido/revisar-feed.mjs` (control, `--ideas`, `--aprobar`) y `scripts/feed/` (los mantiene su propio hilo; comparten marca, historial, calendario y métricas).
 
 ## Un Reel, de punta a punta
 
 1. `estado.mjs`: qué falta. `revisar.mjs --ultimas`: qué se hizo. `ideas.mjs`: qué hay en el banco.
-2. Tres propuestas con puntaje, gana una de 70 o más. `CONCEPTO.md` en `src/estudio/<x>/` con las descartadas, el envío y las seis preguntas.
+2. Tres propuestas con puntaje, gana una de 70 o más; se la imagina en tres lenguajes. `CONCEPTO.md` en `src/estudio/<x>/` con las descartadas y lo que pide `guion.md`.
 3. Guion → storyboard → style frames → recursos → animación → voz → música y mezcla (proceso del estándar).
 4. `queue/DIA/reel.mp4` y `reel.txt`, portada, `calidad.py DIA`, verlo y escucharlo, corregir, `--aprobar`.
 5. Pasarlo del plan al historial, `memoria.mjs`, completar el plan a 30 días, `revisar.mjs` sin errores, subir a `main`.

@@ -1,14 +1,14 @@
 {
- "video": "12e8c967c84fd849",
+ "video": "a67566bc22523ecf",
  "aprobado": true,
- "fecha": "2026-12-27 23:21",
- "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo.",
+ "fecha": "2026-12-28 00:31",
+ "nota": "Visto entero cada medio segundo: arranque con tres planos nuevos porque la casa quedaba quieta; la chica ya no tapa el buscador. Voz 18 dB sobre la música",
  "medidas": {
-  "duracion": 16.79,
+  "duracion": 29.33,
   "cuadros": 24.0,
-  "volumen": -15.7,
-  "pico": -1.5,
-  "cambiosArranque": 4
+  "volumen": -15.5,
+  "pico": -1.1,
+  "cambiosArranque": 7
  },
  "errores": [],
  "avisos": []

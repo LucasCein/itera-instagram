@@ -19,7 +19,7 @@
    "gancho": "«No lo escanees todavía»: la mano que apunta el celular se frena y un cuadradito del QR se asoma",
    "mensaje": "El QR no guarda tu carta: guarda una dirección. Si la dirección es tuya, cambiás los precios sin volver a imprimir",
    "narrativa": "recorrido por dentro",
-   "direccionArtistica": "Barrio isométrico de cuadraditos en tinta plana y papel, dos colores más negro; nada del gouache de «Pagar»",
+   "direccionArtistica": "Barrio visto a nivel de la calle, hecho con sellos de goma entintados sobre papel, dos colores más negro; ni celdas de planilla (11/1) ni isométrico (15/1) ni el gouache de «Pagar»",
    "musica": "Beat liviano con palmas",
    "cta": "Mandáselo al que todavía imprime la carta",
    "referencias": [
@@ -46,7 +46,8 @@
    "problema": "tecnologia-desaprovechada",
    "beneficio": "usar el QR para algo útil",
    "emocion": "curiosidad",
-   "distinto": "«Pagar» mostraba un cobro; acá se aprende a leer y a usar un QR propio"
+   "distinto": "«Pagar» mostraba un cobro; acá se aprende a leer y a usar un QR propio",
+   "lenguaje": "otro"
   },
   {
    "fecha": "2027-01-18",
@@ -91,7 +92,8 @@
    "problema": "decisiones-sin-datos",
    "beneficio": "animarse a probar en chico",
    "emocion": "sorpresa",
-   "verificar": "IEEE Spectrum y Snopes antes de escribir el guion: peso, segundos y qué dijo la empresa"
+   "verificar": "IEEE Spectrum y Snopes antes de escribir el guion: peso, segundos y qué dijo la empresa",
+   "lenguaje": "collage-documental"
   },
   {
    "fecha": "2027-01-19",
@@ -139,7 +141,8 @@
    "problema": "turnos-y-ausencias",
    "beneficio": "el cupo se completa solo",
    "emocion": "suspenso",
-   "distinto": "No es cómo se pide un turno: es quién ocupa el lugar que se libera a último momento"
+   "distinto": "No es cómo se pide un turno: es quién ocupa el lugar que se libera a último momento",
+   "lenguaje": "cinematografico"
   },
   {
    "fecha": "2027-01-20",
@@ -184,7 +187,8 @@
    "problema": "reservas-directas",
    "beneficio": "cada noche se vende una sola vez",
    "emocion": "intriga",
-   "solucion": "Página del alojamiento con reservas y un calendario único"
+   "solucion": "Página del alojamiento con reservas y un calendario único",
+   "lenguaje": "miniatura-3d"
   },
   {
    "fecha": "2027-01-21",
@@ -229,7 +233,8 @@
    "problema": "elegir-proveedor-tecnologico",
    "beneficio": "contratar con criterio",
    "emocion": "debate",
-   "verificar": "Lucas o Gastón confirman qué responde Ítera a cada pregunta; si no, el video deja solo las preguntas"
+   "verificar": "Lucas o Gastón confirman qué responde Ítera a cada pregunta; si no, el video deja solo las preguntas",
+   "lenguaje": "mixed-media"
   },
   {
    "fecha": "2027-01-22",
@@ -273,7 +278,8 @@
    "rubro": "taller",
    "problema": "presupuestos-lentos",
    "beneficio": "el presupuesto sale en el momento",
-   "emocion": "identificacion"
+   "emocion": "identificacion",
+   "lenguaje": "collage-documental"
   },
   {
    "fecha": "2027-01-23",
@@ -318,7 +324,8 @@
    "problema": "pedidos-desordenados",
    "beneficio": "saber qué se arma y qué sale primero",
    "emocion": "curiosidad",
-   "distinto": "«Madrugada» seguía un pedido solo; acá compiten muchos por salir primero"
+   "distinto": "«Madrugada» seguía un pedido solo; acá compiten muchos por salir primero",
+   "lenguaje": "miniatura-3d"
   },
   {
    "fecha": "2027-01-24",
@@ -364,7 +371,8 @@
    "rubro": "distribuidora",
    "problema": "reparto-y-rutas",
    "beneficio": "el cuaderno se vuelve una hoja de ruta",
-   "emocion": "admiracion"
+   "emocion": "admiracion",
+   "lenguaje": "motion-tecnologico"
   },
   {
    "fecha": "2027-01-25",
@@ -410,7 +418,8 @@
    "problema": "crecer-sin-orden",
    "beneficio": "automatizar con criterio",
    "emocion": "humor",
-   "distinto": "«Novedades 2027» imaginaba mejoras; acá la automatización sale mal y el chiste es por qué"
+   "distinto": "«Novedades 2027» imaginaba mejoras; acá la automatización sale mal y el chiste es por qué",
+   "lenguaje": "otro"
   },
   {
    "fecha": "2027-01-26",
@@ -425,9 +434,9 @@
    "servicio": "software: agenda de pacientes",
    "publico": "consultorios, kinesiólogos y odontólogos",
    "objetivo": "demanda",
-   "concepto": "La silla de una sala de espera cuenta el día: conoce a todos por cómo se sientan. Los que llegan temprano por miedo, los que llegan tarde porque nadie les avisó que la doctora venía atrasada. Un día el aviso sale solo y la silla se queda vacía, contenta",
+   "concepto": "La silla de una sala de espera cuenta el día: conoce a todos por cómo se sientan. Un martes la doctora viene atrasada, el aviso sale solo y la silla se queda vacía: el nene de las cinco está en la plaza, la señora de y media terminó su café",
    "gancho": "Habla la silla más usada del consultorio",
-   "mensaje": "Nadie se enoja por esperar: se enoja por no saber",
+   "mensaje": "Avisar un atraso con media hora es devolverle media hora al paciente",
    "narrativa": "relato en primera persona de un objeto",
    "direccionArtistica": "Gouache de tarde, verdes de consultorio, luz por la persiana",
    "musica": "Clarinete y rhodes",
@@ -456,7 +465,8 @@
    "beneficio": "avisar un atraso sin levantar el teléfono",
    "emocion": "empatia",
    "solucion": "Agenda que avisa sola el atraso y reacomoda la tarde",
-   "distinto": "«Tres minutos menos» era la espera de un pedido; acá es la agenda de un consultorio"
+   "distinto": "«Tres minutos menos» (5/1) hablaba de saber cuánto falta; acá el que espera ni siquiera espera: recupera su tarde",
+   "lenguaje": "cinematografico"
   },
   {
    "fecha": "2027-01-27",
@@ -501,7 +511,8 @@
    "rubro": "general",
    "problema": "costo-de-un-sistema",
    "beneficio": "entender qué define el precio",
-   "emocion": "curiosidad"
+   "emocion": "curiosidad",
+   "lenguaje": "motion-tecnologico"
   },
   {
    "fecha": "2027-01-28",
@@ -547,7 +558,8 @@
    "beneficio": "pagar solo por lo que se usa",
    "emocion": "humor",
    "solucion": "Sistemas a medida",
-   "distinto": "Del beneficio de tener sistema propio al absurdo de usar el de otro"
+   "distinto": "Del beneficio de tener sistema propio al absurdo de usar el de otro",
+   "lenguaje": "surrealista"
   },
   {
    "fecha": "2027-01-29",
@@ -593,7 +605,8 @@
    "beneficio": "ver qué producto sostiene el negocio",
    "emocion": "inspiracion",
    "verificar": "Wharton e IMD antes de escribir el guion: años y cantidad de piezas",
-   "solucion": "Un tablero que muestra qué producto deja plata"
+   "solucion": "Un tablero que muestra qué producto deja plata",
+   "lenguaje": "collage-documental"
   },
   {
    "fecha": "2027-01-30",
@@ -638,7 +651,8 @@
    "rubro": "ecommerce",
    "problema": "compra-trabada",
    "beneficio": "una compra sin trabas",
-   "emocion": "identificacion"
+   "emocion": "identificacion",
+   "lenguaje": "motion-tecnologico"
   },
   {
    "fecha": "2027-01-31",
@@ -682,7 +696,8 @@
    "rubro": "kiosco-almacen",
    "problema": "ninguno",
    "beneficio": "imaginar el futuro",
-   "emocion": "sorpresa"
+   "emocion": "sorpresa",
+   "lenguaje": "cinematografico"
   },
   {
    "fecha": "2027-02-01",
@@ -727,7 +742,8 @@
    "rubro": "restaurante",
    "problema": "filas-y-esperas",
    "beneficio": "pedir sin hacer fila",
-   "emocion": "satisfaccion"
+   "emocion": "satisfaccion",
+   "lenguaje": "miniatura-3d"
   },
   {
    "fecha": "2027-02-02",
@@ -774,7 +790,8 @@
    "problema": "sin-presencia-web",
    "beneficio": "que te encuentren a tiempo",
    "emocion": "suspenso",
-   "distinto": "La vidriera hablaba de vender de noche; acá se pierde la venta por no tener el horario cargado"
+   "distinto": "La vidriera hablaba de vender de noche; acá se pierde la venta por no tener el horario cargado",
+   "lenguaje": "collage-documental"
   },
   {
    "fecha": "2027-02-03",
@@ -819,7 +836,8 @@
    "problema": "varias-sucursales",
    "beneficio": "un solo precio en todos los locales y la web",
    "emocion": "satisfaccion",
-   "solucion": "Sistema que lleva precio y stock de todas las sucursales"
+   "solucion": "Sistema que lleva precio y stock de todas las sucursales",
+   "lenguaje": "motion-tecnologico"
   },
   {
    "fecha": "2027-02-04",
@@ -864,7 +882,8 @@
    "problema": "ninguno",
    "beneficio": "mirar un problema de otra forma",
    "emocion": "curiosidad",
-   "verificar": "Patente de Theophilus Van Kannel (1888) antes de escribir el guion"
+   "verificar": "Patente de Theophilus Van Kannel (1888) antes de escribir el guion",
+   "lenguaje": "mixed-media"
   },
   {
    "fecha": "2027-02-05",
@@ -911,7 +930,8 @@
    "problema": "cobro-pendiente",
    "beneficio": "cobrar sin incomodidad",
    "emocion": "identificacion",
-   "distinto": "«Ahora te lo paso» se reía del que debe; acá se lleva el mensaje escrito para cobrar"
+   "distinto": "«Ahora te lo paso» se reía del que debe; acá se lleva el mensaje escrito para cobrar",
+   "lenguaje": "collage-documental"
   },
   {
    "fecha": "2027-02-06",
@@ -956,7 +976,8 @@
    "rubro": "kiosco-almacen",
    "problema": "ninguno",
    "beneficio": "reírse de lo de todos los días",
-   "emocion": "humor"
+   "emocion": "humor",
+   "lenguaje": "otro"
   },
   {
    "fecha": "2027-02-07",
@@ -1000,7 +1021,8 @@
    "rubro": "general",
    "problema": "sin-copia-de-seguridad",
    "beneficio": "no perder los datos",
-   "emocion": "suspenso"
+   "emocion": "suspenso",
+   "lenguaje": "surrealista"
   },
   {
    "fecha": "2027-02-08",
@@ -1046,7 +1068,8 @@
    "problema": "precio-mayorista",
    "beneficio": "un catálogo que calcula por cantidad",
    "emocion": "admiracion",
-   "distinto": "La gorra mostraba el precio que cambia; acá se ve cómo una lista de papel se vuelve tienda"
+   "distinto": "La gorra mostraba el precio que cambia; acá se ve cómo una lista de papel se vuelve tienda",
+   "lenguaje": "motion-tecnologico"
   },
   {
    "fecha": "2027-02-09",
@@ -1092,7 +1115,8 @@
    "rubro": "indumentaria",
    "problema": "ninguno",
    "beneficio": "reírse de lo de todos los días",
-   "emocion": "humor"
+   "emocion": "humor",
+   "lenguaje": "miniatura-3d"
   },
   {
    "fecha": "2027-02-10",
@@ -1137,7 +1161,8 @@
    "rubro": "restaurante",
    "problema": "stock-irreal",
    "beneficio": "la carta muestra solo lo que hay",
-   "emocion": "identificacion"
+   "emocion": "identificacion",
+   "lenguaje": "mixed-media"
   },
   {
    "fecha": "2027-02-11",
@@ -1182,7 +1207,8 @@
    "rubro": "veterinaria",
    "problema": "clientes-que-no-vuelven",
    "beneficio": "el recordatorio sale solo",
-   "emocion": "empatia"
+   "emocion": "empatia",
+   "lenguaje": "otro"
   },
   {
    "fecha": "2027-02-12",
@@ -1227,7 +1253,8 @@
    "rubro": "ecommerce",
    "problema": "margen-desconocido",
    "beneficio": "saber cuánto queda de cada venta",
-   "emocion": "sorpresa"
+   "emocion": "sorpresa",
+   "lenguaje": "collage-documental"
   },
   {
    "fecha": "2027-02-13",
@@ -1273,7 +1300,8 @@
    "problema": "cuotas-y-socios",
    "beneficio": "entrar sin carnet de cartón",
    "emocion": "curiosidad",
-   "distinto": "El gimnasio cobraba cuotas; acá se resuelve la entrada y la revisación"
+   "distinto": "El gimnasio cobraba cuotas; acá se resuelve la entrada y la revisación",
+   "lenguaje": "miniatura-3d"
   },
   {
    "fecha": "2027-02-14",
@@ -1319,7 +1347,8 @@
    "problema": "web-que-no-convence",
    "beneficio": "una página que se lee en la calle",
    "emocion": "reflexion",
-   "distinto": "No es estética: es leer la página en la calle, con sol y una mano"
+   "distinto": "No es estética: es leer la página en la calle, con sol y una mano",
+   "lenguaje": "mixed-media"
   },
   {
    "fecha": "2027-02-15",
@@ -1365,7 +1394,8 @@
    "beneficio": "pedidos por escrito y completos",
    "tipoGancho": "situacion",
    "apuesta": "variacion",
-   "distinto": "No es la demora en contestar: es el pedido escondido en un audio"
+   "distinto": "No es la demora en contestar: es el pedido escondido en un audio",
+   "lenguaje": "mixed-media"
   }
  ]
 }

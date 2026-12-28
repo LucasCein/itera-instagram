@@ -1,13 +1,14 @@
 {
- "video": "e3e8cc449ca4e0fc",
+ "video": "c150eaf1c765e67e",
  "aprobado": true,
- "fecha": "2026-12-26 08:51",
- "nota": "Rehecho el 26/12: empieza por el problema, sin la parte del hosting, voz nueva y rótulos sobre tira violeta. Visto en hoja cada medio segundo",
+ "fecha": "2026-12-28 00:36",
+ "nota": "Visto entero: la entrada nueva «link de pago» resuelve la historia y el empalme con la parte anterior no se nota. Voz 18,6 dB sobre la música",
  "medidas": {
-  "duracion": 27.58,
+  "duracion": 33.0,
   "cuadros": 24.0,
-  "volumen": -15.7,
-  "pico": -1.1
+  "volumen": -15.3,
+  "pico": -1.2,
+  "cambiosArranque": 4
  },
  "errores": [],
  "avisos": []

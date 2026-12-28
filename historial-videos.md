@@ -44,3 +44,13 @@ collage «a mano», mecanismos que se conectan («en conjunto»), tipográfico s
 
 **27/12/2026, arranques rehechos** (Lucas: enfoque en la retención): Bruno (mensajes que se le acumulan), Última hoja (el año pasa en un segundo), El carrito (las barreras se cierran
 primero), Página dos (tres «¿acá?» buscando), El plato (tres encuadres y «¿A qué hora lo come?»), La pregunta repetida (cada palito acerca), Zapatos («VENDÍA ZAPATOS» desde el primer cuadro). Mismo sonido.
+
+**28/12/2026, auditoría y reemplazos** (Lucas, 27/12 23:49). Tres Reels nuevos y uno con final nuevo:
+
+- 5/1 «Tres minutos menos»: afiche ferroviario litografiado, fila bajo la lluvia, carteles de espera de Londres (dato con fuente). `src/estudio/parada`. Funk.
+- 8/1 «Ahora te lo paso»: el diccionario suma la entrada «link de pago», que se toca y cobra. `src/estudio/diccionario`. Jazz.
+- 11/1 «No cambies tu Excel»: dibujos hechos con celdas de planilla que se dan vuelta. `src/estudio/planilla`. Lo-fi.
+- 15/1 «Esta inmobiliaria no existe»: plano azul isométrico que se dibuja solo, con figuras de escala. `src/estudio/inmobiliaria`. Latino suave.
+
+Salen de la cola y quedan guardados: La luz de la ventana, El plato que se enfría, La pregunta repetida. Bibliotecas nuevas para reutilizar piezas (no el diseño):
+personajes y colectivo litografiados (`parada/dibujo.tsx`), lienzo de celdas (`planilla/celdas.ts`), isométrico que se dibuja, lápiz y figuras (`inmobiliaria/iso.tsx`, `gente.tsx`).

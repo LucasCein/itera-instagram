@@ -1,0 +1,35 @@
+{
+  "voice": "Puck",
+  "style": "Un consultor canchero y sincero que te da un consejo que va contra su propio negocio; cómplice, seco, con humor. Enumera rápido y remata tranquilo. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {
+      "id": "x1",
+      "text": "No cambies tu Excel."
+    },
+    {
+      "id": "x2",
+      "text": "En serio. Esta planilla maneja una distribuidora entera. Y anda bárbaro."
+    },
+    {
+      "id": "x3",
+      "text": "Cambiala recién cuando pase una de estas tres."
+    },
+    {
+      "id": "x4",
+      "text": "Uno: la abren dos a la vez, y gana el último que guardó."
+    },
+    {
+      "id": "x5",
+      "text": "Dos: hay una fórmula que nadie se anima a tocar."
+    },
+    {
+      "id": "x6",
+      "text": "Tres: copiás el mismo dato en tres lugares."
+    },
+    {
+      "id": "x7",
+      "text": "¿Ninguna? Quedate con tu planilla. ¿Dos o más? Ahí sí, hablemos."
+    }
+  ],
+  "version": 1
+}

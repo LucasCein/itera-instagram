@@ -82,7 +82,7 @@ def medir(video, dia=None):
     for i, d in tramos(img, 'freeze'):
         if d > L['quietoMaximo']:
             avisos.append(f'imagen quieta desde {i:.1f} s durante {d:.1f} s: ¿es a propósito?')
-    # Arranque: cuántas veces cambia la imagen en los primeros 3 s, mirando 4 cuadros por segundo (estrategia/visualizaciones.md)
+    # Arranque: cuántas veces cambia la imagen en los primeros 3 s, mirando 4 cuadros por segundo (estrategia/guion.md)
     b = subprocess.run(['ffmpeg', '-v', 'error', '-t', '3', '-i', video, '-an', '-vf', 'fps=4,scale=54:96', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True).stdout
     q = [b[i:i + 5184] for i in range(0, len(b) - 5183, 5184)]
     cambios = sum(sum(abs(x - y) for x, y in zip(m, n)) / 5184 > 8 for m, n in zip(q, q[1:]))
