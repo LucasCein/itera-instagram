@@ -75,7 +75,7 @@ const Num: React.FC<{t: number; a: number; n: number}> = ({t, a, n}) => (
 
 const Silla: React.FC<{t: number}> = ({t}) => {
   // Arranca con la lámpara ya en el aire: la sombra barre la pared desde el primer cuadro.
-  const s = Q.sienta, a = pend(t + 0.2, 24, 3.6, 0.5), acerca = tw(t, s - 0.1, s + 1.1, 0, 1, E.io);
+  const s = Q.sienta, a = pend(t + 0.2, 20, 3.6, 0.5), acerca = tw(t, s - 0.1, s + 1.1, 0, 1, E.io);
   const luz: P = [540 - a * 30, lerp(520, 640, acerca)], rot = tw(t, s + 0.1, s + 0.5, 0, 1) * Math.sin(Math.min(t - s, 2) * 9) * 3 * Math.exp(-Math.max(0, t - s) * 1.6);
   const px = 540, piso = 1650, h = 900, dos = t > s + 0.15;
   const quien = (capa: 'foto' | 'sombra') => (
