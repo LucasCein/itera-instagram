@@ -1,11 +1,14 @@
 # Control de calidad
 
-Nada se publica sin las dos partes. El resultado queda en `queue/DIA/calidad.json` y viaja con el video.
+Nada se publica sin las dos primeras partes. El resultado queda en `queue/DIA/calidad.json` y viaja con el video.
 
 1. **Automática:** `python3 scripts/calidad.py DIA`. Mide formato, duración, cuadros negros, imagen congelada, volumen, picos, silencios, texto y portada, y arma en `out/qc/`
    la hoja con los botones de Instagram, TikTok y Shorts encima y la de ritmo (`scripts/estudio/ritmo.py VIDEO`).
 2. **Mirando y escuchando:** el video terminado entero, sin sonido y con sonido, y las hojas a tamaño completo. Después `--aprobar "qué se miró y qué se corrigió"`
    o `--rechazar "por qué"`. Un error automático se corrige y se vuelve a renderizar.
+
+3. **Rechequeo:** los domingos se vuelven a ver y escuchar enteros los Reels de los siete días siguientes, con ojos frescos y con lo que diga `aprendizajes.md`. Lo que no
+   convence se corrige o se cambia antes de su fecha (Lucas, 28/12/2026: «siempre … le hagamos un rechequeo de calidad»).
 
 `daily.mjs` no publica un Reel rechazado; si falta la revisión, avisa.
 
