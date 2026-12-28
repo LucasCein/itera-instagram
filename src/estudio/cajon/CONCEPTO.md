@@ -9,6 +9,6 @@
 **Verdad.** Es una recreación en collage y lo dice en pantalla. No usa logotipos ni caras. Datos:
 - 1975, Steven Sasson, 3,6 kg, 23 s por foto en casete, 100 × 100 puntos; adentro no le vieron mercado: IEEE Spectrum, https://spectrum.ieee.org/first-digital-camera-history
 - La foto fue dentro de la empresa y no salió a la venta: Snopes, https://www.snopes.com/fact-check/eastman-kodak-invented-first-digital-camera/
-- La quiebra (Chapter 11, enero de 2012): ver la fuente en `historial-contenidos.json`.
+- La quiebra (Chapter 11, 19 de enero de 2012): PetaPixel, https://petapixel.com/2012/01/19/kodak-files-for-chapter-11-bankruptcy/
 
 **Fotos.** Pexels, por número en `scripts/estudio/cajon_recortes.py`; no se commitean. El rollo es un dibujo propio.

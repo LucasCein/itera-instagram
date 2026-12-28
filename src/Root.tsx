@@ -33,6 +33,8 @@ import {Raul, RAUL_DUR} from './estudio/raul/Raul';
 import {PARADA_DUR, Parada} from './estudio/parada/Parada';
 import {TINTA_DUR, Tinta} from './estudio/tinta/Tinta';
 import {CAJON_DUR, Cajon} from './estudio/cajon/Cajon';
+import {CARTA_DUR, Carta} from './estudio/carta/Carta';
+import {TURNO_DUR, Turno} from './estudio/turno/Turno';
 import {PLANILLA_DUR, Planilla} from './estudio/planilla/Planilla';
 import {INMO_DUR, Inmobiliaria} from './estudio/inmobiliaria/Inmobiliaria';
 import {Zappos, ZAPPOS_DUR} from './estudio/zappos/Zappos';
@@ -143,6 +145,8 @@ export const Root = () => (
     <Composition id="Parada" component={Parada} width={1080} height={1920} fps={24} durationInFrames={PARADA_DUR} />
     <Composition id="Tinta" component={Tinta} width={1080} height={1920} fps={24} durationInFrames={TINTA_DUR} />
     <Composition id="Cajon" component={Cajon} width={1080} height={1920} fps={24} durationInFrames={CAJON_DUR} />
+    <Composition id="Carta" component={Carta} width={1080} height={1920} fps={24} durationInFrames={CARTA_DUR} />
+    <Composition id="Turno" component={Turno} width={1080} height={1920} fps={24} durationInFrames={TURNO_DUR} />
     <Composition id="Planilla" component={Planilla} width={1080} height={1920} fps={24} durationInFrames={PLANILLA_DUR} />
     <Composition id="Inmobiliaria" component={Inmobiliaria} width={1080} height={1920} fps={24} durationInFrames={INMO_DUR} />
     <Composition id="Migracion" component={Migracion} width={1080} height={1920} fps={24} durationInFrames={MIGRACION_DUR} />
