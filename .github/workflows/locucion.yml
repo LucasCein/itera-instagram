@@ -31,7 +31,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: for f in locucion/*.json; do node scripts/locucion.mjs "$f"; done
-      - name: Subir
+      - name: Subir (también lo parcial, si se terminó el cupo del día)
+        if: always()
         run: |
           git config user.name "itera-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -54,3 +54,14 @@ primero), Página dos (tres «¿acá?» buscando), El plato (tres encuadres y «
 
 Salen de la cola y quedan guardados: La luz de la ventana, El plato que se enfría, La pregunta repetida. Bibliotecas nuevas para reutilizar piezas (no el diseño):
 personajes y colectivo litografiados (`parada/dibujo.tsx`), lienzo de celdas (`planilla/celdas.ts`), isométrico que se dibuja, lápiz y figuras (`inmobiliaria/iso.tsx`, `gente.tsx`).
+
+**28/12/2026, muestra de los seis lenguajes** (Lucas, 28/12 00:24). Se hicieron como Reels reales, con fecha en la cola:
+
+- 18/1 «El invento del cajón», collage documental: cámara de cartón que se arma en el aire, rollos por cabeza, cajón que marca los años. Datos de Kodak con fuentes. `src/estudio/cajon`. Funk.
+- 19/1 «El turno de las diez», corto animado: la silla musical desde el techo y una agenda que se estira hasta explotar. `src/estudio/turno`. Curioso.
+- 20/1 «La habitación 12», miniatura 3D: hotel de casa de muñecas, dos valijas y un rebobinado. `src/estudio/hotel`, `scripts/estudio/hotel.py`. Jazz.
+- 24/1 «La tinta se levanta», motion tecnológico: una hoja escrita a mano se vuelve la pantalla, sin corte. `src/estudio/tinta`. Tech.
+- 28/1 «El traje de otro», surrealista: una panadería vestida con un traje enorme. `src/estudio/traje`, `scripts/estudio/traje.py`. Jazz.
+- 10/2 «Hay, no hay», mixed media: comida fotografiada, tipos de madera, tiza y una carta a la que le crece la nariz. `src/estudio/carta`. Latino suave.
+
+Herramientas nuevas: `itera3d/foley.py` (sonidos), `voz_ajustar.py` (acorta pausas y ubica las frases), `src/estudio/lib/mapa.ts` (estira, frena o rebobina una toma de Blender sin rehacerla).

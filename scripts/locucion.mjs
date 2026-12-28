@@ -51,14 +51,15 @@ async function generate(model, text) {
   return data;
 }
 
+const MODELOS = [[interactions, 'gemini-3.8-flash-tts'], [interactions, 'gemini-3.8-flash-lite-tts'],
+  [generate, 'gemini-3.1-flash-tts-preview'], [generate, 'gemini-2.5-flash-preview-tts']];
 for (const line of spec.lines) {
   const sig = `${voice}|${style}|${line.text}`;
   const out = `${dir}/${line.id}.wav`;
   if (done[line.id] === sig && existsSync(out)) continue;
   const errors = [];
   let ok = false;
-  for (const [fn, model] of [[interactions, 'gemini-3.8-flash-tts'], [interactions, 'gemini-3.8-flash-lite-tts'],
-    [generate, 'gemini-3.1-flash-tts-preview'], [generate, 'gemini-2.5-flash-preview-tts']]) {
+  for (const [fn, model] of [...MODELOS]) {
     try {
       const data = await fn(model, line.text);
       const raw = `${dir}/${line.id}.raw`;
@@ -70,10 +71,14 @@ for (const line of spec.lines) {
         '-ar', '48000', '-ac', '1', out]);
       execFileSync('rm', ['-f', raw]);
       done[line.id] = sig;
+      writeFileSync(doneFile, JSON.stringify(done, null, 1));     // lo hecho queda aunque después se corte el cupo diario
       console.log(`${line.id}: ${model}`);
       ok = true;
       break;
-    } catch (e) { errors.push(e.message); }
+    } catch (e) {
+      errors.push(e.message);
+      if (/ 429:/.test(e.message)) MODELOS.splice(MODELOS.findIndex((m) => m[1] === model), 1);     // sin cupo por hoy: no insistir
+    }
   }
   if (!ok) throw new Error(`${line.id} falló:\n${errors.join('\n')}`);
   await new Promise((r) => setTimeout(r, 1500));

@@ -37,6 +37,23 @@
   porcentajes en `metricas.md`.
 - **No se tocó.** La publicación automática, los mensajes a quien comenta, el puntaje, la memoria de 60 días ni el piso de calidad.
 
+## Muestra de los seis lenguajes
+
+Hechas como Reels reales y cargadas con fecha; ninguna se publicó para probar.
+
+| Lenguaje | Pieza | Qué aporta | Qué se corrigió al revisarla |
+|---|---|---|---|
+| Collage documental | 18/1 «El invento del cajón» | Un objeto de cartón que se arma y gira, no fotos con zoom | Pausas de la voz; portada |
+| Corto animado | 19/1 «El turno de las diez» | Personajes propios y la misma toma del techo para antes y después | Textos sobre el ventanal, toma quieta |
+| Miniatura 3D | 20/1 «La habitación 12» | Casa de muñecas con un rebobinado que explica la solución | El cartel tapaba el calendario |
+| Motion tecnológico | 24/1 «La tinta se levanta» | El papel se vuelve pantalla sin corte | Ritmo de la voz |
+| Surrealista | 28/1 «El traje de otro» | Una metáfora que se entiende sin sonido | Tres textos que no se leían |
+| Mixed media | 10/2 «Hay, no hay» | Foto, tipos de madera, tiza y dibujo en la misma escena | Dos segundos de pantalla quieta |
+
+- **Medido en las seis:** voz al menos 18 dB por encima de la música, sin cuadros negros ni imagen congelada, textos lejos de los botones, portada propia.
+- **Comparación con «Tu vidriera no cierra» v2:** cuadro a cuadro, al mismo nivel de terminación. Si retienen más se sabe a los siete días de cada una, no antes.
+- **Límite honesto:** el sonido se controla con mediciones y sincronía, no con un oído humano. Si algo suena raro, el comentario de Lucas manda.
+
 ## Muestra de 14 días (17 al 30 de enero)
 
 | Día | Reel | Categoría | Rubro | Objetivo | Emoción | Idea que deja |
