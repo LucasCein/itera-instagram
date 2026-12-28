@@ -10,6 +10,15 @@ Según el director de Instagram, lo que más pesa es **cuánto lo miran, cuánto
 sigue pesan más los envíos ([Social Media Today, 2025](https://www.socialmediatoday.com/news/instagram-shares-algorithm-2025/738034/)). Casi todo nuestro alcance es de gente que no nos sigue.
 Las cuentas que publican sobre todo material ajeno quedan fuera de las recomendaciones ([Instagram, 30/4/2026](https://creators.instagram.com/blog/rewarding-original-creators-on-instagram)).
 
+## Contexto de la cuenta (Lucas, 27/12/2026: «tenemos en cuenta el contexto de nuestro Instagram, los seguidores y demás»)
+
+Se relee antes de idear y se actualiza los domingos con `metricas-leer.mjs`.
+
+- **27/12/2026:** 70 seguidores; en el último día medido, 2.612 de las 2.627 personas alcanzadas no nos seguían. Cuenta nueva, casi sin guardados ni envíos.
+- **Por eso, hoy:** cada Reel se entiende sin conocer a Ítera ni haber visto otro (también los episodios de una serie); se nota qué hacemos sin dar un discurso; no se
+  habla de «nuestra comunidad» como si ya fuera grande; y hay un motivo para seguirnos.
+- **Al pasar los 500 seguidores** se revisa: más series, respuestas a comentarios y guiños para los que ya nos conocen.
+
 ## Antes de producir (en `CONCEPTO.md`; un «no» se resuelve antes de seguir)
 
 1. **Primer cuadro.** Congelado y sin sonido, ¿frena? Tiene sujeto grande, contraste y algo raro o en marcha. Nunca vacío, oscuro ni una tapa quieta.
