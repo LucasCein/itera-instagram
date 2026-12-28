@@ -5,7 +5,7 @@ import {renderStill, selectComposition} from '@remotion/renderer';
 import path from 'node:path';
 const [id, ...secs] = process.argv.slice(2);
 const browserExecutable = process.env.BROWSER || undefined;
-const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
+const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir: process.env.PUBLICO || undefined});
 const inputProps = JSON.parse(process.env.PROPS || '{}');
 const composition = await selectComposition({serveUrl, id, inputProps, browserExecutable});
 const scale = Number(process.env.SCALE || 0.5);

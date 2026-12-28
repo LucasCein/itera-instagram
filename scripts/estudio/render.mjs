@@ -7,7 +7,7 @@ import path from 'node:path';
 const [id, out] = process.argv.slice(2);
 const output = path.resolve(out ?? `out/estudio/${id}.mp4`);
 const browserExecutable = process.env.BROWSER || undefined;
-const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
+const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir: process.env.PUBLICO || undefined});
 process.on("exit", () => fs.rmSync(serveUrl, {recursive: true, force: true})); // cada bundle copia todo public/ (varios GB)
 const inputProps = JSON.parse(process.env.PROPS || '{}');
 const composition = await selectComposition({serveUrl, id, inputProps, browserExecutable});
