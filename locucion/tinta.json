@@ -1,0 +1,27 @@
+{
+  "voice": "Puck",
+  "style": "Joven, seguro y asombrado, con ritmo de lanzamiento de producto pero hablando como un amigo; energía que crece. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {
+      "id": "t1",
+      "text": "Esta hoja maneja una distribuidora entera."
+    },
+    {
+      "id": "t2",
+      "text": "Pedidos, flechas, tachones. Elsa la entiende perfecto. Elsa sola."
+    },
+    {
+      "id": "t3",
+      "text": "Ahora mirá."
+    },
+    {
+      "id": "t4",
+      "text": "Lo tachado, se corrige solo. La flecha, sale a reparto. Y lo que estaba en su cabeza, lo ve todo el equipo."
+    },
+    {
+      "id": "t5",
+      "text": "Su misma forma de trabajar. Con una pantalla."
+    }
+  ],
+  "version": 1
+}

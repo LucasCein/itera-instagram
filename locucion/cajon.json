@@ -1,0 +1,35 @@
+{
+  "voice": "Puck",
+  "style": "Narrador de documental con ironía fina, íntimo y con pausas exactas; cuenta algo increíble como si te lo dijera al oído. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {
+      "id": "c1",
+      "text": "Esta cámara salió de un cajón. Y no usa rollo."
+    },
+    {
+      "id": "c2",
+      "text": "Es de mil novecientos setenta y cinco. Pesa casi cuatro kilos, y tarda veintitrés segundos en guardar una foto."
+    },
+    {
+      "id": "c3",
+      "text": "La armó un ingeniero de Kodak. La empresa que vendía… los rollos."
+    },
+    {
+      "id": "c4",
+      "text": "La mostró. Le dijeron: qué linda. No se la cuentes a nadie."
+    },
+    {
+      "id": "c5",
+      "text": "Y volvió al cajón."
+    },
+    {
+      "id": "c6",
+      "text": "En dos mil doce, Kodak pidió la quiebra."
+    },
+    {
+      "id": "c7",
+      "text": "¿Qué idea tenés guardada, porque por ahora todo anda bien?"
+    }
+  ],
+  "version": 1
+}
