@@ -1,6 +1,6 @@
 # Historias
 
-Pedidos de Lucas del 26/12/2026 (01:27 y **ajuste de las 08:11, que manda donde difieran**). Son para estar cerca, conversar, mostrar lo que hacemos y abrir la
+Pedidos de Lucas del 26/12/2026 (01:27 y 08:11) y **la optimización del 27/12 (23:49), que manda donde difieran**. Son para estar cerca, conversar, mostrar lo que hacemos y abrir la
 puerta a una consulta. Pueden vender más que el feed. Mezcla común con las publicaciones: `publicaciones.md`. Números en `config.json` → `historias`.
 
 ## Cuándo y cuánto
@@ -10,16 +10,18 @@ puerta a una consulta. Pueden vender más que el feed. Mezcla común con las pub
 - Todos los días hay al menos una que invita a responder (`participa`) o a consultar (`venta`).
 - **Tres o cuatro días por semana, una secuencia comercial** (campo `secuencia`): problema → solución posible → demostración concreta → invitación. No siempre en
   ese orden: también puede empezar por la demostración, por una pregunta o por el error. Los otros días, una sola historia comercial directa.
+- **Cada secuencia comercial le habla a un rubro distinto** (restaurantes, consultorios, cabañas…) y arranca por curiosidad o por algo que le pasa a esa persona, no por el servicio.
+  Rotar también encuesta o pregunta, detrás de escena, curiosidad, consejo, comparación, demostración, opinión y pregunta frecuente.
 
 | Día | Reel | Feed, 19:00 | Historias, idea de arranque |
 |---|---|---|---|
-| lun | transformación | educativo | pregunta corta · función de un proyecto · **secuencia comercial** |
-| mar | humor | | grabación de pantalla · humor con el tema del Reel · A o B |
-| mié | educación | tecnología | cómo se resolvió algo · **secuencia comercial** |
-| jue | automatización | | comparación manual y automática · pregunta · consulta directa |
-| vie | emocional | humor o venta | **secuencia comercial** con demostración · elegir entre dos diseños |
-| sáb | impacto | humor, si hay | dos o tres, livianas |
-| dom | libre | | un proyecto de cerca · pregunta para la semana |
+| lun | según el plan | necesidades o atracción | pregunta corta · función de un proyecto · **secuencia comercial** |
+| mar | | | grabación de pantalla · humor con el tema del Reel · A o B |
+| mié | | autoridad | cómo se resolvió algo · **secuencia comercial** |
+| jue | | | comparación manual y automática · pregunta · consulta directa |
+| vie | | venta o atracción | **secuencia comercial** con demostración · elegir entre dos diseños |
+| sáb | | atracción, si hay | dos o tres, livianas |
+| dom | | | un proyecto de cerca · pregunta para la semana |
 
 Es una guía: manda `planificacion.json` y lo que esté pasando.
 
@@ -52,7 +54,8 @@ pasan a Lucas con la instrucción y él decide. Las automáticas siguen siendo l
 
 ## Producción
 
-1. Ficha en `historias/DIA.json`: `cuando`, `mezcla`, `titulo`, `estilo`, `objetivo` y, si van, `secuencia`, `participa`, `relacion`, `cta`, `video`, `sticker`, `espera`.
+1. Ficha en `historias/DIA.json`: `cuando`, `categoria`, `problema`, `rubro`, `titulo`, `estilo`, `objetivo`, `concepto` y, si van, `secuencia`, `participa`, `relacion`, `cta`, `video`, `sticker`, `espera`.
+   `problema` y `rubro` salen de `config.json` → `memoria`. Se planifican 14 días y se producen por semana: lo que tiene ficha y no archivo figura como «idea» en el calendario.
    Ese archivo es la memoria de las historias; no se copian al historial general para no tapar los Reels.
 2. Diseño en `src/feed/historias/semana-NN.tsx` (clave `DIA/hN`), sumado en su `index.ts`. Fotos: `scripts/feed/fotos.sh nombre=ID`.
 3. `node scripts/feed/render.mjs historias DIA… --previa`, mirar `/tmp/hoja.jpg`, corregir.

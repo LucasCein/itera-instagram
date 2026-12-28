@@ -68,7 +68,7 @@ const Seiscientos: Lamina = () => (
 );
 const Cartelitos: Lamina = () => (
   <AbsoluteFill style={{background: MANTECA}}>
-    <Foto w={2680} x={-1585} y={-330} alto={870} />
+    <Foto w={2760} x={-1625} y={-330} alto={870} />
     <Cartel x={722} y={596} d={300} r={-3} fondo={AZUL} color={MANTECA} size={54}>9 locales<br />al año</Cartel>
     <Titulo y={920} size={88} w={640}>Mirá la foto: todo tiene su cartel.</Titulo>
     <Texto y={1206} w={620} size={33}>Uno de sus locales en 1917. Library of Congress, dominio público.</Texto>

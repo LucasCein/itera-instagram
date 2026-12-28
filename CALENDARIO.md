@@ -4,49 +4,48 @@
 
 Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 por semana. Historias a las 9:00, 12:00, 19:00. Es una guía móvil: si aparece una idea mejor, se cambia.
 
-**Mezcla de publicaciones e historias:** tecnologia 24 % (objetivo 35) · educacion 27 % (objetivo 25) · humor 17 % (objetivo 20) · venta 24 % (objetivo 15) · emocional 7 % (objetivo 5)
+**Mezcla de publicaciones e historias:** atraccion 31 % (objetivo 35) · necesidades 26 % (objetivo 25) · autoridad 29 % (objetivo 25) · venta 14 % (objetivo 15)
 
 | Día | Reel | Publicación | Historias |
 |---|---|---|---|
-| jue 24-12 | **Regalate tiempo**<br>software: a medida · publicado |  | 12:00 historia ✓<br>19:00 historia ✓ |
 | vie 25-12 | **Tu vidriera no cierra**<br>ecommerce: ventas fuera de horario · publicado |  | 12:00 historia ✓<br>19:00 historia ✓ |
 | sáb 26-12 | **No puedo atender**<br>automatización: consultas · publicado |  | 12:00 historia ✓<br>19:00 historia ✓ |
 | dom 27-12 | **Qué pasa cuando tocás «Pagar»**<br>ecommerce: integraciones de pagos · publicado |  | 9:00 ¿Cuál te hicieron mil veces? ✓<br>12:00 El único que descansa en serio ✓<br>19:00 Tres cosas para mirar en tu página ✓ |
-| lun 28-12 | **La cuarta gorra**<br>ecommerce: catálogo mayorista · programado | **El cliente fantasma**<br>carrusel, educacion · programado | 9:00 Lunes: ¿qué abrís primero?<br>12:00 La tienda de KHAM en la mano<br>19:00 Entró alguien a tu negocio<br>21:00 Son las 23:40 (a mano) |
+| lun 28-12 | **La cuarta gorra**<br>ecommerce: catálogo mayorista · programado | **El cliente fantasma**<br>carrusel, necesidades · programado | 9:00 Lunes: ¿qué abrís primero?<br>12:00 La tienda de KHAM en la mano<br>19:00 Entró alguien a tu negocio<br>21:00 Son las 23:40 (a mano) |
 | mar 29-12 | **Bruno tiene una panadería**<br>ecommerce: pedidos anticipados · programado |  | 12:00 Así nació el fantasma<br>19:00 El cartel del WhatsApp<br>19:00 Mensaje de ausencia, paso a paso<br>19:00 Copiate este texto |
-| mié 30-12 | **Obra de papel**<br>software: compras y proveedores · programado | **Una constructora en seis pulgadas**<br>carrusel, tecnologia · programado<br>acompaña a 2026-12-30-reel | 9:00 El mismo pedido<br>12:00 Lo que no se ve de una obra<br>19:00 Diez minutos por día<br>19:00 Una tarde entera<br>21:00 ¿Qué te frena la página? (a mano) |
-| jue 31-12 | **Última hoja**<br>marca: fin de año · programado | **Chin chin**<br>imagen, emocional · programado | 9:00 Resumen 2026<br>19:00 Cerrá temprano hoy |
-| vie 01-01 | **Novedades de la versión 2027**<br>software: evolución de un sistema · programado |  | 19:00 Si pudieras dejar una cosa<br>19:00 Algunas que ya se pueden |
-| sáb 02-01 | **El carrito**<br>ecommerce: abandono del carrito · programado | **Bingo de mostrador**<br>imagen, humor · programado | 12:00 Audio de 2:47<br>12:00 ¿Y si ya te llegara así?<br>12:00 A la cuarta, el precio entra solo<br>12:00 ¿Cómo tomás hoy los pedidos? |
+| mié 30-12 | **Obra de papel**<br>software: compras y proveedores · programado | **Una constructora en seis pulgadas**<br>carrusel, autoridad · programado<br>acompaña a 2026-12-30-reel | 9:00 El mismo pedido<br>12:00 Así se ve una obra por dentro<br>19:00 Diez minutos por día<br>19:00 Una tarde entera<br>21:00 ¿Qué te frena la página? (a mano) |
+| jue 31-12 | **Última hoja**<br>marca: fin de año · programado | **Chin chin**<br>imagen, atraccion · programado | 9:00 Resumen 2026<br>19:00 Cerrá temprano hoy |
+| vie 01-01 | **Novedades de la versión 2027**<br>software: evolución de un sistema · programado |  | 19:00 Tres cosas espantan clientes<br>19:00 Acá están<br>19:00 El mismo mate, hecho por nosotros |
+| sáb 02-01 | **El carrito**<br>ecommerce: abandono del carrito · programado | **Bingo de mostrador**<br>imagen, atraccion · programado | 12:00 Audio de 2:47<br>12:00 ¿Y si ya te llegara así?<br>12:00 A la cuarta, el precio entra solo<br>12:00 ¿Cómo tomás hoy los pedidos? |
 | dom 03-01 | **Página dos**<br>web: visibilidad en Google · programado |  | 9:00 Le cambio la tapa<br>12:00 Misma heladería, dos diseños |
-| lun 04-01 | **El primer ticket**<br>comunidad: emprender · programado | **Preguntale esto a quien te haga la web**<br>carrusel, educacion · aprobado |  |
-| mar 05-01 | **Mesa cuatro**<br>software: comandas y pedidos · programado |  |  |
-| mié 06-01 | **Los zapatos**<br>comunidad: Reyes · programado | **Falta hierro**<br>carrusel, tecnologia · programado |  |
-| jue 07-01 | **Ahora te lo paso**<br>comunidad: humor de negocio · programado |  |  |
-| vie 08-01 | **La dirección y el terreno**<br>web: dominio y hosting · programado | **Está abierto. ¿Y cómo entro?**<br>imagen, humor · programado |  |
-| sáb 09-01 | **La luz de la ventana**<br>idea práctica: fotos de producto · programado |  |  |
-| dom 10-01 | **Lo pesado**<br>software: cuotas y socios · programado |  |  |
-| lun 11-01 | **El plato que se enfría**<br>comunidad: la vida en el local · programado | **Tu ficha de Google, renglón por renglón**<br>carrusel, educacion · aprobado |  |
+| lun 04-01 | **El primer ticket**<br>comunidad: emprender · programado | **El almacén donde nadie te atendía**<br>carrusel, atraccion · programado | 9:00 La primera venta del año (idea)<br>12:00 Una gorra entre 1318 (idea)<br>19:00 ¿Qué tiene de raro esta foto? (idea) |
+| mar 05-01 | **Mesa cuatro**<br>software: comandas y pedidos · programado |  | 12:00 La carta en el celular (idea)<br>12:00 La misma, hecha página (idea)<br>12:00 Si tenés un restaurante (idea)<br>19:00 ¿Qué harías con tres minutos más por día? (idea) |
+| mié 06-01 | **Los zapatos**<br>comunidad: Reyes · programado | **Falta hierro**<br>carrusel, autoridad · programado | 9:00 Carta a los Reyes, versión negocio (idea)<br>12:00 Una orden de punta a punta (idea)<br>19:00 Lo que falta, ¿quién lo sabe? (idea) |
+| jue 07-01 | **Ahora te lo paso**<br>comunidad: humor de negocio · programado |  | 12:00 15:30, sillón vacío (idea)<br>12:00 El aviso que salió ayer (idea)<br>12:00 ¿Trabajás con turnos? (idea)<br>19:00 ¿A cuál le escribirías? (idea) |
+| vie 08-01 | **La dirección y el terreno**<br>web: dominio y hosting · programado | **Está abierto. ¿Y cómo entro?**<br>imagen, necesidades · programado | 9:00 ¿Qué quiere decir «en un ratito»? (idea)<br>12:00 Tres palabras y una foto (idea)<br>19:00 Buscá el picaporte (idea) |
+| sáb 09-01 | **La luz de la ventana**<br>idea práctica: fotos de producto · programado |  | 12:00 Lo que la mesa dice y lo que quiere decir (idea)<br>19:00 La foto del perro, en la tapa (idea) |
+| dom 10-01 | **Lo pesado**<br>software: cuotas y socios · programado |  | 19:00 Domingo, 22:40 (idea)<br>19:00 Lo que miró antes de reservar (idea)<br>19:00 Si alquilás cabañas (idea) |
+| lun 11-01 | **El plato que se enfría**<br>comunidad: la vida en el local · programado | **El chicle que estrenó todas las cajas**<br>carrusel, atraccion · aprobado |  |
 | mar 12-01 | **Tu cuaderno**<br>ecommerce: productos personalizados · programado |  |  |
-| mié 13-01 | **Lo sabe Raúl**<br>sistema: stock y ubicaciones · programado | **Un cuaderno, 4 decisiones**<br>carrusel, tecnologia · programado<br>acompaña a 2027-01-12-reel |  |
+| mié 13-01 | **Lo sabe Raúl**<br>sistema: stock y ubicaciones · programado | **Un cuaderno, 4 decisiones**<br>carrusel, autoridad · programado<br>acompaña a 2027-01-12-reel |  |
 | jue 14-01 | **140 bolsas de cemento**<br>software: compras y gestión por obra · programado |  |  |
-| vie 15-01 | **La pregunta repetida**<br>idea práctica: respuestas frecuentes · programado | **Se busca**<br>imagen, venta · aprobado |  |
+| vie 15-01 | **La pregunta repetida**<br>idea práctica: respuestas frecuentes · programado | **Se alquila, con todas las respuestas**<br>imagen, venta · aprobado<br>acompaña a 2027-01-15-reel |  |
 | sáb 16-01 | **Vendía zapatos que no tenía**<br>ecommerce: probar antes de invertir · programado |  |  |
 | dom 17-01 | **Adentro del QR**<br>tiendas y cartas online · aprobado |  |  |
-| lun 18-01 | **El invento del cajón**<br>negocio: decidir a tiempo · aprobado | **El cajón del WhatsApp**<br>carrusel, educacion · aprobado |  |
+| lun 18-01 | **El invento del cajón**<br>negocio: decidir a tiempo · aprobado | **Tu ficha de Google, renglón por renglón**<br>carrusel, necesidades · aprobado |  |
 | mar 19-01 | **El turno de las diez**<br>comunidad: clases y turnos · aprobado |  |  |
-| mié 20-01 | **La habitación 12**<br>web: reservas directas con calendario · aprobado | **Una ferretería, tres páginas**<br>carrusel, tecnologia · aprobado |  |
+| mié 20-01 | **La habitación 12**<br>web: reservas directas con calendario · aprobado | **Una ferretería, tres páginas**<br>carrusel, autoridad · aprobado |  |
 | jue 21-01 | **Las cinco preguntas que deberías hacernos**<br>confianza: contratar un desarrollo · aprobado |  |  |
-| vie 22-01 | **El presupuesto llegó el jueves**<br>software: presupuestos · aprobado | **Cuatro cosas que hacemos**<br>carrusel, venta · aprobado |  |
-| sáb 23-01 | **Un almacén con torre de control**<br>software: pedidos y depósito · aprobado | **Horóscopo del comerciante**<br>imagen, humor · aprobado |  |
+| vie 22-01 | **El presupuesto llegó el jueves**<br>software: presupuestos · aprobado | **Orden de trabajo**<br>imagen, venta · aprobado<br>acompaña a 2027-01-22-reel |  |
+| sáb 23-01 | **Un almacén con torre de control**<br>software: pedidos y depósito · aprobado | **Horóscopo del comerciante**<br>imagen, atraccion · aprobado |  |
 | dom 24-01 | **La tinta se levanta**<br>software: del cuaderno al sistema · aprobado |  |  |
-| lun 25-01 | **El sistema de Nico**<br>software: hecho a medida del local · aprobado | **Anatomía de un botón**<br>carrusel, educacion · aprobado |  |
+| lun 25-01 | **El sistema de Nico**<br>software: hecho a medida del local · aprobado | **La misma silla, tres textos**<br>carrusel, necesidades · aprobado |  |
+| mar 26-01 | **La sala de espera**<br>software: agenda de pacientes · aprobado |  |  |
 
 ## Qué cuenta cada Reel
 
 Para que la publicación y las historias lo acompañen con otro ángulo, sin repetir su frase ni su escena.
 
-- **dom 27-12 · Qué pasa cuando tocás «Pagar»** (2026-12-27-reel · comercios minoristas): La compra es un ticket con patas que sale corriendo del botón: dos puertas, un sello y la vuelta con el sí; con el no, nada se anota. *Idea que deja:* Recién con el sí se anota el pedido y baja el stock.
 - **lun 28-12 · La cuarta gorra** (2026-12-28-reel · mayoristas): Caen tres gorras; con la cuarta se dan vuelta todas las etiquetas: la función real de la tienda de KHAM contada como un truco. *Idea que deja:* Combinás cuatro o más y pasás sin preguntar a precio mayorista.
 - **mar 29-12 · Bruno tiene una panadería** (2026-12-29-reel · restaurantes y panaderías): Un panadero de ejemplo hornea de madrugada y contesta pedidos con las manos llenas de harina; con una página de encargos, el pan ya sale con nombre. *Idea que deja:* Los encargos llegan ordenados y vos seguís horneando.
 - **mié 30-12 · Obra de papel** (2026-12-30-reel · constructoras): Un edificio se levanta en stop motion con remitos y facturas; falta uno y la obra se frena. *Idea que deja:* Si se pierde un papel, se frena la obra.
@@ -76,3 +75,4 @@ Para que la publicación y las historias lo acompañen con otro ángulo, sin rep
 - **sáb 23-01 · Un almacén con torre de control** (2027-01-23-reel · distribuidoras, depósitos y comercios con reparto): ¿Y si un depósito funcionara como un aeropuerto? Las cajas carretean, piden pista, esperan turno y despegan en carritos; una torre de control diminuta ordena quién sale primero. Cuando se apaga la torre, tres cajas quieren la misma pista. *Idea que deja:* El orden no lo da el espacio: lo da saber qué sale primero.
 - **dom 24-01 · La tinta se levanta** (2027-01-24-reel · distribuidoras): Pongamos que Elsa reparte bebidas y todo pasa por su cuaderno. Una hoja llena de pedidos, flechas y tachones. La tinta se despega del papel, se estira en una sola línea y se acomoda hasta ser una pantalla que anda, con los mismos pedidos y la misma letra que se vuelve prolija. *Idea que deja:* Tu forma de trabajar ya está en ese cuaderno: le damos una pantalla.
 - **lun 25-01 · El sistema de Nico** (2027-01-25-reel · comercios minoristas): Nico le automatiza el kiosco a Beba con una soga, dos baldes y un timbre. Funciona hermoso hasta que entra el segundo cliente. Beba atiende a los dos sin levantar la vista del cuaderno. *Idea que deja:* Antes de automatizar algo hay que mirar cómo trabaja el que atiende.
+- **mar 26-01 · La sala de espera** (2027-01-26-reel · consultorios, kinesiólogos y odontólogos): La silla de una sala de espera cuenta el día: conoce a todos por cómo se sientan. Los que llegan temprano por miedo, los que llegan tarde porque nadie les avisó que la doctora venía atrasada. Un día el aviso sale solo y la silla se queda vacía, contenta. *Idea que deja:* Nadie se enoja por esperar: se enoja por no saber.

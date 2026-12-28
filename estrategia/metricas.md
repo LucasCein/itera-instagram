@@ -46,3 +46,7 @@ mezcla. Se completa `resultado` en el historial. Con pocas vistas se anotan señ
   Sigue un Reel por día.
 - 27/12/2026, 23:49: Lucas cambia la mezcla a 35 % atracción, 25 % necesidades, 25 % autoridad y 15 % venta, y pide memoria de 60 días y nuevo puntaje. Los puntajes viejos
   se pasaron a la escala nueva por regla de tres.
+- 27/12/2026, publicaciones e historias: las imágenes sueltas alcanzaron entre 8 y 20 cuentas; la bienvenida a Curnuta, que mencionaba al cliente, 172 y 28 visitas al perfil.
+  Es un caso, no una regla. Se le propone a Lucas mencionar o invitar como colaborador a cada cliente cuando la pieza muestra su proyecto; no se hace sin su OK.
+  Las historias alcanzan entre 5 y 13: todavía no se puede comparar por tipo.
+- 28/12/2026: la mezcla de publicaciones e historias pasa a 35/25/25/15 por pedido de Lucas, no por datos.

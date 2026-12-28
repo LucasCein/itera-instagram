@@ -2,8 +2,8 @@
  "h1": {
   "cuando": "19:00",
   "categoria": "atraccion",
-  "problema": "reservas por mensaje",
-  "rubro": "turismo y cabañas",
+  "problema": "reservas-directas",
+  "rubro": "turismo",
   "titulo": "Domingo, 22:40",
   "estilo": "foto",
   "objetivo": "que sigan a la próxima",
@@ -13,8 +13,8 @@
  "h2": {
   "cuando": "19:00",
   "categoria": "autoridad",
-  "problema": "reservas por mensaje",
-  "rubro": "turismo y cabañas",
+  "problema": "reservas-directas",
+  "rubro": "turismo",
   "titulo": "Lo que miró antes de reservar",
   "estilo": "diseño digital",
   "objetivo": "demostrar",
@@ -24,8 +24,8 @@
  "h3": {
   "cuando": "19:00",
   "categoria": "venta",
-  "problema": "reservas por mensaje",
-  "rubro": "turismo y cabañas",
+  "problema": "reservas-directas",
+  "rubro": "turismo",
   "titulo": "Si alquilás cabañas",
   "estilo": "tipografia",
   "objetivo": "consultas",

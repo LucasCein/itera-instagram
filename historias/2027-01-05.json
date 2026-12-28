@@ -2,8 +2,8 @@
  "h1": {
   "cuando": "12:00",
   "categoria": "necesidades",
-  "problema": "carta difícil de leer",
-  "rubro": "restaurantes",
+  "problema": "web-que-no-convence",
+  "rubro": "restaurante",
   "titulo": "La carta en el celular",
   "estilo": "grabacion",
   "objetivo": "que se reconozcan en el problema",
@@ -14,8 +14,8 @@
  "h2": {
   "cuando": "12:00",
   "categoria": "autoridad",
-  "problema": "carta difícil de leer",
-  "rubro": "restaurantes",
+  "problema": "web-que-no-convence",
+  "rubro": "restaurante",
   "titulo": "La misma, hecha página",
   "estilo": "diseño digital",
   "objetivo": "demostrar",
@@ -25,8 +25,8 @@
  "h3": {
   "cuando": "12:00",
   "categoria": "venta",
-  "problema": "carta difícil de leer",
-  "rubro": "restaurantes",
+  "problema": "web-que-no-convence",
+  "rubro": "restaurante",
   "titulo": "Si tenés un restaurante",
   "estilo": "tipografia",
   "objetivo": "consultas",
@@ -38,12 +38,13 @@
  "h4": {
   "cuando": "19:00",
   "categoria": "atraccion",
-  "problema": "vida de mostrador",
-  "rubro": "restaurantes",
-  "titulo": "Lo que la mesa dice y lo que quiere decir",
-  "estilo": "humor",
-  "objetivo": "compartir",
-  "concepto": "Traducciones: «estamos mirando» = nadie abrió la carta",
+  "problema": "ninguno",
+  "rubro": "transporte",
+  "titulo": "¿Qué harías con tres minutos más por día?",
+  "estilo": "natural",
+  "objetivo": "respuestas",
+  "concepto": "Un reloj de pared y la pregunta; acompaña la historia del Reel sin contarla",
+  "participa": true,
   "relacion": "2027-01-05-reel"
  }
 }

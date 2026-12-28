@@ -2,17 +2,18 @@
  "h1": {
   "cuando": "9:00",
   "categoria": "atraccion",
-  "problema": "vida de mostrador",
-  "rubro": "comercios minoristas",
+  "problema": "ninguno",
+  "rubro": "general",
   "titulo": "Resumen 2026",
   "estilo": "ticket",
-  "objetivo": "compartir"
+  "objetivo": "compartir",
+  "participa": true
  },
  "h3": {
   "cuando": "19:00",
   "categoria": "atraccion",
-  "problema": "fecha especial",
-  "rubro": "todos",
+  "problema": "ninguno",
+  "rubro": "general",
   "titulo": "Cerrá temprano hoy",
   "estilo": "foto",
   "objetivo": "cercanía"

@@ -9,7 +9,7 @@ export const cfg = config.reels;
 
 const VACIAS = new Set('para como esta este esto pero cuando donde desde sobre entre tiene hace solo sola todo toda todos cada quien negocio tu'.split(' '));
 const palabras = (t) => new Set(
-  t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !VACIAS.has(w)),
+  (t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !VACIAS.has(w)),
 );
 // Con `raices` compara el comienzo de cada palabra: «contesta» y «contestar» son la misma idea.
 export const parecido = (a, b, raices = false) => {

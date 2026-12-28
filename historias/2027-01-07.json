@@ -2,8 +2,8 @@
  "h1": {
   "cuando": "12:00",
   "categoria": "necesidades",
-  "problema": "turnos que no se avisan",
-  "rubro": "consultorios",
+  "problema": "turnos-y-ausencias",
+  "rubro": "salud",
   "titulo": "15:30, sillón vacío",
   "estilo": "foto",
   "objetivo": "que se reconozcan en el problema",
@@ -13,8 +13,8 @@
  "h2": {
   "cuando": "12:00",
   "categoria": "autoridad",
-  "problema": "turnos que no se avisan",
-  "rubro": "consultorios",
+  "problema": "turnos-y-ausencias",
+  "rubro": "salud",
   "titulo": "El aviso que salió ayer",
   "estilo": "simulacion",
   "objetivo": "demostrar",
@@ -24,8 +24,8 @@
  "h3": {
   "cuando": "12:00",
   "categoria": "venta",
-  "problema": "turnos que no se avisan",
-  "rubro": "consultorios",
+  "problema": "turnos-y-ausencias",
+  "rubro": "salud",
   "titulo": "¿Trabajás con turnos?",
   "estilo": "tipografia",
   "objetivo": "consultas",
@@ -36,13 +36,13 @@
  },
  "h4": {
   "cuando": "19:00",
-  "categoria": "atraccion",
-  "problema": "vida de mostrador",
-  "rubro": "comercios minoristas",
-  "titulo": "¿Qué quiere decir «en un ratito»?",
-  "estilo": "natural",
+  "categoria": "necesidades",
+  "problema": "dominio-y-claves",
+  "rubro": "profesional",
+  "titulo": "¿A cuál le escribirías?",
+  "estilo": "comparacion",
   "objetivo": "respuestas",
-  "concepto": "Tres definiciones posibles; se vota con una letra",
+  "concepto": "Dos tarjetas de ejemplo: un correo con apodo y números, otro con el nombre del estudio",
   "participa": true,
   "relacion": "2027-01-07-reel"
  }

@@ -2,8 +2,8 @@
  "h1": {
   "cuando": "9:00",
   "categoria": "atraccion",
-  "problema": "vida de mostrador",
-  "rubro": "comercios minoristas",
+  "problema": "ninguno",
+  "rubro": "general",
   "titulo": "La primera venta del año",
   "estilo": "natural",
   "objetivo": "respuestas",
@@ -14,8 +14,8 @@
  "h2": {
   "cuando": "12:00",
   "categoria": "autoridad",
-  "problema": "encontrar entre mucho",
-  "rubro": "mayoristas",
+  "problema": "experiencia-del-cliente",
+  "rubro": "mayorista",
   "titulo": "Una gorra entre 1318",
   "estilo": "grabacion",
   "objetivo": "mostrar una función real",
@@ -25,8 +25,8 @@
  "h3": {
   "cuando": "19:00",
   "categoria": "atraccion",
-  "problema": "el cliente depende de que lo atiendan",
-  "rubro": "almacenes y comercios",
+  "problema": "cliente-sin-autonomia",
+  "rubro": "kiosco-almacen",
   "titulo": "¿Qué tiene de raro esta foto?",
   "estilo": "foto antigua",
   "objetivo": "visitas al perfil",

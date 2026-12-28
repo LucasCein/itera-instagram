@@ -17,7 +17,7 @@ Un tema por archivo. Se lee lo que hace falta para la tarea, no todo.
 | 11. Memoria y estados | `memoria.md` | `memoria.mjs`, `estado.mjs` |
 | 12. Métricas y ajustes | `metricas.md` | `scripts/metricas.mjs`, `metricas-leer.mjs` |
 
-Publicaciones e historias: `publicaciones.md` e `historias.md` (los mantiene su propio hilo; comparten marca, historial, calendario y métricas).
+Publicaciones e historias: `publicaciones.md`, `historias.md`, `scripts/contenido/revisar-feed.mjs` (control, `--ideas`, `--aprobar`) y `scripts/feed/` (los mantiene su propio hilo; comparten marca, historial, calendario y métricas).
 
 ## Un Reel, de punta a punta
 

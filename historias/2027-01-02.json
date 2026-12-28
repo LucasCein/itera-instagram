@@ -2,8 +2,8 @@
  "h1": {
   "cuando": "12:00",
   "categoria": "necesidades",
-  "problema": "pedidos mal anotados",
-  "rubro": "mayoristas",
+  "problema": "pedidos-desordenados",
+  "rubro": "mayorista",
   "titulo": "Audio de 2:47",
   "estilo": "tipografia",
   "objetivo": "que se reconozcan en el problema",
@@ -12,8 +12,8 @@
  "h2": {
   "cuando": "12:00",
   "categoria": "autoridad",
-  "problema": "pedidos mal anotados",
-  "rubro": "mayoristas",
+  "problema": "pedidos-desordenados",
+  "rubro": "mayorista",
   "titulo": "¿Y si ya te llegara así?",
   "estilo": "ticket",
   "objetivo": "mostrar la solución",
@@ -22,8 +22,8 @@
  "h3": {
   "cuando": "12:00",
   "categoria": "autoridad",
-  "problema": "pedidos mal anotados",
-  "rubro": "mayoristas",
+  "problema": "pedidos-desordenados",
+  "rubro": "mayorista",
   "titulo": "A la cuarta, el precio entra solo",
   "estilo": "grabacion",
   "objetivo": "demostrar con un proyecto real",
@@ -33,8 +33,8 @@
  "h4": {
   "cuando": "12:00",
   "categoria": "venta",
-  "problema": "pedidos mal anotados",
-  "rubro": "mayoristas",
+  "problema": "pedidos-desordenados",
+  "rubro": "mayorista",
   "titulo": "¿Cómo tomás hoy los pedidos?",
   "estilo": "tipografia",
   "objetivo": "consultas",

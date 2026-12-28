@@ -2,8 +2,8 @@
  "h1": {
   "cuando": "19:00",
   "categoria": "atraccion",
-  "problema": "experiencia de compra",
-  "rubro": "marcas de producto",
+  "problema": "experiencia-del-cliente",
+  "rubro": "artesanal",
   "titulo": "Tres cosas espantan clientes",
   "estilo": "juego",
   "objetivo": "que jueguen y sigan a la próxima",
@@ -12,8 +12,8 @@
  "h2": {
   "cuando": "19:00",
   "categoria": "necesidades",
-  "problema": "experiencia de compra",
-  "rubro": "marcas de producto",
+  "problema": "experiencia-del-cliente",
+  "rubro": "artesanal",
   "titulo": "Acá están",
   "estilo": "juego",
   "objetivo": "que miren su página con otros ojos",
@@ -22,8 +22,8 @@
  "h3": {
   "cuando": "19:00",
   "categoria": "venta",
-  "problema": "experiencia de compra",
-  "rubro": "marcas de producto",
+  "problema": "experiencia-del-cliente",
+  "rubro": "artesanal",
   "titulo": "El mismo mate, hecho por nosotros",
   "estilo": "diseño digital",
   "objetivo": "consultas",

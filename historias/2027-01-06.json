@@ -2,8 +2,8 @@
  "h1": {
   "cuando": "9:00",
   "categoria": "atraccion",
-  "problema": "fecha especial",
-  "rubro": "todos",
+  "problema": "ninguno",
+  "rubro": "general",
   "titulo": "Carta a los Reyes, versión negocio",
   "estilo": "cartel",
   "objetivo": "respuestas",
@@ -14,8 +14,8 @@
  "h2": {
   "cuando": "12:00",
   "categoria": "autoridad",
-  "problema": "stock y compras",
-  "rubro": "constructoras",
+  "problema": "stock-desconocido",
+  "rubro": "construccion",
   "titulo": "Una orden de punta a punta",
   "estilo": "grabacion",
   "objetivo": "demostrar",
@@ -25,8 +25,8 @@
  "h3": {
   "cuando": "19:00",
   "categoria": "necesidades",
-  "problema": "stock y compras",
-  "rubro": "constructoras",
+  "problema": "stock-desconocido",
+  "rubro": "construccion",
   "titulo": "Lo que falta, ¿quién lo sabe?",
   "estilo": "collage",
   "objetivo": "visitas al perfil",

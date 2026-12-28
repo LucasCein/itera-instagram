@@ -2,8 +2,8 @@
  "h2": {
   "cuando": "12:00",
   "categoria": "necesidades",
-  "problema": "detrás de escena",
-  "rubro": "todos",
+  "problema": "ninguno",
+  "rubro": "general",
   "titulo": "Así nació el fantasma",
   "estilo": "captura",
   "objetivo": "detrás de escena",
@@ -12,8 +12,8 @@
  "h3": {
   "cuando": "19:00",
   "categoria": "necesidades",
-  "problema": "aviso de feriado",
-  "rubro": "comercios minoristas",
+  "problema": "cliente-sin-novedades",
+  "rubro": "general",
   "titulo": "El cartel del WhatsApp",
   "estilo": "cartel",
   "objetivo": "guardar",
@@ -22,8 +22,8 @@
  "h4": {
   "cuando": "19:00",
   "categoria": "necesidades",
-  "problema": "aviso de feriado",
-  "rubro": "comercios minoristas",
+  "problema": "cliente-sin-novedades",
+  "rubro": "general",
   "titulo": "Mensaje de ausencia, paso a paso",
   "estilo": "cartel",
   "objetivo": "guardar",
@@ -32,8 +32,8 @@
  "h5": {
   "cuando": "19:00",
   "categoria": "necesidades",
-  "problema": "aviso de feriado",
-  "rubro": "comercios minoristas",
+  "problema": "cliente-sin-novedades",
+  "rubro": "general",
   "titulo": "Copiate este texto",
   "estilo": "cartel",
   "objetivo": "capturas",

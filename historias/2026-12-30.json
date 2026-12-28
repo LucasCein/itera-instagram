@@ -2,8 +2,8 @@
  "h1": {
   "cuando": "9:00",
   "categoria": "autoridad",
-  "problema": "pedidos mal anotados",
-  "rubro": "restaurantes",
+  "problema": "pedidos-desordenados",
+  "rubro": "restaurante",
   "titulo": "El mismo pedido",
   "estilo": "comparacion",
   "objetivo": "entender el valor"
@@ -11,8 +11,8 @@
  "h2": {
   "cuando": "12:00",
   "categoria": "autoridad",
-  "problema": "stock y compras",
-  "rubro": "constructoras",
+  "problema": "stock-desconocido",
+  "rubro": "construccion",
   "titulo": "Así se ve una obra por dentro",
   "estilo": "captura",
   "objetivo": "mostrar trabajo",
@@ -21,8 +21,8 @@
  "h3": {
   "cuando": "19:00",
   "categoria": "necesidades",
-  "problema": "tareas a mano",
-  "rubro": "todos",
+  "problema": "datos-duplicados",
+  "rubro": "general",
   "titulo": "Diez minutos por día",
   "estilo": "foto",
   "objetivo": "consultas",
@@ -31,8 +31,8 @@
  "h4": {
   "cuando": "19:00",
   "categoria": "venta",
-  "problema": "tareas a mano",
-  "rubro": "todos",
+  "problema": "datos-duplicados",
+  "rubro": "general",
   "titulo": "Una tarde entera",
   "estilo": "foto",
   "objetivo": "consultas",
@@ -42,8 +42,8 @@
  "h5": {
   "cuando": "21:00",
   "categoria": "venta",
-  "problema": "contratar sin saber",
-  "rubro": "todos",
+  "problema": "elegir-proveedor-tecnologico",
+  "rubro": "general",
   "titulo": "¿Qué te frena la página?",
   "estilo": "collage",
   "objetivo": "consultas",
