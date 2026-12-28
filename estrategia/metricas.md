@@ -32,7 +32,7 @@ juzga por consultas ni uno de venta por vistas. Se comparan medianas. Lo que tuv
 repite con otra idea, qué se cambia, qué se prueba y qué falta en la mezcla. Se completa `resultado` en el historial y **se aplica en el plan esa misma semana**, sin esperar un pedido
 (Lucas, 28/12/2026: «vayas puliendo el Instagram»). Lo que sirva a publicaciones, historias y perfil se avisa a sus hilos.
 
-**Los que ya están cargados también se revisan** (Lucas, 28/12/2026: «si ves que tienes que reemplazar videos, reemplazalos según lo que venimos viendo que viene funcionando»). Cada domingo se miran los
+**Los que ya están cargados también se revisan** (el chequeo es siempre; el reemplazo, solo si hace falta. Lucas, 28/12/2026: «si ves que tienes que reemplazar videos, reemplazalos según lo que venimos viendo que viene funcionando»). Cada domingo se miran los
 Reels de las tres semanas siguientes contra lo aprendido y se decide, sin pedirle permiso: conservar, cambiar de fecha, rehacer el arranque o reemplazar.
 - Se reemplaza el que repite algo que ya falló en varias piezas o quedó claramente por debajo de lo que funciona. Un solo video flojo no alcanza: ahí se mejora el arranque.
 - El reemplazo es una idea nueva del tipo que funciona, no una copia, y pasa el mismo control de calidad. El original se guarda en `queue-backlog/` y sale de la cola recién cuando el nuevo está aprobado.
@@ -66,3 +66,5 @@ Vale para la mezcla editorial, los lenguajes y la parte de experimentos, en Reel
   Las historias alcanzan entre 5 y 13: todavía no se puede comparar por tipo.
 - 28/12/2026: la mezcla de publicaciones e historias pasa a 35/25/25/15 por pedido de Lucas, no por datos.
 - 28/12/2026: Lucas pasa los porcentajes a referencia inicial y define la partida de los seis lenguajes (25/25/15/15/10/10), por criterio y no por datos.
+- 28/12/2026, chequeo de los siete Reels del 28/12 al 3/1 (Lucas: «no necesariamente lo tenés que reemplazar»): retienen mejor el comienzo los que muestran a alguien en una situación concreta o una
+  acción en marcha, y peor los que presentan una web terminada. Es una señal, no una conclusión. Se conservan seis y al del 1/1 se le agregó un aviso legible desde el primer cuadro.

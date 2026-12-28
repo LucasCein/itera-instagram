@@ -8,6 +8,7 @@ import {CierreItera, E, Secuencia, tw} from '../lib';
 export const NOVEDADES_DUR = Math.round(24 * 24.5);
 const VOZ: [string, number][] = [['n1', 0.3], ['n2', 4.15], ['n3', 7.25], ['n4', 11.0], ['n5', 14.6], ['n6', 19.0]];
 const [PREGUNTA, CONTANOS] = [19.65, 21.8];
+const ARRANQUE = 53 / 24;
 const SIS = '"Liberation Sans", Arial, sans-serif';
 
 /** Ventana del mismo sistema, en tamaño de cartel. Se abre de golpe, como las de antes. */
@@ -35,6 +36,12 @@ export const Novedades: React.FC<{withAudio?: boolean; fondo?: number; dir?: str
   return (
     <AbsoluteFill style={{background: '#86B3C6'}}>
       <Secuencia dir={dir} f={f} />
+      {/* 28/12: el aviso se lee desde el primer cuadro, aun sin sonido (retención) */}
+      {t < ARRANQUE && (
+        <Ventana t={t + 0.12} a={0} top={1235} titulo="Actualización disponible">
+          <div style={{padding: '26px 24px 32px', fontFamily: SIS, fontWeight: 700, fontSize: 94, letterSpacing: -3, lineHeight: 1.03, color: '#1C1A22'}}>Tu negocio tiene<br />una versión nueva</div>
+        </Ventana>
+      )}
       <Ventana t={t} a={PREGUNTA} top={150} titulo="Próxima versión">
         <div style={{padding: '34px 22px 26px', fontFamily: SIS, color: '#1C1A22'}}>
           <div style={{fontWeight: 700, fontSize: 76, letterSpacing: -2, lineHeight: 1.05, minHeight: 80}}>
