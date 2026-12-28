@@ -3,7 +3,6 @@
  "ideas": [
   {
    "titulo": "Letra chica",
-   "pilar": "educacion",
    "proposito": "educativo",
    "cierre": "guardar",
    "ritmo": "editorial-minimal",
@@ -26,17 +25,17 @@
    ],
    "motivo": "Salió del plan el 26/12/2026 para sumar formatos nuevos; se puede retomar",
    "puntaje": {
-    "gancho": 12,
+    "gancho": 9,
     "retencion": 14,
-    "relevancia": 17,
+    "comercial": 17,
     "originalidad": 9,
-    "compartible": 10,
-    "audiovisual": 7
-   }
+    "crecimiento": 10,
+    "audiovisual": 11
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "De la servilleta",
-   "pilar": "demostracion",
    "proposito": "detras",
    "cierre": "pregunta",
    "ritmo": "editorial-minimal",
@@ -60,17 +59,17 @@
    "motivo": "Salió del plan el 26/12/2026 para sumar formatos nuevos; se puede retomar",
    "seccion": "Puertas adentro",
    "puntaje": {
-    "gancho": 13,
+    "gancho": 10,
     "retencion": 14,
-    "relevancia": 14,
+    "comercial": 14,
     "originalidad": 8,
-    "compartible": 8,
-    "audiovisual": 9
-   }
+    "crecimiento": 8,
+    "audiovisual": 14
+   },
+   "categoria": "autoridad"
   },
   {
    "titulo": "Edición de las 8",
-   "pilar": "venta",
    "proposito": "venta",
    "cierre": "consulta",
    "ritmo": "retencion",
@@ -94,17 +93,17 @@
    ],
    "motivo": "Salió del plan el 26/12/2026 para sumar formatos nuevos; se puede retomar",
    "puntaje": {
-    "gancho": 15,
+    "gancho": 11,
     "retencion": 13,
-    "relevancia": 13,
+    "comercial": 13,
     "originalidad": 13,
-    "compartible": 8,
-    "audiovisual": 9
-   }
+    "crecimiento": 8,
+    "audiovisual": 14
+   },
+   "categoria": "venta"
   },
   {
    "titulo": "Dos sillas",
-   "pilar": "venta",
    "proposito": "detras",
    "cierre": "logo",
    "ritmo": "editorial-minimal",
@@ -128,17 +127,17 @@
    "motivo": "Salió del plan el 26/12/2026 para sumar formatos nuevos; se puede retomar",
    "seccion": "Puertas adentro",
    "puntaje": {
-    "gancho": 11,
+    "gancho": 8,
     "retencion": 11,
-    "relevancia": 14,
+    "comercial": 14,
     "originalidad": 9,
-    "compartible": 8,
-    "audiovisual": 8
-   }
+    "crecimiento": 8,
+    "audiovisual": 12
+   },
+   "categoria": "venta"
   },
   {
    "titulo": "Una llave, una cerradura",
-   "pilar": "demostracion",
    "proposito": "venta",
    "cierre": "consulta",
    "ritmo": "retencion",
@@ -161,17 +160,17 @@
    ],
    "motivo": "Salió del plan el 26/12/2026 para sumar formatos nuevos; se puede retomar",
    "puntaje": {
-    "gancho": 14,
+    "gancho": 11,
     "retencion": 14,
-    "relevancia": 12,
+    "comercial": 12,
     "originalidad": 9,
-    "compartible": 7,
-    "audiovisual": 10
-   }
+    "crecimiento": 7,
+    "audiovisual": 15
+   },
+   "categoria": "autoridad"
   },
   {
    "titulo": "La agenda de Marta",
-   "pilar": "demostracion",
    "serie": "Si este negocio fuera nuestro",
    "proposito": "venta",
    "cierre": "consulta",
@@ -196,17 +195,17 @@
    ],
    "motivo": "Salió del plan el 26/12/2026 para sumar formatos nuevos; se puede retomar",
    "puntaje": {
-    "gancho": 14,
+    "gancho": 11,
     "retencion": 14,
-    "relevancia": 16,
+    "comercial": 16,
     "originalidad": 11,
-    "compartible": 9,
-    "audiovisual": 8
-   }
+    "crecimiento": 9,
+    "audiovisual": 12
+   },
+   "categoria": "autoridad"
   },
   {
    "titulo": "El botón que faltaba",
-   "pilar": "demostracion",
    "serie": "La venta que nunca ocurrió",
    "proposito": "consejo",
    "cierre": "guardar",
@@ -230,17 +229,17 @@
    ],
    "motivo": "Salió del plan el 26/12/2026 para sumar formatos nuevos; se puede retomar",
    "puntaje": {
-    "gancho": 14,
+    "gancho": 11,
     "retencion": 15,
-    "relevancia": 18,
+    "comercial": 18,
     "originalidad": 10,
-    "compartible": 9,
-    "audiovisual": 7
-   }
+    "crecimiento": 9,
+    "audiovisual": 11
+   },
+   "categoria": "autoridad"
   },
   {
    "titulo": "El recorrido de Ramiro",
-   "pilar": "demostracion",
    "serie": "Si este negocio fuera nuestro",
    "proposito": "venta",
    "cierre": "consulta",
@@ -265,17 +264,17 @@
    ],
    "motivo": "Salió del plan el 26/12/2026 para sumar formatos nuevos; se puede retomar",
    "puntaje": {
-    "gancho": 13,
+    "gancho": 10,
     "retencion": 15,
-    "relevancia": 15,
+    "comercial": 15,
     "originalidad": 12,
-    "compartible": 8,
-    "audiovisual": 8
-   }
+    "crecimiento": 8,
+    "audiovisual": 12
+   },
+   "categoria": "autoridad"
   },
   {
    "titulo": "Museo de la web",
-   "pilar": "entretenimiento",
    "proposito": "humor",
    "cierre": "compartir",
    "ritmo": "humor-corte",
@@ -300,53 +299,17 @@
    "formato": "clasico",
    "voz": "off",
    "puntaje": {
-    "gancho": 16,
+    "gancho": 12,
     "retencion": 15,
-    "relevancia": 15,
+    "comercial": 15,
     "originalidad": 13,
-    "compartible": 13,
-    "audiovisual": 9
-   }
-  },
-  {
-   "titulo": "El audio de cuatro minutos",
-   "pilar": "entretenimiento",
-   "serie": "Cosas que solo entiende un emprendedor",
-   "proposito": "cotidiano",
-   "cierre": "solucion",
-   "ritmo": "progresivo",
-   "duracion": 24,
-   "estilo": "personajes",
-   "tecnica": "collage-foto",
-   "guion": "dinamico",
-   "servicio": "idea práctica: mensajes de voz",
-   "publico": "empresas de servicios",
-   "objetivo": "alcance orgánico",
-   "concepto": "Un proveedor manda un audio de 4:12; mientras suena, el mate se enfría, cambia la luz y le crece la barba a la foto del almanaque; en el minuto 3:50 dice lo único que importaba. Remate útil: pasar el audio a texto (verificar el camino del menú antes de producir)",
-   "gancho": "Notificación: audio de 4:12",
-   "mensaje": "Lo importante siempre está en el minuto 3:50",
-   "narrativa": "situación humorística",
-   "direccionArtistica": "Mesa de trabajo cenital en collage, la luz del día gira alrededor del teléfono",
-   "musica": "Un ukelele que se va durmiendo",
-   "cta": "Pedidos por formulario. Escribinos",
-   "referencias": [
-    "BUCK · collage"
-   ],
-   "solucion": "Un formulario de pedidos: qué, cuánto y para qué día, sin escuchar cuatro minutos",
-   "formato": "humor",
-   "voz": "off",
-   "puntaje": {
-    "gancho": 17,
-    "retencion": 15,
-    "relevancia": 15,
-    "originalidad": 11,
-    "compartible": 15,
-    "audiovisual": 8
-   }
+    "crecimiento": 13,
+    "audiovisual": 14
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "La galletita",
-   "pilar": "educacion",
    "proposito": "educativo",
    "cierre": "guardar",
    "ritmo": "3d-hipnotico",
@@ -371,17 +334,17 @@
    "voz": "off",
    "seccion": "En criollo",
    "puntaje": {
-    "gancho": 15,
+    "gancho": 11,
     "retencion": 14,
-    "relevancia": 14,
+    "comercial": 14,
     "originalidad": 12,
-    "compartible": 10,
-    "audiovisual": 9
-   }
+    "crecimiento": 10,
+    "audiovisual": 14
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "El adaptador",
-   "pilar": "educacion",
    "serie": "La tecnología que no estás aprovechando",
    "proposito": "educativo",
    "cierre": "compartir",
@@ -407,17 +370,17 @@
    "voz": "off",
    "seccion": "En criollo",
    "puntaje": {
-    "gancho": 14,
+    "gancho": 11,
     "retencion": 13,
-    "relevancia": 14,
+    "comercial": 14,
     "originalidad": 10,
-    "compartible": 9,
-    "audiovisual": 8
-   }
+    "crecimiento": 9,
+    "audiovisual": 12
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "Lo primero no es programar",
-   "pilar": "demostracion",
    "proposito": "detras",
    "cierre": "seguir",
    "ritmo": "editorial-minimal",
@@ -438,17 +401,17 @@
    ],
    "seccion": "Puertas adentro",
    "puntaje": {
-    "gancho": 13,
+    "gancho": 10,
     "retencion": 12,
-    "relevancia": 14,
+    "comercial": 14,
     "originalidad": 9,
-    "compartible": 8,
-    "audiovisual": 6
-   }
+    "crecimiento": 8,
+    "audiovisual": 9
+   },
+   "categoria": "autoridad"
   },
   {
    "titulo": "Un precio, todos lados",
-   "pilar": "venta",
    "proposito": "venta",
    "cierre": "consulta",
    "ritmo": "tech-fluido",
@@ -468,17 +431,17 @@
     "Ordinary Folk"
    ],
    "puntaje": {
-    "gancho": 14,
+    "gancho": 11,
     "retencion": 13,
-    "relevancia": 18,
+    "comercial": 18,
     "originalidad": 8,
-    "compartible": 8,
-    "audiovisual": 7
-   }
+    "crecimiento": 8,
+    "audiovisual": 11
+   },
+   "categoria": "venta"
   },
   {
    "titulo": "¿Y si mañana no venís?",
-   "pilar": "educacion",
    "serie": "La tecnología que no estás aprovechando",
    "proposito": "consejo",
    "cierre": "guardar",
@@ -499,17 +462,17 @@
     "Studio Dumbar"
    ],
    "puntaje": {
-    "gancho": 17,
+    "gancho": 13,
     "retencion": 14,
-    "relevancia": 18,
+    "comercial": 18,
     "originalidad": 11,
-    "compartible": 13,
-    "audiovisual": 7
-   }
+    "crecimiento": 13,
+    "audiovisual": 11
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "Tres números los lunes",
-   "pilar": "educacion",
    "proposito": "idea",
    "cierre": "guardar",
    "ritmo": "educativo-agil",
@@ -529,17 +492,17 @@
     "Ordinary Folk"
    ],
    "puntaje": {
-    "gancho": 14,
+    "gancho": 11,
     "retencion": 14,
-    "relevancia": 18,
+    "comercial": 18,
     "originalidad": 9,
-    "compartible": 11,
-    "audiovisual": 6
-   }
+    "crecimiento": 11,
+    "audiovisual": 9
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "Tu diseño, tu pedido",
-   "pilar": "demostracion",
    "serie": "Hecho por Ítera",
    "proposito": "proyecto",
    "cierre": "seguir",
@@ -560,17 +523,17 @@
     "iteraconsultora.com.ar"
    ],
    "puntaje": {
-    "gancho": 10,
+    "gancho": 8,
     "retencion": 11,
-    "relevancia": 15,
+    "comercial": 15,
     "originalidad": 6,
-    "compartible": 6,
-    "audiovisual": 7
-   }
+    "crecimiento": 6,
+    "audiovisual": 11
+   },
+   "categoria": "autoridad"
   },
   {
    "titulo": "¿Y si se te cae el celular?",
-   "pilar": "educacion",
    "serie": "La tecnología que no estás aprovechando",
    "proposito": "consejo",
    "cierre": "guardar",
@@ -592,17 +555,17 @@
    ],
    "seccion": "En criollo",
    "puntaje": {
-    "gancho": 16,
+    "gancho": 12,
     "retencion": 14,
-    "relevancia": 17,
+    "comercial": 17,
     "originalidad": 9,
-    "compartible": 12,
-    "audiovisual": 7
-   }
+    "crecimiento": 12,
+    "audiovisual": 11
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "© 2019",
-   "pilar": "entretenimiento",
    "serie": "La venta que nunca ocurrió",
    "proposito": "humor",
    "cierre": "compartir",
@@ -623,17 +586,17 @@
     "Studio Dumbar"
    ],
    "puntaje": {
-    "gancho": 16,
+    "gancho": 12,
     "retencion": 12,
-    "relevancia": 17,
+    "comercial": 17,
     "originalidad": 11,
-    "compartible": 12,
-    "audiovisual": 7
-   }
+    "crecimiento": 12,
+    "audiovisual": 11
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "¿Tiene en M?",
-   "pilar": "entretenimiento",
    "serie": "Cosas que solo entiende un emprendedor",
    "proposito": "cotidiano",
    "cierre": "solucion",
@@ -655,17 +618,17 @@
    ],
    "solucion": "Una tienda online con talles, colores y stock a la vista: la pregunta llega contestada",
    "puntaje": {
-    "gancho": 17,
+    "gancho": 13,
     "retencion": 14,
-    "relevancia": 15,
+    "comercial": 15,
     "originalidad": 10,
-    "compartible": 14,
-    "audiovisual": 7
-   }
+    "crecimiento": 14,
+    "audiovisual": 11
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "Te googlearon",
-   "pilar": "entretenimiento",
    "serie": "La venta que nunca ocurrió",
    "proposito": "cotidiano",
    "cierre": "solucion",
@@ -687,17 +650,17 @@
    ],
    "solucion": "Una página propia para que, cuando te busquen, encuentren lo que hacés",
    "puntaje": {
-    "gancho": 16,
+    "gancho": 12,
     "retencion": 16,
-    "relevancia": 18,
+    "comercial": 18,
     "originalidad": 11,
-    "compartible": 11,
-    "audiovisual": 8
-   }
+    "crecimiento": 11,
+    "audiovisual": 12
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "Sin volver a tipear",
-   "pilar": "venta",
    "proposito": "venta",
    "cierre": "consulta",
    "ritmo": "tech-fluido",
@@ -717,17 +680,17 @@
     "Ordinary Folk"
    ],
    "puntaje": {
-    "gancho": 14,
+    "gancho": 11,
     "retencion": 12,
-    "relevancia": 17,
+    "comercial": 17,
     "originalidad": 7,
-    "compartible": 8,
-    "audiovisual": 7
-   }
+    "crecimiento": 8,
+    "audiovisual": 11
+   },
+   "categoria": "venta"
   },
   {
    "titulo": "Lo de siempre",
-   "pilar": "emocional",
    "serie": "Detrás de cada negocio",
    "proposito": "emocional",
    "cierre": "logo",
@@ -749,17 +712,17 @@
    ],
    "seccion": "Diccionario de mostrador",
    "puntaje": {
-    "gancho": 15,
+    "gancho": 11,
     "retencion": 14,
-    "relevancia": 13,
+    "comercial": 13,
     "originalidad": 12,
-    "compartible": 14,
-    "audiovisual": 7
-   }
+    "crecimiento": 14,
+    "audiovisual": 11
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "Contestá con una pregunta",
-   "pilar": "educacion",
    "proposito": "idea",
    "cierre": "guardar",
    "ritmo": "retencion",
@@ -779,17 +742,17 @@
     "Studio Dumbar"
    ],
    "puntaje": {
-    "gancho": 17,
+    "gancho": 13,
     "retencion": 15,
-    "relevancia": 18,
+    "comercial": 18,
     "originalidad": 11,
-    "compartible": 13,
-    "audiovisual": 7
-   }
+    "crecimiento": 13,
+    "audiovisual": 11
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "No siempre necesitás un sistema",
-   "pilar": "educacion",
    "proposito": "detras",
    "cierre": "seguir",
    "ritmo": "progresivo",
@@ -809,17 +772,17 @@
     "Studio Dumbar"
    ],
    "puntaje": {
-    "gancho": 16,
+    "gancho": 12,
     "retencion": 15,
-    "relevancia": 16,
+    "comercial": 16,
     "originalidad": 13,
-    "compartible": 12,
-    "audiovisual": 6
-   }
+    "crecimiento": 12,
+    "audiovisual": 9
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "Reservá con seña",
-   "pilar": "venta",
    "proposito": "venta",
    "cierre": "consulta",
    "ritmo": "tech-fluido",
@@ -839,17 +802,17 @@
     "Ordinary Folk"
    ],
    "puntaje": {
-    "gancho": 14,
+    "gancho": 11,
     "retencion": 12,
-    "relevancia": 17,
+    "comercial": 17,
     "originalidad": 7,
-    "compartible": 9,
-    "audiovisual": 7
-   }
+    "crecimiento": 9,
+    "audiovisual": 11
+   },
+   "categoria": "venta"
   },
   {
    "titulo": "Alguien prende la luz",
-   "pilar": "emocional",
    "serie": "Detrás de cada negocio",
    "proposito": "emocional",
    "cierre": "logo",
@@ -871,17 +834,17 @@
    ],
    "seccion": "Detrás del mostrador",
    "puntaje": {
-    "gancho": 13,
+    "gancho": 10,
     "retencion": 14,
-    "relevancia": 15,
+    "comercial": 15,
     "originalidad": 11,
-    "compartible": 12,
-    "audiovisual": 8
-   }
+    "crecimiento": 12,
+    "audiovisual": 12
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "Dos cerrojos",
-   "pilar": "educacion",
    "serie": "La tecnología que no estás aprovechando",
    "proposito": "consejo",
    "cierre": "guardar",
@@ -903,17 +866,17 @@
    ],
    "seccion": "En criollo",
    "puntaje": {
-    "gancho": 17,
+    "gancho": 13,
     "retencion": 15,
-    "relevancia": 17,
+    "comercial": 17,
     "originalidad": 9,
-    "compartible": 14,
-    "audiovisual": 7
-   }
+    "crecimiento": 14,
+    "audiovisual": 11
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "Pedidos que llegan ordenados",
-   "pilar": "demostracion",
    "serie": "Hecho por Ítera",
    "proposito": "proyecto",
    "cierre": "seguir",
@@ -934,17 +897,17 @@
     "iteraconsultora.com.ar"
    ],
    "puntaje": {
-    "gancho": 12,
+    "gancho": 9,
     "retencion": 12,
-    "relevancia": 15,
+    "comercial": 15,
     "originalidad": 6,
-    "compartible": 7,
-    "audiovisual": 7
-   }
+    "crecimiento": 7,
+    "audiovisual": 11
+   },
+   "categoria": "autoridad"
   },
   {
    "titulo": "¿A qué hora cierra tu web?",
-   "pilar": "venta",
    "proposito": "venta",
    "cierre": "consulta",
    "ritmo": "tech-fluido",
@@ -964,17 +927,17 @@
     "Studio Dumbar"
    ],
    "puntaje": {
-    "gancho": 14,
+    "gancho": 11,
     "retencion": 10,
-    "relevancia": 16,
+    "comercial": 16,
     "originalidad": 8,
-    "compartible": 8,
-    "audiovisual": 7
-   }
+    "crecimiento": 8,
+    "audiovisual": 11
+   },
+   "categoria": "venta"
   },
   {
    "titulo": "Pedí la reseña ahora",
-   "pilar": "educacion",
    "proposito": "idea",
    "cierre": "guardar",
    "ritmo": "retencion",
@@ -994,17 +957,17 @@
     "Studio Dumbar"
    ],
    "puntaje": {
-    "gancho": 15,
+    "gancho": 11,
     "retencion": 13,
-    "relevancia": 17,
+    "comercial": 17,
     "originalidad": 10,
-    "compartible": 11,
-    "audiovisual": 6
-   }
+    "crecimiento": 11,
+    "audiovisual": 9
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "El mozo de los sistemas",
-   "pilar": "educacion",
    "serie": "La tecnología que no estás aprovechando",
    "proposito": "educativo",
    "cierre": "guardar",
@@ -1026,17 +989,17 @@
    ],
    "seccion": "En criollo",
    "puntaje": {
-    "gancho": 12,
+    "gancho": 9,
     "retencion": 13,
-    "relevancia": 14,
+    "comercial": 14,
     "originalidad": 10,
-    "compartible": 8,
-    "audiovisual": 8
-   }
+    "crecimiento": 8,
+    "audiovisual": 12
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "Preguntale a Mirta",
-   "pilar": "entretenimiento",
    "serie": "Cosas que solo entiende un emprendedor",
    "proposito": "cotidiano",
    "caso": "Mirta (ejemplo)",
@@ -1059,17 +1022,17 @@
     "Studio Dumbar"
    ],
    "puntaje": {
-    "gancho": 16,
+    "gancho": 12,
     "retencion": 16,
-    "relevancia": 18,
+    "comercial": 18,
     "originalidad": 12,
-    "compartible": 14,
-    "audiovisual": 8
-   }
+    "crecimiento": 14,
+    "audiovisual": 12
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "hola@tunegocio",
-   "pilar": "educacion",
    "proposito": "consejo",
    "cierre": "pregunta",
    "ritmo": "educativo-agil",
@@ -1089,17 +1052,17 @@
     "Ordinary Folk"
    ],
    "puntaje": {
-    "gancho": 15,
+    "gancho": 11,
     "retencion": 14,
-    "relevancia": 18,
+    "comercial": 18,
     "originalidad": 10,
-    "compartible": 12,
-    "audiovisual": 6
-   }
+    "crecimiento": 12,
+    "audiovisual": 9
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "Armalo vos",
-   "pilar": "demostracion",
    "serie": "Hecho por Ítera",
    "proposito": "proyecto",
    "cierre": "seguir",
@@ -1120,17 +1083,17 @@
     "iteraconsultora.com.ar"
    ],
    "puntaje": {
-    "gancho": 11,
+    "gancho": 8,
     "retencion": 11,
-    "relevancia": 14,
+    "comercial": 14,
     "originalidad": 6,
-    "compartible": 6,
-    "audiovisual": 7
-   }
+    "crecimiento": 6,
+    "audiovisual": 11
+   },
+   "categoria": "autoridad"
   },
   {
    "titulo": "Antes del presupuesto",
-   "pilar": "educacion",
    "proposito": "detras",
    "cierre": "seguir",
    "ritmo": "editorial-minimal",
@@ -1151,17 +1114,17 @@
    ],
    "seccion": "Puertas adentro",
    "puntaje": {
-    "gancho": 12,
+    "gancho": 9,
     "retencion": 12,
-    "relevancia": 14,
+    "comercial": 14,
     "originalidad": 9,
-    "compartible": 8,
-    "audiovisual": 6
-   }
+    "crecimiento": 8,
+    "audiovisual": 9
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "El pedido del camino",
-   "pilar": "venta",
    "proposito": "venta",
    "cierre": "consulta",
    "ritmo": "tech-fluido",
@@ -1181,17 +1144,17 @@
     "Studio Dumbar"
    ],
    "puntaje": {
-    "gancho": 15,
+    "gancho": 11,
     "retencion": 14,
-    "relevancia": 16,
+    "comercial": 16,
     "originalidad": 11,
-    "compartible": 8,
-    "audiovisual": 8
-   }
+    "crecimiento": 8,
+    "audiovisual": 12
+   },
+   "categoria": "venta"
   },
   {
    "titulo": "¿Me hacés precio?",
-   "pilar": "entretenimiento",
    "serie": "Cosas que solo entiende un emprendedor",
    "proposito": "humor",
    "cierre": "compartir",
@@ -1212,17 +1175,17 @@
     "Studio Dumbar"
    ],
    "puntaje": {
-    "gancho": 16,
+    "gancho": 12,
     "retencion": 14,
-    "relevancia": 14,
+    "comercial": 14,
     "originalidad": 10,
-    "compartible": 14,
-    "audiovisual": 8
-   }
+    "crecimiento": 14,
+    "audiovisual": 12
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "La hamburguesería que cerró para achicarse",
-   "pilar": "educacion",
    "formato": "marca",
    "concepto": "Los hermanos McDonald cerraron tres meses un local que funcionaba, dejaron nueve productos y al reabrir les fue peor antes de irles mejor",
    "fuentes": [
@@ -1232,158 +1195,633 @@
    "nota": "El dibujo con tiza de la cocina en una cancha de tenis no aparece en estas fuentes: verificar antes de usarlo",
    "gancho": "Cerraron un local lleno. A propósito",
    "puntaje": {
-    "gancho": 16,
+    "gancho": 12,
     "retencion": 16,
-    "relevancia": 13,
+    "comercial": 13,
     "originalidad": 11,
-    "compartible": 11,
-    "audiovisual": 8
-   }
+    "crecimiento": 11,
+    "audiovisual": 12
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "Dos socios, un mismo martes",
-   "pilar": "entretenimiento",
    "serie": "Detrás de cada negocio",
    "formato": "comparacion",
    "concepto": "El mismo día visto por el socio que atiende y el que hace los números; se cruzan recién a la noche",
    "gancho": "08:00. Dos socios, el mismo local, dos martes distintos",
    "puntaje": {
-    "gancho": 15,
+    "gancho": 11,
     "retencion": 16,
-    "relevancia": 16,
+    "comercial": 16,
     "originalidad": 12,
-    "compartible": 13,
-    "audiovisual": 8
-   }
+    "crecimiento": 13,
+    "audiovisual": 12
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "Una semana sin el dueño",
-   "pilar": "entretenimiento",
    "serie": "Si este negocio fuera nuestro",
    "formato": "desafio",
    "concepto": "El dueño apaga el teléfono siete días: cada día se frena algo que solo sabía él",
    "gancho": "Día uno sin el dueño: nadie sabe la clave",
    "puntaje": {
-    "gancho": 17,
+    "gancho": 13,
     "retencion": 18,
-    "relevancia": 18,
+    "comercial": 18,
     "originalidad": 12,
-    "compartible": 14,
-    "audiovisual": 8
-   }
+    "crecimiento": 14,
+    "audiovisual": 12
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "Carta al que atendía antes",
-   "pilar": "emocional",
    "serie": "Detrás de cada negocio",
    "formato": "emocional",
    "concepto": "Lo que alguien encuentra anotado por su papá en los márgenes del cuaderno del local",
    "gancho": "Un cuaderno de almacén con notas en los márgenes",
    "puntaje": {
-    "gancho": 15,
+    "gancho": 11,
     "retencion": 16,
-    "relevancia": 14,
+    "comercial": 14,
     "originalidad": 13,
-    "compartible": 13,
-    "audiovisual": 9
-   }
+    "crecimiento": 13,
+    "audiovisual": 14
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "Caso 002: el turno de las 17",
-   "pilar": "entretenimiento",
    "serie": "La venta que nunca ocurrió",
    "formato": "historia",
    "concepto": "El detective vuelve: alguien quiso reservar a las 23 y a las 9 ya había ido a otro lado",
    "gancho": "La víctima: un turno de las 17. Hora del hecho: 23:12",
    "nota": "Solo si «Caso 001» anduvo bien",
    "puntaje": {
-    "gancho": 18,
+    "gancho": 14,
     "retencion": 17,
-    "relevancia": 18,
+    "comercial": 18,
     "originalidad": 12,
-    "compartible": 13,
-    "audiovisual": 9
-   }
+    "crecimiento": 13,
+    "audiovisual": 14
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "Cosas que un cliente jura que son rápidas",
-   "pilar": "entretenimiento",
    "serie": "Cosas que solo entiende un emprendedor",
    "formato": "humor",
    "concepto": "«Es un segundito»: un reloj de arena enorme se da vuelta cada vez que alguien lo dice en un local",
    "gancho": "«Es un segundito.»",
    "puntaje": {
-    "gancho": 18,
+    "gancho": 14,
     "retencion": 16,
-    "relevancia": 14,
+    "comercial": 14,
     "originalidad": 12,
-    "compartible": 15,
-    "audiovisual": 9
-   }
+    "crecimiento": 15,
+    "audiovisual": 14
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "La reunión de los objetos del local",
-   "pilar": "entretenimiento",
    "serie": "Cosas que solo entiende un emprendedor",
    "formato": "humor",
    "concepto": "De noche, la calculadora, la abrochadora y el posnet hacen asamblea: están cansados de trabajar feriados",
    "gancho": "23:00. Se fueron todos. Empieza la asamblea",
    "voz": "dialogo",
    "puntaje": {
-    "gancho": 18,
+    "gancho": 14,
     "retencion": 18,
-    "relevancia": 13,
+    "comercial": 13,
     "originalidad": 13,
-    "compartible": 14,
-    "audiovisual": 9
-   }
+    "crecimiento": 14,
+    "audiovisual": 14
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "El local en 2045 y el de 1985",
-   "pilar": "entretenimiento",
    "formato": "futuro",
    "concepto": "El mismo mostrador en tres épocas; lo único que no cambia es la frase con la que saludan",
    "gancho": "1985. 2026. 2045. La misma frase",
    "puntaje": {
-    "gancho": 17,
+    "gancho": 13,
     "retencion": 16,
-    "relevancia": 13,
+    "comercial": 13,
     "originalidad": 13,
-    "compartible": 13,
-    "audiovisual": 9
-   }
+    "crecimiento": 13,
+    "audiovisual": 14
+   },
+   "categoria": "atraccion"
   },
   {
    "titulo": "Contestamos un comentario",
-   "pilar": "educacion",
    "formato": "clasico",
    "concepto": "Un video corto que responde una pregunta real que dejaron en la cuenta",
    "gancho": "La captura del comentario real",
    "nota": "Solo con un comentario real y con permiso, o sin mostrar el nombre",
    "puntaje": {
-    "gancho": 14,
+    "gancho": 11,
     "retencion": 14,
-    "relevancia": 17,
+    "comercial": 17,
     "originalidad": 8,
-    "compartible": 11,
-    "audiovisual": 6
-   }
+    "crecimiento": 11,
+    "audiovisual": 9
+   },
+   "categoria": "necesidades"
   },
   {
    "titulo": "La planta de la entrada",
-   "pilar": "emocional",
    "formato": "clasico",
    "concepto": "La planta que le regalaron el día que abrió: se seca, la cambian de maceta, le dan otra ventana, y un día tapa el cartel. Años de un negocio contados por una planta",
    "gancho": "Una planta con moño y tarjeta: «¡Éxitos!»",
    "nota": "Salió del plan el 27/12 para hacerle lugar a «Adentro del QR»",
    "puntaje": {
-    "gancho": 14,
+    "gancho": 11,
     "retencion": 15,
-    "relevancia": 13,
+    "comercial": 13,
     "originalidad": 12,
-    "compartible": 11,
-    "audiovisual": 9
-   }
+    "crecimiento": 11,
+    "audiovisual": 14
+   },
+   "categoria": "atraccion"
+  },
+  {
+   "titulo": "La cuadra 1: La contraseña",
+   "formato": "personajes",
+   "voz": "dialogo",
+   "proposito": "humor",
+   "cierre": "pregunta",
+   "ritmo": "humor-corte",
+   "duracion": 24,
+   "estilo": "personajes",
+   "tecnica": "papel-stop-motion",
+   "guion": "dinamico",
+   "servicio": "software: accesos ordenados",
+   "publico": "comercios minoristas",
+   "objetivo": "compartidos",
+   "concepto": "Tito necesita la clave del wifi de su propia ferretería. La sabe Nico, que se la dijo a Beba, que la anotó en el cuaderno con un dibujito para que no la entienda nadie. Ni ella. El perro duerme sobre el papel donde estaba escrita",
+   "gancho": "«¿Quién sabe la clave?» Silencio en toda la cuadra",
+   "mensaje": "Todos conocemos un local donde la contraseña es una leyenda",
+   "narrativa": "comedia de enredos",
+   "direccionArtistica": "Cuadra de cartón con marionetas de papel, luz de siesta, carteles pintados a mano",
+   "musica": "Tuba, banjo y palmas",
+   "cta": "¿Quién la sabe en tu local?",
+   "referencias": [
+    "BUCK · The return of stop motion"
+   ],
+   "seccion": "La cuadra",
+   "serie": "Cosas que solo entiende un emprendedor",
+   "tipoGancho": "situacion",
+   "apuesta": "nuevo",
+   "puntaje": {
+    "gancho": 12,
+    "retencion": 17,
+    "comercial": 15,
+    "originalidad": 13,
+    "crecimiento": 14,
+    "audiovisual": 12
+   },
+   "categoria": "atraccion",
+   "rubro": "ferreteria",
+   "problema": "dominio-y-claves",
+   "beneficio": "las claves en un lugar seguro",
+   "emocion": "humor",
+   "motivo": "Salió del plan el 27/12/2026: repetía problema o mensaje con otra pieza dentro de los 60 días"
+  },
+  {
+   "titulo": "Caso 001",
+   "proposito": "humor",
+   "cierre": "compartir",
+   "ritmo": "humor-corte",
+   "duracion": 26,
+   "estilo": "cine",
+   "tecnica": "3d",
+   "servicio": "ecommerce: abandono del carrito",
+   "publico": "tiendas de ropa",
+   "objetivo": "compartidos",
+   "concepto": "Policial negro en miniatura: la silueta de tiza de una caja de zapatillas en el piso, cinta amarilla, carteles numerados y un detective que interroga a los sospechosos: el envío que apareció al final, el formulario de catorce casilleros y el «consultar precio»",
+   "gancho": "23:52. Un par de zapatillas, talle 40. Nunca llegó a destino",
+   "mensaje": "Las ventas que se caen casi siempre dejan una pista en el último paso",
+   "narrativa": "policial paródico",
+   "direccionArtistica": "Galpón de noche, un foco con humo, tiza y cinta; carteles de evidencia amarillos",
+   "musica": "Jazz de contrabajo y escobillas",
+   "cta": "Mandáselo al detective de tu negocio",
+   "referencias": [
+    "BUCK"
+   ],
+   "formato": "humor",
+   "voz": "off",
+   "guion": "dinamico",
+   "serie": "La venta que nunca ocurrió",
+   "tipoGancho": "misterio",
+   "apuesta": "nuevo",
+   "puntaje": {
+    "gancho": 14,
+    "retencion": 18,
+    "comercial": 17,
+    "originalidad": 14,
+    "crecimiento": 13,
+    "audiovisual": 14
+   },
+   "categoria": "atraccion",
+   "rubro": "calzado",
+   "problema": "mensajes-sin-responder",
+   "beneficio": "la venta no se enfría",
+   "emocion": "intriga",
+   "motivo": "Salió del plan el 27/12/2026: repetía problema o mensaje con otra pieza dentro de los 60 días"
+  },
+  {
+   "titulo": "¿Tenés en 42?",
+   "formato": "comparacion",
+   "voz": "sin-voz",
+   "proposito": "venta",
+   "cierre": "consulta",
+   "ritmo": "retencion",
+   "duracion": 18,
+   "estilo": "motion-tech",
+   "tecnica": "pantallas",
+   "guion": "dinamico",
+   "servicio": "ecommerce: stock por talle a la vista",
+   "publico": "tiendas de ropa",
+   "objetivo": "conversion",
+   "concepto": "Pantalla partida, la misma persona y la misma pregunta a dos zapaterías. A la izquierda, el mensaje espera mientras cambia la luz del día; a la derecha, toca el 42, paga y ya está eligiendo medias. Cuando llega la respuesta de la izquierda, el otro par ya está puesto",
+   "gancho": "Dos zapaterías. El mismo mensaje. Las 11:03",
+   "mensaje": "La respuesta que llega a las seis de la tarde le habla a alguien que ya compró",
+   "narrativa": "simulación en paralelo",
+   "direccionArtistica": "Dos celulares reales sobre dos mesas, una sola luz de sol que recorre las dos; rótulo «simulación»",
+   "musica": "Arpegio electrónico con bombo suave",
+   "cta": "Escribinos «talles»",
+   "referencias": [
+    "Revid 2026: poco texto y pantalla grabada"
+   ],
+   "serie": "Dos negocios, dos destinos",
+   "tipoGancho": "contraste",
+   "apuesta": "nuevo",
+   "puntaje": {
+    "gancho": 13,
+    "retencion": 16,
+    "comercial": 19,
+    "originalidad": 10,
+    "crecimiento": 11,
+    "audiovisual": 12
+   },
+   "categoria": "venta",
+   "rubro": "calzado",
+   "problema": "mensajes-sin-responder",
+   "beneficio": "talle y stock a la vista",
+   "emocion": "identificacion",
+   "motivo": "Salió del plan el 27/12/2026: repetía problema o mensaje con otra pieza dentro de los 60 días"
+  },
+  {
+   "titulo": "Memorias de una caja",
+   "proposito": "cotidiano",
+   "cierre": "solucion",
+   "ritmo": "cine-emocional",
+   "duracion": 26,
+   "estilo": "personajes",
+   "tecnica": "ilustracion-2d",
+   "guion": "dinamico",
+   "caso": "Tomás, distribuidor",
+   "servicio": "comunidad: el trabajo que no se ve",
+   "publico": "distribuidoras",
+   "objetivo": "identificacion",
+   "concepto": "Una caja narra en primera persona quién la armó, quién la cargó y quién la esperaba",
+   "gancho": "Vista desde adentro de una caja que se cierra",
+   "mensaje": "Detrás de cada paquete hay alguien que lo cerró con cuidado",
+   "narrativa": "pequeña historia",
+   "direccionArtistica": "Cámara subjetiva de caja: camión, ruta, timbre",
+   "musica": "Guitarra de ruta, espaciada",
+   "cta": "Sistemas de pedidos y envíos. Escribinos",
+   "referencias": [
+    "BUCK · Dunkin'"
+   ],
+   "formato": "clasico",
+   "voz": "off",
+   "serie": "Detrás de cada negocio",
+   "tipoGancho": "afirmacion",
+   "apuesta": "nuevo",
+   "puntaje": {
+    "gancho": 11,
+    "retencion": 16,
+    "comercial": 15,
+    "originalidad": 13,
+    "crecimiento": 11,
+    "audiovisual": 14
+   },
+   "solucion": "Un sistema de pedidos donde cada caja avisa sola: preparada, en camino, entregada",
+   "categoria": "necesidades",
+   "rubro": "logistica",
+   "problema": "cliente-sin-novedades",
+   "beneficio": "saber dónde está cada pedido",
+   "emocion": "empatia",
+   "motivo": "Salió del plan el 27/12/2026: repetía problema o mensaje con otra pieza dentro de los 60 días"
+  },
+  {
+   "titulo": "Domingo, 21:15",
+   "proposito": "emocional",
+   "cierre": "solucion",
+   "ritmo": "cine-emocional",
+   "duracion": 28,
+   "estilo": "cine",
+   "tecnica": "3d",
+   "guion": "pausado",
+   "servicio": "comunidad: la vida en casa",
+   "publico": "pymes",
+   "objetivo": "identificacion",
+   "concepto": "La mesa de la cocina un domingo a la noche: de un lado las facturas de la semana, del otro los lápices de una nena que dibuja. Al guardar todo, una factura tiene un dibujo atrás: el local, con la familia en la puerta",
+   "gancho": "Domingo, 21:15. La mesa está llena",
+   "mensaje": "El negocio también se hace en la mesa de la cocina",
+   "narrativa": "pequeña historia",
+   "direccionArtistica": "Cocina con lámpara baja, papeles y crayones con textura real, sin personas en cuadro",
+   "musica": "Piano de juguete y silencio",
+   "cta": "Sistemas de gestión a medida. Escribinos",
+   "referencias": [
+    "BUCK"
+   ],
+   "solucion": "Un sistema donde cada factura se carga cuando llega: el domingo la mesa queda para dibujar",
+   "formato": "clasico",
+   "voz": "off",
+   "seccion": "Detrás del mostrador",
+   "serie": "Detrás de cada negocio",
+   "tipoGancho": "objeto",
+   "apuesta": "variacion",
+   "puntaje": {
+    "gancho": 11,
+    "retencion": 16,
+    "comercial": 16,
+    "originalidad": 12,
+    "crecimiento": 13,
+    "audiovisual": 14
+   },
+   "categoria": "atraccion",
+   "rubro": "general",
+   "problema": "sin-descanso",
+   "beneficio": "cerrar la semana sin papeles",
+   "emocion": "empatia",
+   "motivo": "Salió del plan el 27/12/2026: repetía problema o mensaje con otra pieza dentro de los 60 días"
+  },
+  {
+   "voz": "off",
+   "guion": "dinamico",
+   "apuesta": "nuevo",
+   "titulo": "Dos peluquerías, un feriado",
+   "serie": "Dos negocios, dos destinos",
+   "formato": "comparacion",
+   "concepto": "La misma tarde de feriado en dos peluquerías: en una el teléfono suena sobre la mesa del asado; en la otra los turnos se acomodan solos mientras se da vuelta la carne",
+   "gancho": "Dos dueñas, un asado. Un teléfono que no para",
+   "puntaje": {
+    "gancho": 12,
+    "retencion": 16,
+    "comercial": 19,
+    "originalidad": 11,
+    "crecimiento": 13,
+    "audiovisual": 12
+   },
+   "proposito": "idea",
+   "cierre": "consulta",
+   "ritmo": "tech-fluido",
+   "duracion": 22,
+   "estilo": "showcase",
+   "tecnica": "pantallas",
+   "servicio": "turnos: reservas online",
+   "publico": "peluquerías y negocios con turnos",
+   "objetivo": "demanda",
+   "mensaje": "El que reserva solo no te interrumpe el asado",
+   "narrativa": "comparación en paralelo",
+   "direccionArtistica": "Mesa de asado al mediodía, el teléfono entre los platos; pantalla de turnos de ejemplo",
+   "musica": "Latino suave",
+   "cta": "Escribinos «turnos»",
+   "referencias": [
+    "BUCK"
+   ],
+   "tipoGancho": "situacion",
+   "categoria": "necesidades",
+   "rubro": "peluqueria",
+   "problema": "turnos-y-ausencias",
+   "beneficio": "los turnos se acomodan solos",
+   "emocion": "identificacion",
+   "motivo": "Salió del plan el 27/12/2026: repetía problema o mensaje con otra pieza dentro de los 60 días"
+  },
+  {
+   "titulo": "La copia de la llave",
+   "proposito": "emocional",
+   "cierre": "solucion",
+   "ritmo": "3d-hipnotico",
+   "duracion": 19,
+   "estilo": "cine",
+   "tecnica": "3d",
+   "guion": "pausado",
+   "servicio": "comunidad: crecer con otros",
+   "publico": "pymes en crecimiento",
+   "objetivo": "identificacion",
+   "concepto": "El cerrajero talla una copia de la llave del local: es para la primera persona que va a abrir cuando no estés. La viruta cae y el llavero pasa de una mano a otra",
+   "gancho": "Una llave nueva, todavía tibia",
+   "mensaje": "Un día le das la llave a alguien y dormís igual",
+   "narrativa": "pequeña historia",
+   "direccionArtistica": "Banco de cerrajero, viruta de bronce, macro, luz de tarde",
+   "musica": "Chelo solo, notas largas",
+   "cta": "Sistemas con usuarios para tu equipo. Escribinos",
+   "referencias": [
+    "ManvsMachine"
+   ],
+   "solucion": "La otra llave: un usuario propio para cada persona del equipo en el sistema, y el dueño ve el día desde donde esté",
+   "formato": "clasico",
+   "voz": "off",
+   "seccion": "La primera vez",
+   "serie": "Detrás de cada negocio",
+   "tipoGancho": "objeto",
+   "apuesta": "variacion",
+   "puntaje": {
+    "gancho": 11,
+    "retencion": 16,
+    "comercial": 15,
+    "originalidad": 13,
+    "crecimiento": 13,
+    "audiovisual": 15
+   },
+   "categoria": "atraccion",
+   "rubro": "oficios",
+   "problema": "todo-lo-sabe-uno",
+   "beneficio": "que el negocio abra sin vos",
+   "emocion": "empatia",
+   "motivo": "Salió del plan el 27/12/2026: repetía problema o mensaje con otra pieza dentro de los 60 días"
+  },
+  {
+   "titulo": "Vacaciones",
+   "proposito": "humor",
+   "cierre": "compartir",
+   "ritmo": "humor-corte",
+   "duracion": 15,
+   "estilo": "editorial",
+   "tecnica": "tipografia",
+   "guion": "dinamico",
+   "servicio": "comunidad: humor de verano",
+   "publico": "pymes",
+   "objetivo": "compartidos",
+   "concepto": "«Vacaciones: actividad que consiste en contestar mensajes con los pies en el agua». Las letras se queman al sol, flotan y se llenan de arena",
+   "gancho": "La palabra «vacaciones» con protector solar",
+   "mensaje": "Descansar también se aprende",
+   "narrativa": "humor",
+   "direccionArtistica": "Letras gigantes en la arena, sombrilla, tinta celeste y coral",
+   "musica": "Slide de playa, espaciado",
+   "cta": "Etiquetá a tu socio",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "formato": "clasico",
+   "voz": "off",
+   "seccion": "Diccionario de mostrador",
+   "serie": "Cosas que solo entiende un emprendedor",
+   "tipoGancho": "accion",
+   "apuesta": "variacion",
+   "puntaje": {
+    "gancho": 12,
+    "retencion": 14,
+    "comercial": 15,
+    "originalidad": 11,
+    "crecimiento": 14,
+    "audiovisual": 12
+   },
+   "categoria": "atraccion",
+   "rubro": "general",
+   "problema": "sin-descanso",
+   "beneficio": "descansar de verdad",
+   "emocion": "humor",
+   "motivo": "Salió del plan el 27/12/2026: repetía problema o mensaje con otra pieza dentro de los 60 días"
+  },
+  {
+   "titulo": "Cerrado por vacaciones",
+   "proposito": "crecimiento",
+   "cierre": "solucion",
+   "ritmo": "cine-emocional",
+   "duracion": 26,
+   "estilo": "cine",
+   "tecnica": "ilustracion-2d",
+   "guion": "pausado",
+   "servicio": "comunidad: descansar teniendo un negocio",
+   "publico": "comercios minoristas",
+   "objetivo": "identificacion",
+   "concepto": "La primera vez que se animan a cerrar una semana: escriben el cartel, vuelven tres veces a mirar si cerraron el gas, y en la ruta el local va quedando chiquito en el espejo",
+   "gancho": "Alguien escribe un cartel, lo tacha y lo escribe de nuevo",
+   "mensaje": "La primera vez que cerraste y no pasó nada malo",
+   "narrativa": "pequeña historia",
+   "direccionArtistica": "Pintura de verano, amanecer en la vereda y ruta, espejo retrovisor",
+   "musica": "Guitarra criolla lejana",
+   "cta": "Tiendas online. Escribinos",
+   "referencias": [
+    "Johnny Harris · detalles"
+   ],
+   "solucion": "La tienda online sigue tomando pedidos con el local cerrado y avisa cuándo se entregan",
+   "formato": "clasico",
+   "voz": "off",
+   "seccion": "La primera vez",
+   "serie": "Detrás de cada negocio",
+   "tipoGancho": "situacion",
+   "apuesta": "variacion",
+   "puntaje": {
+    "gancho": 11,
+    "retencion": 16,
+    "comercial": 16,
+    "originalidad": 13,
+    "crecimiento": 14,
+    "audiovisual": 12
+   },
+   "categoria": "atraccion",
+   "rubro": "general",
+   "problema": "sin-descanso",
+   "beneficio": "cerrar una semana tranquilos",
+   "emocion": "empatia",
+   "motivo": "Salió del plan el 27/12/2026: repetía problema o mensaje con otra pieza dentro de los 60 días"
+  },
+  {
+   "titulo": "Qué le haríamos a una ferretería",
+   "formato": "desafio",
+   "voz": "off",
+   "proposito": "venta",
+   "cierre": "consulta",
+   "ritmo": "tech-fluido",
+   "duracion": 30,
+   "estilo": "experimental",
+   "tecnica": "trazo",
+   "guion": "dinamico",
+   "servicio": "software: catálogo y búsqueda de repuestos",
+   "publico": "comercios minoristas",
+   "objetivo": "demanda",
+   "concepto": "Pongamos que Rubén tiene una ferretería: dibujada en isométrico, con miles de cajoncitos, y solo él sabe qué hay en cada uno. En treinta segundos la abrimos por capas: buscar por foto, saber qué queda y encargar lo que falta, sin mover un solo cajón de lugar",
+   "gancho": "Cuatro mil tornillos y una sola persona que sabe dónde están",
+   "mensaje": "Lo que sabe una sola persona se puede ordenar para que lo encuentre cualquiera",
+   "narrativa": "desafío contra reloj",
+   "direccionArtistica": "Corte isométrico a línea que se llena de color por capas, con reloj en pantalla",
+   "musica": "Latino suave con nylon y congas",
+   "cta": "¿Qué rubro sigue? Escribinos el tuyo",
+   "referencias": [
+    "Cortes isométricos ilustrados"
+   ],
+   "caso": "Rubén, ferretería",
+   "serie": "Si este negocio fuera nuestro",
+   "tipoGancho": "accion",
+   "apuesta": "nuevo",
+   "puntaje": {
+    "gancho": 12,
+    "retencion": 17,
+    "comercial": 17,
+    "originalidad": 13,
+    "crecimiento": 11,
+    "audiovisual": 14
+   },
+   "categoria": "autoridad",
+   "rubro": "ferreteria",
+   "problema": "stock-desconocido",
+   "beneficio": "encontrar cada cosa",
+   "emocion": "curiosidad",
+   "motivo": "Salió del plan el 27/12/2026: repetía problema o mensaje con otra pieza dentro de los 60 días"
+  },
+  {
+   "titulo": "La cuadra 3: El único abierto",
+   "formato": "personajes",
+   "voz": "dialogo",
+   "proposito": "cotidiano",
+   "cierre": "ninguno",
+   "ritmo": "cine-emocional",
+   "duracion": 36,
+   "estilo": "cine",
+   "tecnica": "papel-stop-motion",
+   "guion": "pausado",
+   "servicio": "desarrollo web: horarios al día",
+   "publico": "comercios minoristas",
+   "objetivo": "seguidores",
+   "concepto": "Lunes de Carnaval: toda la cuadra de cartón con las persianas bajas y una ventanita encendida, la de Beba. Alguien da tres vueltas a la manzana porque no sabía que estaba abierto; el perro la va a buscar a la esquina y la trae",
+   "gancho": "Un feriado, una cuadra entera cerrada y una luz",
+   "mensaje": "Abrir un feriado sirve si alguien se entera",
+   "narrativa": "cuento de una cuadra",
+   "direccionArtistica": "La cuadra de noche, cartón con lucecitas reales y papel picado en el piso",
+   "musica": "Piano que crece con cuerdas",
+   "cta": "Sin pedido: la ventanita de Beba se apaga y queda el perro en la vereda",
+   "referencias": [
+    "BUCK · The return of stop motion"
+   ],
+   "seccion": "La cuadra",
+   "serie": "Detrás de cada negocio",
+   "tipoGancho": "misterio",
+   "apuesta": "variacion",
+   "puntaje": {
+    "gancho": 11,
+    "retencion": 16,
+    "comercial": 13,
+    "originalidad": 13,
+    "crecimiento": 12,
+    "audiovisual": 14
+   },
+   "categoria": "atraccion",
+   "rubro": "kiosco-almacen",
+   "problema": "ninguno",
+   "beneficio": "cercanía de barrio",
+   "emocion": "empatia",
+   "motivo": "Salió del plan el 27/12/2026: repetía problema o mensaje con otra pieza dentro de los 60 días"
   }
  ]
 }

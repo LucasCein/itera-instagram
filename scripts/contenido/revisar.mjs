@@ -2,7 +2,7 @@
 //   node scripts/contenido/revisar.mjs            revisa historial + plan y regenera PLAN-30-DIAS.md
 //   node scripts/contenido/revisar.mjs --ultimas  muestra las últimas 20 producciones
 import {existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
-import {cfg, leer, parecido, puntos, raiz} from './comun.mjs';
+import {cfg, leer, mem, parecido, pisoDe, puntos, raiz, repeticiones} from './comun.mjs';
 
 // Lo descartado (por ejemplo, los Reels de las 19:00 desde el 26/12/2026) queda en el historial pero no cuenta.
 const historial = leer('historial-contenidos.json').producciones.filter((p) => p.estado !== 'descartado' && ['reel', 'reel2', 'reel3'].includes(p.turno));
@@ -28,6 +28,8 @@ const SENTIMENTAL = (p) => ['emocional', 'cotidiano', 'crecimiento'].includes(p.
 // Ritmo de edición (Lucas, 22/12/2026): la edición rápida es una alternativa, no una obligación. Se controla la variedad.
 const RITMOS = {retencion: 'Rápido', 'tech-fluido': 'Tecnológico fluido', 'cine-emocional': 'Cine emocional', 'educativo-agil': 'Educativo ágil',
   '3d-hipnotico': '3D hipnótico', 'editorial-minimal': 'Editorial minimalista', 'humor-corte': 'Humor con corte', progresivo: 'Progresivo'};
+// Memoria editorial de 60 días (Lucas, 27/12/2026): se exige a lo que se produce desde esa fecha; lo anterior es antecedente.
+const DESDE_MEMORIA = '2027-01-17';
 const COMERCIAL = (p) => p.proposito === 'venta' || p.proposito === 'proyecto';
 const DESDE_COMUNIDAD = '2027-01-03';
 
@@ -124,15 +126,31 @@ todas.forEach((p, i) => {
       if (!diez.some((q) => q.cierre === 'logo')) avisos.push(`${nombre(p)}: ningún cierre solo con el logo en 10 publicaciones`);
     }
   }
-  // Estrategia del 26/12/2026: pilares, series, tipo de gancho y puntaje.
+  // Estrategia del 27/12/2026: categoría, objetivo, memoria editorial, tipo de gancho y puntaje.
   const ayer = previas.at(-1);
-  if (!(p.pilar in cfg.pilares)) errores.push(`${nombre(p)}: falta «pilar» (${Object.keys(cfg.pilares).join(', ')})`);
+  if (!(p.categoria in cfg.categorias)) errores.push(`${nombre(p)}: falta «categoria» (${Object.keys(cfg.categorias).join(', ')})`);
+  if (!cfg.objetivos.includes(p.objetivo)) errores.push(`${nombre(p)}: «objetivo» tiene que ser uno solo de: ${cfg.objetivos.join(', ')}`);
+  for (const [campo, lista] of [['problema', mem.problemas], ['rubro', mem.rubros], ['emocion', mem.emociones]]) {
+    if (!lista.includes(p[campo])) errores.push(`${nombre(p)}: «${campo}» fuera de la lista de config.json (${p[campo] ?? 'vacío'})`);
+  }
+  if (!p.beneficio) errores.push(`${nombre(p)}: falta «beneficio»`);
+  const reels = previas.filter((q) => q.turno === 'reel');
+  if (reels.length >= 3 && reels.slice(-3).every((q) => q.categoria === p.categoria)) errores.push(`${nombre(p)}: cuarto Reel seguido de «${p.categoria}»`);
+  if (reels.at(-1)?.emocion === p.emocion) (p.fecha >= DESDE_MEMORIA ? errores : avisos).push(`${nombre(p)}: misma emoción («${p.emocion}») que el día anterior`);
+  for (const {grave, texto} of repeticiones(p, reels)) (grave && p.fecha >= DESDE_MEMORIA ? errores : avisos).push(`${nombre(p)}: ${texto}`);
+  if (p.rubro !== 'general') {
+    const {separacion, maximo30} = mem.mismoRubro;
+    if (reels.slice(-separacion + 1).some((q) => q.rubro === p.rubro)) avisos.push(`${nombre(p)}: rubro «${p.rubro}» repetido en menos de ${separacion} días`);
+    if (reels.slice(-29).filter((q) => q.rubro === p.rubro).length >= maximo30) errores.push(`${nombre(p)}: más de ${maximo30} Reels de «${p.rubro}» en 30 días`);
+  }
+  const catorce = [...reels.slice(-13), p];
+  if (p.fecha >= DESDE_MEMORIA && new Set(catorce.map((q) => q.emocion)).size < mem.emocionesMinimas14) avisos.push(`${nombre(p)}: menos de ${mem.emocionesMinimas14} emociones distintas en 14 días`);
   if (!cfg.tiposGancho.includes(p.tipoGancho)) errores.push(`${nombre(p)}: falta «tipoGancho» (${cfg.tiposGancho.join(', ')})`);
   else if (ayer?.tipoGancho === p.tipoGancho) errores.push(`${nombre(p)}: mismo tipo de gancho («${p.tipoGancho}») que el día anterior`);
   if (p.serie && ayer?.serie === p.serie) errores.push(`${nombre(p)}: serie «${p.serie}» dos días seguidos`);
   if (previas.length >= 2 && previas.slice(-2).every((q) => q.cierre === p.cierre)) errores.push(`${nombre(p)}: tercer cierre «${p.cierre}» seguido`);
   try {
-    if (puntos(p) < cfg.puntajeMinimo) errores.push(`${nombre(p)}: ${puntos(p)} puntos (mínimo ${cfg.puntajeMinimo})`);
+    if (puntos(p) < pisoDe(p)) errores.push(`${nombre(p)}: ${puntos(p)} puntos (mínimo ${pisoDe(p)} para ${p.categoria})`);
     for (const [c, min] of Object.entries(cfg.minimos)) if (p.estado !== 'programado' && p.estado !== 'publicado' && p.puntaje[c] < min) avisos.push(`${nombre(p)}: ${c} ${p.puntaje[c]}; hay que mejorarlo hasta ${min} antes de producir (estrategia/visualizaciones.md)`);
   } catch (e) { errores.push(e.message); }
   const area = (q) => q.servicio.split(':')[0];
@@ -141,16 +159,19 @@ todas.forEach((p, i) => {
 
 if (plan.length < 30) avisos.push(`El plan tiene ${plan.length} días: completalo hasta 30`);
 
-// Mezcla de pilares en los próximos 30 días y series sin episodios.
+// Mezcla de categorías y rubros en los próximos 30 días, y series sin episodios.
 const mes = plan.slice(0, 30);
-const pct = (k) => Math.round(100 * mes.filter((p) => p.pilar === k).length / mes.length);
-const pilares = Object.entries(cfg.pilares).map(([k, meta]) => {
+const pct = (k) => Math.round(100 * mes.filter((p) => p.categoria === k).length / mes.length);
+const mezclaCategorias = Object.entries(cfg.categorias).map(([k, meta]) => {
   const dif = Math.abs(pct(k) - meta);
   const linea = `Mezcla: ${k} ${pct(k)} % (objetivo ${meta} %)`;
   if (dif > cfg.margenError) errores.push(linea);
   else if (dif > cfg.margenAviso) avisos.push(linea);
   return `${k} ${pct(k)} % (objetivo ${meta})`;
 }).join(' · ');
+const rubros = new Set(mes.map((p) => p.rubro).filter((r) => r && r !== 'general'));
+if (rubros.size < mem.rubrosMinimos30) errores.push(`Solo ${rubros.size} rubros distintos en 30 días (mínimo ${mem.rubrosMinimos30})`);
+if (!mes.some((p) => p.formato === 'marca')) avisos.push('Ninguna historia real verificada (formato «marca») en 30 días');
 for (const s of SERIES) if (mes.filter((p) => p.serie === s).length < 2) avisos.push(`La serie «${s}» tiene menos de dos episodios en 30 días`);
 
 const NOMBRES = {'motion-tech': 'Motion tecnológico', editorial: 'Editorial', '3d-conceptual': '3D conceptual', cine: 'Cinematográfico', personajes: 'Personajes', experimental: 'Experimental', showcase: 'Proyecto real'};
@@ -160,9 +181,9 @@ const cuenta = Object.entries(plan.reduce((a, p) => ({...a, [p.estilo]: (a[p.est
 writeFileSync(raiz + 'PLAN-30-DIAS.md', [
   '# Plan de Reels de las 12:00', '',
   '<!-- Generado por scripts/contenido/revisar.mjs a partir de planificacion.json. No editar a mano. -->', '',
-  'Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.', '', '**Mezcla:** ' + pilares, '', '**Para qué sirve cada pieza:** ' + mezcla, '', '**Estilos:** ' + cuenta, '',
-  '| Día | Video | Pilar | Serie o sección | Formato | Técnica | Ritmo | Idea | Cierre | Puntos |', '|---|---|---|---|---|---|---|---|---|---|',
-  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${p.pilar} | ${[p.serie, p.seccion].filter(Boolean).join(' · ')} | ${p.formato ?? ''} | ${p.tecnica ?? ''} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto}${p.personaje ? ` (con ${p.personaje === 'loop' ? 'Loop' : p.personaje === 'duo' ? 'el presentador y Loop' : 'el presentador'})` : ''} | ${p.cta} | ${puntos(p)} |`), '',
+  'Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.', '', '**Mezcla:** ' + mezclaCategorias, '', `**Rubros:** ${[...rubros].sort().join(', ')}`, '', '**Para qué sirve cada pieza:** ' + mezcla, '', '**Estilos:** ' + cuenta, '',
+  '| Día | Video | Categoría | Objetivo | Rubro | Problema | Emoción | Formato | Técnica | Ritmo | Idea | Cierre | Puntos |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
+  ...plan.map((p) => `| ${dia(p.fecha)} | **${p.titulo}** | ${p.categoria} | ${p.objetivo} | ${p.rubro} | ${p.problema} | ${p.emocion} | ${p.formato ?? ''} | ${p.tecnica ?? ''} | ${RITMOS[p.ritmo]}, ${p.duracion} s | ${p.concepto}${p.personaje ? ` (con ${p.personaje === 'loop' ? 'Loop' : p.personaje === 'duo' ? 'el presentador y Loop' : 'el presentador'})` : ''} | ${p.cta} | ${puntos(p)} |`), '',
 ].join('\n'));
 
 // Toda pieza que pide comentar una palabra tiene su respuesta automática cargada (comentarios.json).

@@ -1,31 +1,36 @@
 # Estrategia
 
-**Objetivo.** Una comunidad activa de emprendedores y dueños de negocio que siga a Ítera aunque no necesite contratar nada, y que
-nos tenga en la cabeza el día que sí. **Rol de cada formato** (Lucas, 26/12/2026): los Reels traen gente nueva, las publicaciones
-construyen autoridad (`publicaciones.md`) y las historias dan cercanía y consultas (`historias.md`). Un tema puede tratarse en los
-tres, desde ángulos distintos.
+**Objetivo** (Lucas, 27/12/2026). Crecer y vender: «No somos una cuenta de entretenimiento que ocasionalmente vende tecnología. Somos una
+consultora tecnológica que utiliza contenido de calidad excepcional para crecer y vender.» La comunidad es el camino, no lo contrario de vender.
+**Rol de cada formato:** los Reels traen gente nueva y muestran cómo pensamos, las publicaciones construyen autoridad (`publicaciones.md`) y las
+historias dan cercanía y consultas (`historias.md`). Un tema puede tratarse en los tres, desde ángulos distintos.
 
-**Frecuencia de Reels:** uno por día, a las 12:00 (Lucas, 26/12/2026). Si uno no llega al nivel, ese día no sale. Publicar menos es
-preferible a publicar relleno.
+**Qué vale más, en orden:** 1 clientes · 2 oportunidades y reuniones · 3 consultas calificadas · 4 visitas a la web y al perfil · 5 seguidores que
+podrían contratar o recomendar · 6 interacciones, retención y alcance.
 
-## Mezcla en 30 días (campo `pilar`; porcentajes en `config.json`)
+**Frecuencia de Reels:** uno por día, a las 12:00 (Lucas, 26 y 27/12/2026). Si uno no llega al nivel, ese día no sale: entre 5 y 7 por semana.
 
-| `pilar` | Objetivo | Qué entra | Se mide sobre todo por |
+## Mezcla en 30 días (campo `categoria`; porcentajes en `config.json`)
+
+| `categoria` | Objetivo | Qué entra | Se mide sobre todo por |
 |---|---|---|---|
-| `entretenimiento` | 35 % | Humor, comparaciones, cortos de negocios, personajes | envíos y reproducciones |
-| `demostracion` | 25 % | Transformaciones, «si fuera nuestro», proyectos reales, experimentos | visitas al perfil, consultas |
-| `educacion` | 20 % | Consejos, curiosidades, análisis de marcas, ideas para hacer hoy | guardados |
-| `emocional` | 10 % | Esfuerzo, primeras veces, comunidad | envíos y comentarios |
-| `venta` | 10 % | Publicidad directa con creatividad | consultas |
+| `atraccion` | 35 % | Historias reales, curiosidades, humor, personajes, emoción | retención, envíos, seguidores |
+| `necesidades` | 25 % | Situaciones donde el dueño reconoce algo que no sabía que tenía solución; consejos útiles | guardados, envíos |
+| `autoridad` | 25 % | Proyectos reales, «si lo diseñáramos desde cero», cómo decidimos, cuándo conviene y cuándo no | visitas al perfil, consultas |
+| `venta` | 15 % | Publicidad directa con creatividad | consultas |
 
-`revisar.mjs` avisa si un pilar se corre más de 7 puntos y da error a los 12. Con métricas propias, los porcentajes se cambian en
-`config.json` y se anota por qué en `metricas.md`.
+Reemplaza a los pilares del 26/12 (entretenimiento, demostración, educación, emocional, venta): los formatos siguen todos, cambia para qué se usan.
+`revisar.mjs` avisa si una categoría se corre más de 7 puntos y da error a los 12. No van cuatro Reels seguidos de la misma.
 
-**Semana orientativa, no rígida:** lunes transformación · martes humor · miércoles educativo o análisis · jueves demostración o
-experimento · viernes emocional · sábado comparación o desafío · domingo proyecto real, comercial o algo liviano. Las fechas festivas mandan.
+**Un solo objetivo por Reel (campo `objetivo`):** alcance, seguidores, compartidos, identificacion, educacion, autoridad, perfil, demanda o conversion.
+El cierre sale del objetivo: alcance y seguidores pueden terminar sin pedir nada; compartidos, «mandáselo a…»; educación, guardar; demanda y
+conversión, escribir o comentar una palabra. No siempre «Escribinos». Nunca ofertas, descuentos ni nada gratis sin permiso de Lucas.
 
-**70 / 20 / 10.** Cuando haya datos: 70 % formatos que ya dieron buena señal, 20 % variaciones de ellos, 10 % algo nunca probado.
-Durante el primer mes se experimenta más (campo `apuesta`: `probado`, `variacion`, `nuevo`).
+**Emociones.** Se rotan: curiosidad, suspenso, humor, sorpresa, empatía, inspiración, admiración, identificación, reflexión, debate, intriga y
+satisfacción visual. No se le dice todo el tiempo al dueño que hace algo mal.
+
+**70 / 20 / 10.** Cuando haya datos: 70 % formatos que ya dieron buena señal, 20 % variaciones, 10 % algo nunca probado.
+Durante el primer mes se experimenta más (campo `apuesta`: `probado`, `variacion`, `nuevo`), alrededor del 20 %.
 
 ## Plan de 90 días (desde el 26/12/2026)
 
@@ -36,7 +41,7 @@ Durante el primer mes se experimenta más (campo `apuesta`: `probado`, `variacio
 
 ## Comunidad antes que venta (Lucas, 22/12/2026)
 
-El objetivo no es solo vender servicios: es construir una comunidad de emprendedores, comerciantes y empresarios que se
+Sigue vigente como manera de hablar; desde el 27/12/2026 convive con el objetivo comercial de arriba. El objetivo no es solo vender servicios: es construir una comunidad de emprendedores, comerciantes y empresarios que se
 identifiquen con la marca y tengan motivos para seguirla **aunque todavía no necesiten contratar nada**. Ítera tiene que
 sentirse como una marca que entiende a los emprendedores, no como una empresa que vende páginas web y sistemas.
 Alcanza a todo lo que se publica: Reels, publicaciones e historias.
@@ -113,15 +118,9 @@ No todo puede hablar de ahorrar tiempo, automatizar o digitalizar de manera gen�
 
 ## Públicos
 
-Tiendas de ropa, mayoristas, constructoras, inmobiliarias, restaurantes, profesionales independientes, centros de
-estética, gimnasios y clubes, comercios minoristas, distribuidoras, empresas de servicios y pymes en crecimiento.
-Mostrar problemas particulares de cada sector y cómo Ítera podría resolverlos.
+Dueños de negocio, emprendedores, comerciantes, profesionales independientes, responsables de marketing u operaciones, quien decide una compra y
+quien está por abrir. También el que todavía no sabe que lo suyo tiene solución. Rubros en `config.json` (`memoria.rubros`): al menos doce distintos
+en 30 días y ninguno repetido en menos de cuatro. Cambiar el rubro no alcanza: el problema, la idea y la forma también cambian.
 
 **No inventar clientes, testimonios ni resultados.** Las demostraciones conceptuales se distinguen con claridad de
 los proyectos reales (los reales están en `proyectos.json`; el sistema de Ceyba se muestra como demo con datos ficticios).
-
-## Objetivos de marketing
-
-No todos venden directamente. Alternar: conseguir clientes, reconocimiento de marca, demostrar capacidad técnica,
-educar, generar confianza, mostrar portfolio, alcance orgánico, resolver dudas frecuentes, generar identificación e
-incentivar consultas comerciales. Algunos emocionales, otros comerciales, otros educativos, otros puramente visuales.

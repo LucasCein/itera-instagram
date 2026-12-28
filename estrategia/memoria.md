@@ -3,10 +3,10 @@
 `historial-contenidos.json` es el registro único (los tres formatos, campo `turno`). `node scripts/contenido/memoria.mjs` completa solo lo que se
 puede leer del repo: id, fechas, locución, descripción, portada, revisión y estado. No inventa: lo que no sabe queda en `null`.
 
-**Campos.** `id` · `creado` · `fecha` (prevista) · `publicado` (la real, de `published.md`) · `titulo` · `pilar` · `serie` · `seccion` · `formato` ·
-`proposito` · `objetivo` · `publico` · `servicio` (tema) · `concepto` · `gancho` · `tipoGancho` · `mensaje` · `guion` (dinámico o pausado) · `locucion` (lo que se dice) · `descripcion` · `estilo` ·
+**Campos.** `id` · `creado` · `fecha` (prevista) · `publicado` (la real, de `published.md`) · `titulo` · `categoria` · `objetivo` (uno solo) · `rubro` · `problema` · `beneficio` · `emocion` · `serie` · `seccion` · `formato` ·
+`proposito` · `publico` · `servicio` (tema) · `concepto` · `gancho` · `tipoGancho` · `mensaje` · `guion` (dinámico o pausado) · `locucion` (lo que se dice) · `descripcion` · `estilo` ·
 `tecnica` · `direccionArtistica` · `ritmo` · `duracion` · `voz` · `personaje`/`caso` · `musica` · `recursos` · `cierre` · `cta` · `puntaje` ·
-`relacion` (id de otra pieza) · `estado` · `revision` · `metricas`.
+`relacion` (id de otra pieza) · `estado` · `revision` · `resultado` (en palabras, a los 7 días: por encima, en la mediana o por debajo de su categoría) · `metricas`.
 
 **Estados** (`node scripts/contenido/estado.mjs` muestra los próximos 14 días y qué falta):
 `idea` → `aprobado` (puntaje ≥ 70 y en el plan) → `produccion` → `revision` → `corregido` → `listo` → `programado` (en `main`) → `publicado` → `evaluado`
@@ -15,6 +15,11 @@ puede leer del repo: id, fechas, locución, descripción, portada, revisión y e
 Los números de rendimiento no van acá porque el repo es público: ver `metricas.md`.
 
 ## Reglas contra la repetición
+
+**Memoria editorial de 60 días** (Lucas, 27/12/2026; números y listas en `config.json`, sección `memoria`). Además de comparar textos, cada pieza lleva un
+`problema` elegido de una lista única. `revisar.mjs` da error si un problema vuelve antes de 21 días, si sale más de 3 veces en 60, o si vuelve sin el
+campo `distinto`, que explica qué idea nueva aporta. **El mismo mensaje con otro personaje, otro rubro, otra voz o otros colores no es original.** También se
+controlan rubros, emociones y mensajes gastados. Vale completo para lo producido desde el 17/1/2027; lo anterior quedó auditado en `auditoria-2026-12-27.md`.
 
 `historial-contenidos.json` registra de cada pieza: fecha, estilo audiovisual, servicio, público objetivo, objetivo de
 marketing, propósito, serie, cierre, ritmo, duración, concepto creativo, gancho, mensaje principal, estructura narrativa, dirección artística, música, llamada a

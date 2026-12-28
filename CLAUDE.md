@@ -38,13 +38,14 @@ su tema (con fecha y sus palabras), no acá.
 
 ### Lo que nunca se saltea
 
-1. **Comunidad antes que venta.** Le hablamos a dueños de negocio, no a programadores. El 10 % de los Reels vende directo.
+1. **Crecer y vender** (Lucas, 27/12/2026): somos una consultora tecnológica que usa contenido excepcional para conseguir seguidores y clientes. Le hablamos a dueños
+   de negocio, no a programadores. Mezcla: 35 % atracción, 25 % necesidades, 25 % autoridad, 15 % venta directa.
 2. **Calidad antes que cantidad.** Un Reel por día; si no llega al nivel de la referencia, ese día no sale.
-3. **Originalidad.** Se revisan las últimas 20 piezas, se comparan tres ideas con puntaje sobre 100 y se produce solo con 70 o más. No se repiten
+3. **Originalidad.** Memoria de 60 días: el mismo mensaje con otro rubro o personaje no es una idea nueva. Se revisan las últimas 20 piezas, se comparan tres ideas con puntaje sobre 100 y se produce solo con 70 o más. No se repiten
    seguidos serie, gancho, técnica, ritmo, música ni cierre.
 4. **Verdad.** Nada de clientes, testimonios, cifras ni anécdotas inventadas. Las demostraciones dicen «de ejemplo» o «simulación».
 5. **La voz manda.** La música nunca la tapa (18 dB medidos con `mezclar.py`).
-6. **Nada sale sin revisar.** `scripts/calidad.py DIA`, ver y escuchar el video entero, las doce preguntas y `--aprobar`.
+6. **Nada sale sin revisar.** `scripts/calidad.py DIA`, ver y escuchar el video entero, las trece preguntas y `--aprobar`.
 7. **Portada siempre**, y texto propio para cada pieza.
 8. **Memoria.** Cada pieza queda en `historial-contenidos.json` y en `historial-videos.md`; `node scripts/contenido/revisar.mjs` termina sin errores.
 9. **Sin gastos, servicios, permisos ni cuentas nuevas** sin autorización de Lucas. Lo que ya funciona no se toca sin motivo.
