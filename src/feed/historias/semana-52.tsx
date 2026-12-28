@@ -123,11 +123,14 @@ const MismoPedido: React.FC = () => (
     <Caja x={72} y={1525} w={936} style={{fontWeight: 600, fontSize: 38, letterSpacing: -1, color: '#fff', textAlign: 'center'}}>Conversación y pedido de ejemplo.</Caja>
   </AbsoluteFill>
 );
+const NOTAS: [string, number, number, number, string][] = [['qué se pidió', 78, 1366, -4, 'M210 1350C196 1290 208 1230 236 1172'], ['a quién', 392, 1420, 2, 'M508 1404C512 1320 540 1250 562 1172'], ['y para qué obra', 600, 1330, -3, 'M868 1318C884 1270 880 1224 866 1172']];
 const Interno: React.FC = () => (
-  <AbsoluteFill style={{background: '#F3F6EE', overflow: 'hidden'}}>
-    <Caja x={72} y={262} w={940} style={{fontWeight: 780, fontSize: 88, lineHeight: 0.99, letterSpacing: -4.4, color: '#04212E'}}>Lo que no se ve desde afuera de una obra.</Caja>
-    <div style={{position: 'absolute', left: 72, top: 620, width: 1500, borderRadius: 26, overflow: 'hidden', boxShadow: '0 50px 90px rgba(4,33,46,.28), 0 0 0 2px #04212E18', height: 670}}><Img src={staticFile('projects/ceyba-interno-web.jpg')} style={{position: 'absolute', width: 2300, left: -1060, top: -440}} /></div>
-    <Caja x={72} y={1366} w={920} style={{fontWeight: 600, fontSize: 45, lineHeight: 1.22, letterSpacing: -1.4, color: '#04212E'}}>Órdenes, fichas por obra y cuentas en un mismo lugar. Es el sistema interno que hicimos para Ceyba; esta es la versión de muestra, con datos ficticios.</Caja>
+  <AbsoluteFill style={{background: '#04212E', overflow: 'hidden'}}>
+    <Caja x={72} y={262} w={940} style={{fontWeight: 820, fontSize: 116, lineHeight: 0.95, letterSpacing: -6.4, color: '#fff'}}>Así se ve una obra <span style={{color: '#A6D85C'}}>por dentro.</span></Caja>
+    <div style={{position: 'absolute', left: 40, top: 560, width: 1250, height: 590, borderRadius: 30, overflow: 'hidden', background: '#fff', boxShadow: '0 50px 90px rgba(0,0,0,.5)'}}><Img src={staticFile('estudio/feed/erp/ordenes.png')} style={{position: 'absolute', width: 1610, left: -128, top: -8}} /></div>
+    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}} fill="none" stroke="#FFD84A" strokeWidth={7} strokeLinecap="round">{NOTAS.map(([t, , , , d]) => <path key={t} d={d} />)}</svg>
+    {NOTAS.map(([t, x, y, r]) => <Caja key={t} x={x} y={y} style={{fontFamily: 'Caveat', fontWeight: 700, fontSize: 76, lineHeight: 1, color: '#FFD84A', whiteSpace: 'nowrap', transform: `rotate(${r}deg)`}}>{t}</Caja>)}
+    <Caja x={72} y={1536} w={940} style={{fontWeight: 600, fontSize: 34, lineHeight: 1.2, letterSpacing: -0.8, color: '#ffffffc4'}}>Sistema que hicimos para Ceyba. Demo con datos ficticios.</Caja>
   </AbsoluteFill>
 );
 const Cuenta: React.FC = () => (
@@ -138,14 +141,14 @@ const Cuenta: React.FC = () => (
   </Fondo>
 );
 const Tarde: React.FC = () => (
-  <AbsoluteFill style={{background: '#FFE066'}}>
-    <Caja x={72} y={262} w={940} style={{fontWeight: 820, fontSize: 148, lineHeight: 0.92, letterSpacing: -9, color: T}}>Eso es una tarde entera.</Caja>
-    <Caja x={72} y={870} w={900} style={{fontWeight: 600, fontSize: 56, lineHeight: 1.18, letterSpacing: -1.8, color: T}}>Pasar pedidos, copiar datos de una planilla a otra, contestar siempre lo mismo: eso lo puede hacer un programa.</Caja>
-    <Caja x={72} y={1222} w={900} style={{fontWeight: 780, fontSize: 56, lineHeight: 1.18, letterSpacing: -1.8, color: V}}>Contanos cuál es tu tarea de diez minutos.</Caja>
-    <Marca color={T} size={56} style={{position: 'absolute', left: 72, top: 1450}} />
-    <Caja x={620} y={1454} style={{fontWeight: 700, fontSize: 46, letterSpacing: -1.6, color: T}}>387 519-7273</Caja>
-    <Grano o={0.08} />
-  </AbsoluteFill>
+  <Fondo src={foto('mates')} pos="50% 60%" filtro="brightness(1.02)">
+    <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(24,10,4,.86) 10%, rgba(24,10,4,.5) 26%, transparent 38%, transparent 50%, rgba(20,8,4,.9) 66%)'}} />
+    <Caja x={72} y={262} w={940} style={{fontWeight: 800, fontSize: 132, lineHeight: 0.93, letterSpacing: -7.6, color: '#FFE9B8'}}>Eso es una<br />tarde entera.</Caja>
+    <Caja x={72} y={1190} w={900} style={{fontWeight: 620, fontSize: 54, lineHeight: 1.18, letterSpacing: -1.8, color: '#fff'}}>Una por mes. La tarea la puede hacer un sistema; la tarde, no te la puede devolver nadie.</Caja>
+    <Caja x={72} y={1416} w={900} style={{fontWeight: 780, fontSize: 54, lineHeight: 1.18, letterSpacing: -1.8, color: '#FFE9B8'}}>¿Cuál es la tuya? Contanos.</Caja>
+    <Marca color="#fff" uno size={48} style={{position: 'absolute', left: 72, top: 1506}} />
+    <Caja x={640} y={1508} style={{fontWeight: 700, fontSize: 42, letterSpacing: -1.4, color: '#fff'}}>387 519-7273</Caja>
+  </Fondo>
 );
 
 /* ---------- 31/12 · jueves ---------- */
@@ -175,31 +178,6 @@ const Brindis: React.FC = () => (
   </Fondo>
 );
 
-/* ---------- 1/1 · viernes ---------- */
-const UnaTarea: React.FC = () => (
-  <AbsoluteFill style={{background: '#FF7A59'}}>
-    <Caja x={72} y={270} w={940} style={{fontWeight: 820, fontSize: 134, lineHeight: 0.93, letterSpacing: -8, color: T}}>Si en 2027 pudieras dejar de hacer una sola cosa…</Caja>
-    <Caja x={72} y={1230} w={860} style={{fontWeight: 620, fontSize: 60, lineHeight: 1.14, letterSpacing: -2, color: T}}>¿Cuál sería? Contestanos, aunque parezca una pavada.</Caja>
-    <Grano o={0.1} />
-  </AbsoluteFill>
-);
-const Algunas: React.FC = () => (
-  <AbsoluteFill style={{background: '#FF7A59'}}>
-    <Caja x={72} y={270} w={940} style={{fontWeight: 780, fontSize: 76, lineHeight: 1, letterSpacing: -3.6, color: T}}>Algunas que ya se pueden dejar de hacer a mano:</Caja>
-    <div style={{position: 'absolute', left: 72, right: 72, top: 610}}>
-      {['Pasar pedidos en limpio', 'Anotar turnos en el cuaderno', 'Avisar «mañana te esperamos»', 'Mandar la lista de precios', 'Sumar la caja del día'].map((t, i) => (
-        <div key={t} style={{position: 'relative', fontWeight: 700, fontFamily: SANS, fontSize: 60, letterSpacing: -2.6, color: T, padding: '15px 0'}}>{t}
-          <svg style={{position: 'absolute', left: -12, top: 20, overflow: 'visible'}} width={10} height={70}><path d={`M0 ${42 + (i % 2) * 6}C${200} ${28 + i * 3} ${400} ${54 - i * 4} ${[720, 890, 920, 800, 660][i]} ${32 + (i % 3) * 6}`} fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" /></svg>
-        </div>
-      ))}
-    </div>
-    <Caja x={72} y={1190} w={900} style={{fontWeight: 620, fontSize: 52, lineHeight: 1.18, letterSpacing: -1.7, color: T}}>Eso hacemos: páginas, tiendas y sistemas para que lo repetido se haga solo. Contanos la tuya.</Caja>
-    <Marca color={T} uno size={52} style={{position: 'absolute', left: 72, top: 1462}} />
-    <Caja x={620} y={1464} style={{fontWeight: 700, fontSize: 46, letterSpacing: -1.6, color: T}}>387 519-7273</Caja>
-    <Grano o={0.1} />
-  </AbsoluteFill>
-);
-
 /* ---------- Para subir a mano: tienen el lugar del sticker ---------- */
 const Encuesta: React.FC = () => (
   <AbsoluteFill style={{background: '#121A3A', overflow: 'hidden'}}>
@@ -223,5 +201,4 @@ export const historias: Historias = {
   '2026-12-29/h2': Detras, '2026-12-29/h3': Feriado1, '2026-12-29/h4': Feriado2, '2026-12-29/h5': Feriado3,
   '2026-12-30/h1': MismoPedido, '2026-12-30/h2': Interno, '2026-12-30/h3': Cuenta, '2026-12-30/h4': Tarde, '2026-12-30/h5': Caja2,
   '2026-12-31/h1': Ticket, '2026-12-31/h3': Brindis,
-  '2027-01-01/h2': UnaTarea, '2027-01-01/h3': Algunas,
 };

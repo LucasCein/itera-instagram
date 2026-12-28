@@ -1,6 +1,7 @@
 {
  "h1": {
   "cuando": "12:00",
+  "categoria": "atraccion",
   "props": {
    "dir": "estudio/fondos",
    "desde": 3,
@@ -31,13 +32,13 @@
    ],
    "fuerzaVelo": 0.35
   },
-  "mezcla": "emocional",
   "titulo": "El único que descansa en serio",
   "estilo": "foto",
   "objetivo": "cercanía"
  },
  "h2": {
   "cuando": "19:00",
+  "categoria": "necesidades",
   "props": {
    "dir": "estudio/fondos",
    "desde": 4,
@@ -65,14 +66,13 @@
    "topLista": 1400,
    "fuerzaVelo": 0.4
   },
-  "mezcla": "educacion",
   "titulo": "Tres cosas para mirar en tu página",
   "estilo": "foto",
   "objetivo": "ayudar"
  },
  "h3": {
   "cuando": "9:00",
-  "mezcla": "humor",
+  "categoria": "atraccion",
   "titulo": "¿Cuál te hicieron mil veces?",
   "estilo": "tipografia",
   "objetivo": "respuestas",

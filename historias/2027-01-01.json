@@ -1,20 +1,33 @@
 {
+ "h1": {
+  "cuando": "19:00",
+  "categoria": "atraccion",
+  "problema": "experiencia-del-cliente",
+  "rubro": "artesanal",
+  "titulo": "Tres cosas espantan clientes",
+  "estilo": "juego",
+  "objetivo": "que jueguen y sigan a la próxima",
+  "secuencia": "Los tres errores"
+ },
  "h2": {
   "cuando": "19:00",
-  "mezcla": "venta",
-  "titulo": "Si pudieras dejar una cosa",
-  "estilo": "tipografia",
-  "objetivo": "respuestas",
-  "secuencia": "Dejar de hacerlo a mano",
-  "participa": true
+  "categoria": "necesidades",
+  "problema": "experiencia-del-cliente",
+  "rubro": "artesanal",
+  "titulo": "Acá están",
+  "estilo": "juego",
+  "objetivo": "que miren su página con otros ojos",
+  "secuencia": "Los tres errores"
  },
  "h3": {
   "cuando": "19:00",
-  "mezcla": "venta",
-  "titulo": "Algunas que ya se pueden",
-  "estilo": "tipografia",
+  "categoria": "venta",
+  "problema": "experiencia-del-cliente",
+  "rubro": "artesanal",
+  "titulo": "El mismo mate, hecho por nosotros",
+  "estilo": "diseño digital",
   "objetivo": "consultas",
-  "secuencia": "Dejar de hacerlo a mano",
-  "cta": "contanos la tuya"
+  "secuencia": "Los tres errores",
+  "cta": "¿armamos la tuya?"
  }
 }

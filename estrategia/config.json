@@ -27,7 +27,7 @@
     "rubrosMinimos30": 12,
     "emocionesMinimas14": 6,
     "parecido": 0.5,
-    "problemas": ["mensajes-sin-responder", "sin-presencia-web", "web-que-no-convence", "no-aparece-en-google", "dominio-y-claves", "sin-copia-de-seguridad", "compra-trabada", "carrito-abandonado", "precio-escondido", "precio-mayorista", "producto-personalizado", "stock-desconocido", "stock-irreal", "todo-lo-sabe-uno", "papeles-perdidos", "gasto-sin-rastro", "datos-duplicados", "planilla-al-limite", "cobro-pendiente", "cuotas-y-socios", "turnos-y-ausencias", "pedidos-desordenados", "pedidos-anticipados", "comandas", "filas-y-esperas", "cliente-sin-novedades", "clientes-que-no-vuelven", "margen-desconocido", "demasiados-productos", "historia-sin-registro", "sin-descanso", "crecer-sin-orden", "validar-una-idea", "elegir-proveedor-tecnologico", "costo-de-un-sistema", "sistema-generico", "reparto-y-rutas", "visitas-y-agenda", "reservas-directas", "presupuestos-lentos", "varias-sucursales", "tecnologia-desaprovechada", "experiencia-del-cliente", "decisiones-sin-datos", "ninguno"],
+    "problemas": ["mensajes-sin-responder", "sin-presencia-web", "web-que-no-convence", "no-aparece-en-google", "dominio-y-claves", "sin-copia-de-seguridad", "compra-trabada", "carrito-abandonado", "precio-escondido", "precio-mayorista", "producto-personalizado", "stock-desconocido", "stock-irreal", "todo-lo-sabe-uno", "papeles-perdidos", "gasto-sin-rastro", "datos-duplicados", "planilla-al-limite", "cobro-pendiente", "cuotas-y-socios", "turnos-y-ausencias", "pedidos-desordenados", "pedidos-anticipados", "comandas", "filas-y-esperas", "cliente-sin-novedades", "clientes-que-no-vuelven", "margen-desconocido", "demasiados-productos", "historia-sin-registro", "sin-descanso", "crecer-sin-orden", "validar-una-idea", "elegir-proveedor-tecnologico", "costo-de-un-sistema", "sistema-generico", "reparto-y-rutas", "visitas-y-agenda", "reservas-directas", "presupuestos-lentos", "varias-sucursales", "tecnologia-desaprovechada", "experiencia-del-cliente", "decisiones-sin-datos", "cliente-sin-autonomia", "contacto-escondido", "ficha-incompleta", "descripcion-que-no-vende", "ninguno"],
     "gastados": ["mensajes-sin-responder", "sin-presencia-web", "sin-descanso"],
     "rubros": ["general", "restaurante", "cafeteria", "panaderia", "heladeria", "kiosco-almacen", "indumentaria", "calzado", "ecommerce", "distribuidora", "mayorista", "construccion", "ferreteria", "inmobiliaria", "salud", "veterinaria", "peluqueria", "barberia", "estetica", "gimnasio", "club", "hotel", "turismo", "taller", "logistica", "profesional", "startup", "servicios", "industria", "libreria", "dietetica", "educacion", "oficios", "transporte", "artesanal"],
     "emociones": ["curiosidad", "suspenso", "humor", "sorpresa", "empatia", "inspiracion", "admiracion", "identificacion", "reflexion", "debate", "intriga", "satisfaccion"]
@@ -44,8 +44,8 @@
   },
   "metricas": {"cortesHoras": [24, 72, 168], "minimoPorGrupo": 5},
   "contenido": {
-    "_leer": "Mezcla de publicaciones e historias juntas (Lucas, 26/12/2026, 08:11). Los Reels tienen la suya en reels.categorias.",
-    "mezcla": {"tecnologia": 35, "educacion": 25, "humor": 20, "venta": 15, "emocional": 5},
+    "_leer": "Mezcla de publicaciones e historias juntas (Lucas, 27/12/2026, 23:49): las mismas cuatro categorías que los Reels.",
+    "mezcla": {"atraccion": 35, "necesidades": 25, "autoridad": 25, "venta": 15},
     "margenAviso": 7,
     "margenError": 14
   },
@@ -54,12 +54,11 @@
     "horario": "19:00",
     "ancho": 1080,
     "alto": 1350,
-    "tecnologiaPorSemana": 1,
+    "autoridadPorSemana": 1,
     "laminas": [4, 8],
     "hashtags": 5,
     "primeraLinea": 125,
-    "puntaje": {"originalidad": 20, "interes": 20, "guardar": 15, "visual": 20, "marca": 10, "comercial": 15},
-    "puntajeMinimo": 70
+    "minimos": {"gancho": 12, "comercial": 8, "audiovisual": 11}
   },
   "historias": {
     "porDia": [3, 4],

@@ -1,0 +1,37 @@
+{
+ "h1": {
+  "cuando": "19:00",
+  "categoria": "atraccion",
+  "problema": "reservas-directas",
+  "rubro": "turismo",
+  "titulo": "Domingo, 22:40",
+  "estilo": "foto",
+  "objetivo": "que sigan a la próxima",
+  "concepto": "Una cabaña a oscuras y una ventana prendida: alguien está eligiendo dónde dormir en febrero",
+  "secuencia": "La cabaña"
+ },
+ "h2": {
+  "cuando": "19:00",
+  "categoria": "autoridad",
+  "problema": "reservas-directas",
+  "rubro": "turismo",
+  "titulo": "Lo que miró antes de reservar",
+  "estilo": "diseño digital",
+  "objetivo": "demostrar",
+  "concepto": "Página de ejemplo: fechas libres, fotos por ambiente y cómo llegar",
+  "secuencia": "La cabaña"
+ },
+ "h3": {
+  "cuando": "19:00",
+  "categoria": "venta",
+  "problema": "reservas-directas",
+  "rubro": "turismo",
+  "titulo": "Si alquilás cabañas",
+  "estilo": "tipografia",
+  "objetivo": "consultas",
+  "concepto": "Invitación directa a dueños de alojamientos en plena temporada",
+  "secuencia": "La cabaña",
+  "cta": "escribinos por acá",
+  "participa": true
+ }
+}
