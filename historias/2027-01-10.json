@@ -5,10 +5,12 @@
   "problema": "reservas-directas",
   "rubro": "turismo",
   "titulo": "Domingo, 22:40",
-  "estilo": "foto",
+  "estilo": "maqueta",
   "objetivo": "que sigan a la próxima",
-  "concepto": "Una cabaña a oscuras y una ventana prendida: alguien está eligiendo dónde dormir en febrero",
-  "secuencia": "La cabaña"
+  "concepto": "Una cabaña en miniatura, con una sola ventana prendida, sale de la pantalla de un celular apoyado en la cama",
+  "secuencia": "La cabaña",
+  "lenguaje": "miniatura-3d",
+  "prueba": "si una maqueta 3D frena más que una foto"
  },
  "h2": {
   "cuando": "19:00",

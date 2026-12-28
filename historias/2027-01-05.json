@@ -5,11 +5,12 @@
   "problema": "web-que-no-convence",
   "rubro": "restaurante",
   "titulo": "La carta en el celular",
-  "estilo": "grabacion",
+  "estilo": "interfaz animada",
   "objetivo": "que se reconozcan en el problema",
-  "concepto": "Una carta en PDF de ejemplo: hay que agrandar, correr y volver",
+  "concepto": "Se busca el precio de la milanesa en una carta en PDF de ejemplo: agrandar, correr y volver",
   "secuencia": "La carta",
-  "video": true
+  "video": true,
+  "lenguaje": "motion-tecnologico"
  },
  "h2": {
   "cuando": "12:00",
@@ -17,10 +18,13 @@
   "problema": "web-que-no-convence",
   "rubro": "restaurante",
   "titulo": "La misma, hecha página",
-  "estilo": "diseño digital",
+  "estilo": "interfaz animada",
   "objetivo": "demostrar",
-  "concepto": "La misma carta de ejemplo diseñada como página: foto, precio y sin sal a un toque",
-  "secuencia": "La carta"
+  "concepto": "El renglón de la milanesa se suelta de la hoja y se vuelve página: foto, porción y un precio que se corrige una sola vez",
+  "secuencia": "La carta",
+  "lenguaje": "motion-tecnologico",
+  "video": true,
+  "prueba": "si una secuencia en video retiene hasta la última más que una de imágenes"
  },
  "h3": {
   "cuando": "12:00",
@@ -28,12 +32,13 @@
   "problema": "web-que-no-convence",
   "rubro": "restaurante",
   "titulo": "Si tenés un restaurante",
-  "estilo": "tipografia",
+  "estilo": "afiche",
   "objetivo": "consultas",
   "concepto": "Invitación a mandar la carta actual y charlar cómo se vería",
   "secuencia": "La carta",
-  "cta": "mandanos tu carta",
-  "participa": true
+  "cta": "contanos cómo mostrás hoy tu carta",
+  "participa": true,
+  "lenguaje": "mixed-media"
  },
  "h4": {
   "cuando": "19:00",

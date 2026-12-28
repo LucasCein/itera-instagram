@@ -44,10 +44,10 @@
   },
   "metricas": {"cortesHoras": [24, 72, 168], "minimoPorGrupo": 5},
   "contenido": {
-    "_leer": "Mezcla de publicaciones e historias juntas (Lucas, 27/12/2026, 23:49): las mismas cuatro categorías que los Reels.",
+    "_leer": "Mezcla de publicaciones e historias juntas (Lucas, 27 y 28/12/2026): las mismas cuatro categorías que los Reels. Son referencias: el control avisa y no frena. Se mueven con evidencia (metricas.md).",
     "mezcla": {"atraccion": 35, "necesidades": 25, "autoridad": 25, "venta": 15},
     "margenAviso": 7,
-    "margenError": 14
+    "pruebas": 20
   },
   "publicaciones": {
     "porSemana": [3, 4],
