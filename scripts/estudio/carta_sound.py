@@ -47,6 +47,8 @@ for i in range(7):                                                              
     fx.madera(m + i * .1, .24, 260 + 34 * i)
 fx.sello(Q['nueve'] + .14, .9)
 fx.add(fx.swish(.45), Q['cocina'] + .1, .4)
+for i in range(5):                                                                        # los platos se encienden de a uno
+    fx.add(fx.click(1200 + 130 * i, q=6, dec=.02), Q['cocina'] + .84 + i * .36, .5)
 for i in range(2):
     fx.add(fx.tap(), Q['toca'] + i * .42, 1.2)
     fx.add(fx.click(1500, q=6, dec=.02), Q['toca'] + i * .42 + .1, .6)

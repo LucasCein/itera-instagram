@@ -66,4 +66,7 @@ for i in range(2):                                                              
     t = fx.t(d)
     fx.add(fx.bp(fx.ruido(d), 240, 2) * np.sin(np.pi * t / d) ** 2 * (.6 + .4 * np.sign(np.sin(t * 170))), e + 1.1 + i * 1.7, .3, .5)
 fx.add(fx.campana((659.3, 784, 987.8), .09), Q['marca'], .24)
+for a in (1.15, 2.55):                                                                    # Caro cambia de lado
+    fx.add(fx.swish(.4), Q['caro'] + a, .4)
+    fx.madera(Q['caro'] + a + .42, .6, 130)
 fx.listo()

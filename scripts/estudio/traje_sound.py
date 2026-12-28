@@ -32,20 +32,20 @@ for a in (Q['otro'], Q['mangas'], Q['puerta'], Q['boton'], Q['generico'], Q['vos
 fx.add(fx.click(1500, q=7, dec=.03), Q['otro'] + .3, .5)
 fx.add(fx.golpe(80, .2), Q['mangas'] + .15, .7)
 for i in range(9):
-    fx.add(fx.click(900 + 60 * i, q=8, dec=.02), Q['puerta'] + .2 + i * .075, .3)
-fx.boing(Q['puerta'] + .25, 190, .22, .6, 2.1)
-b = Q['puerta'] + .95
+    fx.add(fx.click(900 + 60 * i, q=8, dec=.02), Q['puerta'] + .2 + i * .11, .3)
+fx.boing(Q['puerta'] + .25, 190, .22, .9, 2.1)
+b = Q['salta'] - .05
 fx.add(fx.click(1100, q=2, dec=.05), b, 1.7)
 fx.add(fx.swish(.5), b + .02, .5, .5)
 for i, a in enumerate((.42, .6, .7, .76)):
     fx.madera(b + a, .5 / (i + 1), 420)
 fx.madera(Q['boton'] + .3, .6, 110)
 m = Q['metro']
-t = fx.t(1.5)
-fx.add(fx.bp(fx.ruido(1.5), 4200, 2) * np.minimum(1, t / .1) * np.minimum(1, (1.5 - t) / .1), m + .1, .2)
+t = fx.t(1.9)
+fx.add(fx.bp(fx.ruido(1.9), 4200, 2) * np.minimum(1, t / .1) * np.minimum(1, (1.9 - t) / .1), m + .1, .2)
 for i in range(20):
-    fx.add(fx.click(2600, q=9, dec=.01), m + .1 + i * .07, .2, -.4 + .04 * i)
-fx.madera(m + 1.65, .5, 380)
+    fx.add(fx.click(2600, q=9, dec=.01), m + .1 + i * .09, .2, -.4 + .04 * i)
+fx.madera(m + 2.05, .5, 380)
 j = Q['justo']
 tela(j, .7, .5)
 fx.add(fx.campana((1568, 1975.5), .09), j + .25, .4)

@@ -17,15 +17,15 @@ def ruedas(a, d, g=.3, p=0.0, pitch=1.0):
     fx.add(s * np.minimum(1, t / .08) * np.minimum(1, (d - t) / .12), a, g, p)
 
 
-ruedas(0, 1.25, .7, -.5)
-ruedas(1.25, 1.3, .7, .5, 1.25)
+ruedas(0, 1.5, .7, -.5)
+ruedas(1.55, 1.5, .7, .5, 1.25)
 g = Q['general']
 for r in (0, .62):                                                                        # campanilla
     for i in range(11):
         fx.add(fx.resonancia(((1860, .2), (2480, .16), (3720, .05)), .25), g + .1 + r + i * .042, .3, -.2)
-fx.madera(g + 1.1, .4, 520)
-fx.add(fx.campana((1046.5, 1318.5), .09), g + 1.95, .5)
-fx.add(fx.tap(), g + 1.9, .8)
+fx.madera(g + 1.35, .4, 520)
+fx.add(fx.campana((1046.5, 1318.5), .09), g + 2.45, .5)
+fx.add(fx.tap(), g + 2.4, .8)
 m, c = Q['mostrador'], Q['choque']
 fx.add(fx.swish(.4), m - .1, .3)
 ruedas(m, c - m, .5, -.4, 1.1)
@@ -49,9 +49,9 @@ for i in range(3):
     fx.add(fx.swish(.3), k + .1 + i * .12, .3)
     fx.madera(k + .4 + i * .12, .6, 190 + 30 * i)
 for i in range(3):
-    fx.madera(k + 2.1 + i * .05, .55, 380 + 60 * i)
-    fx.add(fx.click(1800, q=6, dec=.03), k + 2.1 + i * .05, .6)
-fx.add(fx.ding(1318.5), k + 2.25, .4)
+    fx.madera(k + 2.43 + i * .05, .55, 380 + 60 * i)
+    fx.add(fx.click(1800, q=6, dec=.03), k + 2.43 + i * .05, .6)
+fx.add(fx.ding(1318.5), k + 2.6, .4)
 b = Q['dobla']
 ruedas(b, 1.0, .5, -.3)
 fx.corre(b + .9, .4, .3, 300)

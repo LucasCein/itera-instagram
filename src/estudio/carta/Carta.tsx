@@ -110,7 +110,7 @@ const Bife: React.FC<{t: number}> = ({t}) => {
           <div style={{position: 'absolute', left: 184, top: 26, width: 52, height: 52, borderRadius: 26, background: NEGRO}} />
           <div style={{position: 'absolute', top: 104, left: 0, right: 0, textAlign: 'center', fontFamily: TIZA, fontSize: 82, lineHeight: 1, color: '#6b5a45'}}>precio de</div>
           <div style={{position: 'absolute', top: 188, left: 0, right: 0, textAlign: 'center', fontFamily: AF, fontSize: 146, lineHeight: 1.3, color: ROJO, ...GASTADA('mz')}}>MARZO</div>
-          <div style={{position: 'absolute', top: 424, left: 0, right: 0, textAlign: 'center', fontFamily: TIZA, fontSize: 46, whiteSpace: 'nowrap', color: '#6b5a45'}}>(estamos en agosto)</div>
+          <div style={{position: 'absolute', top: 424, left: 0, right: 0, textAlign: 'center', fontFamily: TIZA, fontSize: 46, whiteSpace: 'nowrap', color: '#6b5a45'}}>(y ya es febrero)</div>
         </div>
         <svg viewBox="0 0 420 560" style={{position: 'absolute', left: -210, top: 30, width: 420, overflow: 'visible', filter: 'url(#tiza)'}}>
           {/* telaraña */}
@@ -169,13 +169,13 @@ const Cocina: React.FC<{t: number}> = ({t}) => {
     <Fondo c={KRAFT}>
       {CART.map(([x, y, r], i) => { const k = tw(t, a + 0.15 + i * 0.09, a + 0.4 + i * 0.09, 0, 1, E.back); return <div key={i} style={{position: 'absolute', left: x, top: y, transform: `rotate(${r}deg) scale(${k})`, transformOrigin: '220px 300px', width: 440, height: 630}}><Hojita t={t} w={440} sin={b + i * 0.09} /></div>; })}
       <AbsoluteFill style={{background: 'rgba(40,18,4,.5)', opacity: sube * (1 - al)}} />
-      <div style={{position: 'absolute', left: 240, top: 330, transform: `translate(${lerp(500, 0, sube) + al * 240}px, ${lerp(1700, 0, sube) + al * 830}px) rotate(${lerp(18, -3, sube) + mov(t, 'm', 0.2)}deg) scale(${lerp(1.36, 0.86, al)})`, transformOrigin: '290px 430px', width: 1146, filter: 'drop-shadow(30px 50px 40px rgba(30,10,0,.55))'}}>
+      <div style={{position: 'absolute', left: 240, top: 330, transform: `translate(${lerp(500, 0, sube) + al * 240}px, ${lerp(1700, 0, sube) + al * 830}px) rotate(${lerp(18, -3, sube) + mov(t, 'm', 0.2)}deg) scale(${lerp(tw(t, a + 0.4, b, 1.25, 1.44, E.io), 0.86, al)})`, transformOrigin: '290px 430px', width: 1146, filter: 'drop-shadow(30px 50px 40px rgba(30,10,0,.55))'}}>
         <Img src={img('mano.png')} style={{width: 1146, display: 'block'}} />
         <div style={{position: 'absolute', left: 97, top: 66, width: 388, height: 780, fontFamily: SANS, color: '#241a15'}}>
           <div style={{fontWeight: 800, fontSize: 45, letterSpacing: -1.6, padding: '4px 20px 0'}}>Cocina</div><div style={{fontWeight: 500, fontSize: 22, padding: '0 20px 14px', color: '#85766b'}}>¿Qué hay ahora?</div>
-          {PLATOS.map((q, i) => { const o = q.n === 'Ñoquis' ? off(0) : q.n === 'Flan' ? off(1) : 0; return <div key={q.n} style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 116, margin: '0 16px', borderTop: '2px solid #ECE4DC'}}>
-            <div><div style={{fontWeight: 700, fontSize: 37, letterSpacing: -1, opacity: lerp(1, 0.4, o), textDecoration: o > 0.5 ? 'line-through' : 'none'}}>{q.n}</div><div style={{fontWeight: 600, fontSize: 21, color: o > 0.5 ? ROJO : '#1F8A5B'}}>{o > 0.5 ? 'No hay más' : 'Hay'}</div></div>
-            <div style={{width: 92, height: 54, borderRadius: 27, background: o > 0.5 ? '#CFC5BB' : '#1F8A5B', position: 'relative'}}><div style={{position: 'absolute', top: 5, left: lerp(43, 5, o), width: 44, height: 44, borderRadius: 22, background: '#fff', boxShadow: '0 3px 6px rgba(0,0,0,.3)'}} /></div>
+          {PLATOS.map((q, i) => { const o = q.n === 'Ñoquis' ? off(0) : q.n === 'Flan' ? off(1) : 0, si = tw(t, a + 0.75 + i * 0.36, a + 0.92 + i * 0.36, 0, 1, E.io), ve = tw(t, a + 0.55 + i * 0.36, a + 0.8 + i * 0.36); return <div key={q.n} style={{opacity: ve, transform: `translateX(${(1 - ve) * 60}px)`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 116, margin: '0 16px', borderTop: '2px solid #ECE4DC'}}>
+            <div><div style={{fontWeight: 700, fontSize: 37, letterSpacing: -1, opacity: lerp(1, 0.4, o), textDecoration: o > 0.5 ? 'line-through' : 'none'}}>{q.n}</div><div style={{fontWeight: 600, fontSize: 21, color: o > 0.5 ? ROJO : '#1F8A5B', opacity: si}}>{o > 0.5 ? 'No hay más' : 'Hay'}</div></div>
+            <div style={{width: 92, height: 54, borderRadius: 27, background: o > 0.5 || si < 0.5 ? '#CFC5BB' : '#1F8A5B', position: 'relative'}}><div style={{position: 'absolute', top: 5, left: lerp(43, 5, Math.max(o, 1 - si)), width: 44, height: 44, borderRadius: 22, background: '#fff', boxShadow: '0 3px 6px rgba(0,0,0,.3)'}} /></div>
           </div>; })}
         </div>
         {dedo.map((d, i) => d > 0 && d < 1 && <div key={i} style={{position: 'absolute', left: 422 - 70 * d - 10, top: (i ? 698 : 234) - 70 * d - 6, width: 140 * d + 20, height: 140 * d + 20, borderRadius: '50%', border: `${10 * (1 - d)}px solid ${ROJO}`, opacity: 1 - d}} />)}

@@ -2,7 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import '../../brand';
-import {E, ISO_A, ISO_B, SANS, Secuencia, Vineta, enRender, tw} from '../lib';
+import {E, ISO_A, ISO_B, SANS, Secuencia, Vineta, cuadro, tw} from '../lib';
 import Q from './tiempos.json';
 
 export const TRAJE_DUR = Math.round(Q.dur * Q.fps);
@@ -21,7 +21,8 @@ export const Traje: React.FC = () => {
   const f = useCurrentFrame(), t = f / Q.fps, fin = tw(t, Q.justo + 0.9, Q.justo + 1.5, 0, 1, E.io);
   return (
     <AbsoluteFill style={{background: '#26304a'}}>
-      <Secuencia dir="estudio/traje/frames" f={Math.round(enRender(t, Q.mapa) * 24)} />
+      <Secuencia dir="estudio/traje/frames" f={cuadro(t, Q.mapa)[0]} />
+        {cuadro(t, Q.mapa)[1] > 0.04 && <AbsoluteFill style={{opacity: cuadro(t, Q.mapa)[1]}}><Secuencia dir="estudio/traje/frames" f={cuadro(t, Q.mapa)[0] + 1} /></AbsoluteFill>}
       <Vineta fuerza={0.18} color="14,16,34" />
       <Frase t={t} a={0} b={Q.otro - 0.05} y={262} s={134} ya>{'Un traje impecable'}</Frase>
       <Frase t={t} a={Q.otro + 0.85} b={Q.mangas} y={250}>{'…de otro'}</Frase>

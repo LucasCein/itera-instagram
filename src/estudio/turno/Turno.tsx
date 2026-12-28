@@ -30,8 +30,8 @@ const vuelta = (u: number): {p: P; a: number} => {
   const p = f(u), q = f(u + 0.03);
   return {p, a: (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI + 90};
 };
-const Rotulo: React.FC<{t: number; a: number; y: number; children: React.ReactNode; s?: number; sale?: number; c?: string; x?: number; al?: 'center' | 'left'}> = ({t, a, y, children, s = 120, sale = 999, c = '#fff', x = 0, al = 'center'}) => t < a || t > sale + 0.3 ? null : (
-  <div style={{position: 'absolute', left: x, right: 0, top: y, textAlign: al, fontFamily: SANS, fontWeight: 800, fontSize: s, letterSpacing: -s * 0.045, lineHeight: 1.02, color: c, textShadow: '0 5px 0 rgba(90,20,50,.35), 0 12px 40px rgba(70,14,44,.55)', opacity: tw(t, a, a + 0.12) * (1 - tw(t, sale, sale + 0.2)), transform: `translateY(${tw(t, a, a + 0.3, 46, 0, E.back)}px)`}}>{children}</div>
+const Rotulo: React.FC<{t: number; a: number; y: number; children: React.ReactNode; s?: number; sale?: number; c?: string; x?: number; al?: 'center' | 'left'; placa?: boolean}> = ({t, a, y, children, s = 120, sale = 999, c = '#fff', x = 0, al = 'center', placa = true}) => t < a || t > sale + 0.3 ? null : (
+  <div style={{position: 'absolute', left: x, right: 0, top: y, textAlign: al, fontFamily: SANS, fontWeight: 800, fontSize: s, letterSpacing: -s * 0.045, lineHeight: 1.02, color: c, textShadow: placa ? undefined : '0 5px 0 rgba(90,20,50,.35), 0 12px 40px rgba(70,14,44,.55)', opacity: tw(t, a, a + 0.12) * (1 - tw(t, sale, sale + 0.2)), transform: `translateY(${tw(t, a, a + 0.3, 46, 0, E.back)}px)`}}>{placa ? <span style={{display: 'inline-block', background: T.tinta, padding: `${s * 0.06}px ${s * 0.3}px ${s * 0.14}px`, borderRadius: s * 0.3, boxShadow: '0 18px 40px rgba(60,10,40,.45)'}}>{children}</span> : children}</div>
 );
 
 const Uno: React.FC<{t: number}> = ({t}) => {
@@ -55,8 +55,8 @@ const Uno: React.FC<{t: number}> = ({t}) => {
             {listo && <text x={p[0] + 6} y={p[1] - 112} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={116} fill={T.violeta} stroke="#fff" strokeWidth={16} paintOrder="stroke" transform={`rotate(${[-9, 3, 10][(i - 2) / 3]} ${p[0]} ${p[1]}) scale(1)`} opacity={tw(t, c + 0.75, c + 0.85)}>?</text>}</g>;
         })}
       </Svg>
-      <Rotulo t={t} a={-1} y={880} s={150} sale={c - 0.05}>9 alumnas</Rotulo>
-      <Rotulo t={t} a={Q.seis} y={1036} s={150} sale={c - 0.05}>6 camillas</Rotulo>
+      <Rotulo t={t} a={-1} y={838} s={142} sale={c - 0.05}>9 alumnas</Rotulo>
+      <Rotulo t={t} a={Q.seis} y={1022} s={142} sale={c - 0.05}>6 camillas</Rotulo>
       {t > c + 0.7 && <div style={{position: 'absolute', left: 0, right: 0, top: 232, display: 'flex', justifyContent: 'center', opacity: tw(t, c + 0.7, c + 0.85) * (1 - tw(t, Q.caro - 0.3, Q.caro))}}><div style={{background: T.tinta, color: T.sol, fontFamily: SANS, fontWeight: 800, fontSize: 104, letterSpacing: -3, padding: '2px 44px 10px', borderRadius: 30, boxShadow: '0 18px 40px rgba(60,10,40,.45)'}}>9<span style={{opacity: Math.floor(t * 2.5) % 2 ? 1 : 0.25}}>:</span>58</div></div>}
     </AbsoluteFill>
   );
@@ -87,19 +87,20 @@ const Dos: React.FC<{t: number}> = ({t}) => {
   const g = Q.agenda, u = Q.una, o = Q.otra, r = Q.tercera, x = Q.revienta;
   const par = (t - Q.caro) * 14, res = Math.sin(t * 2.6) * 0.5 + 0.5;
   // Caro da la clase: equilibrio en una pierna, tranquila
-  const baja = tw(t, g - 0.2, g + 0.45, 0, 1, E.io);
+  const baja = tw(t, g - 0.2, g + 0.45, 0, 1, E.io), b1 = tw(t, Q.caro + 1.15, Q.caro + 1.6, 0, 1, E.io), b2 = tw(t, Q.caro + 2.55, Q.caro + 3.0, 0, 1, E.io);
+  const gira = Math.cos((b1 + b2) * Math.PI), salto = Math.sin(b1 * Math.PI) + Math.sin(b2 * Math.PI);   // cambia de lado con un saltito
   const k1 = tw(t, u - 0.05, u + 0.3, 0, 1, E.back), k2 = tw(t, o - 0.05, o + 0.3, 0, 1, E.back), k3 = tw(t, r - 0.05, r + 0.35, 0, 1, E.back), est = (k1 + k2 + k3) / 3;
   const tiem = est * est * 7, ax = 610 + Math.sin(t * 47) * tiem, ay = lerp(2300, 1110, tw(t, g, g + 0.5, 0, 1, E.back)) + Math.cos(t * 41) * tiem;
   const rel = (p: P): P => [p[0] - ax, p[1] - ay], calma = (i: number): P => [i ? 190 : -190, -70 + Math.sin(t * 7 + i * 3) * 22];
   const hojas = tw(t, x, x + 0.85, 0, 1, (v) => v);
   return (
     <AbsoluteFill style={{background: T.pared}}>
-      <Svg tr={`scale(${lerp(1.06, 1.16, tw(t, u, x, 0, 1, E.io))}) translateX(${-par * 0.5}px)`}>
+      <Svg tr={`scale(${lerp(1.06, 1.16, tw(t, u, x, 0, 1, E.io)) + lerp(0, 0.09, tw(t, Q.caro, g - 0.2)) * (1 - baja)}) translateX(${-par * 0.5}px)`}>
         <Estudio t={t} par={par} />
         <g transform={`translate(${lerp(540, 236, baja)} ${lerp(1600, 1462, baja)}) scale(${lerp(1.44, 0.84, baja)})`} opacity={1}>
           <ellipse cx={0} cy={8} rx={210} ry={24} fill="#7A2A3E" opacity={0.4} style={{filter: 'blur(8px)'}} />
           <Vol d={rect(-230, -2, 460, 24, 12)} c={T.coral} s={T.coralS} l={T.coralL} />
-          <Figura k={CARO} lp={157} H={[0, -330]} S={[lerp(40, 58, res), -520]} C={[lerp(58, 82, res), -622]} giro={lerp(0, 6, res)} manos={[[-150, lerp(-560, -600, res)], [lerp(236, 262, res), lerp(-560, -590, res)]]} pies={[[-lerp(250, 292, res), lerp(-290, -340, res)], [8, -22]]} pieRot={[-168, 0]} rod={[-1, 1]} codos={[1, -1]} boca={t < g ? 'habla' : 'sonrie'} ojos={t > g + 0.4 ? 'cerrados' : 'abiertos'} />
+          <g transform={`translate(0 ${-salto * 80}) scale(${Math.abs(gira) < 0.12 ? 0.12 * Math.sign(gira || 1) : gira} 1)`}><Figura k={CARO} lp={157} H={[0, -330]} S={[lerp(40, 58, res), -520]} C={[lerp(58, 82, res), -622]} giro={lerp(0, 6, res)} manos={[[-150, lerp(-560, -600, res)], [lerp(236, 262, res), lerp(-560, -590, res)]]} pies={[[-lerp(250, 292, res), lerp(-290, -340, res)], [8, -22]]} pieRot={[-168, 0]} rod={[-1, 1]} codos={[1, -1]} boca={t < g ? 'habla' : 'sonrie'} ojos={t > g + 0.4 ? 'cerrados' : 'abiertos'} /></g>
         </g>
         {t > u - 0.3 && <Telefono t={t} x={lerp(-260, 236, tw(t, u - 0.3, u))} y={560} rot={-10} vibra={1} s={1.02} de="Sol" texto="¿Hay lugar|a las 10?" />}
         {t > o - 0.3 && <Telefono t={t} x={lerp(1360, 960, tw(t, o - 0.3, o))} y={470} rot={9} vibra={1} s={1.02} de="Mica" texto="Hoy no|llego :(" />}
@@ -111,8 +112,8 @@ const Dos: React.FC<{t: number}> = ({t}) => {
         </g>}
       </Svg>
       <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(74,20,60,.42) 0%, rgba(74,20,60,0) 24%)`, opacity: 1 - tw(t, u - 0.3, u)}} />
-      <Rotulo t={t} a={Q.caro + 0.15} y={232} s={104} sale={g - 0.15}>La clase<br />la da Caro</Rotulo>
-      <Rotulo t={t} a={g + 0.15} y={232} s={96} sale={u - 0.2}>La gimnasia<br />la hace la agenda</Rotulo>
+      <Rotulo t={t} a={Q.caro + 0.15} y={176} s={92} sale={g - 0.15}>La clase<br />la da Caro</Rotulo>
+      <Rotulo t={t} a={g + 0.15} y={176} s={92} sale={u - 0.2}>La gimnasia<br />la hace la agenda</Rotulo>
       <div style={{position: 'absolute', left: 60, top: 1800, fontFamily: SANS, fontWeight: 600, fontSize: 30, color: 'rgba(255,255,255,.85)'}}>estudio de ejemplo</div>
     </AbsoluteFill>
   );

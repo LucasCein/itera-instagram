@@ -3,7 +3,7 @@ import React from 'react';
 import {AbsoluteFill, random, staticFile, useCurrentFrame} from 'remotion';
 import {loadFont} from '@remotion/fonts';
 import '../../brand';
-import {E, ISO_A, ISO_B, SANS, Secuencia, Vineta, enRender, tw} from '../lib';
+import {E, ISO_A, ISO_B, SANS, Secuencia, Vineta, cuadro, tw} from '../lib';
 import Q from './tiempos.json';
 
 loadFont({family: 'Caprasimo', url: staticFile('fonts/caprasimo.woff2'), weight: '400'});
@@ -21,7 +21,8 @@ export const Hotel: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#1d0b08'}}>
       <AbsoluteFill style={{transform: `scale(${1.02 + Math.abs(golpe) * 0.012}) translate(${reb ? (random('r' + f) - 0.5) * 16 : golpe * 9}px, ${golpe * 6}px)`, filter: reb ? 'saturate(.75) contrast(1.12) hue-rotate(-6deg)' : undefined}}>
-        <Secuencia dir="estudio/hotel/frames" f={Math.round(enRender(t, Q.mapa) * 24)} />
+        <Secuencia dir="estudio/hotel/frames" f={cuadro(t, Q.mapa)[0]} />
+        {cuadro(t, Q.mapa)[1] > 0.04 && <AbsoluteFill style={{opacity: cuadro(t, Q.mapa)[1]}}><Secuencia dir="estudio/hotel/frames" f={cuadro(t, Q.mapa)[0] + 1} /></AbsoluteFill>}
       </AbsoluteFill>
       {reb && <AbsoluteFill>
         {[0, 1, 2, 3].map((i) => { const y = ((random('b' + i) * 1920 + u * (900 + i * 340)) % 2000) - 40; return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: y, height: 26 + i * 22, background: 'linear-gradient(180deg, rgba(255,255,255,0), rgba(255,245,230,.5), rgba(255,255,255,0))', transform: `skewY(${(random(`k${i}${f}`) - 0.5) * 2}deg)`}} />; })}
@@ -30,8 +31,8 @@ export const Hotel: React.FC = () => {
       </AbsoluteFill>}
       <Vineta fuerza={0.18} color="24,6,4" />
       <Marq t={t} a={0} b={Q.general - 0.05} y={226} ya>{'Dos valijas.\nUna sola 12.'}</Marq>
-      <Marq t={t} a={Q.general + 0.15} b={Q.general + 1.75} y={236} s={128}>{'Por teléfono'}</Marq>
-      <Marq t={t} a={Q.general + 1.85} b={Q.mostrador} y={236} s={128}>{'Por internet'}</Marq>
+      <Marq t={t} a={Q.general + 0.15} b={Q.internet - 0.05} y={236} s={128}>{'Por teléfono'}</Marq>
+      <Marq t={t} a={Q.internet + 0.05} b={Q.mostrador} y={236} s={128}>{'Por internet'}</Marq>
       <Marq t={t} a={Q.mostrador + 0.2} b={Q.choque - 0.1} y={1470} s={100}>{'Y nadie\nlo sabe todavía'}</Marq>
       <Marq t={t} a={Q.calendario + 0.35} b={Q.dobla} y={1520} s={104}>{'Un solo calendario'}</Marq>
       <Marq t={t} a={Q.dobla + 0.3} b={Q.cierre - 0.05} y={236} s={128}>{'A la 14'}</Marq>

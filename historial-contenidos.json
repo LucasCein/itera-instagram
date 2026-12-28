@@ -2946,6 +2946,74 @@
     "nota": "Historia real verificada; es la línea que conviene repetir."
    },
    "lenguaje": "collage-documental"
+  },
+  {
+   "fecha": "2027-01-18",
+   "turno": "reel",
+   "titulo": "El invento del cajón",
+   "proposito": "educativo",
+   "cierre": "pregunta",
+   "ritmo": "progresivo",
+   "duracion": 33,
+   "estilo": "experimental",
+   "tecnica": "collage-foto",
+   "servicio": "negocio: decidir a tiempo",
+   "publico": "dueños de comercio con años de oficio",
+   "objetivo": "alcance",
+   "concepto": "En 1975 un ingeniero de Kodak arma una cámara digital que no usa rollo; la empresa que vendía rollos no le ve mercado y vuelve al cajón. En 2012 Kodak se presenta en quiebra y el cajón se abre otra vez, con luz",
+   "gancho": "Esta cámara salió de un cajón. Y no usa rollo",
+   "mensaje": "Guardar una idea buena porque el negocio de hoy anda bien también es una decisión",
+   "narrativa": "historia real con giro",
+   "direccionArtistica": "Fotos impresas a dos tintas con trama de puntos y borde de tijera; mostaza, petróleo y tomate; ejecutivos con un rollo de fotos por cabeza",
+   "musica": "Funk con bajo",
+   "cta": "¿Qué idea tenés guardada en el cajón?",
+   "referencias": [
+    "https://spectrum.ieee.org/first-digital-camera-history",
+    "https://www.snopes.com/fact-check/eastman-kodak-invented-first-digital-camera/",
+    "https://petapixel.com/2012/01/19/kodak-files-for-chapter-11-bankruptcy/"
+   ],
+   "archivo": "queue/2027-01-18/reel.mp4",
+   "formato": "marca",
+   "voz": "off",
+   "guion": "dinamico",
+   "tipoGancho": "misterio",
+   "apuesta": "nuevo",
+   "puntaje": {
+    "gancho": 14,
+    "retencion": 18,
+    "comercial": 11,
+    "originalidad": 13,
+    "crecimiento": 13,
+    "audiovisual": 13
+   },
+   "estado": "programado",
+   "categoria": "atraccion",
+   "rubro": "industria",
+   "problema": "decisiones-sin-datos",
+   "beneficio": "animarse a probar en chico",
+   "emocion": "sorpresa",
+   "lenguaje": "collage-documental",
+   "ganchoVisual": "Las piezas de una cámara de cartón saltan de un cajón y se arman solas en el aire",
+   "escenario": "Un mueble con cajón y un afiche de rayos que cambia de color en cada escena",
+   "camara": "Fija y frontal, con objetos de cartón que giran en 3D",
+   "transicion": "Hoja de papel que barre en diagonal; portazo a oscuras",
+   "secundarios": [
+    "tipografía de afiche"
+   ],
+   "experimento": false,
+   "recursos": [
+    "src/estudio/cajon",
+    "scripts/estudio/cajon_recortes.py",
+    "scripts/estudio/cajon_sound.py",
+    "locucion/cajon.json"
+   ],
+   "portada": "queue/2027-01-18/portada.jpg",
+   "creado": "2026-12-28",
+   "id": "2027-01-18-reel",
+   "publicado": null,
+   "resultado": null,
+   "descripcion": "Esta cámara salió de un cajón. Y no usa rollo. 📷\n\nEn 1975, Steven Sasson, un ingeniero de Kodak, armó una cámara digital del tamaño de una tostadora. Pesaba 3,6 kilos y tardaba 23 segundos en guardar una foto en un casete.\n\nLa mostró adentro de la empresa y no le vieron mercado. Kodak vivía de vender rollos. En enero de 2012 se presentó en quiebra.\n\nNo alcanza con tener la idea. Para no guardarla de más:\n1. Probala en chico, con tres clientes.\n2. Ponele fecha a la prueba.\n3. Decidí con lo que pasó, no con el miedo a tocar lo que hoy funciona.\n\n(El video es una recreación en collage. Fuentes: IEEE Spectrum y Snopes.)\n\n¿Qué idea tenés guardada en el cajón?\n\n#emprendedores #innovacion #historiasdenegocios #negocios #iteraconsultora",
+   "locucion": "Esta cámara salió de un cajón. Y no usa rollo. Es de mil novecientos setenta y cinco. Pesa casi cuatro kilos, y tarda veintitrés segundos en guardar una foto. La armó un ingeniero de Kodak. La empresa que vendía… los rollos. La mostró adentro de la empresa. Le dijeron que eso no tenía mercado. Y volvió al cajón. En dos mil doce, Kodak se presentó en quiebra. ¿Qué idea tenés guardada, porque por ahora todo anda bien?"
   }
  ]
 }
