@@ -32,6 +32,11 @@ import {Cemento, CEMENTO_DUR} from './estudio/cemento/Cemento';
 import {Raul, RAUL_DUR} from './estudio/raul/Raul';
 import {PARADA_DUR, Parada} from './estudio/parada/Parada';
 import {TINTA_DUR, Tinta} from './estudio/tinta/Tinta';
+import {NICO_DUR, Nico} from './estudio/nico/Nico';
+import {PRESUPUESTO_DUR, Presupuesto} from './estudio/presupuesto/Presupuesto';
+import {PREGUNTAS_DUR, Preguntas} from './estudio/preguntas/Preguntas';
+import {TORRE_DUR, Torre} from './estudio/torre/Torre';
+import {QR_DUR, Qr} from './estudio/qr/Qr';
 import {CAJON_DUR, Cajon} from './estudio/cajon/Cajon';
 import {CARTA_DUR, Carta} from './estudio/carta/Carta';
 import {TURNO_DUR, Turno} from './estudio/turno/Turno';
@@ -146,6 +151,11 @@ export const Root = () => (
     <Composition id="Zappos" component={Zappos} width={1080} height={1920} fps={24} durationInFrames={ZAPPOS_DUR} />
     <Composition id="Parada" component={Parada} width={1080} height={1920} fps={24} durationInFrames={PARADA_DUR} />
     <Composition id="Tinta" component={Tinta} width={1080} height={1920} fps={24} durationInFrames={TINTA_DUR} />
+    <Composition id="Qr" component={Qr} width={1080} height={1920} fps={24} durationInFrames={QR_DUR} />
+    <Composition id="Nico" component={Nico} width={1080} height={1920} fps={24} durationInFrames={NICO_DUR} />
+    <Composition id="Presupuesto" component={Presupuesto} width={1080} height={1920} fps={24} durationInFrames={PRESUPUESTO_DUR} />
+    <Composition id="Preguntas" component={Preguntas} width={1080} height={1920} fps={24} durationInFrames={PREGUNTAS_DUR} />
+    <Composition id="Torre" component={Torre} width={1080} height={1920} fps={24} durationInFrames={TORRE_DUR} />
     <Composition id="Cajon" component={Cajon} width={1080} height={1920} fps={24} durationInFrames={CAJON_DUR} />
     <Composition id="Carta" component={Carta} width={1080} height={1920} fps={24} durationInFrames={CARTA_DUR} />
     <Composition id="Turno" component={Turno} width={1080} height={1920} fps={24} durationInFrames={TURNO_DUR} />

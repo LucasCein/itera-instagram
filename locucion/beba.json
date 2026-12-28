@@ -1,0 +1,11 @@
+{
+  "voice": "Gacrux",
+  "style": "Beba: kiosquera de barrio de sesenta y pico, voz grave y cálida, seca, no levanta la vista del cuaderno; cariñosa sin decirlo. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {"id": "b1", "text": "Ajá."},
+    {"id": "b2", "text": "Uno para vos. Otro para vos. Y saludos a tu mamá."},
+    {"id": "b3", "text": "Miro, nene. Miro."},
+    {"id": "b4", "text": "Primero, mirar. Después, automatizar."}
+  ],
+  "version": 1
+}

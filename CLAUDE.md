@@ -9,7 +9,7 @@ porcentajes son herramientas y puntos de partida, no cuotas. Las métricas los v
 
 1. `estrategia/README.md` dice qué archivo leer en cada paso. Leé solo los que toquen el tuyo.
 2. Mirá la referencia de calidad: `estandares/referencia/itera-vidriera-v2.mp4` y sus cuadros. Es el **piso**. El oficio está en `estandares/ESTANDAR_AUDIOVISUAL.md`.
-3. `node scripts/contenido/lenguajes.mjs DIA` y `revisar.mjs --ultimas`: qué se hizo hace poco y qué viene funcionando.
+3. `estrategia/aprendizajes.md`: qué viene funcionando y qué se está probando. `node scripts/contenido/lenguajes.mjs DIA` y `revisar.mjs --ultimas`: qué se hizo hace poco.
 
 ## Lo que no se negocia
 

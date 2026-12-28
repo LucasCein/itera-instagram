@@ -824,7 +824,8 @@
    "beneficio": "entender qué pasa al cobrar online",
    "emocion": "curiosidad",
    "resultado": null,
-   "lenguaje": "otro"
+   "lenguaje": "otro",
+   "aprende": "A1"
   },
   {
    "fecha": "2026-12-27",
@@ -960,7 +961,8 @@
     "veredicto": "conservar",
     "nota": "Proyecto real, función concreta y pedido claro. Es la venta más sólida de la semana."
    },
-   "lenguaje": "motion-tecnologico"
+   "lenguaje": "motion-tecnologico",
+   "aprende": "A7"
   },
   {
    "fecha": "2026-12-28",
@@ -1056,7 +1058,8 @@
     "veredicto": "conservar",
     "nota": "Queda como la única pieza del mes sobre mensajes que se acumulan. El arranque ya se rehízo el 27/12."
    },
-   "lenguaje": "collage-documental"
+   "lenguaje": "collage-documental",
+   "aprende": "A2"
   },
   {
    "fecha": "2026-12-29",
@@ -1370,7 +1373,8 @@
     "veredicto": "conservar",
     "nota": "Pieza de fecha. Vende poco a propósito: es la única del bloque de fin de año."
    },
-   "lenguaje": "cinematografico"
+   "lenguaje": "cinematografico",
+   "aprende": "A2"
   },
   {
    "fecha": "2026-12-31",
@@ -3044,7 +3048,8 @@
     "veredicto": "conservar",
     "nota": "Historia real verificada; es la línea que conviene repetir."
    },
-   "lenguaje": "collage-documental"
+   "lenguaje": "collage-documental",
+   "aprende": "A6"
   },
   {
    "fecha": "2027-01-18",
@@ -3117,7 +3122,8 @@
     "resultado": "aprobado",
     "fecha": "2026-12-28 05:45",
     "nota": "Visto completo por hojas y ritmo, mezcla medida (voz 18,7 dB sobre la música); datos de Kodak con fuentes; comparado con vidriera v2. Se acortaron pausas y se movió el corte a cada palabra"
-   }
+   },
+   "aprende": "A6"
   },
   {
    "fecha": "2027-01-19",
@@ -3191,7 +3197,8 @@
     "resultado": "aprobado",
     "fecha": "2026-12-28 06:07",
     "nota": "Visto por hojas dos veces; se corrigieron textos sobre el ventanal y una toma quieta de Caro; voz 18,1 dB sobre la música; estudio de ejemplo"
-   }
+   },
+   "aprende": "A2"
   },
   {
    "fecha": "2027-01-20",
@@ -3263,7 +3270,8 @@
     "resultado": "aprobado",
     "fecha": "2026-12-28 06:07",
     "nota": "Visto por hojas dos veces; el cartel tapaba el calendario y se movió; voz 18,1 dB sobre la música; hotel de ejemplo"
-   }
+   },
+   "aprende": "A3"
   },
   {
    "fecha": "2027-01-24",
@@ -3408,7 +3416,8 @@
     "resultado": "aprobado",
     "fecha": "2026-12-28 06:07",
     "nota": "Visto por hojas dos veces; tres textos cambiaron de lugar porque no se leían; voz 19,1 dB sobre la música"
-   }
+   },
+   "aprende": "A3"
   },
   {
    "fecha": "2027-02-10",

@@ -15,7 +15,7 @@ Un tema por archivo. Se lee lo que hace falta para la tarea, no todo.
 | 9. Calidad | `calidad.md` | `scripts/calidad.py`, `ritmo.py`, `comparar.sh` |
 | 10. Portada, textos y publicación | `publicacion.md` | `scripts/portada.mjs`, `plataformas.mjs`, `daily.mjs` |
 | 11. Memoria y estados | `memoria.md` | `memoria.mjs`, `estado.mjs` |
-| 12. Métricas y ajustes | `metricas.md` | `scripts/metricas.mjs`, `metricas-leer.mjs` |
+| 12. Métricas y aprendizaje | `metricas.md`, `aprendizajes.md` (se lee también antes de idear) | `scripts/metricas.mjs`, `metricas-leer.mjs` |
 
 Qué cambió el 28/12 y por qué: `OPTIMIZACION-2026-12-28.md`.
 
@@ -28,7 +28,7 @@ Publicaciones e historias: `publicaciones.md`, `historias.md`, `scripts/contenid
 3. Guion → storyboard → style frames → recursos → animación → voz → música y mezcla (proceso del estándar).
 4. `queue/DIA/reel.mp4` y `reel.txt`, portada, `calidad.py DIA`, verlo y escucharlo, corregir, `--aprobar`.
 5. Pasarlo del plan al historial, `memoria.mjs`, completar el plan a 30 días, `revisar.mjs` sin errores, subir a `main`.
-6. Se publica solo. A los 7 días queda evaluado y lo aprendido vuelve al banco de ideas.
+6. Se publica solo. A los 7 días queda evaluado y se anota en `aprendizajes.md`, de donde sale la idea siguiente.
 
 **Si se corta a la mitad:** `estado.mjs` dice en qué paso quedó cada video; los renders de GitHub se retoman con `scripts/estudio/bajar.sh`. En una
 máquina nueva, `bash scripts/estudio/revisar-equipo.sh` dice qué programa falta y cómo instalarlo.
