@@ -219,7 +219,7 @@ export const Tinta: React.FC = () => {
         </div>
       </div>
       <Grano opacidad={0.06} />
-      <Audio src={staticFile('estudio/tinta/sonido.wav')} />
+      <Audio src={staticFile('estudio/tinta/fx.wav')} />
     </AbsoluteFill>
   );
 };

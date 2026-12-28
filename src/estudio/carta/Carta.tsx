@@ -214,7 +214,7 @@ export const Carta: React.FC = () => {
       <Hoja t={t} a={Q.cierre} fin={99} g={-1}><Final t={t} /></Hoja>
       <AbsoluteFill style={{background: 'radial-gradient(100% 75% at 45% 40%, rgba(255,240,210,.08) 0%, rgba(0,0,0,0) 55%, rgba(20,6,0,.4) 100%)'}} />
       <Grano opacidad={0.06} />
-      <Audio src={staticFile('estudio/carta/sonido.wav')} />
+      <Audio src={staticFile('estudio/carta/fx.wav')} />
     </AbsoluteFill>
   );
 };

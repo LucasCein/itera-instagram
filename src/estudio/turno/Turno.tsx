@@ -193,7 +193,7 @@ export const Turno: React.FC = () => {
       <AbsoluteFill style={{background: 'radial-gradient(80% 60% at 40% 45%, #FFF4CF, #FFC978)', opacity: luz}} />
       <AbsoluteFill style={{background: 'radial-gradient(105% 80% at 45% 42%, rgba(255,220,150,.1) 0%, rgba(0,0,0,0) 50%, rgba(60,10,50,.42) 100%)'}} />
       <Grano opacidad={0.06} />
-      <Audio src={staticFile('estudio/turno/sonido.wav')} />
+      <Audio src={staticFile('estudio/turno/fx.wav')} />
     </AbsoluteFill>
   );
 };

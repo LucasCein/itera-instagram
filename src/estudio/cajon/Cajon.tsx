@@ -287,7 +287,7 @@ export const Cajon: React.FC = () => {
       {t < Q.cierre && <div style={{position: 'absolute', left: 60, top: 150, fontFamily: MAQ, fontWeight: 700, fontSize: 26, padding: '6px 14px', background: 'rgba(20,32,31,.82)', color: CREMA}}>recreación en collage</div>}
       <AbsoluteFill style={{background: 'radial-gradient(100% 75% at 50% 45%, rgba(0,0,0,0) 60%, rgba(20,6,0,.38) 100%)'}} />
       <Grano opacidad={0.07} />
-      <Audio src={staticFile('estudio/cajon/sonido.wav')} />
+      <Audio src={staticFile('estudio/cajon/fx.wav')} />
     </AbsoluteFill>
   );
 };
