@@ -561,7 +561,8 @@
    "problema": "sin-presencia-web",
    "beneficio": "vender fuera de horario",
    "emocion": "admiracion",
-   "resultado": null
+   "resultado": null,
+   "lenguaje": "motion-tecnologico"
   },
   {
    "fecha": "2026-12-25",
@@ -626,37 +627,6 @@
   },
   {
    "fecha": "2026-12-26",
-   "turno": "reel2",
-   "titulo": "3 preguntas antes de abrir tu tienda",
-   "proposito": "consejo",
-   "cierre": "consulta",
-   "ritmo": "educativo-agil",
-   "duracion": 26,
-   "estilo": "motion-tech",
-   "servicio": "ecommerce: experiencia de compra",
-   "publico": "comercios minoristas",
-   "objetivo": "educar",
-   "concepto": "Tres preguntas que se contestan mientras la tienda se arma sola en el celular: fotos, pagos, envíos",
-   "gancho": "3 preguntas antes de abrir tu tienda online",
-   "mensaje": "Una tienda online que vende empieza por fotos, pagos y envíos claros",
-   "narrativa": "explicación educativa",
-   "direccionArtistica": "Set de podio de día, celular con tienda demo",
-   "musica": "Pad suave",
-   "cta": "DM TIENDA",
-   "referencias": [
-    "Ordinary Folk"
-   ],
-   "archivo": "queue/2026-12-26/reel2.json",
-   "estado": "descartado",
-   "nota": "No sale: desde el 26/12/2026 hay un solo Reel por día. El guion queda en queue/.",
-   "id": "2026-12-26-reel2",
-   "creado": "2026-12-17",
-   "publicado": null,
-   "descripcion": "3 preguntas antes de abrir tu tienda online 🛒\n\n1. ¿Qué vas a vender primero?\n2. ¿Cómo vas a cobrar?\n3. ¿Cómo vas a enviar o entregar?\n\nCon eso, nosotros armamos la tienda. Escribinos TIENDA.\n\n#tiendaonline #ecommerce #emprendedores #ventasonline #pymes",
-   "categoria": "necesidades"
-  },
-  {
-   "fecha": "2026-12-26",
    "turno": "reel",
    "titulo": "No puedo atender",
    "proposito": "humor",
@@ -715,7 +685,39 @@
    "problema": "mensajes-sin-responder",
    "beneficio": "las consultas se contestan mientras trabajás",
    "emocion": "humor",
-   "resultado": null
+   "resultado": null,
+   "lenguaje": "cinematografico"
+  },
+  {
+   "fecha": "2026-12-26",
+   "turno": "reel2",
+   "titulo": "3 preguntas antes de abrir tu tienda",
+   "proposito": "consejo",
+   "cierre": "consulta",
+   "ritmo": "educativo-agil",
+   "duracion": 26,
+   "estilo": "motion-tech",
+   "servicio": "ecommerce: experiencia de compra",
+   "publico": "comercios minoristas",
+   "objetivo": "educar",
+   "concepto": "Tres preguntas que se contestan mientras la tienda se arma sola en el celular: fotos, pagos, envíos",
+   "gancho": "3 preguntas antes de abrir tu tienda online",
+   "mensaje": "Una tienda online que vende empieza por fotos, pagos y envíos claros",
+   "narrativa": "explicación educativa",
+   "direccionArtistica": "Set de podio de día, celular con tienda demo",
+   "musica": "Pad suave",
+   "cta": "DM TIENDA",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": "queue/2026-12-26/reel2.json",
+   "estado": "descartado",
+   "nota": "No sale: desde el 26/12/2026 hay un solo Reel por día. El guion queda en queue/.",
+   "id": "2026-12-26-reel2",
+   "creado": "2026-12-17",
+   "publicado": null,
+   "descripcion": "3 preguntas antes de abrir tu tienda online 🛒\n\n1. ¿Qué vas a vender primero?\n2. ¿Cómo vas a cobrar?\n3. ¿Cómo vas a enviar o entregar?\n\nCon eso, nosotros armamos la tienda. Escribinos TIENDA.\n\n#tiendaonline #ecommerce #emprendedores #ventasonline #pymes",
+   "categoria": "necesidades"
   },
   {
    "fecha": "2026-12-27",
@@ -761,37 +763,6 @@
    "locucion": "Confianza. ¿Le creés? ¿Y a esta? Es la misma palabra. Lo que cambia es cómo está hecha. Con tu página web pasa igual. Antes de leerte, ya se hicieron una idea de vos. Que sea la correcta. Ítera.",
    "nota": "No sale (26/12/2026): mensaje abstracto y nunca se ve una página web.",
    "categoria": "necesidades"
-  },
-  {
-   "fecha": "2026-12-27",
-   "turno": "reel2",
-   "titulo": "Hablás con quien lo hace",
-   "proposito": "detras",
-   "cierre": "consulta",
-   "ritmo": "progresivo",
-   "duracion": 26,
-   "estilo": "motion-tech",
-   "servicio": "confianza: equipo tecnológico",
-   "publico": "pymes",
-   "objetivo": "generar confianza",
-   "concepto": "Un chat en el que quien contesta es la misma persona que después programa tu sistema",
-   "gancho": "Hablás directo con quien lo hace",
-   "mensaje": "Sin intermediarios: quien te escucha es quien desarrolla",
-   "narrativa": "respuestas a preguntas frecuentes",
-   "direccionArtistica": "Escritorio de noche, chat proyectado en el celular",
-   "musica": "Pad cálido",
-   "cta": "DM HOLA",
-   "referencias": [
-    "Ordinary Folk"
-   ],
-   "archivo": "queue/2026-12-27/reel2.json",
-   "estado": "descartado",
-   "nota": "No sale: desde el 26/12/2026 hay un solo Reel por día. El guion queda en queue/.",
-   "id": "2026-12-27-reel2",
-   "creado": "2026-12-17",
-   "publicado": null,
-   "descripcion": "En Ítera hablás directo con quien hace tu proyecto 🤝\n\nSin intermediarios ni vueltas: nos contás tu negocio, te proponemos algo simple y lo hacemos con vos. Y si después querés cambiar algo, nos escribís.\n\nEscribinos HOLA.\n\n#emprendedores #pymes #paginaweb #sistemas #itera",
-   "categoria": "autoridad"
   },
   {
    "fecha": "2026-12-27",
@@ -852,101 +823,39 @@
    "problema": "tecnologia-desaprovechada",
    "beneficio": "entender qué pasa al cobrar online",
    "emocion": "curiosidad",
-   "resultado": null
+   "resultado": null,
+   "lenguaje": "otro"
   },
   {
-   "fecha": "2026-12-28",
-   "turno": "reel",
-   "titulo": "La cuarta gorra",
-   "estilo": "showcase",
-   "servicio": "ecommerce: catálogo mayorista",
-   "publico": "mayoristas",
-   "objetivo": "conversion",
-   "concepto": "Caen tres gorras; con la cuarta se dan vuelta todas las etiquetas: la función real de la tienda de KHAM contada como un truco",
-   "gancho": "Una gorra cae sobre la mesa y rebota: una, dos, tres",
-   "mensaje": "Combinás cuatro o más y pasás sin preguntar a precio mayorista",
-   "narrativa": "demostración de funcionalidad",
-   "direccionArtistica": "Mesa y pared de tienda mayorista a pleno día, gorras lisas con peso real, web real en cartel de local",
-   "musica": "Latino suave con nylon y congas",
-   "cta": "MAYORISTA",
+   "fecha": "2026-12-27",
+   "turno": "reel2",
+   "titulo": "Hablás con quien lo hace",
+   "proposito": "detras",
+   "cierre": "consulta",
+   "ritmo": "progresivo",
+   "duracion": 26,
+   "estilo": "motion-tech",
+   "servicio": "confianza: equipo tecnológico",
+   "publico": "pymes",
+   "objetivo": "generar confianza",
+   "concepto": "Un chat en el que quien contesta es la misma persona que después programa tu sistema",
+   "gancho": "Hablás directo con quien lo hace",
+   "mensaje": "Sin intermediarios: quien te escucha es quien desarrolla",
+   "narrativa": "respuestas a preguntas frecuentes",
+   "direccionArtistica": "Escritorio de noche, chat proyectado en el celular",
+   "musica": "Pad cálido",
+   "cta": "DM HOLA",
    "referencias": [
     "Ordinary Folk"
    ],
-   "archivo": "queue/2026-12-28/reel.mp4",
-   "tecnica": "3d",
-   "guion": "dinamico",
-   "proposito": "proyecto",
-   "cierre": "consulta",
-   "ritmo": "retencion",
-   "duracion": 24,
-   "serie": "Hecho por Ítera",
-   "id": "2026-12-28-reel",
-   "creado": "2026-12-22",
-   "publicado": null,
-   "descripcion": "Una gorra, precio minorista. Dos, lo mismo. Tres, lo mismo. ¿Y con la cuarta? 🧢\n\nAsí funciona la tienda online que hicimos para KHAM Mayorista: combinás modelos y colores, y desde cuatro gorras el carrito pasa solo a precio mayorista. Sin mandar listas ni sacar cuentas por mensaje.\n\n¿Vendés por mayor y por menor? Comentá «mayorista» y te escribimos por privado.\n\n#mayorista #tiendaonline #ventaspormayor #ecommerceargentina #gorras",
-   "portada": "queue/2026-12-28/portada.jpg",
-   "recursos": [
-    "src/estudio/cuarta",
-    "locucion/cuarta2.json"
-   ],
-   "revision": {
-    "resultado": "aprobado",
-    "fecha": "2026-12-26 01:37",
-    "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar. Ojo: el cartel «4 o más: mayorista» queda bajo, la voz dice lo mismo"
-   },
-   "estado": "programado",
-   "locucion": "Una gorra: precio minorista. Dos: lo mismo. Tres: lo mismo. ¿Y con la cuarta? ¡Cambia el precio de todas! Así funciona la tienda que hicimos para KHAM. Combinás modelos y colores, y desde cuatro pasás solo a precio mayorista. Nadie manda una lista, nadie saca la cuenta: el carrito lo calcula en el momento. ¿Vendés por mayor y seguís pasando precios por mensaje? Escribinos «mayorista» y armamos la tuya.",
-   "categoria": "venta",
-   "rubro": "mayorista",
-   "problema": "precio-mayorista",
-   "beneficio": "el precio por cantidad se calcula solo",
-   "emocion": "curiosidad",
-   "resultado": null,
-   "puntaje": {
-    "gancho": 12,
-    "retencion": 16,
-    "comercial": 19,
-    "originalidad": 12,
-    "crecimiento": 9,
-    "audiovisual": 14
-   },
-   "auditoria": {
-    "fecha": "2026-12-27",
-    "veredicto": "conservar",
-    "nota": "Proyecto real, función concreta y pedido claro. Es la venta más sólida de la semana."
-   }
-  },
-  {
-   "fecha": "2026-12-28",
-   "turno": "reel2",
-   "titulo": "Diez por día",
-   "proposito": "idea",
-   "cierre": "guardar",
-   "ritmo": "educativo-agil",
-   "duracion": 20,
-   "estilo": "editorial",
-   "servicio": "idea práctica: contar stock",
-   "publico": "comercios minoristas",
-   "objetivo": "educar",
-   "concepto": "El cartel CERRADO POR INVENTARIO se tacha y aparece un método: diez productos por día, siempre a la misma hora, empezando por los que más se venden",
-   "gancho": "¿Cerrás un día entero para contar stock?",
-   "mensaje": "Contá diez productos por día y nunca más cierres para hacer inventario",
-   "narrativa": "pregunta provocadora",
-   "direccionArtistica": "Tipografía suiza en papel crema, tinta negra y un solo acento violeta",
-   "musica": "Piano suelto",
-   "cta": "Guardalo",
-   "referencias": [
-    "Studio Dumbar"
-   ],
-   "archivo": "queue/2026-12-28/reel2.json",
-   "seccion": "Lo resolvés hoy",
+   "archivo": "queue/2026-12-27/reel2.json",
    "estado": "descartado",
    "nota": "No sale: desde el 26/12/2026 hay un solo Reel por día. El guion queda en queue/.",
-   "id": "2026-12-28-reel2",
-   "creado": "2026-12-24",
+   "id": "2026-12-27-reel2",
+   "creado": "2026-12-17",
    "publicado": null,
-   "descripcion": "¿Cerrás un día entero para contar stock? Probá con diez productos por día 📋\n\n1. Elegí una hora fija, la más tranquila.\n2. Empezá por lo que más se vende.\n3. Si el número no coincide, anotá por qué: se rompió, se regaló, se cargó mal.\n\nDiez por día, de lunes a sábado, son sesenta por semana. Cuando terminás la lista, volvés a empezar.\n\nGuardalo y arrancá hoy.\n\n#stock #inventario #comercios #pymesargentinas #emprendedores",
-   "categoria": "necesidades"
+   "descripcion": "En Ítera hablás directo con quien hace tu proyecto 🤝\n\nSin intermediarios ni vueltas: nos contás tu negocio, te proponemos algo simple y lo hacemos con vos. Y si después querés cambiar algo, nos escribís.\n\nEscribinos HOLA.\n\n#emprendedores #pymes #paginaweb #sistemas #itera",
+   "categoria": "autoridad"
   },
   {
    "fecha": "2026-12-28",
@@ -988,6 +897,101 @@
    "emocion": "humor",
    "narrativa": "prueba paso a paso",
    "resultado": null
+  },
+  {
+   "fecha": "2026-12-28",
+   "turno": "reel",
+   "titulo": "La cuarta gorra",
+   "estilo": "showcase",
+   "servicio": "ecommerce: catálogo mayorista",
+   "publico": "mayoristas",
+   "objetivo": "conversion",
+   "concepto": "Caen tres gorras; con la cuarta se dan vuelta todas las etiquetas: la función real de la tienda de KHAM contada como un truco",
+   "gancho": "Una gorra cae sobre la mesa y rebota: una, dos, tres",
+   "mensaje": "Combinás cuatro o más y pasás sin preguntar a precio mayorista",
+   "narrativa": "demostración de funcionalidad",
+   "direccionArtistica": "Mesa y pared de tienda mayorista a pleno día, gorras lisas con peso real, web real en cartel de local",
+   "musica": "Latino suave con nylon y congas",
+   "cta": "MAYORISTA",
+   "referencias": [
+    "Ordinary Folk"
+   ],
+   "archivo": "queue/2026-12-28/reel.mp4",
+   "tecnica": "3d",
+   "guion": "dinamico",
+   "proposito": "proyecto",
+   "cierre": "consulta",
+   "ritmo": "retencion",
+   "duracion": 24,
+   "serie": "Hecho por Ítera",
+   "id": "2026-12-28-reel",
+   "creado": "2026-12-22",
+   "publicado": null,
+   "descripcion": "Una gorra, precio minorista. Dos, lo mismo. Tres, lo mismo. ¿Y con la cuarta? 🧢\n\nAsí funciona la tienda online que hicimos para KHAM Mayorista (@kham_mayorista): combinás modelos y colores, y desde cuatro gorras el carrito pasa solo a precio mayorista. Sin mandar listas ni sacar cuentas por mensaje.\n\n¿Vendés por mayor y por menor? Comentá «mayorista» y te escribimos por privado.\n\n#mayorista #tiendaonline #ventaspormayor #ecommerceargentina #gorras",
+   "portada": "queue/2026-12-28/portada.jpg",
+   "recursos": [
+    "src/estudio/cuarta",
+    "locucion/cuarta2.json"
+   ],
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26 01:37",
+    "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar. Ojo: el cartel «4 o más: mayorista» queda bajo, la voz dice lo mismo"
+   },
+   "estado": "programado",
+   "locucion": "Una gorra: precio minorista. Dos: lo mismo. Tres: lo mismo. ¿Y con la cuarta? ¡Cambia el precio de todas! Así funciona la tienda que hicimos para KHAM. Combinás modelos y colores, y desde cuatro pasás solo a precio mayorista. Nadie manda una lista, nadie saca la cuenta: el carrito lo calcula en el momento. ¿Vendés por mayor y seguís pasando precios por mensaje? Escribinos «mayorista» y armamos la tuya.",
+   "categoria": "venta",
+   "rubro": "mayorista",
+   "problema": "precio-mayorista",
+   "beneficio": "el precio por cantidad se calcula solo",
+   "emocion": "curiosidad",
+   "resultado": null,
+   "puntaje": {
+    "gancho": 12,
+    "retencion": 16,
+    "comercial": 19,
+    "originalidad": 12,
+    "crecimiento": 9,
+    "audiovisual": 14
+   },
+   "auditoria": {
+    "fecha": "2026-12-27",
+    "veredicto": "conservar",
+    "nota": "Proyecto real, función concreta y pedido claro. Es la venta más sólida de la semana."
+   },
+   "lenguaje": "motion-tecnologico"
+  },
+  {
+   "fecha": "2026-12-28",
+   "turno": "reel2",
+   "titulo": "Diez por día",
+   "proposito": "idea",
+   "cierre": "guardar",
+   "ritmo": "educativo-agil",
+   "duracion": 20,
+   "estilo": "editorial",
+   "servicio": "idea práctica: contar stock",
+   "publico": "comercios minoristas",
+   "objetivo": "educar",
+   "concepto": "El cartel CERRADO POR INVENTARIO se tacha y aparece un método: diez productos por día, siempre a la misma hora, empezando por los que más se venden",
+   "gancho": "¿Cerrás un día entero para contar stock?",
+   "mensaje": "Contá diez productos por día y nunca más cierres para hacer inventario",
+   "narrativa": "pregunta provocadora",
+   "direccionArtistica": "Tipografía suiza en papel crema, tinta negra y un solo acento violeta",
+   "musica": "Piano suelto",
+   "cta": "Guardalo",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": "queue/2026-12-28/reel2.json",
+   "seccion": "Lo resolvés hoy",
+   "estado": "descartado",
+   "nota": "No sale: desde el 26/12/2026 hay un solo Reel por día. El guion queda en queue/.",
+   "id": "2026-12-28-reel2",
+   "creado": "2026-12-24",
+   "publicado": null,
+   "descripcion": "¿Cerrás un día entero para contar stock? Probá con diez productos por día 📋\n\n1. Elegí una hora fija, la más tranquila.\n2. Empezá por lo que más se vende.\n3. Si el número no coincide, anotá por qué: se rompió, se regaló, se cargó mal.\n\nDiez por día, de lunes a sábado, son sesenta por semana. Cuando terminás la lista, volvés a empezar.\n\nGuardalo y arrancá hoy.\n\n#stock #inventario #comercios #pymesargentinas #emprendedores",
+   "categoria": "necesidades"
   },
   {
    "fecha": "2026-12-29",
@@ -1050,7 +1054,8 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Queda como la única pieza del mes sobre mensajes que se acumulan. El arranque ya se rehízo el 27/12."
-   }
+   },
+   "lenguaje": "collage-documental"
   },
   {
    "fecha": "2026-12-29",
@@ -1082,6 +1087,48 @@
    "publicado": null,
    "descripcion": "23:40: «¿Cuánto sale la cuota?» 🌙\n\nMucha gente se decide a arrancar el gimnasio de noche, cuando ya no hay nadie para contestar. Un sistema puede responder con los planes, los precios y los horarios, y dejar el enlace para anotarse en el momento.\n\nLa charla del video es un ejemplo. ¿Tenés un gimnasio o un club? Escribinos SOCIOS y lo armamos para el tuyo.\n\n#gimnasio #clubes #automatizacion #pymesargentinas #sistemasamedida",
    "categoria": "venta"
+  },
+  {
+   "fecha": "2026-12-30",
+   "turno": "carrusel",
+   "titulo": "Una constructora en seis pulgadas",
+   "estilo": "plano",
+   "servicio": "web: constructora",
+   "objetivo": "autoridad",
+   "concepto": "La web de Ceyba acotada como un plano de obra: qué decidimos en cada pantalla y por qué",
+   "gancho": "Una constructora en seis pulgadas",
+   "cta": "contanos en cuál falla la tuya",
+   "relacion": "2026-12-30-reel",
+   "puntaje": {
+    "gancho": 11,
+    "retencion": 14,
+    "comercial": 15,
+    "originalidad": 12,
+    "crecimiento": 8,
+    "audiovisual": 14
+   },
+   "estado": "programado",
+   "id": "2026-12-30-carrusel",
+   "creado": "2026-12-26",
+   "publicado": null,
+   "recursos": [
+    "src/feed/piezas/ceyba.tsx"
+   ],
+   "archivo": "queue/2026-12-30/carrusel-1.jpg",
+   "laminas": 6,
+   "descripcion": "Alguien busca una constructora mientras hace la cola del banco. Tiene el celular en una mano y diez segundos.\n\nPara esa persona pensamos la web de Ceyba (@somos.ceyba): qué se lee en el primer segundo, por dónde entra cada cliente y qué pasa cuando alguien quiere consultar.\n\nCeyba construye en Salta: obra pública, obra privada y servicios mineros. Se puede ver completa en ceyba.com.ar.\n\nHacé la prueba de la última lámina con la tuya y contanos en qué número se trabó.\n\n#constructora #salta #disenoweb #paginasweb",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-28",
+    "nota": "Todas a tamaño real, comparadas con «El cliente fantasma», «Falta hierro» y «Bingo». Textos y datos contrastados con las fuentes. 28/12: se sumó la mención al cliente en el texto"
+   },
+   "categoria": "autoridad",
+   "rubro": "construccion",
+   "problema": "web-que-no-convence",
+   "beneficio": "cada cliente encuentra su puerta",
+   "emocion": "admiracion",
+   "narrativa": "recorrido de un proyecto",
+   "resultado": null
   },
   {
    "fecha": "2026-12-30",
@@ -1142,7 +1189,8 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Rubro claro, misterio del papel que falta y solución mostrada."
-   }
+   },
+   "lenguaje": "otro"
   },
   {
    "fecha": "2026-12-30",
@@ -1176,45 +1224,42 @@
    "categoria": "atraccion"
   },
   {
-   "fecha": "2026-12-30",
-   "turno": "carrusel",
-   "titulo": "Una constructora en seis pulgadas",
-   "estilo": "plano",
-   "servicio": "web: constructora",
-   "objetivo": "autoridad",
-   "concepto": "La web de Ceyba acotada como un plano de obra: qué decidimos en cada pantalla y por qué",
-   "gancho": "Una constructora en seis pulgadas",
-   "cta": "contanos en cuál falla la tuya",
-   "relacion": "2026-12-30-reel",
-   "puntaje": {
-    "gancho": 11,
-    "retencion": 14,
-    "comercial": 15,
-    "originalidad": 12,
-    "crecimiento": 8,
-    "audiovisual": 14
-   },
-   "estado": "programado",
-   "id": "2026-12-30-carrusel",
-   "creado": "2026-12-26",
+   "fecha": "2026-12-31",
+   "turno": "imagen",
+   "titulo": "Chin chin",
+   "estilo": "collage",
+   "servicio": "fecha especial",
+   "objetivo": "identificacion",
+   "concepto": "Collage: brindis de fin de año entre objetos del negocio",
+   "gancho": "Chin chin",
+   "cta": "saludo",
+   "id": "2026-12-31-imagen",
+   "creado": "2026-12-24",
    "publicado": null,
-   "recursos": [
-    "src/feed/piezas/ceyba.tsx"
-   ],
-   "archivo": "queue/2026-12-30/carrusel-1.jpg",
-   "laminas": 6,
-   "descripcion": "Alguien busca una constructora mientras hace la cola del banco. Tiene el celular en una mano y diez segundos.\n\nPara esa persona pensamos la web de Ceyba (@somos.ceyba): qué se lee en el primer segundo, por dónde entra cada cliente y qué pasa cuando alguien quiere consultar.\n\nCeyba construye en Salta: obra pública, obra privada y servicios mineros. Se puede ver completa en ceyba.com.ar.\n\nHacé la prueba de la última lámina con la tuya y contanos en qué número se trabó.\n\n#constructora #salta #disenoweb #paginasweb",
+   "archivo": "queue/2026-12-31/post.jpg",
+   "estado": "programado",
+   "laminas": 1,
+   "descripcion": "Chin chin. 🥂 Por los pedidos contestados a cualquier hora, las cuentas hechas a mano y las ganas de abrir igual al otro día.\n\nEste año remaste un montón. Hoy cerrá temprano y brindá tranquilo. Feliz fin de año de parte de Ítera. 💜\n\n#felizfindeaño #añonuevo #pymesargentinas #emprendedores",
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-28",
-    "nota": "Todas a tamaño real, comparadas con «El cliente fantasma», «Falta hierro» y «Bingo». Textos y datos contrastados con las fuentes. 28/12: se sumó la mención al cliente en el texto"
+    "fecha": "2026-12-26",
+    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
    },
-   "categoria": "autoridad",
-   "rubro": "construccion",
-   "problema": "web-que-no-convence",
-   "beneficio": "cada cliente encuentra su puerta",
-   "emocion": "admiracion",
-   "narrativa": "recorrido de un proyecto",
+   "festiva": true,
+   "categoria": "atraccion",
+   "rubro": "general",
+   "problema": "ninguno",
+   "beneficio": "reconocer el año",
+   "emocion": "empatia",
+   "narrativa": "saludo",
+   "puntaje": {
+    "gancho": 10,
+    "retencion": 12,
+    "comercial": 8,
+    "originalidad": 12,
+    "crecimiento": 12,
+    "audiovisual": 13
+   },
    "resultado": null
   },
   {
@@ -1277,7 +1322,8 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Pieza de fecha. Vende poco a propósito: es la única del bloque de fin de año."
-   }
+   },
+   "lenguaje": "cinematografico"
   },
   {
    "fecha": "2026-12-31",
@@ -1311,43 +1357,30 @@
    "categoria": "autoridad"
   },
   {
-   "fecha": "2026-12-31",
+   "fecha": "2027-01-01",
    "turno": "imagen",
-   "titulo": "Chin chin",
-   "estilo": "collage",
+   "titulo": "Página 1 de 365",
+   "estilo": "collage-papel",
    "servicio": "fecha especial",
-   "objetivo": "identificacion",
-   "concepto": "Collage: brindis de fin de año entre objetos del negocio",
-   "gancho": "Chin chin",
+   "objetivo": "cercanía",
+   "concepto": "Collage: primera página del año, con siesta y sobras",
+   "gancho": "Página 1 de 365",
    "cta": "saludo",
-   "id": "2026-12-31-imagen",
+   "id": "2027-01-01-imagen",
    "creado": "2026-12-24",
    "publicado": null,
-   "archivo": "queue/2026-12-31/post.jpg",
-   "estado": "programado",
+   "archivo": "queue-backlog/retiradas-2026-12-26/2027-01-01-post.jpg",
+   "estado": "descartado",
    "laminas": 1,
-   "descripcion": "Chin chin. 🥂 Por los pedidos contestados a cualquier hora, las cuentas hechas a mano y las ganas de abrir igual al otro día.\n\nEste año remaste un montón. Hoy cerrá temprano y brindá tranquilo. Feliz fin de año de parte de Ítera. 💜\n\n#felizfindeaño #añonuevo #pymesargentinas #emprendedores",
+   "descripcion": "Página 1 de 365. Hoy se escribe con siesta y sobras de la heladera. 😴\n\nMañana seguimos con las ideas. ¿Qué te gustaría cambiar en tu negocio este año? Te leemos en los comentarios.\n\nFeliz año nuevo de parte de Ítera. 💜\n\n#felizañonuevo #2027 #pymesargentinas #emprendedores",
    "revision": {
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
    },
    "festiva": true,
-   "categoria": "atraccion",
-   "rubro": "general",
-   "problema": "ninguno",
-   "beneficio": "reconocer el año",
-   "emocion": "empatia",
-   "narrativa": "saludo",
-   "puntaje": {
-    "gancho": 10,
-    "retencion": 12,
-    "comercial": 8,
-    "originalidad": 12,
-    "crecimiento": 12,
-    "audiovisual": 13
-   },
-   "resultado": null
+   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/.",
+   "categoria": "atraccion"
   },
   {
    "fecha": "2027-01-01",
@@ -1409,7 +1442,8 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Humor que habla de sistemas sin explicarlos; abre conversación."
-   }
+   },
+   "lenguaje": "motion-tecnologico"
   },
   {
    "fecha": "2027-01-01",
@@ -1443,30 +1477,45 @@
    "categoria": "atraccion"
   },
   {
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "turno": "imagen",
-   "titulo": "Página 1 de 365",
-   "estilo": "collage-papel",
-   "servicio": "fecha especial",
-   "objetivo": "cercanía",
-   "concepto": "Collage: primera página del año, con siesta y sobras",
-   "gancho": "Página 1 de 365",
-   "cta": "saludo",
-   "id": "2027-01-01-imagen",
-   "creado": "2026-12-24",
+   "titulo": "Bingo de mostrador",
+   "estilo": "foto-3d",
+   "servicio": "comunidad: frases de clientes",
+   "objetivo": "compartidos",
+   "concepto": "Un cartón de bingo de los de antes con frases que todo comerciante escucha en el día",
+   "gancho": "Bingo de mostrador",
+   "cta": "¿cuál te falta?",
+   "puntaje": {
+    "gancho": 13,
+    "retencion": 15,
+    "comercial": 8,
+    "originalidad": 12,
+    "crecimiento": 15,
+    "audiovisual": 14
+   },
+   "estado": "programado",
+   "id": "2027-01-02-imagen",
+   "creado": "2026-12-26",
    "publicado": null,
-   "archivo": "queue-backlog/retiradas-2026-12-26/2027-01-01-post.jpg",
-   "estado": "descartado",
+   "recursos": [
+    "src/feed/piezas/bingo.tsx"
+   ],
+   "archivo": "queue/2027-01-02/post.jpg",
    "laminas": 1,
-   "descripcion": "Página 1 de 365. Hoy se escribe con siesta y sobras de la heladera. 😴\n\nMañana seguimos con las ideas. ¿Qué te gustaría cambiar en tu negocio este año? Te leemos en los comentarios.\n\nFeliz año nuevo de parte de Ítera. 💜\n\n#felizañonuevo #2027 #pymesargentinas #emprendedores",
+   "descripcion": "Regla única: si te piden «el último precio» antes de las diez de la mañana, cantás línea. 🫘\n\nMandáselo a quien atiende con vos y jueguen el sábado entero. El que completa el cartón elige la música del local.\n\n¿Qué frase falta? Si juntamos ocho, hay segundo cartón.\n\n#comerciantes #atencionalpublico #humorargentino #negociosdebarrio",
    "revision": {
     "resultado": "aprobado",
     "fecha": "2026-12-26",
-    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
+    "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real y los videos enteros, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas»"
    },
-   "festiva": true,
-   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/.",
-   "categoria": "atraccion"
+   "categoria": "atraccion",
+   "rubro": "general",
+   "problema": "ninguno",
+   "beneficio": "reírse de lo mismo",
+   "emocion": "humor",
+   "narrativa": "juego",
+   "resultado": null
   },
   {
    "fecha": "2027-01-02",
@@ -1528,7 +1577,8 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Carrito abandonado contado como historia. Arranque rehecho el 27/12."
-   }
+   },
+   "lenguaje": "cinematografico"
   },
   {
    "fecha": "2027-01-02",
@@ -1561,47 +1611,6 @@
    "publicado": null,
    "descripcion": "Entró un pedido en tu tienda online. ¿Y ahora qué? 📦\n\nLo que pasa detrás cuando la tienda está bien conectada:\n1. Se confirma el pago.\n2. Se descuenta del stock, para no vender dos veces lo mismo.\n3. Se arma la etiqueta del envío.\n4. Se avisa al cliente, así no tiene que preguntar.\n\n¿Cuál de estos pasos hacés hoy a mano? Contanos, y seguinos para ver más de lo que no se ve.\n\n#tiendaonline #ecommerce #tiendaderopa #ventasonline #pymesargentinas",
    "categoria": "necesidades"
-  },
-  {
-   "fecha": "2027-01-02",
-   "turno": "imagen",
-   "titulo": "Bingo de mostrador",
-   "estilo": "foto-3d",
-   "servicio": "comunidad: frases de clientes",
-   "objetivo": "compartidos",
-   "concepto": "Un cartón de bingo de los de antes con frases que todo comerciante escucha en el día",
-   "gancho": "Bingo de mostrador",
-   "cta": "¿cuál te falta?",
-   "puntaje": {
-    "gancho": 13,
-    "retencion": 15,
-    "comercial": 8,
-    "originalidad": 12,
-    "crecimiento": 15,
-    "audiovisual": 14
-   },
-   "estado": "programado",
-   "id": "2027-01-02-imagen",
-   "creado": "2026-12-26",
-   "publicado": null,
-   "recursos": [
-    "src/feed/piezas/bingo.tsx"
-   ],
-   "archivo": "queue/2027-01-02/post.jpg",
-   "laminas": 1,
-   "descripcion": "Regla única: si te piden «el último precio» antes de las diez de la mañana, cantás línea. 🫘\n\nMandáselo a quien atiende con vos y jueguen el sábado entero. El que completa el cartón elige la música del local.\n\n¿Qué frase falta? Si juntamos ocho, hay segundo cartón.\n\n#comerciantes #atencionalpublico #humorargentino #negociosdebarrio",
-   "revision": {
-    "resultado": "aprobado",
-    "fecha": "2026-12-26",
-    "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real y los videos enteros, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas»"
-   },
-   "categoria": "atraccion",
-   "rubro": "general",
-   "problema": "ninguno",
-   "beneficio": "reírse de lo mismo",
-   "emocion": "humor",
-   "narrativa": "juego",
-   "resultado": null
   },
   {
    "fecha": "2027-01-03",
@@ -1664,7 +1673,8 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Consejo útil, público amplio y dos pasos aplicables."
-   }
+   },
+   "lenguaje": "otro"
   },
   {
    "fecha": "2027-01-03",
@@ -1697,6 +1707,50 @@
    "publicado": null,
    "descripcion": "¿Cuánto ganaste en diciembre? ¿Seguro? 👛👛\n\nSi el súper y el proveedor salen de la misma billetera, ese número no lo sabe nadie. Para empezar hoy:\n\n1. Una cuenta para el negocio: ahí entra todo lo que vendés y de ahí salen sus gastos.\n2. Otra para tu casa.\n3. Un sueldo fijo para vos, aunque sea chico, que pase de una a la otra.\n\nGuardalo y mirá la cuenta del negocio a fin de mes.\n\n#finanzas #emprendedores #comerciantes #pymesargentinas #organizacion",
    "categoria": "necesidades"
+  },
+  {
+   "fecha": "2027-01-04",
+   "turno": "carrusel",
+   "titulo": "El almacén donde nadie te atendía",
+   "categoria": "atraccion",
+   "rubro": "kiosco-almacen",
+   "problema": "cliente-sin-autonomia",
+   "beneficio": "comprar a su ritmo",
+   "emocion": "curiosidad",
+   "narrativa": "historia real con vuelta al presente",
+   "objetivo": "compartidos",
+   "estilo": "impreso antiguo",
+   "servicio": "comunidad: historias de negocios",
+   "concepto": "La historia real del primer autoservicio (Memphis, 1916), contada con una foto de 1917 y sus cartelitos colgados, hasta llegar a una tienda online de hoy",
+   "gancho": "1916. El almacén donde nadie te atendía",
+   "cta": "¿qué podría hacer solo tu cliente?",
+   "puntaje": {
+    "gancho": 13,
+    "retencion": 18,
+    "comercial": 14,
+    "originalidad": 14,
+    "crecimiento": 13,
+    "audiovisual": 14
+   },
+   "estado": "programado",
+   "fuentes": [
+    "https://www.smithsonianmag.com/smart-news/bizarre-story-piggly-wiggly-first-self-service-grocery-store-180964708/",
+    "https://time.com/4480303/supermarkets-history/"
+   ],
+   "id": "2027-01-04-carrusel",
+   "creado": "2026-12-28",
+   "publicado": null,
+   "recursos": [
+    "src/feed/piezas/almacen.tsx"
+   ],
+   "archivo": "queue/2027-01-04/carrusel-1.jpg",
+   "laminas": 6,
+   "descripcion": "En 1916, dejar que el cliente agarrara las cosas solo era una rareza. 🧺\n\nHasta ahí, en el almacén pedías y esperabas. Clarence Saunders abrió Piggly Wiggly en Memphis, dio vuelta el local y puso todo a la vista. En un año ya eran nueve locales en la ciudad.\n\nUna tienda online es la misma idea, un siglo más tarde: mirar tranquilo, elegir y pagar cuando uno quiere, aunque sea domingo a la noche. La de la última lámina es la que hicimos para KHAM (@kham_mayorista).\n\nPensalo en tu rubro: ¿qué parte dejarías que el cliente haga solo, y cuál no soltarías nunca?\n\n#historiasdenegocios #comerciantes #tiendaonline #pymesargentinas",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-28",
+    "nota": "Todas a tamaño real, comparadas con «El cliente fantasma», «Falta hierro» y «Bingo». Textos y datos contrastados con las fuentes. 28/12: se sumó la mención al cliente en el texto"
+   }
   },
   {
    "fecha": "2027-01-04",
@@ -1760,114 +1814,139 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Emocional con solución real. No comparte idea con ninguna otra."
-   }
-  },
-  {
-   "fecha": "2027-01-04",
-   "turno": "carrusel",
-   "titulo": "El almacén donde nadie te atendía",
-   "categoria": "atraccion",
-   "rubro": "kiosco-almacen",
-   "problema": "cliente-sin-autonomia",
-   "beneficio": "comprar a su ritmo",
-   "emocion": "curiosidad",
-   "narrativa": "historia real con vuelta al presente",
-   "objetivo": "compartidos",
-   "estilo": "impreso antiguo",
-   "servicio": "comunidad: historias de negocios",
-   "concepto": "La historia real del primer autoservicio (Memphis, 1916), contada con una foto de 1917 y sus cartelitos colgados, hasta llegar a una tienda online de hoy",
-   "gancho": "1916. El almacén donde nadie te atendía",
-   "cta": "¿qué podría hacer solo tu cliente?",
-   "puntaje": {
-    "gancho": 13,
-    "retencion": 18,
-    "comercial": 14,
-    "originalidad": 14,
-    "crecimiento": 13,
-    "audiovisual": 14
    },
-   "estado": "programado",
-   "fuentes": [
-    "https://www.smithsonianmag.com/smart-news/bizarre-story-piggly-wiggly-first-self-service-grocery-store-180964708/",
-    "https://time.com/4480303/supermarkets-history/"
-   ],
-   "id": "2027-01-04-carrusel",
-   "creado": "2026-12-28",
-   "publicado": null,
-   "recursos": [
-    "src/feed/piezas/almacen.tsx"
-   ],
-   "archivo": "queue/2027-01-04/carrusel-1.jpg",
-   "laminas": 6,
-   "descripcion": "En 1916, dejar que el cliente agarrara las cosas solo era una rareza. 🧺\n\nHasta ahí, en el almacén pedías y esperabas. Clarence Saunders abrió Piggly Wiggly en Memphis, dio vuelta el local y puso todo a la vista. En un año ya eran nueve locales en la ciudad.\n\nUna tienda online es la misma idea, un siglo más tarde: mirar tranquilo, elegir y pagar cuando uno quiere, aunque sea domingo a la noche. La de la última lámina es la que hicimos para KHAM (@kham_mayorista).\n\nPensalo en tu rubro: ¿qué parte dejarías que el cliente haga solo, y cuál no soltarías nunca?\n\n#historiasdenegocios #comerciantes #tiendaonline #pymesargentinas",
-   "revision": {
-    "resultado": "aprobado",
-    "fecha": "2026-12-28",
-    "nota": "Todas a tamaño real, comparadas con «El cliente fantasma», «Falta hierro» y «Bingo». Textos y datos contrastados con las fuentes. 28/12: se sumó la mención al cliente en el texto"
-   }
+   "lenguaje": "collage-documental"
   },
   {
    "fecha": "2027-01-05",
    "turno": "reel",
-   "titulo": "Mesa cuatro",
-   "proposito": "humor",
-   "cierre": "compartir",
-   "ritmo": "humor-corte",
-   "duracion": 20,
+   "guion": "dinamico",
+   "archivo": "queue/2027-01-05/reel.mp4",
+   "portada": "queue/2027-01-05/portada.jpg",
+   "id": "2027-01-05-reel",
+   "creado": "2026-12-28",
+   "publicado": null,
+   "estado": "programado",
+   "resultado": null,
+   "voz": "off",
+   "titulo": "Tres minutos menos",
+   "proposito": "educativo",
+   "cierre": "solucion",
+   "ritmo": "educativo-agil",
+   "duracion": 31,
    "estilo": "personajes",
    "tecnica": "ilustracion-2d",
-   "guion": "dinamico",
-   "caso": "Nati, dueña de un bodegón",
-   "servicio": "software: comandas y pedidos",
-   "publico": "restaurantes",
-   "objetivo": "compartidos",
-   "concepto": "El salero y el pimentero relatan como un partido la odisea de una comanda en papel que nunca llega a la cocina",
-   "gancho": "Dos saleros miran pasar a un mozo",
-   "mensaje": "El que atiende también corre, aunque no se note",
-   "narrativa": "situación humorística",
-   "direccionArtistica": "Bodegón porteño pintado en gouache, a la altura de la mesa, con gráfica de transmisión de fútbol",
-   "musica": "Tuba, banjo y palmas",
-   "cta": "Mandáselo a alguien que labure en gastronomía",
+   "servicio": "seguimiento de pedidos",
+   "publico": "comercios con entregas",
+   "objetivo": "autoridad",
+   "concepto": "Una fila de londinenses bajo la lluvia: ponen un cartel que dice cuánto falta y la espera se siente más corta, aunque los colectivos anden peor. Después, tu cliente en la misma parada",
+   "gancho": "«El mismo colectivo. Menos espera»: un colectivo de dos pisos cruza y deja a cuatro personas esperando",
+   "mensaje": "La gente no odia esperar: odia no saber. Avisá cómo va el pedido",
+   "narrativa": "historia real",
+   "direccionArtistica": "Afiche ferroviario litografiado: tinta con grano, noche azul, ámbar de cartel luminoso",
+   "musica": "Funk con bajo y palmas",
+   "cta": "Escribinos por DM",
    "referencias": [
-    "BUCK · Dunkin' Munchkins"
+    "Afiches de transporte de los años 30"
    ],
-   "archivo": "queue/2027-01-05/reel.mp4",
-   "serie": "Cosas que solo entiende un emprendedor",
-   "id": "2027-01-05-reel",
-   "creado": "2026-12-23",
-   "publicado": null,
-   "descripcion": "Era una milanesa. Nada más que una milanesa. 🧂🎙️\n\nMandáselo a alguien que labure en gastronomía: hoy también corrió así.\n\n(El bodegón de Nati es un caso de ejemplo. El ventilador, lamentablemente, existe en todos lados.)\n\n#gastronomia #restaurantes #mozos #bodegon #humorgastronomico",
-   "portada": "queue/2027-01-05/portada.jpg",
-   "recursos": [
-    "src/estudio/mesa",
-    "locucion/mesa.json"
-   ],
-   "revision": {
-    "resultado": "aprobado",
-    "fecha": "2026-12-26 01:37",
-    "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar"
-   },
-   "estado": "programado",
-   "locucion": "¡Sale Nati con la comanda de la mesa cuatro! ¡Esquiva la silla! ¡La llaman de la ocho, no escucha, sigue Nati! ¡Deja el papelito en la barra! ¡El ventilador, cuidado el ventilador! ¡Se voló! ¡Se voló la comanda! ¡Cae en la sopa de la dos! Era una milanesa. Nada más que una milanesa. Y la cuatro ya pidió la cuenta.",
-   "categoria": "atraccion",
-   "rubro": "restaurante",
-   "problema": "comandas",
-   "beneficio": "la comanda llega a la cocina",
-   "emocion": "humor",
-   "resultado": null,
+   "formato": "marca",
+   "tipoGancho": "afirmacion",
+   "serie": "La tecnología que no estás aprovechando",
+   "categoria": "autoridad",
+   "rubro": "transporte",
+   "problema": "cliente-sin-novedades",
+   "beneficio": "menos «¿y mi pedido?» con el mismo reparto",
+   "emocion": "sorpresa",
    "puntaje": {
     "gancho": 13,
-    "retencion": 18,
-    "comercial": 14,
+    "retencion": 17,
+    "comercial": 17,
     "originalidad": 14,
-    "crecimiento": 15,
-    "audiovisual": 13
+    "crecimiento": 13,
+    "audiovisual": 14
    },
-   "auditoria": {
-    "fecha": "2026-12-27",
-    "veredicto": "conservar",
-    "nota": "Muy compartible. Se mueve para no juntar cuatro piezas de atracción seguidas."
-   }
+   "recursos": [
+    "src/estudio/parada",
+    "locucion/parada.json",
+    "locucion/parada2.json"
+   ],
+   "locucion": "En Londres lograron que la espera durara menos. Sin que el colectivo viniera más rápido. Antes, la gente decía que esperaba doce minutos. Pusieron un cartel que avisaba cuánto faltaba… y pasaron a decir menos de nueve. ¿Lo mejor? Los colectivos andaban peor que antes. Y dos de cada tres decían que habían mejorado. No odiamos esperar. Odiamos no saber. Tu cliente también está en una parada: «¿y mi pedido?». Nosotros le ponemos el cartel. Escribinos.",
+   "verificar": "TRB, TCRP Synthesis 48 (2003): 11,9 a 8,6 minutos percibidos; 64 % creyó que la puntualidad mejoró cuando había bajado",
+   "reemplaza": "La luz de la ventana (por fecha, Mesa cuatro pasa al 9/1)",
+   "descripcion": "El mismo colectivo. Menos espera. ⏱️\n\nEn Londres pusieron carteles que decían cuánto faltaba. La gente pasó de decir que esperaba 11,9 minutos a decir 8,6.\n\n¿Lo mejor? En esos años la puntualidad había empeorado. Y el 64 % creía que había mejorado.\n\nNo odiamos esperar. Odiamos no saber.\n\nTu cliente también está en una parada cuando escribe «¿y mi pedido?». Un aviso a tiempo le cambia la espera sin que tu reparto vaya más rápido.\n\n¿Cuántas veces por día te preguntan por un pedido? Contanos.\n\nFuente: TRB, TCRP Synthesis 48 (2003), carteles «Countdown».\n\n#pymesargentinas #emprendedores #logistica #atencionalcliente #ecommerce",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-28 00:39",
+    "nota": "Visto entero cada medio segundo: primeros planos nuevos en la espera y en el colectivo roto. Recomprimido para que pese la mitad y comparado: sin diferencia a la vista. Voz 18,5 dB sobre la música"
+   },
+   "lenguaje": "otro"
+  },
+  {
+   "fecha": "2027-01-06",
+   "turno": "carrusel",
+   "titulo": "Falta hierro",
+   "estilo": "panorama 3D",
+   "servicio": "software: compras y stock",
+   "objetivo": "autoridad",
+   "concepto": "Una sola varilla de hierro atraviesa las seis láminas y va del faltante a la obra pasando por las pantallas reales del sistema de Ceyba",
+   "gancho": "Una malla de hierro con un pedazo arrancado: FALTA HIERRO",
+   "cta": "¿qué te enterás siempre tarde?",
+   "puntaje": {
+    "gancho": 13,
+    "retencion": 16,
+    "comercial": 17,
+    "originalidad": 14,
+    "crecimiento": 9,
+    "audiovisual": 15
+   },
+   "estado": "programado",
+   "id": "2027-01-06-carrusel",
+   "creado": "2026-12-26",
+   "publicado": null,
+   "recursos": [
+    "src/feed/piezas/hierro.tsx"
+   ],
+   "archivo": "queue/2027-01-06/carrusel-1.jpg",
+   "laminas": 6,
+   "descripcion": "Una obra se puede frenar por una malla de hierro que nadie avisó que faltaba. 🏗️\n\nEste es el sistema que hicimos para Ceyba (@somos.ceyba), una constructora de Salta. El mismo dato viaja solo: del depósito a la orden de compra, de la orden a la obra y de ahí al vencimiento del cheque. Nadie lo copia de una planilla a otra.\n\nLo que ves es el demo, con datos inventados. Los de verdad se quedan en la empresa.\n\nEn tu negocio capaz no es hierro. ¿Qué es eso de lo que siempre te enterás tarde?\n\n#constructoras #sistemasamedida #stock #pymesargentinas #salta",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-28",
+    "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas». 28/12: se sumó la mención al cliente en el texto"
+   },
+   "categoria": "autoridad",
+   "rubro": "construccion",
+   "problema": "stock-desconocido",
+   "beneficio": "enterarse antes",
+   "emocion": "intriga",
+   "narrativa": "un dato que viaja",
+   "resultado": null
+  },
+  {
+   "fecha": "2027-01-06",
+   "turno": "imagen",
+   "titulo": "Zapatos en la puerta",
+   "estilo": "collage",
+   "servicio": "fecha especial",
+   "objetivo": "cercanía",
+   "concepto": "Collage de Reyes",
+   "gancho": "Zapatos en la puerta",
+   "cta": "saludo",
+   "id": "2027-01-06-imagen",
+   "creado": "2026-12-24",
+   "publicado": null,
+   "archivo": "queue-backlog/retiradas-2026-12-26/2027-01-06-post.jpg",
+   "estado": "descartado",
+   "laminas": 1,
+   "descripcion": "Ya dejé los zapatos, el pastito y el agua. 🐪 Ahora falta la lista.\n\n¿Vos qué le pediste a los Reyes para tu negocio? Contanos en los comentarios. Con el punto 2 capaz te podemos dar una mano. 😉\n\nFeliz Día de Reyes de parte de Ítera. 💜\n\n#diadereyes #reyesmagos #pymesargentinas #emprendedores",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26",
+    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
+   },
+   "festiva": true,
+   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/.",
+   "categoria": "atraccion"
   },
   {
    "fecha": "2027-01-06",
@@ -1930,140 +2009,11 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Pieza de fecha (Reyes) con solución. Es la única del mes sobre el descanso."
-   }
-  },
-  {
-   "fecha": "2027-01-06",
-   "turno": "imagen",
-   "titulo": "Zapatos en la puerta",
-   "estilo": "collage",
-   "servicio": "fecha especial",
-   "objetivo": "cercanía",
-   "concepto": "Collage de Reyes",
-   "gancho": "Zapatos en la puerta",
-   "cta": "saludo",
-   "id": "2027-01-06-imagen",
-   "creado": "2026-12-24",
-   "publicado": null,
-   "archivo": "queue-backlog/retiradas-2026-12-26/2027-01-06-post.jpg",
-   "estado": "descartado",
-   "laminas": 1,
-   "descripcion": "Ya dejé los zapatos, el pastito y el agua. 🐪 Ahora falta la lista.\n\n¿Vos qué le pediste a los Reyes para tu negocio? Contanos en los comentarios. Con el punto 2 capaz te podemos dar una mano. 😉\n\nFeliz Día de Reyes de parte de Ítera. 💜\n\n#diadereyes #reyesmagos #pymesargentinas #emprendedores",
-   "revision": {
-    "resultado": "aprobado",
-    "fecha": "2026-12-26",
-    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
    },
-   "festiva": true,
-   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/.",
-   "categoria": "atraccion"
-  },
-  {
-   "fecha": "2027-01-06",
-   "turno": "carrusel",
-   "titulo": "Falta hierro",
-   "estilo": "panorama 3D",
-   "servicio": "software: compras y stock",
-   "objetivo": "autoridad",
-   "concepto": "Una sola varilla de hierro atraviesa las seis láminas y va del faltante a la obra pasando por las pantallas reales del sistema de Ceyba",
-   "gancho": "Una malla de hierro con un pedazo arrancado: FALTA HIERRO",
-   "cta": "¿qué te enterás siempre tarde?",
-   "puntaje": {
-    "gancho": 13,
-    "retencion": 16,
-    "comercial": 17,
-    "originalidad": 14,
-    "crecimiento": 9,
-    "audiovisual": 15
-   },
-   "estado": "programado",
-   "id": "2027-01-06-carrusel",
-   "creado": "2026-12-26",
-   "publicado": null,
-   "recursos": [
-    "src/feed/piezas/hierro.tsx"
-   ],
-   "archivo": "queue/2027-01-06/carrusel-1.jpg",
-   "laminas": 6,
-   "descripcion": "Una obra se puede frenar por una malla de hierro que nadie avisó que faltaba. 🏗️\n\nEste es el sistema que hicimos para Ceyba (@somos.ceyba), una constructora de Salta. El mismo dato viaja solo: del depósito a la orden de compra, de la orden a la obra y de ahí al vencimiento del cheque. Nadie lo copia de una planilla a otra.\n\nLo que ves es el demo, con datos inventados. Los de verdad se quedan en la empresa.\n\nEn tu negocio capaz no es hierro. ¿Qué es eso de lo que siempre te enterás tarde?\n\n#constructoras #sistemasamedida #stock #pymesargentinas #salta",
-   "revision": {
-    "resultado": "aprobado",
-    "fecha": "2026-12-28",
-    "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas». 28/12: se sumó la mención al cliente en el texto"
-   },
-   "categoria": "autoridad",
-   "rubro": "construccion",
-   "problema": "stock-desconocido",
-   "beneficio": "enterarse antes",
-   "emocion": "intriga",
-   "narrativa": "un dato que viaja",
-   "resultado": null
+   "lenguaje": "cinematografico"
   },
   {
    "fecha": "2027-01-07",
-   "turno": "reel",
-   "titulo": "Ahora te lo paso",
-   "proposito": "humor",
-   "cierre": "logo",
-   "ritmo": "humor-corte",
-   "duracion": 27,
-   "estilo": "editorial",
-   "tecnica": "tipografia",
-   "guion": "dinamico",
-   "servicio": "comunidad: humor de negocio",
-   "publico": "comercios minoristas",
-   "objetivo": "compartidos",
-   "concepto": "Una definición de diccionario se corrige sola en vivo: «Ahora te lo paso: unidad de tiempo que va de cinco minutos a marzo»",
-   "gancho": "«Ahora te lo paso», según el diccionario",
-   "mensaje": "Hay una lengua que solo hablan los que atienden público",
-   "narrativa": "humor",
-   "direccionArtistica": "Página de diccionario gigante, tinta que tacha, notas al margen, amarillo y negro",
-   "musica": "Contrabajo que camina y clarinete",
-   "cta": "Solo logo",
-   "referencias": [
-    "Studio Dumbar"
-   ],
-   "archivo": "queue/2027-01-07/reel.mp4",
-   "seccion": "Diccionario de mostrador",
-   "serie": "Cosas que solo entiende un emprendedor",
-   "id": "2027-01-07-reel",
-   "creado": "2026-12-24",
-   "publicado": null,
-   "descripcion": "«Ahora te lo paso.» Loc. adv. Véase: marzo. 📖\n\nMandáselo a ese cliente. O a ese proveedor. O a vos, que también lo dijiste.\n\nDiccionario de mostrador: las palabras que solo entiende el que atiende. Pausá el final, que la página está escrita entera.\n\n¿Qué frase falta?\n\n#humor #comerciantes #emprendedoresargentinos #atencionalcliente #pymesargentinas",
-   "portada": "queue/2027-01-07/portada.jpg",
-   "recursos": [
-    "src/estudio/diccionario",
-    "locucion/diccionario.json"
-   ],
-   "revision": {
-    "resultado": "aprobado",
-    "fecha": "2026-12-26 01:37",
-    "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar"
-   },
-   "estado": "programado",
-   "locucion": "Ahora te lo paso. Locución. Significa: ya mismo. No. En cinco minutos. Tampoco. A la tarde. El lunes. ¿Qué lunes? Unidad de tiempo que va de cinco minutos… a marzo. Ejemplo: «ahora te lo paso». Dicho en dos mil diecinueve. Antónimo: comprobante adjunto.",
-   "categoria": "atraccion",
-   "rubro": "general",
-   "problema": "cobro-pendiente",
-   "beneficio": "cobrar con un link y sin perseguir",
-   "emocion": "humor",
-   "resultado": null,
-   "puntaje": {
-    "gancho": 12,
-    "retencion": 16,
-    "comercial": 9,
-    "originalidad": 13,
-    "crecimiento": 14,
-    "audiovisual": 13
-   },
-   "auditoria": {
-    "fecha": "2026-12-27",
-    "veredicto": "mejorar",
-    "nota": "Divertida pero desconectada de lo que hacemos. Se agrega un final con el link de pago."
-   }
-  },
-  {
-   "fecha": "2027-01-08",
    "turno": "reel",
    "titulo": "La dirección y el terreno",
    "proposito": "educativo",
@@ -2086,14 +2036,14 @@
    "referencias": [
     "BUCK · papel"
    ],
-   "archivo": "queue/2027-01-08/reel.mp4",
+   "archivo": "queue/2027-01-07/reel.mp4",
    "seccion": "En criollo",
    "serie": "La tecnología que no estás aprovechando",
-   "id": "2027-01-08-reel",
+   "id": "2027-01-07-reel",
    "creado": "2026-12-24",
    "publicado": null,
-   "descripcion": "Tu página puede estar perfecta y que igual no la encuentre nadie. 🏠\n\nEn criollo:\n🏠 La página web es la casa.\n🌱 El hosting es el terreno donde está parada.\n📍 El dominio (tunegocio.com.ar) es la dirección.\n\nY la dirección se renueva. Si se vence y nadie la renueva a tiempo, la puede registrar otra persona.\n\nFijate hoy dos cosas:\n1. ¿A nombre de quién está? Tendría que estar a tu nombre o al de tu empresa.\n2. ¿Cuándo vence? Si termina en .ar, lo buscás en nic.ar.\n\nGuardalo, y mandáselo a quien te hizo la página: «¿el dominio está a mi nombre?».\n\n#paginaweb #dominio #emprendedoresargentinos #tecnologiaencriollo #pymesargentinas",
-   "portada": "queue/2027-01-08/portada.jpg",
+   "descripcion": "Tu página web puede no ser tuya. 🏠\n\nEn criollo:\n🏠 La página es la casa.\n📍 El dominio (tunegocio.com.ar) es la dirección. Va aparte.\n\nSi la dirección está a nombre de otro, o se vence y nadie la renueva, la casa sigue ahí. Pero nadie la encuentra. Y después de un tiempo, la puede registrar otra persona.\n\nFijate hoy dos cosas:\n1. ¿A nombre de quién está? Tendría que estar a tu nombre o al de tu empresa.\n2. ¿Cuándo vence? Si termina en .ar, lo buscás en nic.ar.\n\nGuardalo, y mandáselo a alguien que tenga página.\n\n#paginaweb #dominio #emprendedoresargentinos #tecnologiaencriollo #pymesargentinas",
+   "portada": "queue/2027-01-07/portada.jpg",
    "recursos": [
     "src/estudio/direccion",
     "locucion/direccion.json"
@@ -2124,7 +2074,8 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Problema que casi nadie sabe que tiene; rehecha el 26/12."
-   }
+   },
+   "lenguaje": "otro"
   },
   {
    "fecha": "2027-01-08",
@@ -2168,8 +2119,73 @@
    "resultado": null
   },
   {
-   "fecha": "2027-01-09",
+   "fecha": "2027-01-08",
    "turno": "reel",
+   "titulo": "Ahora te lo paso",
+   "proposito": "humor",
+   "cierre": "solucion",
+   "ritmo": "humor-corte",
+   "duracion": 33,
+   "estilo": "editorial",
+   "tecnica": "tipografia",
+   "guion": "dinamico",
+   "servicio": "cobros con link de pago",
+   "publico": "comercios minoristas",
+   "objetivo": "compartidos",
+   "concepto": "Una definición de diccionario se corrige sola en vivo: «Ahora te lo paso: unidad de tiempo que va de cinco minutos a marzo». Al final, la entrada «link de pago»: la única forma conocida de que ahora sea ahora",
+   "gancho": "«Ahora te lo paso», según el diccionario",
+   "mensaje": "El único «ahora» que se cumple es un link de pago",
+   "narrativa": "humor",
+   "direccionArtistica": "Página de diccionario gigante, tinta que tacha, notas al margen, amarillo y negro",
+   "musica": "Contrabajo que camina y clarinete",
+   "cta": "Cobros con link, a medida",
+   "referencias": [
+    "Studio Dumbar"
+   ],
+   "archivo": "queue/2027-01-08/reel.mp4",
+   "seccion": "Diccionario de mostrador",
+   "serie": "Cosas que solo entiende un emprendedor",
+   "id": "2027-01-08-reel",
+   "creado": "2026-12-24",
+   "publicado": null,
+   "descripcion": "«Ahora te lo paso.» Loc. adv. Véase: marzo. 📖\n\nMandáselo a ese cliente. O a ese proveedor. O a vos, que también lo dijiste.\n\nVéase también: «link de pago». Única forma conocida de que ahora sea ahora.\n\nDiccionario de mostrador: las palabras que solo entiende el que atiende. Pausá el final, que la página está escrita entera.\n\n¿Qué frase falta?\n\n#humor #comerciantes #emprendedoresargentinos #atencionalcliente #pymesargentinas",
+   "portada": "queue/2027-01-08/portada.jpg",
+   "recursos": [
+    "src/estudio/diccionario",
+    "locucion/diccionario.json",
+    "locucion/diccionario2.json"
+   ],
+   "estado": "programado",
+   "locucion": "Ahora te lo paso. Locución. Significa: ya mismo. No. En cinco minutos. Tampoco. A la tarde. El lunes. ¿Qué lunes? Unidad de tiempo que va de cinco minutos… a marzo. Ejemplo: «ahora te lo paso». Dicho en dos mil diecinueve. Antónimo: comprobante adjunto. Véase también: link de pago. Única forma conocida de que «ahora»… sea ahora.",
+   "categoria": "atraccion",
+   "rubro": "general",
+   "problema": "cobro-pendiente",
+   "beneficio": "cobrar con un link y sin perseguir",
+   "emocion": "humor",
+   "resultado": null,
+   "puntaje": {
+    "gancho": 12,
+    "retencion": 17,
+    "comercial": 14,
+    "originalidad": 13,
+    "crecimiento": 14,
+    "audiovisual": 13
+   },
+   "auditoria": {
+    "fecha": "2026-12-27",
+    "veredicto": "mejorar",
+    "nota": "Se agregó el final con el link de pago (28/12): ahora cierra con algo que hacemos."
+   },
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-28 00:36",
+    "nota": "Visto entero: la entrada nueva «link de pago» resuelve la historia y el empalme con la parte anterior no se nota. Voz 18,6 dB sobre la música"
+   },
+   "lenguaje": "otro"
+  },
+  {
+   "fecha": "2027-01-09",
+   "turno": "descartado",
    "titulo": "La luz de la ventana",
    "proposito": "idea",
    "cierre": "guardar",
@@ -2191,13 +2207,13 @@
    "referencias": [
     "Ordinary Folk"
    ],
-   "archivo": "queue/2027-01-09/reel.mp4",
+   "archivo": "queue-backlog/auditoria-2026-12-27/luz/reel.mp4",
    "seccion": "Lo resolvés hoy",
-   "id": "2027-01-09-reel",
+   "id": "2027-01-09-descartado",
    "creado": "2026-12-25",
    "publicado": null,
    "descripcion": "Misma taza, mismo celular. Lo único que cambió fue la luz. ☕\n\nGuardalo para tu próxima foto de producto:\n\n1. Sin flash. Aplana todo y deja una sombra dura atrás.\n2. Al lado de una ventana, con la luz entrando de costado. Que no le pegue el sol directo.\n3. Una cartulina blanca, curvada: la mitad de atrás contra la pared y la de adelante sobre la mesa. Así no se ve la línea del fondo.\n\nSi el lado de la sombra queda muy oscuro, poné una hoja blanca de ese lado y listo.\n\nMandáselo a quien vende por Instagram y saca las fotos de noche en la cocina.\n\n#emprendedores #fotodeproducto #tiendaonline #ventasonline #iteraconsultora",
-   "portada": "queue/2027-01-09/portada.jpg",
+   "portada": "queue-backlog/auditoria-2026-12-27/luz/portada.jpg",
    "recursos": [
     "src/estudio/luz",
     "locucion/luz.json"
@@ -2207,7 +2223,7 @@
     "fecha": "2026-12-26 01:37",
     "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar"
    },
-   "estado": "programado",
+   "estado": "descartado",
    "locucion": "La misma taza. El mismo celular. ¿Cuál comprás? Uno: apagá el flash. Dos: arrimala a la ventana. Tres: atrás, una cartulina blanca, curvada. Listo. Guardalo para tu próxima foto.",
    "categoria": "necesidades",
    "rubro": "artesanal",
@@ -2227,7 +2243,72 @@
     "fecha": "2026-12-27",
     "veredicto": "reemplazar",
     "nota": "La más floja en imagen: la misma foto quieta casi todo el video. Consejo de fotografía sin relación con nuestros servicios."
-   }
+   },
+   "motivo": "La misma foto quieta casi todo el video y un consejo sin relación con nuestros servicios"
+  },
+  {
+   "fecha": "2027-01-09",
+   "turno": "reel",
+   "titulo": "Mesa cuatro",
+   "proposito": "humor",
+   "cierre": "compartir",
+   "ritmo": "humor-corte",
+   "duracion": 20,
+   "estilo": "personajes",
+   "tecnica": "ilustracion-2d",
+   "guion": "dinamico",
+   "caso": "Nati, dueña de un bodegón",
+   "servicio": "software: comandas y pedidos",
+   "publico": "restaurantes",
+   "objetivo": "compartidos",
+   "concepto": "El salero y el pimentero relatan como un partido la odisea de una comanda en papel que nunca llega a la cocina",
+   "gancho": "Dos saleros miran pasar a un mozo",
+   "mensaje": "El que atiende también corre, aunque no se note",
+   "narrativa": "situación humorística",
+   "direccionArtistica": "Bodegón porteño pintado en gouache, a la altura de la mesa, con gráfica de transmisión de fútbol",
+   "musica": "Tuba, banjo y palmas",
+   "cta": "Mandáselo a alguien que labure en gastronomía",
+   "referencias": [
+    "BUCK · Dunkin' Munchkins"
+   ],
+   "archivo": "queue/2027-01-09/reel.mp4",
+   "serie": "Cosas que solo entiende un emprendedor",
+   "id": "2027-01-09-reel",
+   "creado": "2026-12-23",
+   "publicado": null,
+   "descripcion": "Era una milanesa. Nada más que una milanesa. 🧂🎙️\n\nMandáselo a alguien que labure en gastronomía: hoy también corrió así.\n\n(El bodegón de Nati es un caso de ejemplo. El ventilador, lamentablemente, existe en todos lados.)\n\n#gastronomia #restaurantes #mozos #bodegon #humorgastronomico",
+   "portada": "queue/2027-01-09/portada.jpg",
+   "recursos": [
+    "src/estudio/mesa",
+    "locucion/mesa.json"
+   ],
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-26 01:37",
+    "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar"
+   },
+   "estado": "programado",
+   "locucion": "¡Sale Nati con la comanda de la mesa cuatro! ¡Esquiva la silla! ¡La llaman de la ocho, no escucha, sigue Nati! ¡Deja el papelito en la barra! ¡El ventilador, cuidado el ventilador! ¡Se voló! ¡Se voló la comanda! ¡Cae en la sopa de la dos! Era una milanesa. Nada más que una milanesa. Y la cuatro ya pidió la cuenta.",
+   "categoria": "atraccion",
+   "rubro": "restaurante",
+   "problema": "comandas",
+   "beneficio": "la comanda llega a la cocina",
+   "emocion": "humor",
+   "resultado": null,
+   "puntaje": {
+    "gancho": 13,
+    "retencion": 18,
+    "comercial": 14,
+    "originalidad": 14,
+    "crecimiento": 15,
+    "audiovisual": 13
+   },
+   "auditoria": {
+    "fecha": "2026-12-27",
+    "veredicto": "conservar",
+    "nota": "Muy compartible. Se mueve para no juntar cuatro piezas de atracción seguidas."
+   },
+   "lenguaje": "otro"
   },
   {
    "fecha": "2027-01-10",
@@ -2289,11 +2370,12 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Venta con humor, rubro propio y sistema a la vista."
-   }
+   },
+   "lenguaje": "otro"
   },
   {
    "fecha": "2027-01-11",
-   "turno": "reel",
+   "turno": "descartado",
    "titulo": "El plato que se enfría",
    "proposito": "cotidiano",
    "cierre": "solucion",
@@ -2315,15 +2397,15 @@
    "referencias": [
     "BUCK"
    ],
-   "archivo": "queue/2027-01-11/reel.mp4",
+   "archivo": "queue-backlog/auditoria-2026-12-27/plato/reel.mp4",
    "solucion": "Una página con precios y horarios y respuestas automáticas: la puerta suena menos y el plato se come caliente",
    "seccion": "Detrás del mostrador",
    "serie": "Detrás de cada negocio",
-   "id": "2027-01-11-reel",
+   "id": "2027-01-11-descartado",
    "creado": "2026-12-25",
    "publicado": null,
    "descripcion": "Te sentás a las 14:10. Comés a las 16:40. 🍽️\n\nNadie lo hace a propósito: cada vez que agarrás el tenedor, suena la puerta. Y la mitad de las veces es para preguntar a qué hora cerrás o cuánto sale algo.\n\nEso lo puede contestar tu página, sola: horarios, precios y las preguntas de siempre, a cualquier hora. En Ítera armamos páginas web y respuestas automáticas para negocios.\n\nEscribinos y vemos cuáles son las que más te repiten a vos.\n\nY mandáselo a quien hoy también almorzó parado.\n\n#comerciantes #emprendedores #detrasdelmostrador #paginaweb #iteraconsultora",
-   "portada": "queue/2027-01-11/portada.jpg",
+   "portada": "queue-backlog/auditoria-2026-12-27/plato/portada.jpg",
    "recursos": [
     "src/estudio/plato",
     "locucion/plato.json"
@@ -2333,7 +2415,7 @@
     "fecha": "2026-12-27 23:21",
     "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo."
    },
-   "estado": "programado",
+   "estado": "descartado",
    "locucion": "Dos y diez. Milanesa con puré. Ahora vuelvo. Bueno. Ahora sí. Ahora... sí. Cinco menos veinte. Fría, y de parado. Tres entraron a preguntar el horario. Dos, los precios. Eso lo puede contestar tu página, sola. Y vos, comé tranquilo.",
    "categoria": "necesidades",
    "rubro": "kiosco-almacen",
@@ -2353,7 +2435,70 @@
     "fecha": "2026-12-27",
     "veredicto": "reemplazar",
     "nota": "Se ve muy bien, pero es el mismo mensaje que «Bruno» y «No puedo atender»: las consultas no te dejan en paz. Queda guardada para usar fuera de los 60 días."
-   }
+   },
+   "motivo": "Mismo mensaje que «Bruno» y «No puedo atender»; se ve bien y queda guardada para después de los 60 días"
+  },
+  {
+   "fecha": "2027-01-11",
+   "turno": "reel",
+   "guion": "dinamico",
+   "archivo": "queue/2027-01-11/reel.mp4",
+   "portada": "queue/2027-01-11/portada.jpg",
+   "id": "2027-01-11-reel",
+   "creado": "2026-12-28",
+   "publicado": null,
+   "estado": "programado",
+   "resultado": null,
+   "voz": "off",
+   "titulo": "No cambies tu Excel",
+   "proposito": "consejo",
+   "cierre": "consulta",
+   "ritmo": "retencion",
+   "duracion": 26,
+   "estilo": "motion-tech",
+   "tecnica": "ilustracion-2d",
+   "servicio": "sistemas a medida",
+   "publico": "distribuidoras y pymes",
+   "objetivo": "autoridad",
+   "concepto": "Una planilla que se vuelve pantalla: sus celdas se dan vuelta y forman el depósito, el camión y las tres señales de que ya no alcanza",
+   "gancho": "Un NO enorme hecho con celdas de una planilla: «No cambies tu Excel»",
+   "mensaje": "Una planilla alcanza hasta que pasa una de tres cosas; si no pasa ninguna, no gastes",
+   "narrativa": "consejo contra la corriente",
+   "direccionArtistica": "Celdas de planilla como píxeles: verde, papel blanco y dibujos cuadriculados a todo color",
+   "musica": "Lo-fi con rhodes",
+   "cta": "Escribinos por DM",
+   "referencias": [
+    "Pinturas hechas en planillas (Tatsuo Horiuchi)"
+   ],
+   "formato": "clasico",
+   "tipoGancho": "afirmacion",
+   "serie": "Si este negocio fuera nuestro",
+   "categoria": "autoridad",
+   "rubro": "distribuidora",
+   "problema": "planilla-al-limite",
+   "beneficio": "saber cuándo hace falta un sistema y cuándo no",
+   "emocion": "curiosidad",
+   "puntaje": {
+    "gancho": 14,
+    "retencion": 17,
+    "comercial": 18,
+    "originalidad": 14,
+    "crecimiento": 12,
+    "audiovisual": 14
+   },
+   "recursos": [
+    "src/estudio/planilla",
+    "locucion/planilla.json"
+   ],
+   "locucion": "No cambies tu Excel. En serio. Esta planilla maneja una distribuidora entera. Y anda bárbaro. Cambiala recién cuando pase una de estas tres. Uno: la abren dos a la vez, y gana el último que guardó. Dos: hay una fórmula que nadie se anima a tocar. Tres: copiás el mismo dato en tres lugares. ¿Ninguna? Quedate con tu planilla. ¿Dos o más? Ahí sí, hablemos.",
+   "reemplaza": "El plato que se enfría",
+   "descripcion": "No cambies tu Excel. Todavía. 🟩\n\nEs barato, lo conocés y anda. Empezá a pensarlo cuando pase una de estas tres:\n\n1️⃣ La abren dos a la vez y gana el último que guardó.\n2️⃣ Hay una fórmula que nadie se anima a tocar.\n3️⃣ Copiás el mismo dato tres veces.\n\n¿Ninguna? Quedate con tu planilla, en serio.\n¿Dos o más? Ahí sí, hablemos: escribinos por DM y contanos qué anotás.\n\nGuardalo para el día que te griten «¿quién tocó esto?».\n\n(La distribuidora es un ejemplo. La nota de Omar, todos la conocimos.)\n\n#excel #pymesargentinas #distribuidoras #gestion #emprendedores",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-28 00:31",
+    "nota": "Visto entero cada medio segundo y a tamaño completo: se sumaron dos planos al depósito, se corrigió la tabla recortada y el rótulo del camión. Voz 18 dB sobre la música"
+   },
+   "lenguaje": "motion-tecnologico"
   },
   {
    "fecha": "2027-01-12",
@@ -2397,7 +2542,7 @@
    "creado": "2026-12-26",
    "id": "2027-01-12-reel",
    "publicado": null,
-   "descripcion": "Este cuaderno todavía no existe. 📓\n\nPara que exista, alguien elige las hojas, elige la tapa (una de la colección o una imagen suya) y lo compra ahí mismo, sin tener que preguntar nada por mensaje.\n\nEs la tienda online que hicimos para Curnuta, cuadernos con sistema de discos. Lo que ves en las pantallas es la tienda real.\n\nSi lo que vendés se arma a gusto de cada cliente, también se puede elegir y comprar solo.\n\n¿Qué tapa le pondrías vos?\n\n#cuadernos #emprendedores #tiendaonline #hechoamano #iteraconsultora",
+   "descripcion": "Este cuaderno todavía no existe. 📓\n\nPara que exista, alguien elige las hojas, elige la tapa (una de la colección o una imagen suya) y lo compra ahí mismo, sin tener que preguntar nada por mensaje.\n\nEs la tienda online que hicimos para Curnuta (@curnutacuadernos), cuadernos con sistema de discos. Lo que ves en las pantallas es la tienda real.\n\nSi lo que vendés se arma a gusto de cada cliente, también se puede elegir y comprar solo.\n\n¿Qué tapa le pondrías vos?\n\n#cuadernos #emprendedores #tiendaonline #hechoamano #iteraconsultora",
    "locucion": "Este cuaderno todavía no existe. Primero, alguien elige las hojas: rayadas, cuadriculadas, punteadas o lisas. Después, la tapa: una de la colección, o una imagen suya. Y lo compra ahí mismo, a la hora que sea. Es la tienda que hicimos para Curnuta. Ahora sí: este cuaderno existe.",
    "portada": "queue/2027-01-12/portada.jpg",
    "recursos": [
@@ -2419,7 +2564,8 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Proyecto real con función concreta. Retención justa: se mira a los 7 días."
-   }
+   },
+   "lenguaje": "motion-tecnologico"
   },
   {
    "fecha": "2027-01-13",
@@ -2529,7 +2675,8 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Comparación con reloj y pregunta final muy clara."
-   }
+   },
+   "lenguaje": "miniatura-3d"
   },
   {
    "titulo": "140 bolsas de cemento",
@@ -2581,7 +2728,7 @@
    "id": "2027-01-14-reel",
    "publicado": null,
    "portada": "queue/2027-01-14/portada.jpg",
-   "descripcion": "Ciento cuarenta bolsas de cemento. ¿Quién las pidió? ¿Para qué obra? ¿Cuánto salieron? 🏗️\n\nEs parte del sistema que hicimos para Ceyba, una constructora: cada compra queda unida a quien la pidió, a la obra y a su precio. Tocás la orden y está todo.\n\nLo que ves es la demo, con datos de ejemplo.\n\nSi en tu empresa la respuesta es «preguntale a Martín», comentá «obra» y te escribimos por privado.\n\n#construccion #constructoras #sistemasdegestion #pymes #iteraconsultora",
+   "descripcion": "Ciento cuarenta bolsas de cemento. ¿Quién las pidió? ¿Para qué obra? ¿Cuánto salieron? 🏗️\n\nEs parte del sistema que hicimos para Ceyba (@somos.ceyba), una constructora: cada compra queda unida a quien la pidió, a la obra y a su precio. Tocás la orden y está todo.\n\nLo que ves es la demo, con datos de ejemplo.\n\nSi en tu empresa la respuesta es «preguntale a Martín», comentá «obra» y te escribimos por privado.\n\n#construccion #constructoras #sistemasdegestion #pymes #iteraconsultora",
    "locucion": "Ciento cuarenta bolsas de cemento. ¿Quién las pidió? ¿Para qué obra? ¿Cuánto salieron? En muchas empresas, eso son cuatro llamados y un cuaderno. En el sistema que hicimos para Ceyba, una constructora, es un toque. Las pidió el equipo de obra. Son para el Complejo Lomas. Salieron un millón seiscientos cincuenta y dos mil. ¿Y vos? ¿A cuántos tenés que llamar para saberlo?",
    "revision": {
     "resultado": "aprobado",
@@ -2598,11 +2745,12 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Sistema real en uso. Comparte rubro con el 30/12, pero acá se rastrea un gasto y allá se pierde un papel; van a 15 días."
-   }
+   },
+   "lenguaje": "motion-tecnologico"
   },
   {
    "fecha": "2027-01-15",
-   "turno": "reel",
+   "turno": "descartado",
    "titulo": "La pregunta repetida",
    "proposito": "idea",
    "cierre": "guardar",
@@ -2624,7 +2772,7 @@
    "referencias": [
     "BUCK"
    ],
-   "archivo": "queue/2027-01-15/reel.mp4",
+   "archivo": "queue-backlog/auditoria-2026-12-27/palitos/reel.mp4",
    "formato": "clasico",
    "voz": "off",
    "seccion": "Lo resolvés hoy",
@@ -2638,16 +2786,16 @@
     "crecimiento": 12,
     "audiovisual": 9
    },
-   "estado": "programado",
+   "estado": "descartado",
    "recursos": [
     "src/estudio/palitos",
     "scripts/estudio/palitos_set.py",
     "locucion/palitos.json"
    ],
    "creado": "2026-12-27",
-   "id": "2027-01-15-reel",
+   "id": "2027-01-15-descartado",
    "publicado": null,
-   "portada": "queue/2027-01-15/portada.jpg",
+   "portada": "queue-backlog/auditoria-2026-12-27/palitos/portada.jpg",
    "descripcion": "Agarrá un papel. Cada vez que te hagan una pregunta, hacé una rayita. ✏️\n\nA fin de semana, mirá las tres con más palitos y contestalas una sola vez, bien:\n1️⃣ Fijalas en tus destacadas de Instagram.\n2️⃣ Cargalas en las respuestas rápidas de WhatsApp Business: escribís «/envios» y la respuesta aparece sola.\n\nNo hace falta contestar todo por adelantado. Solo lo que se repite.\n\n¿Cuál es la que más te hacen a vos?\n\n#emprendedores #atencionalcliente #whatsappbusiness #negocios #iteraconsultora",
    "locucion": "¿Hacen envíos? ¿Hacen envíos? ¿Hacen envíos? Siete días: un palito cada vez que te preguntan lo mismo. Las tres con más palitos, contestalas una sola vez: fijadas en tu perfil y en las respuestas rápidas de WhatsApp. La próxima vez que pregunten, ya está contestado.",
    "revision": {
@@ -2665,7 +2813,70 @@
     "fecha": "2026-12-27",
     "veredicto": "reemplazar",
     "nota": "Cuarta vez del mismo mensaje en tres semanas y la animación más simple de la cola."
-   }
+   },
+   "motivo": "Cuarta vez del mismo mensaje en tres semanas y la animación más simple de la cola"
+  },
+  {
+   "fecha": "2027-01-15",
+   "turno": "reel",
+   "guion": "dinamico",
+   "archivo": "queue/2027-01-15/reel.mp4",
+   "portada": "queue/2027-01-15/portada.jpg",
+   "id": "2027-01-15-reel",
+   "creado": "2026-12-28",
+   "publicado": null,
+   "estado": "programado",
+   "resultado": null,
+   "voz": "off",
+   "titulo": "Esta inmobiliaria no existe",
+   "proposito": "idea",
+   "cierre": "pregunta",
+   "ritmo": "tech-fluido",
+   "duracion": 29,
+   "estilo": "experimental",
+   "tecnica": "trazo",
+   "servicio": "páginas con búsqueda y agenda de visitas",
+   "publico": "inmobiliarias",
+   "objetivo": "demanda",
+   "concepto": "Un plano azul que se dibuja solo: la puerta es un buscador, cada casa dice todo, la visita se elige en la pared y queda un lote vacío para el próximo rubro",
+   "gancho": "«Esta inmobiliaria no existe»: un lápiz la está dibujando en un plano",
+   "mensaje": "Una inmobiliaria puede contestar todo antes de la visita y dejar a la persona para lo importante",
+   "narrativa": "diseño en vivo",
+   "direccionArtistica": "Cianotipo isométrico: línea blanca que se dibuja y toma color, lápiz violeta",
+   "musica": "Latino suave con nylon y congas",
+   "cta": "¿Qué negocio dibujamos ahora?",
+   "referencias": [
+    "Planos de arquitecto en cianotipo"
+   ],
+   "formato": "transformacion",
+   "tipoGancho": "afirmacion",
+   "serie": "Si este negocio fuera nuestro",
+   "categoria": "autoridad",
+   "rubro": "inmobiliaria",
+   "problema": "precio-escondido",
+   "beneficio": "menos llamados repetidos y visitas ya coordinadas",
+   "emocion": "admiracion",
+   "puntaje": {
+    "gancho": 13,
+    "retencion": 17,
+    "comercial": 18,
+    "originalidad": 14,
+    "crecimiento": 13,
+    "audiovisual": 14
+   },
+   "recursos": [
+    "src/estudio/inmobiliaria",
+    "locucion/inmobiliaria.json"
+   ],
+   "locucion": "Esta inmobiliaria no existe. La estamos dibujando ahora. Sin cartelera. La puerta de entrada es un buscador: barrio, ambientes, y hasta cuánto. Cada casa dice todo: precio, expensas, y si aceptan perro. Nada de «consultar». La visita la elegís vos: martes, seis de la tarde. Y al vendedor ya le llegó. El dueño ve cuánta gente miró su casa, sin llamar para preguntar. Lo único que dejamos igual: una persona que te da la llave. ¿Qué negocio dibujamos ahora?",
+   "reemplaza": "La pregunta repetida",
+   "descripcion": "Esta inmobiliaria no existe. La dibujamos de cero. ✏️\n\n🔎 La puerta es un buscador: barrio, ambientes y hasta cuánto.\n🏠 Cada casa dice todo: precio, expensas y si aceptan perro.\n📅 La visita la elegís vos, y al vendedor ya le llegó.\n👀 El dueño ve cuánta gente miró, sin llamar para preguntar.\n🔑 Y una cosa queda igual: una persona te da la llave.\n\nQuedó un lote vacío. ¿Qué negocio dibujamos ahora? Decinos el rubro en los comentarios.\n\n(Es un ejercicio nuestro, con datos de ejemplo.)\n\n#inmobiliaria #negociosinmobiliarios #paginasweb #pymesargentinas #diseño",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-28 00:31",
+    "nota": "Visto entero cada medio segundo: arranque con tres planos nuevos porque la casa quedaba quieta; la chica ya no tapa el buscador. Voz 18 dB sobre la música"
+   },
+   "lenguaje": "otro"
   },
   {
    "fecha": "2027-01-16",
@@ -2733,7 +2944,8 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Historia real verificada; es la línea que conviene repetir."
-   }
+   },
+   "lenguaje": "collage-documental"
   }
  ]
 }

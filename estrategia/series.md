@@ -2,7 +2,7 @@
 
 ## Las siete series (campo `serie`; Lucas, 26/12/2026)
 
-Se suman a lo que ya hacíamos. Nunca la misma serie dos días seguidos. Una serie repite la premisa, no el aspecto: cambian el rubro, el lugar,
+Una serie repite la premisa, no el aspecto: cambian el rubro, el lugar,
 la técnica, el gancho y el final. Prueba: si no salen seis episodios de la premisa, no es una serie.
 
 | Serie | Premisa | Reglas propias | `formato` habitual |
@@ -38,11 +38,7 @@ Si una sección se agota, se cierra y se propone otra (se agrega acá y en `conf
 
 ## Formatos (campo `formato`; Lucas, 26/12/2026)
 
-**Es un agregado: nada de lo anterior se reemplaza.** Los formatos, series, estilos y estándares de siempre siguen; estos se
-intercalan de a poco para sumar variedad, comunidad y clientes posibles. El público son dueños de negocios, comerciantes y
-emprendedores, no programadores. No hace falta vender en cada video, pero siempre hay una conexión con nuestro rubro.
-
-**Formato (campo `formato` del plan).** Inspiración, no lista cerrada: se investigan y se suman otros.
+Inspiración, no lista cerrada: se investigan y se suman otros (acá y en `config.json`). No hace falta vender en cada video, pero siempre hay una conexión con nuestro rubro.
 
 | `formato` | Qué es | Cuidado |
 |---|---|---|
@@ -57,9 +53,6 @@ emprendedores, no programadores. No hace falta vender en cada video, pero siempr
 | `futuro` | Cómo podría ser un negocio en unos años | Se dice que es imaginado |
 | `personajes` | Episodios de «La cuadra» | Ver abajo |
 | `clasico` | Los formatos que ya veníamos haciendo | Siguen siendo la base |
-
-Desde el 15/1, en las 12:00: entre 2 y 5 de cada 7 videos son de formatos nuevos (todo lo que no es `clasico`), sin repetir formato
-dos días seguidos (lo controla `revisar.mjs`). Si aparece un formato nuevo, se agrega acá y en `config.json`.
 
 **«La cuadra»: personajes propios que vuelven.** Una cuadra comercial de barrio, en papel y cartón a 12 cuadros por segundo, con
 diálogos cortos. Cada episodio se entiende solo; el que sigue la serie reconoce manías y guiños.

@@ -1,4 +1,4 @@
-// «Ahora te lo paso» (7/1) — Diccionario de mostrador. Una página impresa filmada de muy cerca: la cámara se mueve en unidades de
+// «Ahora te lo paso» (8/1) — Diccionario de mostrador. Una página impresa filmada de muy cerca: la cámara se mueve en unidades de
 // página, una lapicera roja corrige y una fe de erratas da la definición buena. Concepto: CONCEPTO.md.
 import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
@@ -90,6 +90,24 @@ const Mano: React.FC<{t: number; pts: [number, number, number][]; sale: number}>
 /** Palabras que aparecen cuando se dicen. */
 const Dicho: React.FC<{t: number; s: string; a: number[]}> = ({t, s, a}) => <>{s.split(' ').map((p, i) => <span key={i} style={{opacity: t >= a[i] ? 1 : 0}}>{p}{i < a.length - 1 ? ' ' : ''}</span>)}</>;
 
+// ---------------------------------------------------------------- véase también: la entrada que resuelve el problema
+/** Una tira pegada al pie con la única acepción que funciona; el «link» se toca y el pago entra. */
+const Link: React.FC<{t: number}> = ({t}) => {
+  if (t < Q.ver) return null;
+  const cae = tw(t, Q.ver, Q.ver + 0.18, 0, 1, E.in), toca = tw(t, Q.sea + 0.12, Q.sea + 0.24) * (1 - tw(t, Q.sea + 0.3, Q.sea + 0.5)), pago = tw(t, Q.sea + 0.3, Q.sea + 0.6, 0, 1, E.back);
+  const ve = (a: number) => ({opacity: t >= a ? 1 : 0});
+  return (
+    <div style={{position: 'absolute', left: X1 - 40, top: 2282, width: 1000, height: 650, background: '#FFFDF6', transform: `rotate(${-0.9 - 8 * (1 - cae)}deg) scale(${1 + 0.35 * (1 - cae)})`, boxShadow: `${4 + 60 * (1 - cae)}px ${12 + 160 * (1 - cae)}px ${22 + 90 * (1 - cae)}px rgba(50,28,6,.4)`, fontFamily: LIBRO, color: TINTA}}>
+      <div style={{position: 'absolute', inset: 0, background: `url(${staticFile(`${D}/papel.jpg`)})`, backgroundSize: '700px', mixBlendMode: 'multiply', opacity: 0.5}} />
+      <div style={{position: 'absolute', left: 50, top: 26, fontSize: 34, letterSpacing: 6, fontWeight: 700, color: '#663ADA'}}>VÉASE TAMBIÉN</div>
+      <div style={{position: 'absolute', left: 44, top: 104, fontSize: 132, lineHeight: 1, fontWeight: 700, letterSpacing: -4, whiteSpace: 'nowrap', ...ve(Q.link)}}><span style={{display: 'inline-block', background: 'linear-gradient(#D9C8FF, #CDB6FF)', borderRadius: '14px 26px 18px 10px', padding: '0 16px 2px', color: '#382078'}}>link de pago.</span></div>
+      <div style={{position: 'absolute', left: 60, top: 256, fontSize: 64, lineHeight: 1.16, letterSpacing: -0.8, whiteSpace: 'nowrap'}}><span style={ve(26.95)}><i>m.</i> Única forma conocida</span><br /><span style={ve(28.05)}>de que «ahora»</span> <b style={{color: ROJO, ...ve(Q.sea + 0.7)}}>sea ahora.</b></div>
+      <div style={{position: 'absolute', left: 60, top: 446, width: 880, height: 158, borderRadius: 34, background: pago > 0.5 ? '#16915F' : '#663ADA', transform: `scale(${(1 - toca * 0.05) * tw(t, 26.0, 26.3, 0, 1, E.back)})`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 28, fontFamily: SANS, fontWeight: 750, fontSize: 78, letterSpacing: -2.5, color: '#fff', boxShadow: '0 14px 26px rgba(50,28,90,.3)'}}>
+        {pago > 0 && <svg width={82} height={82} viewBox="0 0 24 24" style={{transform: `scale(${pago})`}}><circle cx={12} cy={12} r={12} fill="#fff" /><path d="M6.5 12.5 L10.5 16.5 L17.5 8.5" fill="none" stroke="#16915F" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>}{pago > 0 ? 'Pagado · 0:09' : 'Pagar $ 48.000'}</div>
+    </div>
+  );
+};
+
 // ---------------------------------------------------------------- la página
 const Pagina: React.FC<{t: number}> = ({t}) => {
   const tacha = tw(t, Q.no - 0.4, Q.no - 0.22, 0, 1, E.io), tacha2 = tw(t, Q.no - 0.2, Q.no - 0.04, 0, 1, E.io);
@@ -141,6 +159,7 @@ const Pagina: React.FC<{t: number}> = ({t}) => {
           {t >= Q.marzo && <div style={{position: 'absolute', left: 40, top: 214, fontFamily: LIBRO, fontWeight: 700, fontSize: 196, lineHeight: 1, letterSpacing: -7, color: ROJO, whiteSpace: 'nowrap', mixBlendMode: 'multiply', transformOrigin: '30% 60%', transform: `rotate(-3.5deg) scale(${1 + 0.9 * (1 - tw(t, Q.marzo, Q.marzo + 0.1, 0, 1, E.in))})`}}>a marzo.</div>}
         </div>
       )}
+      <Link t={t} />
       <Mano t={t} sale={Q.tampoco + 0.2} pts={[[Q.min + 0.3, 80, 1660], [Q.min + 1.6, 545, 1615], [Q.tampoco - 0.08, 72, 1628], [Q.tampoco + 0.17, 552, 1568]]} />
       <Mano t={t} sale={Q.lunes - 0.02} pts={[[Q.tarde + 0.08, 90, 1810], [Q.tarde + 0.8, 455, 1775], [Q.lunes - 0.24, 76, 1776], [Q.lunes - 0.04, 512, 1716]]} />
       {/* papel, lomo y luz */}
@@ -180,6 +199,10 @@ const PLANOS: [number, C, C][] = [
   [Q.anio, [1130, 2078, 1.75, 4, 14], [1140, 2078, 1.95, 4, 14]],
   [Q.ant, [800, 2200, 1.75, -3, 14], [800, 2200, 1.8, -3, 14]],
   [Q.comp, [995, 2205, 1.3, 1, 10], [995, 2208, 1.36, 0, 8]],
+  [Q.ver - 0.12, [1062, 2560, 1.0, -2, 8], [1062, 2566, 1.05, -1, 7]],
+  [Q.link - 0.05, [1000, 2450, 1.42, 3, 14], [1010, 2455, 1.5, 2, 12]],
+  [26.85, [1062, 2590, 1.05, 1, 8], [1062, 2596, 1.1, 0, 7]],
+  [Q.sea - 0.05, [1062, 2720, 1.18, -3, 10], [1062, 2690, 1.12, -1, 7]],
 ];
 
 export const Diccionario: React.FC<{withAudio?: boolean; fondo?: number}> = ({withAudio = true, fondo}) => {
@@ -192,7 +215,7 @@ export const Diccionario: React.FC<{withAudio?: boolean; fondo?: number}> = ({wi
   const k = tw(t, PLANOS[i][0], b, 0, 1, E.out);
   const z = tw(t, Q.fin, Q.fin + 0.75, 0, 1, E.io);
   const c = PLANOS[i][1].map((v, j) => v + (PLANOS[i][2][j] - v) * k).map((v, j) => v + ([W / 2, H / 2 + 40, 0.395, -5, 0][j] - v) * z);
-  const tiem = [Q.no, Q.tira, Q.marzo].reduce((s, a) => t >= a ? s + Math.exp(-(t - a) * 11) * Math.sin((t - a) * 62) * 15 : s, 0);
+  const tiem = [Q.no, Q.tira, Q.marzo, Q.ver + 0.16].reduce((s, a) => t >= a ? s + Math.exp(-(t - a) * 11) * Math.sin((t - a) * 62) * 15 : s, 0);
   const cerca = Math.min(1, Math.max(0, (c[2] - 0.9) / 0.8)) * (1 - z);
   const pulso = (s: string) => (random(s + Math.floor(t * 8)) - 0.5) * 1.6;
   const logo = (a: number, d = 0.35) => tw(t, Q.logo + a, Q.logo + a + d, 0, 1, E.out);
@@ -222,10 +245,10 @@ export const Diccionario: React.FC<{withAudio?: boolean; fondo?: number}> = ({wi
             <svg viewBox="0 0 48 48" width={104} height={104} style={{overflow: 'visible'}}><g fill="none" strokeWidth={8} strokeLinejoin="round">{[ISO_A, ISO_B].map((d, j) => <path key={j} d={d} stroke={j ? '#382078' : '#663ADA'} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - tw(t, Q.logo + j * 0.12, Q.logo + 0.6 + j * 0.12, 0, 1, E.io)} />)}</g></svg>
             <span style={{fontFamily: SANS, fontWeight: 720, fontSize: 100, letterSpacing: -4}}>Ítera</span>
           </div>
-          <div style={{fontFamily: LIBRO, fontStyle: 'italic', fontSize: 62, marginTop: 8, opacity: logo(0.3)}}>Diccionario de mostrador</div>
+          <div style={{fontFamily: LIBRO, fontStyle: 'italic', fontSize: 62, marginTop: 8, opacity: logo(0.3)}}>Cobros con link, a medida</div>
         </div>
       )}
-      {withAudio && Object.entries(Q.voz).map(([id, a]) => <Sequence key={id} from={Math.round(a * fps)}><Audio src={staticFile(`locucion/diccionario/${id}.wav`)} /></Sequence>)}
+      {withAudio && Object.entries(Q.voz).map(([id, a]) => <Sequence key={id} from={Math.round(a * fps)}><Audio src={staticFile(`locucion/diccionario${id === 'd7' ? '2' : ''}/${id}.wav`)} /></Sequence>)}
       {withAudio && <Audio src={staticFile(`${D}/sonido.wav`)} volume={0.8} />}
     </AbsoluteFill>
   );

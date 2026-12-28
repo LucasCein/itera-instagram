@@ -1,4 +1,4 @@
-# «Ahora te lo paso» — Diccionario de mostrador · 7/1/2027 · técnica: tipografía · ritmo: humor con corte
+# «Ahora te lo paso» — Diccionario de mostrador · 8/1/2027 · técnica: tipografía · ritmo: humor con corte
 
 **El envío, en una frase.** Un almacenero al grupo de comerciantes: «el antónimo, JAJAJA».
 
@@ -16,4 +16,4 @@
 - La pausa antes de «a marzo» es el remate; el segundo remate es el antónimo: «comprobante adjunto».
 - Para volver a ver: las entradas de alrededor también son chistes de mostrador (alias, «¿algo más chico no tenés?», anotámelo).
 - Técnica: página impresa a cámara muy cercana, papel con fibra, tinta que se corre y foco corto. Referencia de energía tipográfica: Studio Dumbar.
-- Cierre: solo el logo. Nada de venta.
+- Cierre (28/12, pedido de Lucas de que el contenido también venda): una entrada más, «link de pago», pegada al pie. Se toca y el pago entra. El chiste termina en algo que hacemos.
