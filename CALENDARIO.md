@@ -4,7 +4,7 @@
 
 Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 por semana. Historias a las 9:00, 12:00, 19:00. Es una guía móvil: si aparece una idea mejor, se cambia.
 
-**Mezcla de publicaciones e historias:** atraccion 31 % (referencia 35) · necesidades 26 % (referencia 25) · autoridad 29 % (referencia 25) · venta 14 % (referencia 15)
+**Mezcla de publicaciones e historias:** atraccion 30 % (referencia 35) · necesidades 26 % (referencia 25) · autoridad 30 % (referencia 25) · venta 14 % (referencia 15)
 
 | Día | Reel | Publicación | Historias |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 p
 | mié 13-01 | **Lo sabe Raúl**<br>sistema: stock y ubicaciones · programado | **Un cuaderno, 4 decisiones**<br>carrusel, autoridad · programado<br>acompaña a 2027-01-12-reel |  |
 | jue 14-01 | **140 bolsas de cemento**<br>software: compras y gestión por obra · programado |  |  |
 | vie 15-01 | **Esta inmobiliaria no existe**<br>páginas con búsqueda y agenda de visitas · programado | **Se alquila, con todas las respuestas**<br>imagen, venta · aprobado<br>acompaña a 2027-01-15-reel |  |
-| sáb 16-01 | **Vendía zapatos que no tenía**<br>ecommerce: probar antes de invertir · programado |  |  |
+| sáb 16-01 | **Vendía zapatos que no tenía**<br>ecommerce: probar antes de invertir · programado | **La tienda que pregunta primero**<br>carrusel, autoridad · idea |  |
 | dom 17-01 | **Adentro del QR**<br>tiendas y cartas online · aprobado |  |  |
 | lun 18-01 | **El invento del cajón**<br>negocio: decidir a tiempo · aprobado | **Tu ficha de Google, renglón por renglón**<br>carrusel, necesidades · aprobado |  |
 | mar 19-01 | **El turno de las diez**<br>comunidad: clases y turnos · aprobado |  |  |

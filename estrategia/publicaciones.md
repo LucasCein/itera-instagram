@@ -32,8 +32,8 @@ Las historias reales llevan dos `fuentes`. No todo es urgencia ni «lo estás ha
 
 ## Proyectos reales
 
-- KHAM, Curnuta, Ceyba y Ceyba Interno (demo con datos ficticios) se capturan de sus páginas públicas. PulsePadel y Ozzi Socks están autorizados, pero falta
-  material de Lucas: no se usan hasta tenerlo.
+- KHAM, Curnuta, Ceyba, Ozzi Socks (www.ozzisocks.com) y Ceyba Interno (demo con datos ficticios) se capturan de sus páginas públicas. PulsePadel frena las
+  visitas automáticas: se mira con el Chrome de Lucas y se recorta la columna que muestra su cuenta. Primeras capturas en `/mnt/project-files/itera-reels/material/`.
 - Solo lo que se ve o lo que Lucas contó; sin resultados, cifras ni funciones inventadas, ni datos de clientes. Lo propio dice «de ejemplo».
 - Un proyecto da muchas piezas (una función, una decisión, el proceso), y la captura siempre entra en una idea.
 - El texto menciona una vez la cuenta del cliente (Lucas, 28/12): `@curnutacuadernos`, `@kham_mayorista`, `@somos.ceyba`. Etiquetar o invitar como coautor necesita otro permiso.
