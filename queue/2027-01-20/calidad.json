@@ -1,0 +1,15 @@
+{
+ "video": "1e8c98999bdcb221",
+ "aprobado": true,
+ "fecha": "2026-12-28 06:07",
+ "nota": "Visto por hojas dos veces; el cartel tapaba el calendario y se movió; voz 18,1 dB sobre la música; hotel de ejemplo",
+ "medidas": {
+  "duracion": 22.5,
+  "cuadros": 24.0,
+  "volumen": -16.4,
+  "pico": -1.0,
+  "cambiosArranque": 7
+ },
+ "errores": [],
+ "avisos": []
+}

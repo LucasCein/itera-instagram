@@ -1,0 +1,1 @@
+{"nombre": "traje", "script": "scripts/estudio/traje.py", "antes": ["python scripts/estudio/traje_tex.py"], "total": 509, "partes": 8, "w": 810, "h": 1440, "samples": 16}

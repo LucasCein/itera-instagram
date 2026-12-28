@@ -1,0 +1,15 @@
+{
+ "video": "fa430c736d1f7407",
+ "aprobado": true,
+ "fecha": "2026-12-28 06:07",
+ "nota": "Visto por hojas dos veces; tres textos cambiaron de lugar porque no se leían; voz 19,1 dB sobre la música",
+ "medidas": {
+  "duracion": 22.42,
+  "cuadros": 24.0,
+  "volumen": -15.5,
+  "pico": -1.3,
+  "cambiosArranque": 4
+ },
+ "errores": [],
+ "avisos": []
+}

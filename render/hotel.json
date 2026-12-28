@@ -1,0 +1,1 @@
+{"nombre": "hotel", "script": "scripts/estudio/hotel.py", "antes": ["python scripts/estudio/hotel_tex.py"], "total": 504, "partes": 8, "w": 810, "h": 1440, "samples": 16}

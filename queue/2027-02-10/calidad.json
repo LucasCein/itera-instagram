@@ -1,0 +1,17 @@
+{
+ "video": "94e55a43f123207f",
+ "aprobado": true,
+ "fecha": "2026-12-28 05:59",
+ "nota": "Visto por hojas; se corrigió una pantalla quieta de dos segundos y la fecha del precio; voz 18,1 dB sobre la música; restaurante marcado de ejemplo",
+ "medidas": {
+  "duracion": 21.58,
+  "cuadros": 24.0,
+  "volumen": -15.7,
+  "pico": -1.3,
+  "cambiosArranque": 2
+ },
+ "errores": [],
+ "avisos": [
+  "arranque quieto: 2 cambios en los primeros 3 s (buscar 3 o más, o que se sostenga por otra cosa)"
+ ]
+}
