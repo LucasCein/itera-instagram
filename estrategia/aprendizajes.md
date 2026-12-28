@@ -11,12 +11,13 @@ Si una apuesta falla, se escribe por qué creemos que falló y qué se cambia en
 
 | Código | Apuesta | Hasta ahora | Se prueba en |
 |---|---|---|---|
-| A1 | Mostrar qué pasa por dentro de algo que todos hacemos engancha más que hablar del servicio | Un caso muy a favor («Pagar») | 17/1 QR |
+| A1 | Mostrar qué pasa por dentro de algo que todos hacemos engancha más que hablar del servicio | Un caso muy a favor, en Instagram y en TikTok («Pagar») | 17/1 QR |
 | A2 | Alguien en una situación concreta desde el primer cuadro retiene mejor que presentar una web terminada | Señal a favor en varias piezas de diciembre; las webs mostradas a secas son las que más gente pierde | 29/12, 31/12, 19/1, 22/1 |
 | A3 | Un objeto que actúa como persona, sin explicarlo, frena el dedo | Sin datos | 20/1, 23/1, 28/1 |
 | A4 | Una lista útil para usar en una reunión consigue guardados | Sin datos; hoy casi nadie guarda | 21/1 |
 | A5 | Humor de familia o de socio consigue envíos («vos y tus inventos») | Sin datos; hoy casi nadie envía | 25/1 |
 | A6 | Una historia real con dos fuentes retiene hasta el final | Sin datos | 16/1, 18/1 |
+| A8 | Mostrar una tarea repetida que se resuelve engancha más que hablar de páginas web, sobre todo en TikTok | Señal a favor en cuatro videos de TikTok; en Instagram no se ve igual | 19/1, 22/1, 24/1 |
 | A7 | Mencionar al cliente en el texto suma alcance | Un caso a favor (bienvenida a Curnuta) | 28/12, 30/1 y las de Ozzi |
 
 ## Se usa

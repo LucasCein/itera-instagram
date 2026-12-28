@@ -19,6 +19,10 @@ y cuánta gente llega al final de cada secuencia. Las historias solo se pueden m
 | Seguidores y visitas al perfil | del día, de toda la cuenta | autoridad |
 | Consultas y ventas | las cuenta Lucas | autoridad, venta |
 
+**TikTok** (Lucas, 28/12/2026: «Toma en cuenta también los datos de acá»). Los domingos se miran las vistas de cada video en `tiktok.com/@itera.consultora` desde el Chrome de Lucas
+(el sitio no permite lectores automáticos, así que no se baja con scripts) y se agrega una columna a `/mnt/project-files/metricas/tiktok.md`. Se compara cada video contra la mediana de su
+propia red: lo que anda en las dos pesa más que lo que anda en una. Si el Chrome no está conectado, «sin dato».
+
 **Límites.** Instagram no entrega por Reel el alcance en no seguidores, la curva de retención ni los seguidores ganados: el primero y el último se
 miran por día y para toda la cuenta. Las consultas no se pueden contar solas. Lo que falta se escribe «sin dato»; no se estima.
 
@@ -50,6 +54,8 @@ Vale para la mezcla editorial, los lenguajes y la parte de experimentos, en Reel
 
 ## Decisiones tomadas con datos
 
+- 28/12/2026, primera lectura de TikTok: ahí rinden más los que muestran trabajo repetido (planillas, Excel, turnos, un pedido que se arma solo de madrugada) y menos los que hablan de
+  páginas web. «Pagar», «Hecha a mano» y «No puedo atender» andan bien en las dos redes. Es una señal: se prueba como apuesta A8, sin mover la mezcla todavía.
 - 26/12/2026: publicaciones a las 19:00 e historias en tres horarios, por criterio; se revisa con datos a fin de enero.
 - 26/12/2026: porcentajes iniciales pedidos por Lucas. Todavía no hay datos propios suficientes.
 - 27/12/2026, primer análisis semanal (capturas que pasó Lucas, todo orgánico): los Reels de estudio juntan bastante más vistas que los de plantilla y que las
