@@ -4,7 +4,7 @@
     "porDia": 1,
     "horario": "12:00",
     "vigenciaDesde": "2027-01-12",
-    "pilares": {"entretenimiento": 35, "demostracion": 25, "educacion": 20, "emocional": 10, "venta": 10},
+    "categorias": {"atraccion": 35, "necesidades": 25, "autoridad": 25, "venta": 15},
     "margenAviso": 7,
     "margenError": 12,
     "series": ["Dos negocios, dos destinos", "Si este negocio fuera nuestro", "Cosas que solo entiende un emprendedor", "La venta que nunca ocurrió", "Detrás de cada negocio", "La tecnología que no estás aprovechando", "Hecho por Ítera"],
@@ -12,10 +12,25 @@
     "formatos": ["clasico", "historia", "comparacion", "humor", "desafio", "transformacion", "emocional", "cliente", "marca", "futuro", "personajes"],
     "cierres": ["logo", "pregunta", "guardar", "compartir", "seguir", "consulta", "solucion", "ninguno"],
     "tiposGancho": ["situacion", "contraste", "misterio", "pregunta", "accion", "afirmacion", "objeto"],
-    "puntaje": {"gancho": 20, "retencion": 20, "relevancia": 20, "originalidad": 15, "compartible": 15, "audiovisual": 10},
+    "puntaje": {"gancho": 15, "retencion": 20, "comercial": 20, "originalidad": 15, "crecimiento": 15, "audiovisual": 15},
     "puntajeMinimo": 70,
-    "minimos": {"gancho": 16, "retencion": 16},
+    "ajustePorCategoria": {"venta": 4, "autoridad": 2},
+    "minimos": {"gancho": 12, "retencion": 16, "comercial": 11, "audiovisual": 11},
+    "objetivos": ["alcance", "seguidores", "compartidos", "identificacion", "educacion", "autoridad", "perfil", "demanda", "conversion"],
     "duracion": {"min": 8, "max": 60}
+  },
+  "memoria": {
+    "_leer": "Memoria editorial de los tres formatos. Una sola lista de problemas: si falta uno, se suma acá.",
+    "dias": 60,
+    "mismoProblema": {"separacion": 21, "maximo": 3},
+    "mismoRubro": {"separacion": 4, "maximo30": 4},
+    "rubrosMinimos30": 12,
+    "emocionesMinimas14": 6,
+    "parecido": 0.5,
+    "problemas": ["mensajes-sin-responder", "sin-presencia-web", "web-que-no-convence", "no-aparece-en-google", "dominio-y-claves", "sin-copia-de-seguridad", "compra-trabada", "carrito-abandonado", "precio-escondido", "precio-mayorista", "producto-personalizado", "stock-desconocido", "stock-irreal", "todo-lo-sabe-uno", "papeles-perdidos", "gasto-sin-rastro", "datos-duplicados", "planilla-al-limite", "cobro-pendiente", "cuotas-y-socios", "turnos-y-ausencias", "pedidos-desordenados", "pedidos-anticipados", "comandas", "filas-y-esperas", "cliente-sin-novedades", "clientes-que-no-vuelven", "margen-desconocido", "demasiados-productos", "historia-sin-registro", "sin-descanso", "crecer-sin-orden", "validar-una-idea", "elegir-proveedor-tecnologico", "costo-de-un-sistema", "sistema-generico", "reparto-y-rutas", "visitas-y-agenda", "reservas-directas", "presupuestos-lentos", "varias-sucursales", "tecnologia-desaprovechada", "experiencia-del-cliente", "decisiones-sin-datos", "ninguno"],
+    "gastados": ["mensajes-sin-responder", "sin-presencia-web", "sin-descanso"],
+    "rubros": ["general", "restaurante", "cafeteria", "panaderia", "heladeria", "kiosco-almacen", "indumentaria", "calzado", "ecommerce", "distribuidora", "mayorista", "construccion", "ferreteria", "inmobiliaria", "salud", "veterinaria", "peluqueria", "barberia", "estetica", "gimnasio", "club", "hotel", "turismo", "taller", "logistica", "profesional", "startup", "servicios", "industria", "libreria", "dietetica", "educacion", "oficios", "transporte", "artesanal"],
+    "emociones": ["curiosidad", "suspenso", "humor", "sorpresa", "empatia", "inspiracion", "admiracion", "identificacion", "reflexion", "debate", "intriga", "satisfaccion"]
   },
   "calidad": {
     "ancho": 1080, "alto": 1920, "cambiosArranque": 3,
@@ -29,7 +44,7 @@
   },
   "metricas": {"cortesHoras": [24, 72, 168], "minimoPorGrupo": 5},
   "contenido": {
-    "_leer": "Mezcla de publicaciones e historias juntas (Lucas, 26/12/2026, 08:11). Los Reels tienen la suya en reels.pilares.",
+    "_leer": "Mezcla de publicaciones e historias juntas (Lucas, 26/12/2026, 08:11). Los Reels tienen la suya en reels.categorias.",
     "mezcla": {"tecnologia": 35, "educacion": 25, "humor": 20, "venta": 15, "emocional": 5},
     "margenAviso": 7,
     "margenError": 14
