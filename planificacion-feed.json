@@ -2,37 +2,6 @@
  "_leer": "Publicaciones del feed sin publicar (carruseles e imágenes, 19:00) y, en \"reserva\", las que compiten por entrar: node scripts/contenido/revisar-feed.mjs --ideas las ordena. \"categoria\" usa las cuatro de config.json → contenido. \"problema\", \"rubro\" y \"emocion\" salen de config.json → memoria. \"espera\" = no se aprueba ni sale hasta el OK de Lucas. Al aprobar una (revisar-feed.mjs DIA --aprobar) pasa sola a historial-contenidos.json. Las historias se planifican en historias/DIA.json. Reglas: estrategia/publicaciones.md.",
  "plan": [
   {
-   "fecha": "2027-01-11",
-   "turno": "carrusel",
-   "titulo": "El chicle que estrenó todas las cajas",
-   "categoria": "atraccion",
-   "rubro": "kiosco-almacen",
-   "problema": "historia-sin-registro",
-   "beneficio": "cada venta deja un dato",
-   "emocion": "sorpresa",
-   "narrativa": "historia real con vuelta al presente",
-   "objetivo": "compartidos",
-   "estilo": "gráfica de rayas",
-   "servicio": "comunidad: historias de tecnología en comercios",
-   "concepto": "La primera compra con código de barras, en 1974, fue un paquete de chicles. Las rayas del código se vuelven el dibujo de cada lámina y al final muestran qué queda anotado hoy en cada «bip»",
-   "gancho": "Un paquete de chicles hizo el primer bip",
-   "cta": "mandáselo al que atiende la caja",
-   "puntaje": {
-    "gancho": 13,
-    "retencion": 16,
-    "comercial": 13,
-    "originalidad": 13,
-    "crecimiento": 13,
-    "audiovisual": 14
-   },
-   "estado": "aprobado",
-   "distinto": "El Reel del 4/1 habla de la primera venta de un local; esta, de cómo una venta empezó a dejar datos",
-   "fuentes": [
-    "https://www.smithsonianmag.com/innovation/history-bar-code-180956704/",
-    "https://www.gs1.org/articles/marsh-holds-place-honor-history-gs1-barcode"
-   ]
-  },
-  {
    "fecha": "2027-01-15",
    "turno": "imagen",
    "titulo": "Se alquila, con todas las respuestas",
@@ -57,7 +26,9 @@
     "audiovisual": 14
    },
    "estado": "aprobado",
-   "relacion": "2027-01-15-reel"
+   "relacion": "2027-01-15-reel",
+   "lenguaje": "surrealista",
+   "prueba": "si una metáfora en una sola imagen alcanza a más gente que un carrusel de venta"
   },
   {
    "fecha": "2027-01-18",
@@ -83,7 +54,8 @@
     "crecimiento": 11,
     "audiovisual": 12
    },
-   "estado": "aprobado"
+   "estado": "aprobado",
+   "lenguaje": "mixed-media"
   },
   {
    "fecha": "2027-01-20",
@@ -110,7 +82,8 @@
     "audiovisual": 15
    },
    "estado": "aprobado",
-   "distinto": "La de Ceyba explicaba una página real; esta muestra que el mismo negocio puede hablarle a tres compradores"
+   "distinto": "La de Ceyba explicaba una página real; esta muestra que el mismo negocio puede hablarle a tres compradores",
+   "lenguaje": "motion-tecnologico"
   },
   {
    "fecha": "2027-01-22",
@@ -137,7 +110,8 @@
     "audiovisual": 12
    },
    "estado": "aprobado",
-   "relacion": "2027-01-22-reel"
+   "relacion": "2027-01-22-reel",
+   "lenguaje": "mixed-media"
   },
   {
    "fecha": "2027-01-23",
@@ -163,7 +137,8 @@
     "crecimiento": 15,
     "audiovisual": 12
    },
-   "estado": "aprobado"
+   "estado": "aprobado",
+   "lenguaje": "collage-documental"
   },
   {
    "fecha": "2027-01-25",
@@ -189,7 +164,8 @@
     "crecimiento": 12,
     "audiovisual": 13
    },
-   "estado": "aprobado"
+   "estado": "aprobado",
+   "lenguaje": "cinematografico"
   },
   {
    "fecha": "2027-01-27",
@@ -204,7 +180,7 @@
    "objetivo": "autoridad",
    "estilo": "museo",
    "servicio": "software: del cuaderno al sistema",
-   "concepto": "Una sala de museo donde cada objeto jubilado (la birome atada, el talonario, el cuaderno de la caja) tiene al lado la pantalla que hoy hace su trabajo",
+   "concepto": "Una sala de museo en miniatura: vitrinas con los objetos jubilados del mostrador (la birome atada, el talonario, el cuaderno de la caja) y, al lado de cada uno, la pantalla que hoy hace su trabajo",
    "gancho": "Pieza única. Año 2026",
    "cta": "¿qué pondrías en la vitrina?",
    "puntaje": {
@@ -215,7 +191,9 @@
     "crecimiento": 12,
     "audiovisual": 14
    },
-   "estado": "aprobado"
+   "estado": "aprobado",
+   "lenguaje": "miniatura-3d",
+   "prueba": "si una maqueta 3D consigue más guardados que una captura"
   }
  ],
  "reserva": [
@@ -242,7 +220,8 @@
     "crecimiento": 10,
     "audiovisual": 14
    },
-   "nota": "PulsePadel bloquea las visitas automáticas: hacen falta capturas o una grabación de Lucas."
+   "nota": "PulsePadel bloquea las visitas automáticas: hacen falta capturas o una grabación de Lucas.",
+   "lenguaje": "motion-tecnologico"
   },
   {
    "turno": "carrusel",
@@ -267,7 +246,8 @@
     "crecimiento": 12,
     "audiovisual": 13
    },
-   "nota": "Cerca del Reel del 15/1 y de «Un cuaderno, 4 decisiones»: esperar a febrero."
+   "nota": "Cerca del Reel del 15/1 y de «Un cuaderno, 4 decisiones»: esperar a febrero.",
+   "lenguaje": "mixed-media"
   },
   {
    "turno": "carrusel",
@@ -291,7 +271,8 @@
     "originalidad": 13,
     "crecimiento": 10,
     "audiovisual": 14
-   }
+   },
+   "lenguaje": "surrealista"
   },
   {
    "turno": "imagen",
@@ -316,7 +297,8 @@
     "crecimiento": 13,
     "audiovisual": 12
    },
-   "nota": "Sacada del 15/1 el 28/12: el mismo mensaje (contestar tarde) ya está en «El cliente fantasma» y en los Reels del 26/12 y 21/1."
+   "nota": "Sacada del 15/1 el 28/12: el mismo mensaje (contestar tarde) ya está en «El cliente fantasma» y en los Reels del 26/12 y 21/1.",
+   "lenguaje": "mixed-media"
   },
   {
    "turno": "carrusel",
@@ -341,7 +323,8 @@
     "crecimiento": 13,
     "audiovisual": 13
    },
-   "nota": "Cerca del Reel «Mesa cuatro» (5/1): dejar pasar 30 días."
+   "nota": "Cerca del Reel «Mesa cuatro» (5/1): dejar pasar 30 días.",
+   "lenguaje": "mixed-media"
   },
   {
    "turno": "carrusel",
@@ -366,7 +349,8 @@
     "crecimiento": 10,
     "audiovisual": 11
    },
-   "nota": "Sacada del 18/1: es la misma idea que el Reel «Las cinco preguntas que deberías hacernos» (21/1)."
+   "nota": "Sacada del 18/1: es la misma idea que el Reel «Las cinco preguntas que deberías hacernos» (21/1).",
+   "lenguaje": "otro"
   }
  ]
 }

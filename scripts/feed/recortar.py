@@ -3,7 +3,7 @@ Fotos con licencia Pexels: se bajan acá y no se commitean. Modelo libre IS-Net 
 
   pip install onnxruntime pillow numpy
   python3 scripts/feed/recortar.py SALIDA/ nombre=ID[:x0,y0,x1,y1] ...     (recuadro en fracciones de la foto)
-  SIN_PAPEL=1 → recorte limpio, sin filo."""
+  SIN_PAPEL=1 → recorte limpio, sin filo. UNA_PIEZA=1 → borra los pedacitos sueltos y deja solo lo que hay en el centro."""
 import io
 import os
 import sys
@@ -11,7 +11,7 @@ import urllib.request
 
 import numpy as np
 import onnxruntime as ort
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 MODELO = os.path.expanduser('~/.cache/isnet-general-use.onnx')
 URL = 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx'
@@ -58,6 +58,12 @@ for p in pedidos:
         fin = Image.new('RGB', lienzo.size, (252, 249, 242))
         fin.paste(im, (b, b), ImageChops.darker(m, m))
         fin.putalpha(papel)
+    if os.environ.get('UNA_PIEZA'):
+        al = fin.getchannel('A')
+        ch = al.point(lambda v: 255 if v > 40 else 0).resize((al.width // 4, al.height // 4), Image.NEAREST)
+        caja_ = ch.getbbox()
+        ImageDraw.floodfill(ch, ((caja_[0] + caja_[2]) // 2, (caja_[1] + caja_[3]) // 2), 128)
+        fin.putalpha(Image.composite(al, Image.new('L', al.size), ch.point(lambda v: 255 if v == 128 else 0).resize(al.size, Image.NEAREST)))
     fin = fin.crop(fin.getbbox())
     fin.save(os.path.join(salida, nombre + '.png'))
     print(nombre, fin.size)

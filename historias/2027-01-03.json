@@ -8,7 +8,8 @@
   "estilo": "grabacion",
   "objetivo": "mostrar una función de un proyecto real",
   "video": true,
-  "participa": true
+  "participa": true,
+  "lenguaje": "motion-tecnologico"
  },
  "h2": {
   "cuando": "12:00",
@@ -18,6 +19,7 @@
   "titulo": "Misma heladería, dos diseños",
   "estilo": "comparacion",
   "objetivo": "respuestas",
-  "participa": true
+  "participa": true,
+  "lenguaje": "motion-tecnologico"
  }
 }

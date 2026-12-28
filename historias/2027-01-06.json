@@ -9,7 +9,8 @@
   "objetivo": "respuestas",
   "concepto": "Tres pedidos tachados y uno que queda: «que no se corte la luz un sábado»",
   "participa": true,
-  "relacion": "2027-01-06-reel"
+  "relacion": "2027-01-06-reel",
+  "lenguaje": "mixed-media"
  },
  "h2": {
   "cuando": "12:00",
@@ -20,7 +21,9 @@
   "estilo": "grabacion",
   "objetivo": "demostrar",
   "concepto": "Recorrido por el demo de Ceyba Interno, con datos ficticios",
-  "video": true
+  "video": true,
+  "lenguaje": "motion-tecnologico",
+  "prueba": "si guiar la lectura de una grabación retiene más que la grabación sola"
  },
  "h3": {
   "cuando": "19:00",
@@ -32,6 +35,7 @@
   "objetivo": "visitas al perfil",
   "concepto": "La respuesta suele ser una persona de vacaciones; lleva al carrusel",
   "relacion": "2027-01-06-carrusel",
-  "participa": true
+  "participa": true,
+  "lenguaje": "mixed-media"
  }
 }
