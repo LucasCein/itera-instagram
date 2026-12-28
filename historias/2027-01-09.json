@@ -9,7 +9,9 @@
   "objetivo": "compartir",
   "concepto": "Traducciones: «estamos mirando» = nadie abrió la carta",
   "relacion": "2027-01-09-reel",
-  "participa": true
+  "participa": true,
+  "lenguaje": "mixed-media",
+  "prueba": "si el humor de un rubro se comparte más que el humor general"
  },
  "h2": {
   "cuando": "19:00",
@@ -20,6 +22,7 @@
   "estilo": "grabacion",
   "objetivo": "mostrar una función real",
   "concepto": "En la tienda de Curnuta se sube una foto y el cuaderno aparece armado",
-  "video": true
+  "video": true,
+  "lenguaje": "motion-tecnologico"
  }
 }

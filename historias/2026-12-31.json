@@ -7,7 +7,8 @@
   "titulo": "Resumen 2026",
   "estilo": "ticket",
   "objetivo": "compartir",
-  "participa": true
+  "participa": true,
+  "lenguaje": "mixed-media"
  },
  "h3": {
   "cuando": "19:00",
@@ -16,6 +17,7 @@
   "rubro": "general",
   "titulo": "Cerrá temprano hoy",
   "estilo": "foto",
-  "objetivo": "cercanía"
+  "objetivo": "cercanía",
+  "lenguaje": "cinematografico"
  }
 }

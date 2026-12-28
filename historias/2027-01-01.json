@@ -7,7 +7,8 @@
   "titulo": "Tres cosas espantan clientes",
   "estilo": "juego",
   "objetivo": "que jueguen y sigan a la próxima",
-  "secuencia": "Los tres errores"
+  "secuencia": "Los tres errores",
+  "lenguaje": "motion-tecnologico"
  },
  "h2": {
   "cuando": "19:00",
@@ -17,7 +18,8 @@
   "titulo": "Acá están",
   "estilo": "juego",
   "objetivo": "que miren su página con otros ojos",
-  "secuencia": "Los tres errores"
+  "secuencia": "Los tres errores",
+  "lenguaje": "motion-tecnologico"
  },
  "h3": {
   "cuando": "19:00",
@@ -28,6 +30,7 @@
   "estilo": "diseño digital",
   "objetivo": "consultas",
   "secuencia": "Los tres errores",
-  "cta": "¿armamos la tuya?"
+  "cta": "¿armamos la tuya?",
+  "lenguaje": "motion-tecnologico"
  }
 }

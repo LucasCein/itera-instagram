@@ -7,7 +7,8 @@
   "titulo": "Lunes: ¿qué abrís primero?",
   "estilo": "natural",
   "objetivo": "respuestas",
-  "participa": true
+  "participa": true,
+  "lenguaje": "otro"
  },
  "h2": {
   "cuando": "12:00",
@@ -17,7 +18,8 @@
   "titulo": "La tienda de KHAM en la mano",
   "estilo": "captura",
   "objetivo": "mostrar trabajo",
-  "relacion": "2026-12-28-reel"
+  "relacion": "2026-12-28-reel",
+  "lenguaje": "motion-tecnologico"
  },
  "h3": {
   "cuando": "19:00",
@@ -27,7 +29,8 @@
   "titulo": "Entró alguien a tu negocio",
   "estilo": "collage",
   "objetivo": "visitas al perfil",
-  "relacion": "2026-12-28-carrusel"
+  "relacion": "2026-12-28-carrusel",
+  "lenguaje": "mixed-media"
  },
  "h4": {
   "cuando": "21:00",
@@ -38,6 +41,7 @@
   "estilo": "ilustracion",
   "objetivo": "votos",
   "sticker": "Encuesta, abajo del «¿Qué hacés?». Opciones: «Le contesto ya» y «Mañana a primera hora».",
-  "participa": true
+  "participa": true,
+  "lenguaje": "mixed-media"
  }
 }

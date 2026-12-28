@@ -17,6 +17,7 @@ const hoy = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Argentina/Bueno
 const mas = (f, n) => new Date(Date.parse(f) + n * 864e5).toISOString().slice(0, 10);
 const HIST = 'historial-contenidos.json', PLAN = 'planificacion-feed.json';
 const historial = leer(HIST), planFeed = leer(PLAN);
+const lenguajes = Object.keys(cfg.lenguajes ?? {});
 const FEED = ['imagen', 'carrusel'];
 
 const medidas = (f) => {
@@ -113,10 +114,10 @@ const fechas = readdirSync(raiz + 'historias').filter((f) => /^\d{4}-\d\d-\d\d\.
 const todasHistorias = fechas.flatMap((dia) => Object.entries(leer(`historias/${dia}.json`)).map(([k, h]) => ({...h, id: `${dia}-${k.replace('h', 'historia')}`, dia, orden: parseInt(h.cuando, 10)}))).sort((a, b) => a.dia.localeCompare(b.dia) || a.orden - b.orden || a.id.localeCompare(b.id));
 
 const deLista = (p, quien) => {
-  for (const [k, lista] of [['problema', mem.problemas], ['rubro', mem.rubros], ['emocion', mem.emociones]]) if (p[k] && !lista.includes(p[k])) errores.push(`${quien}: ${k} «${p[k]}» no está en config.json → memoria`);
+  for (const [k, lista] of [['problema', mem.problemas], ['rubro', mem.rubros], ['emocion', mem.emociones], ['lenguaje', lenguajes]]) if (p[k] && lista.length && !lista.includes(p[k])) errores.push(`${quien}: ${k} «${p[k]}» no está en las listas de config.json`);
 };
 for (const p of planFeed.plan) {
-  for (const k of ['fecha', 'turno', 'titulo', 'categoria', 'rubro', 'problema', 'beneficio', 'emocion', 'narrativa', 'estilo', 'servicio', 'objetivo', 'concepto', 'gancho', 'cta', 'puntaje']) if (!p[k]) errores.push(`«${p.titulo ?? p.fecha}»: falta «${k}»`);
+  for (const k of ['fecha', 'turno', 'titulo', 'categoria', 'rubro', 'problema', 'emocion', 'estilo', 'lenguaje', 'objetivo', 'concepto', 'gancho', 'puntaje']) if (!p[k]) errores.push(`«${p.titulo ?? p.fecha}»: falta «${k}»`);
   if (!FEED.includes(p.turno)) errores.push(`«${p.titulo}»: turno ${p.turno}`);
   deLista(p, `«${p.titulo}»`);
   if (!cfg.objetivos.includes(p.objetivo)) errores.push(`«${p.titulo}»: objetivo «${p.objetivo}» (uno solo: ${cfg.objetivos.join(', ')})`);
@@ -132,7 +133,7 @@ nuevas.forEach((p, i) => {
   const antes = nuevas.slice(Math.max(0, i - 20), i);
   const a = antes.at(-1);
   if (a && a.fecha === p.fecha) errores.push(`${p.fecha}: dos publicaciones el mismo día`);
-  if (a && !p.festiva && !a.festiva && a.categoria === p.categoria && (a.emocion === p.emocion || (antes.at(-2)?.categoria === p.categoria && !antes.at(-2).festiva))) errores.push(`«${a.titulo}» y «${p.titulo}»: seguidas de «${p.categoria}» con la misma emoción, o tres al hilo`);
+  if (a && !p.festiva && !a.festiva && a.categoria === p.categoria && (a.emocion === p.emocion || (antes.at(-2)?.categoria === p.categoria && !antes.at(-2).festiva))) avisos.push(`«${a.titulo}» y «${p.titulo}»: seguidas de «${p.categoria}» con la misma emoción, o tres al hilo`);
   if (a?.rubro === p.rubro && p.rubro !== 'general') avisos.push(`«${a.titulo}» y «${p.titulo}»: mismo rubro seguido (${p.rubro})`);
   // Memoria de 60 días. Contra otra publicación es error; contra un Reel, aviso, salvo que lo acompañe (relacion).
   if (p.fecha >= hoy) {
@@ -142,6 +143,7 @@ nuevas.forEach((p, i) => {
   if (a && a.estilo === p.estilo) errores.push(`«${a.titulo}» y «${p.titulo}»: mismo estilo seguido (${p.estilo})`);
   for (const b of antes) if (parecido(b.concepto + ' ' + b.gancho, p.concepto + ' ' + p.gancho) > 0.5) errores.push(`«${p.titulo}» se parece a «${b.titulo}»`);
   if (a?.cta && a.cta === p.cta) avisos.push(`«${a.titulo}» y «${p.titulo}» cierran igual`);
+  if (p.lenguaje && antes.length > 1 && antes.slice(-2).every((b) => b.lenguaje === p.lenguaje)) avisos.push(`«${p.titulo}»: tercera seguida en «${p.lenguaje}»`);
   // Con los Reels de la semana: se complementan (relacion) o hablan de otra cosa.
   for (const r of reels.filter((x) => Math.abs(Date.parse(x.fecha) - Date.parse(p.fecha)) <= 4 * 864e5)) {
     if (p.relacion !== (r.id ?? `${r.fecha}-reel`) && parecido(r.concepto + ' ' + r.gancho, p.concepto + ' ' + p.gancho) > 0.45) avisos.push(`«${p.titulo}» se parece al Reel «${r.titulo}» del ${r.fecha}: cambiarla o anotar la relación`);
@@ -155,8 +157,8 @@ const pct = (lista, k) => Math.round(100 * lista.filter((p) => p.categoria === k
 for (const p of juntas) if (!(p.categoria in C.mezcla)) errores.push(`«${p.titulo}»: categoría «${p.categoria}» (van: ${Object.keys(C.mezcla).join(', ')})`);
 const lineaMezcla = Object.entries(C.mezcla).map(([k, m]) => {
   const v = pct(juntas, k);
-  if (juntas.length >= 20 && Math.abs(v - m) > C.margenAviso) (Math.abs(v - m) > C.margenError ? errores : avisos).push(`Mezcla: ${k} ${v} % (objetivo ${m} %)`);
-  return `${k} ${v} % (objetivo ${m})`;
+  if (juntas.length >= 20 && Math.abs(v - m) > C.margenAviso) avisos.push(`Mezcla: ${k} ${v} % (referencia ${m} %)`);
+  return `${k} ${v} % (referencia ${m})`;
 }).join(' · ');
 conFicha.forEach((h, i) => {
   deLista(h, h.id);
@@ -171,6 +173,9 @@ for (const pr of new Set(conFicha.map((h) => h.problema).filter((x) => x && x !=
   if (d.length > 3) avisos.push(`Historias: «${pr}» aparece en ${d.length} días (${d.join(', ')})`);
 }
 for (const h of conFicha) if (h.dia >= hoy && h.dia <= mas(hoy, 2) && !h.sticker && !existsSync(`${raiz}queue/${h.dia}/historia${h.id.match(/\d+$/)[0]}.${h.video ? 'mp4' : 'jpg'}`)) avisos.push(`${h.id}: tiene ficha y falta el archivo`);
+// Exploración: sin piezas de prueba, las métricas solo pueden repetir lo que ya hacemos (config.contenido.pruebas).
+const vienen = juntas.filter((p) => (p.fecha ?? p.dia) >= hoy), pruebas = Math.round(100 * vienen.filter((p) => p.prueba).length / Math.max(1, vienen.length));
+if (vienen.length >= 20 && pruebas < C.pruebas / 2) avisos.push(`Pruebas: ${pruebas} % de lo que viene (referencia ${C.pruebas} %)`);
 // Cadencia de lo que viene
 for (let i = 0; i < 4; i++) {
   const [a, b] = [mas(hoy, i * 7), mas(hoy, i * 7 + 6)];

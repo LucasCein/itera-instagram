@@ -9,7 +9,8 @@
   "objetivo": "respuestas",
   "concepto": "Tres definiciones posibles; se vota con una letra",
   "participa": true,
-  "relacion": "2027-01-08-reel"
+  "relacion": "2027-01-08-reel",
+  "lenguaje": "otro"
  },
  "h2": {
   "cuando": "12:00",
@@ -19,7 +20,8 @@
   "titulo": "Tres palabras y una foto",
   "estilo": "captura",
   "objetivo": "mostrar una decisión de diseño",
-  "concepto": "Por qué la web de Ceyba arranca con «Hacemos que avance»"
+  "concepto": "Por qué la web de Ceyba arranca con «Hacemos que avance»",
+  "lenguaje": "motion-tecnologico"
  },
  "h3": {
   "cuando": "19:00",
@@ -30,6 +32,7 @@
   "estilo": "foto-3d",
   "objetivo": "visitas al perfil",
   "concepto": "La puerta de cerca; el remate está en la publicación",
-  "relacion": "2027-01-08-imagen"
+  "relacion": "2027-01-08-imagen",
+  "lenguaje": "surrealista"
  }
 }
