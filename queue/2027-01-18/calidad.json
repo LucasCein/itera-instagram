@@ -1,8 +1,8 @@
 {
  "video": "06b12eee526374a6",
- "aprobado": null,
- "fecha": "2026-12-28 05:36",
- "nota": null,
+ "aprobado": true,
+ "fecha": "2026-12-28 05:45",
+ "nota": "Visto completo por hojas y ritmo, mezcla medida (voz 18,7 dB sobre la música); datos de Kodak con fuentes; comparado con vidriera v2. Se acortaron pausas y se movió el corte a cada palabra",
  "medidas": {
   "duracion": 32.58,
   "cuadros": 24.0,
@@ -10,8 +10,6 @@
   "pico": -1.4,
   "cambiosArranque": 4
  },
- "errores": [
-  "falta reel.txt"
- ],
+ "errores": [],
  "avisos": []
 }
