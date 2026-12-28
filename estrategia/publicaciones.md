@@ -36,7 +36,8 @@ Las historias reales llevan dos `fuentes`. No todo es urgencia ni «lo estás ha
   visitas automáticas: se mira con el Chrome de Lucas y se recorta la columna que muestra su cuenta. Primeras capturas en `/mnt/project-files/itera-reels/material/`.
 - Solo lo que se ve o lo que Lucas contó; sin resultados, cifras ni funciones inventadas, ni datos de clientes. Lo propio dice «de ejemplo».
 - Un proyecto da muchas piezas (una función, una decisión, el proceso), y la captura siempre entra en una idea.
-- El texto menciona una vez la cuenta del cliente (Lucas, 28/12): `@curnutacuadernos`, `@kham_mayorista`, `@somos.ceyba`. Etiquetar o invitar como coautor necesita otro permiso.
+- El texto menciona una vez la cuenta del cliente (Lucas, 28/12): `@curnutacuadernos`, `@kham_mayorista`, `@somos.ceyba`, `@ozzisocks`. Etiquetar en la imagen, solo con el OK
+  de Lucas para esa pieza (lo dio para la bienvenida a Ozzi): va en `queue/DIA/etiquetas.json`. Invitar como coautor necesita otro permiso.
 
 ## Diseño
 

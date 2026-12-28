@@ -29,5 +29,6 @@ export const historias = (dia) => {
 export const aprobada = (dia, ...lista) => {
   const f = `${raiz}queue/${dia}/revision-feed.json`;
   const r = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')).aprobadas ?? {} : {};
-  return lista.every((x) => existsSync(`${raiz}queue/${dia}/${x}`) && r[x] === huella(dia, x));
+  const etiquetas = lista.includes('post.txt') && existsSync(`${raiz}queue/${dia}/etiquetas.json`) ? ['etiquetas.json'] : []; // a quién se etiqueta también se revisa
+  return [...lista, ...etiquetas].every((x) => existsSync(`${raiz}queue/${dia}/${x}`) && r[x] === huella(dia, x));
 };

@@ -224,19 +224,19 @@
   },
   {
    "turno": "carrusel",
-   "titulo": "La tienda que pregunta primero",
-   "categoria": "autoridad",
+   "titulo": "La media que no te podés probar",
+   "categoria": "necesidades",
    "rubro": "indumentaria",
-   "problema": "experiencia-del-cliente",
-   "beneficio": "elegir sin dudar aunque nadie atienda",
+   "problema": "descripcion-que-no-vende",
+   "beneficio": "fotos que contestan las dudas de quien compra",
    "emocion": "curiosidad",
-   "narrativa": "recorrido de un proyecto",
-   "objetivo": "autoridad",
+   "narrativa": "enseñanza con un caso real",
+   "objetivo": "educacion",
    "estilo": "foto-producto",
    "servicio": "tienda online: Ozzi Socks",
-   "concepto": "Un buen vendedor pregunta antes de mostrar. Cada lámina es una media gigante con una de las tres preguntas reales de la tienda tejida en la caña, y al final aparece la pantalla con el par recomendado",
-   "gancho": "El mejor vendedor de medias te hace tres preguntas",
-   "cta": "mirá la tienda",
+   "concepto": "Por internet nadie toca la tela. Cada lámina es una foto real de la tienda de Ozzi y la duda que contesta: cómo es el puño, dónde agarra, cómo queda puesta",
+   "gancho": "Una media no se prueba por internet",
+   "cta": "guardalo para tu próxima sesión de fotos",
    "puntaje": {
     "gancho": 12,
     "retencion": 13,
@@ -245,10 +245,10 @@
     "crecimiento": 10,
     "audiovisual": 14
    },
-   "nota": "www.ozzisocks.com, «Encontrá tu OZZI ideal». Capturas en alta en /mnt/project-files/itera-reels/material/ozzi/. Mencionar @ozzisocks en el texto. El 15 % es de Ozzi: no mostrarlo como oferta de Ítera. Volver a capturar cuando saquen lo navideño.",
+   "nota": "Las tres preguntas de la tienda las muestra el Reel del 30/1: no repetirlas. Fotos de la galería de www.ozzisocks.com. Mencionar @ozzisocks en el texto; etiquetar solo con otro OK de Lucas.",
    "lenguaje": "mixed-media",
-   "fecha": "2027-01-30",
-   "distinto": "El fantasma invitaba al dueño a revisar su propio negocio; esta muestra una función real de una tienda que atiende sola, con tres preguntas"
+   "fecha": "2027-02-20",
+   "distinto": "La silla cambia el texto de una publicación; esta es solo de fotos: qué duda contesta cada una, con la galería real de una tienda"
   }
  ],
  "reserva": [
