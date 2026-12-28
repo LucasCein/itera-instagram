@@ -1,0 +1,49 @@
+{
+ "h1": {
+  "cuando": "12:00",
+  "categoria": "necesidades",
+  "problema": "carta difícil de leer",
+  "rubro": "restaurantes",
+  "titulo": "La carta en el celular",
+  "estilo": "grabacion",
+  "objetivo": "que se reconozcan en el problema",
+  "concepto": "Una carta en PDF de ejemplo: hay que agrandar, correr y volver",
+  "secuencia": "La carta",
+  "video": true
+ },
+ "h2": {
+  "cuando": "12:00",
+  "categoria": "autoridad",
+  "problema": "carta difícil de leer",
+  "rubro": "restaurantes",
+  "titulo": "La misma, hecha página",
+  "estilo": "diseño digital",
+  "objetivo": "demostrar",
+  "concepto": "La misma carta de ejemplo diseñada como página: foto, precio y sin sal a un toque",
+  "secuencia": "La carta"
+ },
+ "h3": {
+  "cuando": "12:00",
+  "categoria": "venta",
+  "problema": "carta difícil de leer",
+  "rubro": "restaurantes",
+  "titulo": "Si tenés un restaurante",
+  "estilo": "tipografia",
+  "objetivo": "consultas",
+  "concepto": "Invitación a mandar la carta actual y charlar cómo se vería",
+  "secuencia": "La carta",
+  "cta": "mandanos tu carta",
+  "participa": true
+ },
+ "h4": {
+  "cuando": "19:00",
+  "categoria": "atraccion",
+  "problema": "vida de mostrador",
+  "rubro": "restaurantes",
+  "titulo": "Lo que la mesa dice y lo que quiere decir",
+  "estilo": "humor",
+  "objetivo": "compartir",
+  "concepto": "Traducciones: «estamos mirando» = nadie abrió la carta",
+  "relacion": "2027-01-05-reel"
+ }
+}

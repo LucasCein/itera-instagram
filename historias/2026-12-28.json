@@ -1,7 +1,9 @@
 {
  "h1": {
   "cuando": "9:00",
-  "mezcla": "humor",
+  "categoria": "atraccion",
+  "problema": "vida de mostrador",
+  "rubro": "comercios minoristas",
   "titulo": "Lunes: ¿qué abrís primero?",
   "estilo": "natural",
   "objetivo": "respuestas",
@@ -9,7 +11,9 @@
  },
  "h2": {
   "cuando": "12:00",
-  "mezcla": "tecnologia",
+  "categoria": "autoridad",
+  "problema": "página que no se entiende",
+  "rubro": "mayoristas",
   "titulo": "La tienda de KHAM en la mano",
   "estilo": "captura",
   "objetivo": "mostrar trabajo",
@@ -17,7 +21,9 @@
  },
  "h3": {
   "cuando": "19:00",
-  "mezcla": "educacion",
+  "categoria": "necesidades",
+  "problema": "experiencia de compra",
+  "rubro": "comercios minoristas",
   "titulo": "Entró alguien a tu negocio",
   "estilo": "collage",
   "objetivo": "visitas al perfil",
@@ -25,7 +31,9 @@
  },
  "h4": {
   "cuando": "21:00",
-  "mezcla": "humor",
+  "categoria": "atraccion",
+  "problema": "respuesta tardía",
+  "rubro": "todos",
   "titulo": "Son las 23:40",
   "estilo": "ilustracion",
   "objetivo": "votos",

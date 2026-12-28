@@ -1,0 +1,37 @@
+{
+ "h1": {
+  "cuando": "9:00",
+  "categoria": "atraccion",
+  "problema": "vida de mostrador",
+  "rubro": "comercios minoristas",
+  "titulo": "La primera venta del año",
+  "estilo": "natural",
+  "objetivo": "respuestas",
+  "concepto": "Foto de una caja con el primer ticket: «¿Qué fue lo primero que vendiste este año?»",
+  "participa": true,
+  "relacion": "2027-01-04-reel"
+ },
+ "h2": {
+  "cuando": "12:00",
+  "categoria": "autoridad",
+  "problema": "encontrar entre mucho",
+  "rubro": "mayoristas",
+  "titulo": "Una gorra entre 1318",
+  "estilo": "grabacion",
+  "objetivo": "mostrar una función real",
+  "concepto": "Grabación del buscador de KHAM: se filtra por talle y color hasta dar con una",
+  "video": true
+ },
+ "h3": {
+  "cuando": "19:00",
+  "categoria": "atraccion",
+  "problema": "el cliente depende de que lo atiendan",
+  "rubro": "almacenes y comercios",
+  "titulo": "¿Qué tiene de raro esta foto?",
+  "estilo": "foto antigua",
+  "objetivo": "visitas al perfil",
+  "concepto": "La foto de 1917 sola, con la pregunta; la respuesta está en el carrusel",
+  "relacion": "2027-01-04-carrusel",
+  "participa": true
+ }
+}

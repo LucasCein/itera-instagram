@@ -865,20 +865,19 @@
    "fecha": "2026-12-28",
    "turno": "carrusel",
    "titulo": "El cliente fantasma",
-   "mezcla": "educacion",
    "estilo": "collage",
    "servicio": "diagnóstico: probar tu propio negocio",
-   "objetivo": "guardados",
+   "objetivo": "educacion",
    "concepto": "Un fantasma con bombín visita tu negocio y le toma cinco pruebas de diez minutos; cierra con el informe para completar",
    "gancho": "Hoy sos el cliente fantasma de tu propio negocio",
    "cta": "guardalo y hacelo hoy",
    "puntaje": {
-    "originalidad": 17,
-    "interes": 18,
-    "guardar": 19,
-    "visual": 17,
-    "marca": 8,
-    "comercial": 7
+    "gancho": 13,
+    "retencion": 17,
+    "comercial": 13,
+    "originalidad": 13,
+    "crecimiento": 13,
+    "audiovisual": 13
    },
    "estado": "programado",
    "id": "2026-12-28-carrusel",
@@ -894,7 +893,14 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
-   }
+   },
+   "categoria": "necesidades",
+   "rubro": "comercios minoristas",
+   "problema": "experiencia de compra",
+   "beneficio": "verte como te ve un cliente",
+   "emocion": "humor",
+   "narrativa": "prueba paso a paso",
+   "resultado": null
   },
   {
    "fecha": "2026-12-29",
@@ -1050,21 +1056,20 @@
    "fecha": "2026-12-30",
    "turno": "carrusel",
    "titulo": "Una constructora en seis pulgadas",
-   "mezcla": "tecnologia",
    "estilo": "plano",
    "servicio": "web: constructora",
-   "objetivo": "mostrar trabajo",
+   "objetivo": "autoridad",
    "concepto": "La web de Ceyba acotada como un plano de obra: qué decidimos en cada pantalla y por qué",
    "gancho": "Una constructora en seis pulgadas",
    "cta": "contanos en cuál falla la tuya",
    "relacion": "2026-12-30-reel",
    "puntaje": {
-    "originalidad": 16,
-    "interes": 14,
-    "guardar": 13,
-    "visual": 18,
-    "marca": 10,
-    "comercial": 9
+    "gancho": 11,
+    "retencion": 14,
+    "comercial": 15,
+    "originalidad": 12,
+    "crecimiento": 8,
+    "audiovisual": 14
    },
    "estado": "programado",
    "id": "2026-12-30-carrusel",
@@ -1080,7 +1085,14 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
-   }
+   },
+   "categoria": "autoridad",
+   "rubro": "constructoras",
+   "problema": "página que no se entiende",
+   "beneficio": "cada cliente encuentra su puerta",
+   "emocion": "admiración",
+   "narrativa": "recorrido de un proyecto",
+   "resultado": null
   },
   {
    "fecha": "2026-12-31",
@@ -1161,10 +1173,9 @@
    "fecha": "2026-12-31",
    "turno": "imagen",
    "titulo": "Chin chin",
-   "mezcla": "emocional",
    "estilo": "collage",
    "servicio": "fecha especial",
-   "objetivo": "cercanía",
+   "objetivo": "identificacion",
    "concepto": "Collage: brindis de fin de año entre objetos del negocio",
    "gancho": "Chin chin",
    "cta": "saludo",
@@ -1180,7 +1191,22 @@
     "fecha": "2026-12-26",
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
    },
-   "festiva": true
+   "festiva": true,
+   "categoria": "atraccion",
+   "rubro": "todos",
+   "problema": "fecha especial",
+   "beneficio": "reconocer el año",
+   "emocion": "empatía",
+   "narrativa": "saludo",
+   "puntaje": {
+    "gancho": 10,
+    "retencion": 12,
+    "comercial": 8,
+    "originalidad": 12,
+    "crecimiento": 12,
+    "audiovisual": 13
+   },
+   "resultado": null
   },
   {
    "fecha": "2027-01-01",
@@ -1261,7 +1287,6 @@
    "fecha": "2027-01-01",
    "turno": "imagen",
    "titulo": "Página 1 de 365",
-   "mezcla": "emocional",
    "estilo": "collage-papel",
    "servicio": "fecha especial",
    "objetivo": "cercanía",
@@ -1281,7 +1306,8 @@
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
    },
    "festiva": true,
-   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/."
+   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/.",
+   "categoria": "atraccion"
   },
   {
    "fecha": "2027-01-02",
@@ -1363,7 +1389,6 @@
    "fecha": "2027-01-02",
    "turno": "imagen",
    "titulo": "Bingo de mostrador",
-   "mezcla": "humor",
    "estilo": "foto-3d",
    "servicio": "comunidad: frases de clientes",
    "objetivo": "compartidos",
@@ -1371,12 +1396,12 @@
    "gancho": "Bingo de mostrador",
    "cta": "¿cuál te falta?",
    "puntaje": {
-    "originalidad": 16,
-    "interes": 18,
-    "guardar": 18,
-    "visual": 18,
-    "marca": 8,
-    "comercial": 3
+    "gancho": 13,
+    "retencion": 15,
+    "comercial": 8,
+    "originalidad": 12,
+    "crecimiento": 15,
+    "audiovisual": 14
    },
    "estado": "programado",
    "id": "2027-01-02-imagen",
@@ -1392,7 +1417,14 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real y los videos enteros, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas»"
-   }
+   },
+   "categoria": "atraccion",
+   "rubro": "comercios minoristas",
+   "problema": "vida de mostrador",
+   "beneficio": "reírse de lo mismo",
+   "emocion": "humor",
+   "narrativa": "juego",
+   "resultado": null
   },
   {
    "fecha": "2027-01-03",
@@ -1611,7 +1643,6 @@
    "fecha": "2027-01-06",
    "turno": "imagen",
    "titulo": "Zapatos en la puerta",
-   "mezcla": "emocional",
    "estilo": "collage",
    "servicio": "fecha especial",
    "objetivo": "cercanía",
@@ -1631,26 +1662,26 @@
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
    },
    "festiva": true,
-   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/."
+   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/.",
+   "categoria": "atraccion"
   },
   {
    "fecha": "2027-01-06",
    "turno": "carrusel",
    "titulo": "Falta hierro",
-   "mezcla": "tecnologia",
    "estilo": "panorama 3D",
    "servicio": "software: compras y stock",
-   "objetivo": "mostrar capacidad técnica",
+   "objetivo": "autoridad",
    "concepto": "Una sola varilla de hierro atraviesa las seis láminas y va del faltante a la obra pasando por las pantallas reales del sistema de Ceyba",
    "gancho": "Una malla de hierro con un pedazo arrancado: FALTA HIERRO",
    "cta": "¿qué te enterás siempre tarde?",
    "puntaje": {
-    "originalidad": 19,
-    "interes": 16,
-    "guardar": 11,
-    "visual": 20,
-    "marca": 9,
-    "comercial": 13
+    "gancho": 13,
+    "retencion": 16,
+    "comercial": 17,
+    "originalidad": 14,
+    "crecimiento": 9,
+    "audiovisual": 15
    },
    "estado": "programado",
    "id": "2027-01-06-carrusel",
@@ -1666,7 +1697,14 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas»"
-   }
+   },
+   "categoria": "autoridad",
+   "rubro": "constructoras",
+   "problema": "stock y compras",
+   "beneficio": "enterarse antes",
+   "emocion": "intriga",
+   "narrativa": "un dato que viaja",
+   "resultado": null
   },
   {
    "fecha": "2027-01-07",
@@ -1763,20 +1801,19 @@
    "fecha": "2027-01-08",
    "turno": "imagen",
    "titulo": "Está abierto. ¿Y cómo entro?",
-   "mezcla": "humor",
    "estilo": "foto-3d",
    "servicio": "web: botón para escribir",
-   "objetivo": "recordación",
+   "objetivo": "identificacion",
    "concepto": "Un local con todo menos el picaporte: así es una página sin un botón para escribirte",
    "gancho": "Está abierto. ¿Y cómo entro?",
    "cta": "mirá tu página",
    "puntaje": {
-    "originalidad": 18,
-    "interes": 16,
-    "guardar": 12,
-    "visual": 19,
-    "marca": 8,
-    "comercial": 8
+    "gancho": 13,
+    "retencion": 13,
+    "comercial": 15,
+    "originalidad": 13,
+    "crecimiento": 11,
+    "audiovisual": 14
    },
    "estado": "programado",
    "id": "2027-01-08-imagen",
@@ -1792,7 +1829,14 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
-   }
+   },
+   "categoria": "necesidades",
+   "rubro": "todos",
+   "problema": "contacto escondido",
+   "beneficio": "que te puedan escribir",
+   "emocion": "sorpresa",
+   "narrativa": "metáfora visual",
+   "resultado": null
   },
   {
    "fecha": "2027-01-09",
@@ -1988,21 +2032,20 @@
    "fecha": "2027-01-13",
    "turno": "carrusel",
    "titulo": "Un cuaderno, 4 decisiones",
-   "mezcla": "tecnologia",
    "estilo": "cuaderno escolar",
    "servicio": "ecommerce: productos personalizados",
-   "objetivo": "mostrar trabajo",
+   "objetivo": "autoridad",
    "concepto": "La tienda de Curnuta contada en sus propias hojas: cada lámina es una hoja del cuaderno y una pregunta que la página resuelve sola",
    "gancho": "Tapa de cuaderno con etiqueta escolar: alumna, Curnuta; materia, tienda online",
    "cta": "tarea: anotá las preguntas que se repiten",
    "relacion": "2027-01-12-reel",
    "puntaje": {
-    "originalidad": 18,
-    "interes": 16,
-    "guardar": 12,
-    "visual": 19,
-    "marca": 9,
-    "comercial": 12
+    "gancho": 12,
+    "retencion": 16,
+    "comercial": 16,
+    "originalidad": 13,
+    "crecimiento": 10,
+    "audiovisual": 15
    },
    "estado": "programado",
    "id": "2027-01-13-carrusel",
@@ -2018,7 +2061,14 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real y los videos enteros, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas»"
-   }
+   },
+   "categoria": "autoridad",
+   "rubro": "marcas de producto",
+   "problema": "producto personalizado",
+   "beneficio": "el cliente lo arma solo",
+   "emocion": "satisfacción visual",
+   "narrativa": "recorrido de un proyecto",
+   "resultado": null
   },
   {
    "titulo": "Lo sabe Raúl",

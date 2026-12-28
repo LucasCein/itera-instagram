@@ -1,22 +1,28 @@
 {
  "h1": {
   "cuando": "9:00",
-  "mezcla": "tecnologia",
+  "categoria": "autoridad",
+  "problema": "pedidos mal anotados",
+  "rubro": "restaurantes",
   "titulo": "El mismo pedido",
   "estilo": "comparacion",
   "objetivo": "entender el valor"
  },
  "h2": {
   "cuando": "12:00",
-  "mezcla": "tecnologia",
-  "titulo": "Lo que no se ve de una obra",
+  "categoria": "autoridad",
+  "problema": "stock y compras",
+  "rubro": "constructoras",
+  "titulo": "Así se ve una obra por dentro",
   "estilo": "captura",
   "objetivo": "mostrar trabajo",
   "relacion": "2026-12-30-reel"
  },
  "h3": {
   "cuando": "19:00",
-  "mezcla": "venta",
+  "categoria": "necesidades",
+  "problema": "tareas a mano",
+  "rubro": "todos",
   "titulo": "Diez minutos por día",
   "estilo": "foto",
   "objetivo": "consultas",
@@ -24,16 +30,20 @@
  },
  "h4": {
   "cuando": "19:00",
-  "mezcla": "venta",
+  "categoria": "venta",
+  "problema": "tareas a mano",
+  "rubro": "todos",
   "titulo": "Una tarde entera",
-  "estilo": "tipografia",
+  "estilo": "foto",
   "objetivo": "consultas",
   "secuencia": "La tarde de diez minutos",
   "cta": "contanos tu tarea"
  },
  "h5": {
   "cuando": "21:00",
-  "mezcla": "venta",
+  "categoria": "venta",
+  "problema": "contratar sin saber",
+  "rubro": "todos",
   "titulo": "¿Qué te frena la página?",
   "estilo": "collage",
   "objetivo": "consultas",

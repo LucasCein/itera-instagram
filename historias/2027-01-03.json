@@ -1,7 +1,9 @@
 {
  "h1": {
   "cuando": "9:00",
-  "mezcla": "tecnologia",
+  "categoria": "autoridad",
+  "problema": "producto personalizado",
+  "rubro": "marcas de producto",
   "titulo": "Le cambio la tapa",
   "estilo": "grabacion",
   "objetivo": "mostrar una función de un proyecto real",
@@ -10,7 +12,9 @@
  },
  "h2": {
   "cuando": "12:00",
-  "mezcla": "tecnologia",
+  "categoria": "autoridad",
+  "problema": "página igual a todas",
+  "rubro": "heladerías",
   "titulo": "Misma heladería, dos diseños",
   "estilo": "comparacion",
   "objetivo": "respuestas",

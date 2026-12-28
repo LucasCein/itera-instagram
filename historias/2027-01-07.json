@@ -1,0 +1,49 @@
+{
+ "h1": {
+  "cuando": "12:00",
+  "categoria": "necesidades",
+  "problema": "turnos que no se avisan",
+  "rubro": "consultorios",
+  "titulo": "15:30, sillón vacío",
+  "estilo": "foto",
+  "objetivo": "que se reconozcan en el problema",
+  "concepto": "Un sillón de consultorio con la luz de la tarde: el turno era de alguien que se olvidó",
+  "secuencia": "El sillón vacío"
+ },
+ "h2": {
+  "cuando": "12:00",
+  "categoria": "autoridad",
+  "problema": "turnos que no se avisan",
+  "rubro": "consultorios",
+  "titulo": "El aviso que salió ayer",
+  "estilo": "simulacion",
+  "objetivo": "demostrar",
+  "concepto": "Simulación: el recordatorio pregunta y el turno se libera a tiempo para otro",
+  "secuencia": "El sillón vacío"
+ },
+ "h3": {
+  "cuando": "12:00",
+  "categoria": "venta",
+  "problema": "turnos que no se avisan",
+  "rubro": "consultorios",
+  "titulo": "¿Trabajás con turnos?",
+  "estilo": "tipografia",
+  "objetivo": "consultas",
+  "concepto": "Pregunta directa a consultorios, peluquerías y estudios",
+  "secuencia": "El sillón vacío",
+  "cta": "contanos cómo avisás hoy",
+  "participa": true
+ },
+ "h4": {
+  "cuando": "19:00",
+  "categoria": "atraccion",
+  "problema": "vida de mostrador",
+  "rubro": "comercios minoristas",
+  "titulo": "¿Qué quiere decir «en un ratito»?",
+  "estilo": "natural",
+  "objetivo": "respuestas",
+  "concepto": "Tres definiciones posibles; se vota con una letra",
+  "participa": true,
+  "relacion": "2027-01-07-reel"
+ }
+}

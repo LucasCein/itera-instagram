@@ -1,10 +1,73 @@
-// Historias desde el 2/1/2027. La ficha de cada una está en historias/DIA.json; las de video, en VIDEOS (al final).
+// Historias desde el 1/1/2027. La ficha de cada una está en historias/DIA.json; las de video, en VIDEOS (al final).
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Grano, LIBRO, Marca, MONO, SANS} from '../base';
 import {Caja, foto, Historias, HistoriasVideo, Renglon} from './base';
 
 const ROJO = '#E6381F', CREMA = '#FFF1DC', T = '#1B0F0B';
+
+/* ---------- 1/1 · los tres errores: un juego que termina mostrando la página bien hecha ---------- */
+const VERDE = '#12372A', HUESO = '#F4EBDD', FIBRA = '#FF2E1F';
+const PaginaMal: React.FC = () => (
+  <div style={{position: 'absolute', inset: 0, background: '#fff', fontFamily: SANS, color: '#2b2b2b'}}>
+    <div style={{height: 74, background: '#B3182A', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 700, fontSize: 31, letterSpacing: -0.6}}>¡Feliz Navidad 2023!</div>
+    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '24px 34px', fontWeight: 700, fontSize: 34}}><span>Mates del Cerro</span><span style={{fontSize: 40}}>≡</span></div>
+    <Img src={foto('mate')} style={{display: 'block', width: 612, height: 500, margin: '0 34px', objectFit: 'cover', objectPosition: '50% 38%'}} />
+    <div style={{padding: '28px 34px'}}>
+      <div style={{fontWeight: 700, fontSize: 42, letterSpacing: -1.4}}>Mate imperial</div>
+      <div style={{fontWeight: 600, fontSize: 40, marginTop: 14, color: '#6a6a6a'}}>Precio: consultar</div>
+      <div style={{marginTop: 34, width: 300, height: 82, border: '3px solid #9a9a9a', borderRadius: 8, display: 'grid', placeItems: 'center', fontWeight: 600, fontSize: 32, color: '#6a6a6a'}}>Leer más</div>
+    </div>
+  </div>
+);
+const PaginaBien: React.FC = () => (
+  <div style={{position: 'absolute', inset: 0, background: '#2A120A', color: HUESO}}>
+    <Img src={foto('mate')} style={{position: 'absolute', width: 760, left: -40, top: -90}} />
+    <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(30,10,4,.35), transparent 22%, transparent 50%, #2A120A 76%)'}} />
+    <div style={{position: 'absolute', left: 38, right: 38, top: 46, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}><span style={{fontFamily: LIBRO, fontWeight: 700, fontSize: 42}}>Mates del Cerro</span><span style={{fontFamily: SANS, fontWeight: 600, fontSize: 28}}>Carrito · 1</span></div>
+    <div style={{position: 'absolute', left: 38, right: 38, top: 668}}>
+      <div style={{fontFamily: LIBRO, fontWeight: 700, fontSize: 84, lineHeight: 0.9, letterSpacing: -2.6}}>Mate imperial</div>
+      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 24, fontFamily: SANS}}><span style={{fontWeight: 800, fontSize: 56, letterSpacing: -2}}>$ 32.000</span><span style={{fontWeight: 600, fontSize: 29}}>Llega el martes</span></div>
+      <div style={{marginTop: 28, height: 108, borderRadius: 20, background: '#F2B84B', color: '#2A120A', display: 'grid', placeItems: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 42, letterSpacing: -1.2}}>Comprar</div>
+    </div>
+  </div>
+);
+const Grande: React.FC<{y: number; r: number; children: React.ReactNode}> = ({y, r, children}) => (
+  <div style={{position: 'absolute', left: 186, top: y, width: 708, height: 1060, borderRadius: 78, background: '#0c0c0e', padding: 14, boxSizing: 'border-box', transform: `rotate(${r}deg)`, boxShadow: '0 50px 90px rgba(0,0,0,.45), inset 0 0 0 3px #45434d'}}>
+    <div style={{position: 'relative', width: '100%', height: '100%', borderRadius: 65, overflow: 'hidden'}}>{children}</div>
+  </div>
+);
+const Juego: React.FC = () => (
+  <AbsoluteFill style={{background: '#F2B84B', overflow: 'hidden'}}>
+    <Caja x={72} y={254} w={960} style={{fontWeight: 840, fontSize: 104, lineHeight: 0.93, letterSpacing: -6, color: '#2A120A'}}>Tres cosas espantan<br />clientes. ¿Las ves?</Caja>
+    <Grande y={490} r={0}><PaginaMal /></Grande>
+    <Renglon size={42} fondo="#2A120A" color="#fff" style={{left: 214, top: 1494}}>Página de ejemplo. Sigue la respuesta</Renglon>
+    <Grano o={0.1} />
+  </AbsoluteFill>
+);
+const MARCAS: [string, number, number, number, string][] = [
+  ['¿sigue abierto?', 560, 352, -3, 'M218 566C210 500 470 486 640 492C820 498 880 520 866 566C850 612 560 612 400 606C290 602 226 596 220 560'],
+  ['¿y cuánto sale?', 610, 1190, -4, 'M216 1306C214 1260 380 1252 480 1256C580 1260 606 1280 596 1312C584 1348 420 1350 320 1344C250 1340 220 1330 218 1300'],
+  ['¿dónde compro?', 580, 1388, 3, 'M216 1392C214 1340 320 1332 410 1336C520 1340 562 1358 556 1400C548 1448 400 1452 310 1446C240 1440 218 1428 218 1384'],
+];
+const Respuesta: React.FC = () => (
+  <AbsoluteFill style={{background: '#F2B84B', overflow: 'hidden'}}>
+    <Grande y={490} r={0}><div style={{position: 'absolute', inset: 0, filter: 'saturate(.55) brightness(1.02)'}}><PaginaMal /></div></Grande>
+    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}} fill="none" stroke={FIBRA} strokeWidth={11} strokeLinecap="round">{MARCAS.map(([t, , , , d]) => <path key={t} d={d} />)}</svg>
+    <Caja x={72} y={254} style={{fontWeight: 840, fontSize: 104, lineHeight: 0.93, letterSpacing: -6, color: '#2A120A'}}>Acá están.</Caja>
+    {MARCAS.map(([t, x, y, r]) => <div key={t} style={{position: 'absolute', left: x, top: y, transform: `rotate(${r}deg)`, fontFamily: '"Permanent Marker"', fontSize: 52, whiteSpace: 'nowrap', color: '#fff', background: FIBRA, padding: '4px 22px 10px', boxShadow: '0 12px 22px rgba(60,20,0,.35)'}}>{t}</div>)}
+    <Grano o={0.1} />
+  </AbsoluteFill>
+);
+const Corregida: React.FC = () => (
+  <AbsoluteFill style={{background: VERDE, overflow: 'hidden'}}>
+    <Caja x={72} y={254} w={960} style={{fontWeight: 840, fontSize: 104, lineHeight: 0.93, letterSpacing: -6, color: HUESO}}>El mismo mate,<br />hecho por nosotros.</Caja>
+    <Grande y={490} r={0}><PaginaBien /></Grande>
+    <Renglon size={42} fondo={HUESO} color={VERDE} style={{left: 170, top: 1494}}>Página de ejemplo. ¿Armamos la tuya?</Renglon>
+    <Marca color={HUESO} uno size={40} style={{position: 'absolute', left: 470, top: 1592}} />
+    <Grano o={0.1} />
+  </AbsoluteFill>
+);
 
 /* ---------- 2/1 · secuencia comercial: el pedido en audio ---------- */
 const azar = (i: number) => { const s = Math.sin(i * 91.7 + 4.1) * 43758.5; return s - Math.floor(s); };
@@ -77,7 +140,7 @@ const Voto: React.FC = () => (
     <Grano o={0.07} />
   </AbsoluteFill>
 );
-export const historias: Historias = {'2027-01-02/h1': Audio247, '2027-01-02/h2': Ordenado, '2027-01-02/h4': Pregunta, '2027-01-03/h2': Voto};
+export const historias: Historias = {'2027-01-01/h1': Juego, '2027-01-01/h2': Respuesta, '2027-01-01/h3': Corregida, '2027-01-02/h1': Audio247, '2027-01-02/h2': Ordenado, '2027-01-02/h4': Pregunta, '2027-01-03/h2': Voto};
 
 /* ---------- Grabaciones de pantalla (scripts/feed/grabar.mjs) ---------- */
 const Pantalla: React.FC<{nombre: string; cuadros: number; x: number; y: number; w: number; zoom?: [number, number, number, string]}> = ({nombre, cuadros, x, y, w, zoom}) => {

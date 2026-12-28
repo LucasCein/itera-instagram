@@ -1,0 +1,35 @@
+{
+ "h1": {
+  "cuando": "9:00",
+  "categoria": "necesidades",
+  "problema": "correo poco profesional",
+  "rubro": "profesionales independientes",
+  "titulo": "¿A cuál le escribirías?",
+  "estilo": "comparacion",
+  "objetivo": "respuestas",
+  "concepto": "Dos tarjetas de ejemplo: un correo con apodo y números, otro con el nombre del estudio",
+  "participa": true,
+  "relacion": "2027-01-08-reel"
+ },
+ "h2": {
+  "cuando": "12:00",
+  "categoria": "autoridad",
+  "problema": "página que no se entiende",
+  "rubro": "constructoras",
+  "titulo": "Tres palabras y una foto",
+  "estilo": "captura",
+  "objetivo": "mostrar una decisión de diseño",
+  "concepto": "Por qué la web de Ceyba arranca con «Hacemos que avance»"
+ },
+ "h3": {
+  "cuando": "19:00",
+  "categoria": "atraccion",
+  "problema": "contacto escondido",
+  "rubro": "todos",
+  "titulo": "Buscá el picaporte",
+  "estilo": "foto-3d",
+  "objetivo": "visitas al perfil",
+  "concepto": "La puerta de cerca; el remate está en la publicación",
+  "relacion": "2027-01-08-imagen"
+ }
+}
