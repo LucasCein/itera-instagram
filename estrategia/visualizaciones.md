@@ -33,7 +33,7 @@ Se relee antes de idear y se actualiza los domingos con `metricas-leer.mjs`.
 10. **Se encuentra.** El tema está dicho, escrito en pantalla y en la primera línea del texto, con las palabras que usaría un dueño de negocio.
 11. **Es nuestro.** Nada bajado de otra cuenta ni con marca de agua.
 
-El puntaje pide **16 o más en gancho y en retención**, además de los 70 en total. Una idea del plan que no llega se mejora o se cambia antes de producirla.
+El puntaje pide **12 o más en gancho (de 15) y 16 en retención (de 20)**, además del total. Una idea del plan que no llega se mejora o se cambia antes de producirla.
 
 ## Antes de subir
 
