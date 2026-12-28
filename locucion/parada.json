@@ -1,0 +1,35 @@
+{
+  "voice": "Puck",
+  "style": "Alguien que descubrió un dato increíble y se lo cuenta a un amigo en un bar: intriga al principio, disfruta el giro, baja la voz en la conclusión y cierra directo y simple. Ritmo ágil, sin solemnidad. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {
+      "id": "t1",
+      "text": "En Londres lograron que la espera durara menos. Sin que el colectivo viniera más rápido."
+    },
+    {
+      "id": "t2",
+      "text": "Antes, la gente decía que esperaba doce minutos."
+    },
+    {
+      "id": "t3",
+      "text": "Pusieron un cartel que avisaba cuánto faltaba… y pasaron a decir menos de nueve."
+    },
+    {
+      "id": "t4",
+      "text": "¿Lo mejor? En esos años los colectivos andaban peor. Y casi todos juraban que habían mejorado."
+    },
+    {
+      "id": "t5",
+      "text": "No odiamos esperar. Odiamos no saber."
+    },
+    {
+      "id": "t6",
+      "text": "Tu cliente también está en una parada: «¿y mi pedido?»."
+    },
+    {
+      "id": "t7",
+      "text": "Nosotros le ponemos el cartel. Escribinos."
+    }
+  ],
+  "version": 1
+}
