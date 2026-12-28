@@ -73,7 +73,7 @@ for (const dia of dias) {
   if (hist.length > H.maximo) err(`${hist.length} historias (máximo ${H.maximo})`);
   else if (hist.length < H.minimo || (hist.length > H.porDia[1] && !hist.some((h) => h.secuencia))) avi(`${hist.length} historias (lo habitual: ${H.porDia.join(' a ')}; más, solo con una secuencia que lo valga)`);
   for (const h of hist) if (!h.categoria) avi(`${h.nombre} no tiene ficha en historias/${dia}.json`);
-  const todo = [...post, ...(post.length ? ['post.txt'] : []), ...hist.map((h) => h.archivo)];
+  const todo = [...post, ...(post.length ? ['post.txt'] : []), ...(post.length && existsSync(dir + 'etiquetas.json') ? ['etiquetas.json'] : []), ...hist.map((h) => h.archivo)];
   const imagenes = todo.filter((f) => /\.(jpg|mp4)$/.test(f)).map((f) => {
     if (f.endsWith('.jpg')) return dir + f;
     const tira = `/tmp/${dia}-${f}.jpg`; // el video se ve en la hoja como una tira de cuatro momentos; igual hay que mirarlo entero

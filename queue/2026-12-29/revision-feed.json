@@ -1,8 +1,13 @@
 {
- "fecha": "2026-12-26",
- "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados",
+ "fecha": "2026-12-28",
+ "nota": "Cuatro láminas miradas a tamaño real y juntas; pantallas y datos comprobados en la tienda; cuenta comprobada en su web",
  "aprobadas": {
-  "historia1.jpg": "7f229c88288d90f7",
+  "carrusel-1.jpg": "79db4d5b1323cefd",
+  "carrusel-2.jpg": "5154c9a013a88df9",
+  "carrusel-3.jpg": "325cfb0e9a7addab",
+  "carrusel-4.jpg": "e999e272a4eb6b33",
+  "post.txt": "082630b0b10f802f",
+  "etiquetas.json": "68398700b38e5366",
   "historia2.jpg": "abd3280c1889e1b8",
   "historia3.jpg": "9730644eb75240f7",
   "historia4.jpg": "400f130250029150",
