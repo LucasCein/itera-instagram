@@ -47,7 +47,8 @@
    "beneficio": "usar el QR para algo útil",
    "emocion": "curiosidad",
    "distinto": "«Pagar» mostraba un cobro; acá se aprende a leer y a usar un QR propio",
-   "lenguaje": "otro"
+   "lenguaje": "otro",
+   "aprende": "A1"
   },
   {
    "fecha": "2027-01-21",
@@ -93,7 +94,8 @@
    "beneficio": "contratar con criterio",
    "emocion": "debate",
    "verificar": "Lucas o Gastón confirman qué responde Ítera a cada pregunta; si no, el video deja solo las preguntas",
-   "lenguaje": "mixed-media"
+   "lenguaje": "mixed-media",
+   "aprende": "A4"
   },
   {
    "fecha": "2027-01-22",
@@ -138,7 +140,8 @@
    "problema": "presupuestos-lentos",
    "beneficio": "el presupuesto sale en el momento",
    "emocion": "identificacion",
-   "lenguaje": "collage-documental"
+   "lenguaje": "collage-documental",
+   "aprende": "A2"
   },
   {
    "fecha": "2027-01-23",
@@ -184,7 +187,8 @@
    "beneficio": "saber qué se arma y qué sale primero",
    "emocion": "curiosidad",
    "distinto": "«Madrugada» seguía un pedido solo; acá compiten muchos por salir primero",
-   "lenguaje": "miniatura-3d"
+   "lenguaje": "miniatura-3d",
+   "aprende": "A3"
   },
   {
    "fecha": "2027-01-25",
@@ -231,7 +235,8 @@
    "beneficio": "automatizar con criterio",
    "emocion": "humor",
    "distinto": "«Novedades 2027» imaginaba mejoras; acá la automatización sale mal y el chiste es por qué",
-   "lenguaje": "otro"
+   "lenguaje": "otro",
+   "aprende": "A5"
   },
   {
    "fecha": "2027-01-26",
@@ -417,7 +422,8 @@
    "problema": "compra-trabada",
    "beneficio": "una compra sin trabas",
    "emocion": "identificacion",
-   "lenguaje": "motion-tecnologico"
+   "lenguaje": "motion-tecnologico",
+   "aprende": "A7"
   },
   {
    "fecha": "2027-01-31",

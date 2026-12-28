@@ -29,7 +29,7 @@ envíos, comentarios y visitas al perfil, para Reels, publicaciones e historias.
 juzga por consultas ni uno de venta por vistas. Se comparan medianas. Lo que tuvo publicidad se analiza aparte.
 
 **Revisión semanal (domingos).** Primero consultas y clientes que cuente Lucas, visitas al perfil y seguidores; después retención, envíos y alcance. Sale con cuatro cosas: qué se
-repite con otra idea, qué se cambia, qué se prueba y qué falta en la mezcla. Se completa `resultado` en el historial y **se aplica en el plan esa misma semana**, sin esperar un pedido
+repite con otra idea, qué se cambia, qué se prueba y qué falta en la mezcla. Se completa `resultado` en el historial, se actualizan las apuestas de `aprendizajes.md` y **se aplica en el plan esa misma semana**, sin esperar un pedido
 (Lucas, 28/12/2026: «vayas puliendo el Instagram»). Lo que sirva a publicaciones, historias y perfil se avisa a sus hilos.
 
 **Los que ya están cargados también se revisan** (el chequeo es siempre; el reemplazo, solo si hace falta. Lucas, 28/12/2026: «si ves que tienes que reemplazar videos, reemplazalos según lo que venimos viendo que viene funcionando»). Cada domingo se miran los
