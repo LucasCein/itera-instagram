@@ -6,7 +6,8 @@
   "rubro": "restaurante",
   "titulo": "El mismo pedido",
   "estilo": "comparacion",
-  "objetivo": "entender el valor"
+  "objetivo": "entender el valor",
+  "lenguaje": "motion-tecnologico"
  },
  "h2": {
   "cuando": "12:00",
@@ -16,7 +17,8 @@
   "titulo": "Así se ve una obra por dentro",
   "estilo": "captura",
   "objetivo": "mostrar trabajo",
-  "relacion": "2026-12-30-reel"
+  "relacion": "2026-12-30-reel",
+  "lenguaje": "motion-tecnologico"
  },
  "h3": {
   "cuando": "19:00",
@@ -26,7 +28,8 @@
   "titulo": "Diez minutos por día",
   "estilo": "foto",
   "objetivo": "consultas",
-  "secuencia": "La tarde de diez minutos"
+  "secuencia": "La tarde de diez minutos",
+  "lenguaje": "cinematografico"
  },
  "h4": {
   "cuando": "19:00",
@@ -37,7 +40,8 @@
   "estilo": "foto",
   "objetivo": "consultas",
   "secuencia": "La tarde de diez minutos",
-  "cta": "contanos tu tarea"
+  "cta": "contanos tu tarea",
+  "lenguaje": "cinematografico"
  },
  "h5": {
   "cuando": "21:00",
@@ -48,6 +52,7 @@
   "estilo": "collage",
   "objetivo": "consultas",
   "sticker": "Caja de preguntas, en el medio. Texto de la caja: «Contanos qué te cuesta».",
-  "participa": true
+  "participa": true,
+  "lenguaje": "mixed-media"
  }
 }

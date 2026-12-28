@@ -9,7 +9,8 @@
   "objetivo": "respuestas",
   "concepto": "Foto de una caja con el primer ticket: «¿Qué fue lo primero que vendiste este año?»",
   "participa": true,
-  "relacion": "2027-01-04-reel"
+  "relacion": "2027-01-04-reel",
+  "lenguaje": "otro"
  },
  "h2": {
   "cuando": "12:00",
@@ -20,7 +21,8 @@
   "estilo": "grabacion",
   "objetivo": "mostrar una función real",
   "concepto": "Grabación del buscador de KHAM: se filtra por talle y color hasta dar con una",
-  "video": true
+  "video": true,
+  "lenguaje": "motion-tecnologico"
  },
  "h3": {
   "cuando": "19:00",
@@ -32,6 +34,8 @@
   "objetivo": "visitas al perfil",
   "concepto": "La foto de 1917 sola, con la pregunta; la respuesta está en el carrusel",
   "relacion": "2027-01-04-carrusel",
-  "participa": true
+  "participa": true,
+  "lenguaje": "collage-documental",
+  "prueba": "si una foto antigua con pregunta recibe más respuestas que una pregunta sola"
  }
 }

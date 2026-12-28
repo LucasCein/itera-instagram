@@ -17,7 +17,7 @@ const hoy = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Argentina/Bueno
 const mas = (f, n) => new Date(Date.parse(f) + n * 864e5).toISOString().slice(0, 10);
 const HIST = 'historial-contenidos.json', PLAN = 'planificacion-feed.json';
 const historial = leer(HIST), planFeed = leer(PLAN);
-const lenguajes = Object.values(cfg.lenguajes ?? []);
+const lenguajes = Object.keys(cfg.lenguajes ?? {});
 const FEED = ['imagen', 'carrusel'];
 
 const medidas = (f) => {

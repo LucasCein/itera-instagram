@@ -21,7 +21,8 @@
   "estilo": "diseño digital",
   "objetivo": "demostrar",
   "concepto": "Página de ejemplo: fechas libres, fotos por ambiente y cómo llegar",
-  "secuencia": "La cabaña"
+  "secuencia": "La cabaña",
+  "lenguaje": "motion-tecnologico"
  },
  "h3": {
   "cuando": "19:00",
@@ -34,6 +35,7 @@
   "concepto": "Invitación directa a dueños de alojamientos en plena temporada",
   "secuencia": "La cabaña",
   "cta": "escribinos por acá",
-  "participa": true
+  "participa": true,
+  "lenguaje": "otro"
  }
 }

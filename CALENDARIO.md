@@ -4,7 +4,7 @@
 
 Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 por semana. Historias a las 9:00, 12:00, 19:00. Es una guía móvil: si aparece una idea mejor, se cambia.
 
-**Mezcla de publicaciones e historias:** atraccion 31 % (objetivo 35) · necesidades 26 % (objetivo 25) · autoridad 29 % (objetivo 25) · venta 14 % (objetivo 15)
+**Mezcla de publicaciones e historias:** atraccion 31 % (referencia 35) · necesidades 26 % (referencia 25) · autoridad 29 % (referencia 25) · venta 14 % (referencia 15)
 
 | Día | Reel | Publicación | Historias |
 |---|---|---|---|
@@ -19,13 +19,13 @@ Reel todos los días a las 12:00. Publicaciones del feed a las 19:00, de 3 a 4 p
 | sáb 02-01 | **El carrito**<br>ecommerce: abandono del carrito · programado | **Bingo de mostrador**<br>imagen, atraccion · programado | 12:00 Audio de 2:47<br>12:00 ¿Y si ya te llegara así?<br>12:00 A la cuarta, el precio entra solo<br>12:00 ¿Cómo tomás hoy los pedidos? |
 | dom 03-01 | **Página dos**<br>web: visibilidad en Google · programado |  | 9:00 Le cambio la tapa<br>12:00 Misma heladería, dos diseños |
 | lun 04-01 | **El primer ticket**<br>comunidad: emprender · programado | **El almacén donde nadie te atendía**<br>carrusel, atraccion · programado | 9:00 La primera venta del año (idea)<br>12:00 Una gorra entre 1318 (idea)<br>19:00 ¿Qué tiene de raro esta foto? (idea) |
-| mar 05-01 | **Tres minutos menos**<br>seguimiento de pedidos · programado |  | 12:00 La carta en el celular (idea)<br>12:00 La misma, hecha página (idea)<br>12:00 Si tenés un restaurante (idea)<br>19:00 ¿Qué harías con tres minutos más por día? (idea) |
+| mar 05-01 | **Tres minutos menos**<br>seguimiento de pedidos · programado |  | 12:00 La carta en el celular<br>12:00 La misma, hecha página<br>12:00 Si tenés un restaurante<br>19:00 ¿Qué harías con tres minutos más por día? (idea) |
 | mié 06-01 | **Los zapatos**<br>comunidad: Reyes · programado | **Falta hierro**<br>carrusel, autoridad · programado | 9:00 Carta a los Reyes, versión negocio (idea)<br>12:00 Una orden de punta a punta (idea)<br>19:00 Lo que falta, ¿quién lo sabe? (idea) |
 | jue 07-01 | **La dirección y el terreno**<br>web: dominio y hosting · programado |  | 12:00 15:30, sillón vacío (idea)<br>12:00 El aviso que salió ayer (idea)<br>12:00 ¿Trabajás con turnos? (idea)<br>19:00 ¿A cuál le escribirías? (idea) |
 | vie 08-01 | **Ahora te lo paso**<br>cobros con link de pago · programado | **Está abierto. ¿Y cómo entro?**<br>imagen, necesidades · programado | 9:00 ¿Qué quiere decir «en un ratito»? (idea)<br>12:00 Tres palabras y una foto (idea)<br>19:00 Buscá el picaporte (idea) |
 | sáb 09-01 | **Mesa cuatro**<br>software: comandas y pedidos · programado |  | 12:00 Lo que la mesa dice y lo que quiere decir (idea)<br>19:00 La foto del perro, en la tapa (idea) |
-| dom 10-01 | **Lo pesado**<br>software: cuotas y socios · programado |  | 19:00 Domingo, 22:40 (idea)<br>19:00 Lo que miró antes de reservar (idea)<br>19:00 Si alquilás cabañas (idea) |
-| lun 11-01 | **No cambies tu Excel**<br>sistemas a medida · programado | **El chicle que estrenó todas las cajas**<br>carrusel, atraccion · aprobado |  |
+| dom 10-01 | **Lo pesado**<br>software: cuotas y socios · programado |  | 19:00 Domingo, 22:40<br>19:00 Lo que miró antes de reservar (idea)<br>19:00 Si alquilás cabañas (idea) |
+| lun 11-01 | **No cambies tu Excel**<br>sistemas a medida · programado | **El chicle que estrenó todas las cajas**<br>carrusel, atraccion · programado |  |
 | mar 12-01 | **Tu cuaderno**<br>ecommerce: productos personalizados · programado |  |  |
 | mié 13-01 | **Lo sabe Raúl**<br>sistema: stock y ubicaciones · programado | **Un cuaderno, 4 decisiones**<br>carrusel, autoridad · programado<br>acompaña a 2027-01-12-reel |  |
 | jue 14-01 | **140 bolsas de cemento**<br>software: compras y gestión por obra · programado |  |  |

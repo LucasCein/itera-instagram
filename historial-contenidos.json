@@ -896,7 +896,8 @@
    "beneficio": "verte como te ve un cliente",
    "emocion": "humor",
    "narrativa": "prueba paso a paso",
-   "resultado": null
+   "resultado": null,
+   "lenguaje": "mixed-media"
   },
   {
    "fecha": "2026-12-28",
@@ -1128,7 +1129,8 @@
    "beneficio": "cada cliente encuentra su puerta",
    "emocion": "admiracion",
    "narrativa": "recorrido de un proyecto",
-   "resultado": null
+   "resultado": null,
+   "lenguaje": "motion-tecnologico"
   },
   {
    "fecha": "2026-12-30",
@@ -1260,7 +1262,8 @@
     "crecimiento": 12,
     "audiovisual": 13
    },
-   "resultado": null
+   "resultado": null,
+   "lenguaje": "mixed-media"
   },
   {
    "fecha": "2026-12-31",
@@ -1380,7 +1383,8 @@
    },
    "festiva": true,
    "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/.",
-   "categoria": "atraccion"
+   "categoria": "atraccion",
+   "lenguaje": "mixed-media"
   },
   {
    "fecha": "2027-01-01",
@@ -1515,7 +1519,8 @@
    "beneficio": "reírse de lo mismo",
    "emocion": "humor",
    "narrativa": "juego",
-   "resultado": null
+   "resultado": null,
+   "lenguaje": "cinematografico"
   },
   {
    "fecha": "2027-01-02",
@@ -1750,7 +1755,8 @@
     "resultado": "aprobado",
     "fecha": "2026-12-28",
     "nota": "Todas a tamaño real, comparadas con «El cliente fantasma», «Falta hierro» y «Bingo». Textos y datos contrastados con las fuentes. 28/12: se sumó la mención al cliente en el texto"
-   }
+   },
+   "lenguaje": "collage-documental"
   },
   {
    "fecha": "2027-01-04",
@@ -1920,7 +1926,8 @@
    "beneficio": "enterarse antes",
    "emocion": "intriga",
    "narrativa": "un dato que viaja",
-   "resultado": null
+   "resultado": null,
+   "lenguaje": "surrealista"
   },
   {
    "fecha": "2027-01-06",
@@ -1946,7 +1953,8 @@
    },
    "festiva": true,
    "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/.",
-   "categoria": "atraccion"
+   "categoria": "atraccion",
+   "lenguaje": "mixed-media"
   },
   {
    "fecha": "2027-01-06",
@@ -2116,7 +2124,8 @@
    "beneficio": "que te puedan escribir",
    "emocion": "sorpresa",
    "narrativa": "metáfora visual",
-   "resultado": null
+   "resultado": null,
+   "lenguaje": "surrealista"
   },
   {
    "fecha": "2027-01-08",
@@ -2501,6 +2510,51 @@
    "lenguaje": "motion-tecnologico"
   },
   {
+   "fecha": "2027-01-11",
+   "turno": "carrusel",
+   "titulo": "El chicle que estrenó todas las cajas",
+   "categoria": "atraccion",
+   "rubro": "kiosco-almacen",
+   "problema": "historia-sin-registro",
+   "beneficio": "cada venta deja un dato",
+   "emocion": "sorpresa",
+   "narrativa": "historia real con vuelta al presente",
+   "objetivo": "compartidos",
+   "estilo": "gráfica de rayas",
+   "servicio": "comunidad: historias de tecnología en comercios",
+   "concepto": "La primera compra con código de barras, en 1974, fue un paquete de chicles. En cada lámina las rayas son otra cosa: los surcos en la arena donde nació la idea, los 25 años de espera, el lector y las ventas por hora de un kiosco de ejemplo",
+   "gancho": "Un paquete de chicles hizo el primer bip",
+   "cta": "mandáselo al que atiende la caja",
+   "puntaje": {
+    "gancho": 13,
+    "retencion": 16,
+    "comercial": 13,
+    "originalidad": 13,
+    "crecimiento": 13,
+    "audiovisual": 14
+   },
+   "estado": "programado",
+   "distinto": "El Reel del 4/1 habla de la primera venta de un local; esta, de cómo una venta empezó a dejar datos",
+   "fuentes": [
+    "https://www.smithsonianmag.com/innovation/history-bar-code-180956704/",
+    "https://www.gs1.org/articles/marsh-holds-place-honor-history-gs1-barcode"
+   ],
+   "lenguaje": "collage-documental",
+   "prueba": "si una historia real con fotos se comparte más que el humor",
+   "id": "2027-01-11-carrusel",
+   "creado": "2026-12-28",
+   "publicado": null,
+   "recursos": null,
+   "archivo": "queue/2027-01-11/carrusel-1.jpg",
+   "laminas": 6,
+   "descripcion": "El primer bip de la historia fue para un paquete de chicles de 67 centavos. 🍬\n\nAntes de eso, alguien tecleaba cada precio. Y al cerrar la caja sabías cuánta plata había, pero no qué se había vendido ni a qué hora.\n\nEso fue lo que cambió de verdad: cada venta empezó a dejar un dato. Con unos meses de datos sabés qué reponer, qué dejar de comprar y qué día conviene sumar a alguien en el mostrador.\n\nMandáselo a quien atiende la caja en tu negocio. ¿A qué hora dirías que más se vende?\n\n#historiasdenegocios #comerciantes #kioscos #puntodeventa #pymesargentinas",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-28",
+    "nota": "Seis láminas miradas en tamaño real; datos comprobados con Smithsonian y GS1"
+   }
+  },
+  {
    "fecha": "2027-01-12",
    "turno": "reel",
    "titulo": "Tu cuaderno",
@@ -2607,7 +2661,8 @@
    "beneficio": "el cliente lo arma solo",
    "emocion": "satisfaccion",
    "narrativa": "recorrido de un proyecto",
-   "resultado": null
+   "resultado": null,
+   "lenguaje": "motion-tecnologico"
   },
   {
    "titulo": "Lo sabe Raúl",

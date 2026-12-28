@@ -109,7 +109,7 @@ const Domingo: React.FC = () => (
   <AbsoluteFill style={{background: '#050B1E'}}>
     <Img src={staticFile('estudio/feed/cabana.png')} style={{position: 'absolute', inset: 0, width: 1080}} />
     <Caja x={66} y={252} style={{fontFamily: LIBRO, fontWeight: 700, fontSize: 132, letterSpacing: -5, color: '#FFE9C2', whiteSpace: 'nowrap'}}>Domingo, 22:40</Caja>
-    <Caja x={70} y={414} w={960} style={{fontWeight: 600, fontSize: 47, lineHeight: 1.18, letterSpacing: -1.5, color: '#DCE4FF'}}>Alguien está eligiendo dónde dormir en febrero.</Caja>
+    <Caja x={70} y={420} w={1000} style={{fontWeight: 600, fontSize: 42, lineHeight: 1.18, letterSpacing: -1.5, color: '#DCE4FF'}}>Alguien está eligiendo dónde dormir en febrero.</Caja>
     <Grano o={0.08} />
   </AbsoluteFill>
 );

@@ -8,7 +8,9 @@
   "estilo": "foto",
   "objetivo": "que se reconozcan en el problema",
   "concepto": "Un sillón de consultorio con la luz de la tarde: el turno era de alguien que se olvidó",
-  "secuencia": "El sillón vacío"
+  "secuencia": "El sillón vacío",
+  "lenguaje": "cinematografico",
+  "prueba": "si una escena casi sin texto retiene más que un título grande"
  },
  "h2": {
   "cuando": "12:00",
@@ -19,7 +21,8 @@
   "estilo": "simulacion",
   "objetivo": "demostrar",
   "concepto": "Simulación: el recordatorio pregunta y el turno se libera a tiempo para otro",
-  "secuencia": "El sillón vacío"
+  "secuencia": "El sillón vacío",
+  "lenguaje": "motion-tecnologico"
  },
  "h3": {
   "cuando": "12:00",
@@ -32,7 +35,8 @@
   "concepto": "Pregunta directa a consultorios, peluquerías y estudios",
   "secuencia": "El sillón vacío",
   "cta": "contanos cómo avisás hoy",
-  "participa": true
+  "participa": true,
+  "lenguaje": "otro"
  },
  "h4": {
   "cuando": "19:00",
@@ -44,6 +48,7 @@
   "objetivo": "respuestas",
   "concepto": "Dos tarjetas de ejemplo: un correo con apodo y números, otro con el nombre del estudio",
   "participa": true,
-  "relacion": "2027-01-07-reel"
+  "relacion": "2027-01-07-reel",
+  "lenguaje": "motion-tecnologico"
  }
 }
