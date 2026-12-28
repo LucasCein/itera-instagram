@@ -25,3 +25,8 @@ falta. Volver a dos Reels: variable `REELS_POR_DIA=2`. Reglas anteriores: `/mnt/
   La imagen festiva se hace con escenas propias (`Festiva` + `historias/festivas.json`) o en collage
   (`FestivaCollage` + `scripts/estudio/festivas_recortes.py`) y va en `queue/DIA/post.jpg` y sale a las 19:00.
 - Publicaciones del feed e historias: `publicaciones.md` e `historias.md` (desde el 26/12/2026 reemplazan la imagen diaria y las dos historias por día).
+
+## Mencionar al cliente
+
+Lucas, 28/12/2026 («Sí, mencionarlos en el texto»): cuando una pieza muestra el proyecto de un cliente, su cuenta va en el texto, pegada al nombre. Son
+@kham_mayorista, @curnutacuadernos y @somos.ceyba (sacadas de la web de cada uno). Una cuenta nueva se confirma en la web del cliente antes de escribirla.

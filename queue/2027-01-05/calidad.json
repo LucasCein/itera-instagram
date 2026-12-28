@@ -1,13 +1,14 @@
 {
- "video": "5b9f6971bff05395",
+ "video": "0bf2b512d15a673e",
  "aprobado": true,
- "fecha": "2026-12-26 01:37",
- "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar",
+ "fecha": "2026-12-28 00:39",
+ "nota": "Visto entero cada medio segundo: primeros planos nuevos en la espera y en el colectivo roto. Recomprimido para que pese la mitad y comparado: sin diferencia a la vista. Voz 18,5 dB sobre la música",
  "medidas": {
-  "duracion": 20.42,
+  "duracion": 30.58,
   "cuadros": 24.0,
-  "volumen": -15.7,
-  "pico": -2.3
+  "volumen": -15.5,
+  "pico": -1.4,
+  "cambiosArranque": 5
  },
  "errores": [],
  "avisos": []

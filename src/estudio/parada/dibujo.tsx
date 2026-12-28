@@ -158,11 +158,10 @@ export const Puntos: React.FC<{lineas: string[]; cols: number; paso: number; has
       let x = 0;
       for (const ch of l) {const g = TIPOS[ch] ?? TIPOS[' ']; g.forEach((f, j) => [...f].forEach((v, i) => v === '1' && x + i < cols && m.push([x + i, j]))); x += g[0].length + 1;}
       const enc = new Set(m.map(([i, j]) => i + '_' + j));
-      return <g key={k} transform={`translate(0 ${k * paso * 9.4})`}>
+      return <g key={k} transform={`translate(0 ${k * paso * 8.2})`}>
         <path d={Array.from({length: cols * 7}, (_, n) => [n % cols, Math.floor(n / cols)] as P).filter(([i, j]) => !enc.has(i + '_' + j)).map(([i, j]) => `M${i * paso} ${j * paso}h.1`).join('')} stroke="#3A2A1C" strokeWidth={paso * .62} strokeLinecap="round" />
         <path d={m.filter(([i]) => i <= hasta).map(([i, j]) => `M${i * paso} ${j * paso}h.1`).join('')} stroke={K.ambar} strokeWidth={paso * .84} strokeLinecap="round" />
       </g>;
     })}
   </g>
 );
-export const anchoTexto = (l: string) => [...l].reduce((s, c) => s + (TIPOS[c] ?? TIPOS[' '])[0].length + 1, -1);

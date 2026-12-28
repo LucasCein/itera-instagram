@@ -34,4 +34,20 @@ minorista e historias reales.
 (distribuidora, cuándo alcanza una planilla y cuándo no) y «Esta inmobiliaria no existe» (inmobiliaria diseñada desde cero). La pieza vieja sale de la cola
 recién cuando la nueva pasa el control de calidad; los originales quedan en `queue-backlog/auditoria-2026-12-27/`.
 
+## Cómo quedó (28/12)
+
+| Día | Sale | En lugar de | Categoría · rubro |
+|---|---|---|---|
+| 05/1 | **Tres minutos menos** (nuevo) | Mesa cuatro, que pasa al 9/1 | autoridad · transporte |
+| 07/1 | La dirección y el terreno | Ahora te lo paso | necesidades · general |
+| 08/1 | **Ahora te lo paso** (con final nuevo) | La dirección y el terreno | atracción · general |
+| 09/1 | Mesa cuatro | La luz de la ventana (fuera) | atracción · restaurante |
+| 11/1 | **No cambies tu Excel** (nuevo) | El plato que se enfría (guardado) | autoridad · distribuidora |
+| 15/1 | **Esta inmobiliaria no existe** (nuevo) | La pregunta repetida (fuera) | autoridad · inmobiliaria |
+
+Los originales, con portada y texto, están en `queue-backlog/auditoria-2026-12-27/` (incluida la versión anterior de «Ahora te lo paso»).
+
+**Aprendido al rehacerlos.** Las tres animaciones nuevas salían bien dibujadas pero con el arranque quieto: hubo que sumar planos cortos entre el segundo 1 y el 4.
+Un dibujo que se completa solo no alcanza para retener; el encuadre también tiene que cambiar.
+
 **Lo ya publicado no se toca** sin autorización expresa de Lucas.

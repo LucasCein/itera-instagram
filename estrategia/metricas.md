@@ -4,8 +4,8 @@
 cuenta por día. Usa el permiso que ya tenemos y no cuesta nada. Si falla, la publicación sigue igual. El repo es público: los números se guardan
 cifrados en `metricas/` y solo se abren con la clave que está en los archivos del proyecto (`/mnt/project-files/metricas/clave-privada.pem`).
 
-**Cómo se leen.** `node scripts/metricas-leer.mjs` arma la tabla en `/mnt/project-files/metricas/` y la cruza con categoría, objetivo, rubro, emoción, serie, formato, técnica,
-ritmo, duración y tipo de gancho del historial.
+**Cómo se leen.** `node scripts/metricas-leer.mjs` arma la tabla en `/mnt/project-files/metricas/` y la cruza con categoría, objetivo, rubro, emoción, serie, formato, lenguaje,
+técnica, ritmo y tipo de gancho del historial.
 
 **Publicaciones e historias.** Después, `node scripts/metricas-feed.mjs` escribe `resumen-feed.md`: guardados y envíos por tipo y estilo, abandonos por historia
 y cuánta gente llega al final de cada secuencia. Las historias solo se pueden medir mientras están vivas (24 h).
@@ -25,13 +25,22 @@ miran por día y para toda la cuenta. Las consultas no se pueden contar solas. L
 **Qué deja leer hoy la conexión** (27/12/2026, Lucas renovó la clave): vistas, alcance, tiempo promedio, cuántos pasan antes de los 3 segundos, guardados,
 envíos, comentarios y visitas al perfil, para Reels, publicaciones e historias.
 
-**Cómo se decide.** A las 24 h se mira si algo está roto, a las 72 h cómo arrancó, a los 7 días se evalúa contra el objetivo de su categoría. Se comparan
-medianas y hacen falta al menos cinco videos de un grupo para sacar una conclusión. Lo que tuvo publicidad se analiza aparte. Los domingos: qué
-repetir con otra idea, qué cambiar, qué probar. Los cambios de `config.json` se anotan acá abajo con fecha y motivo.
+**Cómo se decide.** A las 24 h se mira si algo está roto, a las 72 h cómo arrancó, a los 7 días se evalúa contra el objetivo de su categoría: un video de alcance no se
+juzga por consultas ni uno de venta por vistas. Se comparan medianas. Lo que tuvo publicidad se analiza aparte.
 
-**Revisión semanal (domingos).** En este orden: consultas y clientes que cuente Lucas, visitas al perfil y a la web, seguidores nuevos, y recién después
-retención, envíos y alcance. Sale con cuatro cosas: qué se repite con otra idea, qué se cambia, qué se prueba (cerca del 20 %) y qué falta en la
-mezcla. Se completa `resultado` en el historial. Con pocas vistas se anotan señales, no conclusiones; lo que no se sabe va «sin dato».
+**Revisión semanal (domingos).** Primero consultas y clientes que cuente Lucas, visitas al perfil y seguidores; después retención, envíos y alcance. Sale con cuatro cosas: qué se
+repite con otra idea, qué se cambia, qué se prueba y qué falta en la mezcla. Se completa `resultado` en el historial y **se aplica en el plan esa misma semana**, sin esperar un pedido
+(Lucas, 28/12/2026: «vayas puliendo el Instagram»). Lo que sirva a publicaciones, historias y perfil se avisa a sus hilos.
+
+## Cuándo se mueven los porcentajes
+
+Vale para la mezcla editorial, los lenguajes y la parte de experimentos, en Reels, publicaciones e historias.
+
+1. Hacen falta **al menos cinco piezas del grupo con siete días** y que la diferencia aparezca **dos semanas seguidas**. Con menos, es una señal: se prueba otra pieza parecida.
+2. Se compara contra el objetivo de esa categoría, no contra las vistas en general, y se descarta otra explicación (horario, fecha especial, publicidad, mención de un cliente).
+3. Se mueve de a poco: hasta 5 puntos por mes y por grupo. Nada baja a cero sin haberlo hecho bien por lo menos cinco veces.
+4. Siempre queda cerca de un 20 % para probar.
+5. Se cambia el número en `config.json` y se anota abajo con fecha, datos y motivo.
 
 ## Decisiones tomadas con datos
 
@@ -42,7 +51,7 @@ mezcla. Se completa `resultado` en el historial. Con pocas vistas se anotan señ
   otro «qué pasa detrás de algo que todos hacemos» con idea y dibujo distintos («Adentro del QR», 17/1). Si también anda, pasa a ser sección fija.
 - 27/12/2026, primeros números completos (30 Reels, 70 seguidores; con tan pocas vistas son señales, no conclusiones): los de estudio pierden entre el
   50 % y el 62 % antes de los 3 segundos y los de plantilla, sobre todo entre el 60 % y el 90 %. Casi nadie guarda ni envía. Lucas: «Pongamos enfoque en la retención
-  siempre. Y conseguir eso.» → nace `visualizaciones.md`, piso de 16 en gancho y retención, y siete arranques rehechos (29/12, 31/12, 2/1, 3/1, 11/1, 15/1 y 16/1).
+  siempre. Y conseguir eso.» → nace `guion.md`, piso de 16 en gancho y retención, y siete arranques rehechos (29/12, 31/12, 2/1, 3/1, 11/1, 15/1 y 16/1).
   Sigue un Reel por día.
 - 27/12/2026, 23:49: Lucas cambia la mezcla a 35 % atracción, 25 % necesidades, 25 % autoridad y 15 % venta, y pide memoria de 60 días y nuevo puntaje. Los puntajes viejos
   se pasaron a la escala nueva por regla de tres.
@@ -50,3 +59,4 @@ mezcla. Se completa `resultado` en el historial. Con pocas vistas se anotan señ
   Es un caso, no una regla. Se le propone a Lucas mencionar o invitar como colaborador a cada cliente cuando la pieza muestra su proyecto; no se hace sin su OK.
   Las historias alcanzan entre 5 y 13: todavía no se puede comparar por tipo.
 - 28/12/2026: la mezcla de publicaciones e historias pasa a 35/25/25/15 por pedido de Lucas, no por datos.
+- 28/12/2026: Lucas pasa los porcentajes a referencia inicial y define la partida de los seis lenguajes (25/25/15/15/10/10), por criterio y no por datos.

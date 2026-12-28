@@ -2,12 +2,12 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {E, ISO_A, ISO_B, SANS, tw} from '../lib';
-import {Bus, F, K, O, P, Perro, Persona, Puntos, R, anchoTexto} from './dibujo';
+import {Bus, F, K, O, P, Perro, Persona, Puntos, R} from './dibujo';
 
-export const PARADA_DUR = 676;
+export const PARADA_DUR = 734;
 // Comienzo de cada tramo (la voz arranca un pelo después).
-export const T = {doce: 5.1, cartel: 8.0, giro: 12.7, frase: 18.0, aca: 20.9, nuestro: 24.1};
-const PISO = 1560;
+export const T = {doce: 5.0, cartel: 8.15, giro: 14.35, frase: 20.25, aca: 24.0, nuestro: 27.75};
+const PISO = 1655;
 
 // ------------------------------------------------------------------ la calle
 const Casas: React.FC<{x: number; tono?: number; noche?: number; t: number}> = ({x, noche = 0, t}) => {
@@ -47,17 +47,17 @@ const Lluvia: React.FC<{t: number; o?: number}> = ({t, o = 1}) => (
     {Array.from({length: 12}, (_, i) => {const k = (t * 1.6 + i * .37) % 1; return <ellipse key={'c' + i} cx={(i * 263) % 1080} cy={PISO + 90 + ((i * 71) % 220)} rx={8 + k * 34} ry={2 + k * 8} fill="none" stroke={K.crema} strokeWidth={3} opacity={(1 - k) * .5} />;})}</g>
 );
 /** El poste. `cartel` 0..1: el tablero de luces baja y se prende. */
-const Poste: React.FC<{x: number; cartel?: number; lineas?: string[]; hasta?: number; cola?: React.ReactNode}> = ({x, cartel = 0, lineas = [], hasta = 0}) => (
+const Poste: React.FC<{x: number; cartel?: number; paso?: number; lineas?: string[]; hasta?: number; cola?: React.ReactNode}> = ({x, cartel = 0, paso = 12.6, lineas = [], hasta = 0}) => (
   <g transform={`translate(${x} ${PISO})`}>
     <ellipse cx={6} cy={4} rx={60} ry={9} fill={K.negro} opacity={.4} />
-    <F d={R(-11, -900, 22, 900, 8)} c={K.verde} b={[-11, -900, 22, 900]} s={[180, .8]} />
-    <F d={R(-104, -986, 208, 128, 18)} c={K.rojo} b={[-104, -986, 208, 128]} s={[180, .6]} /><path d={R(-88, -970, 176, 96, 10)} fill="none" stroke={K.crema} strokeWidth={6} />
-    <text x={0} y={-901} textAnchor="middle" fontFamily="DM Sans" fontWeight={800} fontSize={54} fill={K.crema} letterSpacing={3}>BUS</text>
-    {cartel > 0 && <g transform={`translate(0 ${(1 - cartel) * -900})`}>
-      <path d={R(-6, -850, 12, 60)} fill={K.negro} />
-      <F d={R(-24, -800, 700, 226, 22)} c="#20242F" b={[-24, -800, 700, 226]} l={[90, .35, .5]} /><path d={R(-2, -778, 656, 182, 10)} fill="#120D0A" />
-      <g transform="translate(26 -752)"><Puntos lineas={lineas} cols={58} paso={10.6} hasta={hasta} /></g>
-      <path d={R(-2, -778, 656, 182, 10)} fill="url(#brilloLed)" />
+    <F d={R(-11, -1100, 22, 1100, 8)} c={K.verde} b={[-11, -1100, 22, 1100]} s={[180, .8]} />
+    <F d={R(-80, -800, 160, 104, 16)} c={K.rojo} b={[-80, -800, 160, 104]} s={[180, .6]} /><path d={R(-68, -788, 136, 80, 9)} fill="none" stroke={K.crema} strokeWidth={6} />
+    <text x={0} y={-731} textAnchor="middle" fontFamily="DM Sans" fontWeight={800} fontSize={46} fill={K.crema} letterSpacing={3}>BUS</text>
+    {cartel > 0 && <g transform={`translate(0 ${-262 - (1 - cartel) * 620})`}>
+      
+      <F d={R(-24, -830, 690, 256, 22)} c="#20242F" b={[-24, -830, 690, 256]} l={[90, .35, .5]} /><path d={R(-2, -808, 646, 212, 10)} fill="#120D0A" />
+      <g transform="translate(32 -778)"><Puntos lineas={lineas} cols={Math.floor(590 / paso)} paso={paso} hasta={hasta} /></g>
+      <path d={R(-2, -808, 646, 212, 10)} fill="url(#brilloLed)" />
     </g>}
   </g>
 );
@@ -68,7 +68,7 @@ const Rotulo: React.FC<{t: number; a: number; b: number; l1: string; l2: string;
   const sale = tw(t, b - .16, b, 0, 1, E.in);
   const e = (d: number): React.CSSProperties => ({transform: `translateY(${tw(t, a + d, a + d + .34, 110, 0) - sale * 110}%)`, whiteSpace: 'nowrap'});
   return (
-    <div style={{position: 'absolute', left: 84, top: 206, width: 912, textAlign: 'center', fontFamily: SANS, fontWeight: 800}}>
+    <div style={{position: 'absolute', left: 84, top: 186, width: 912, textAlign: 'center', fontFamily: SANS, fontWeight: 800}}>
       <div style={{overflow: 'hidden', height: s1 * 1.24}}><div style={{...e(0), fontSize: s1, letterSpacing: s1 * .03, color: K.noche, lineHeight: 1.2}}>{l1}</div></div>
       <div style={{overflow: 'hidden', height: s2 * 1.12, marginTop: 2}}><div style={{...e(.09), fontSize: s2, letterSpacing: -s2 * .035, color: c2, lineHeight: 1.08}}>{l2}</div></div>
     </div>
@@ -83,10 +83,17 @@ const Marco: React.FC<{alto?: number}> = ({alto = 466}) => (
 const Iso: React.FC<{x: number; y: number; k: number; a?: string; b?: string}> = ({x, y, k, a = '#663ADA', b = '#382078'}) => (
   <g transform={`translate(${x} ${y}) scale(${k})`} fill="none" strokeWidth={8} strokeLinejoin="round"><path d={ISO_A} stroke={a} /><path d={ISO_B} stroke={b} /></g>
 );
-/** Número gigante de afiche que gira como un rodillo. */
-const Numero: React.FC<{v: number; y: number; k?: number; c?: string}> = ({v, y, k = 1, c = K.crema}) => {
-  const n = Math.round(v);
-  return <text x={540} y={y} textAnchor="middle" fontFamily="Anton" fontSize={760 * k} fill={c} letterSpacing={-10}>{n}</text>;
+/** Reloj de calle: la cuña roja marca la espera que la gente decía sentir. */
+const Reloj: React.FC<{min: number; a: number}> = ({min, a}) => {
+  const g = (min / 60) * 360 * 5, r = 84, q = (g * Math.PI) / 180; // la escala va por cinco para que la cuña se lea
+  return (
+    <g transform={`translate(912 690) scale(${a})`}>
+      <path d="M0 0 H150" stroke={K.negro} strokeWidth={16} /><F d={O(0, 0, 112)} c={K.verde} b={[-112, -112, 224, 224]} s={[180, .8]} /><F d={O(0, 0, 95)} c="#FFF3D8" b={[-95, -95, 190, 190]} s={[180, .3]} />
+      <path d={`M0 0 V${-r} A${r} ${r} 0 ${g > 180 ? 1 : 0} 1 ${r * Math.sin(q)} ${-r * Math.cos(q)}Z`} fill={min < 9.5 && min > 8 ? K.mostaza : K.rojo} />
+      {Array.from({length: 12}, (_, i) => <path key={i} d="M0 -90 V-76" stroke={K.noche} strokeWidth={6} transform={`rotate(${i * 30})`} />)}
+      <path d="M0 14 V-82" stroke={K.noche} strokeWidth={10} strokeLinecap="round" transform={`rotate(${g})`} /><circle r={12} fill={K.noche} />
+    </g>
+  );
 };
 
 const FILA: [number, 0 | 1 | 2 | 3][] = [[330, 0], [545, 1], [735, 2], [905, 3]];
@@ -103,26 +110,28 @@ export const Parada: React.FC = () => {
   const x1 = t < 1.25 ? -560 + t * 1500 + t * t * 120 : null;
   const x2 = pasa(T.giro + 3.1, 2.3, -1650, 1250);
   const luz = tw(t, T.cartel + .75, T.cartel + 1.15);
-  const N = 12 - tw(t, T.cartel + 2.6, T.cartel + 3.4, 0, 3, E.io);
+  const N = 12 - tw(t, T.cartel + 3.4, T.cartel + 4.2, 0, 3.3, E.io) - .1;
   let escena: React.ReactNode;
   if (t < T.giro) {
     const espera = tw(t, T.doce + .2, T.doce + 2.5, 0, 1, E.io);
     const cartel = tw(t, T.cartel + .1, T.cartel + .62, 0, 1, E.back);
     const deNoche = espera * (1 - luz * .5);
     const zoom = tw(t, 0, 4.9, 1.0, 1.07, E.io) + tw(t, T.doce, T.doce + .5, 0, .05) ;
+    // Planos cortos mientras esperan: [desde, x, y, escala]. Sin ellos la fila quedaba cinco segundos igual.
+    const PL: [number, number, number, number][] = [[0, 540, 1300, 1], [1.6, 345, 1010, 1.8], [2.55, 745, 960, 1.75], [3.45, 640, 1455, 1.7], [4.3, 540, 1300, 1], [T.cartel + 4.55, 640, 960, 1.55]];
+    const pl = PL.filter((q) => t >= q[0]).pop()!, corto = pl[3] > 1, zk = corto ? pl[3] * (1 + (t - pl[0]) * .045) : zoom;
     escena = (
-      <g transform={`translate(540 1300) scale(${zoom}) translate(-540 -1300)`}>
+      <g transform={corto ? `translate(540 1130) scale(${zk}) translate(${-pl[1]} ${-pl[2]})` : `translate(540 1300) scale(${zoom}) translate(-540 -1300)`}>
         <F d="M-60 0 H1140 V1960 H-60Z" c={t > T.doce ? '#8FA6AE' : K.cielo} b={[-60, 300, 1200, 1300]} s={[90, .35 + deNoche * .5]} l={[-90, .5, .6]} />
         {t < T.doce && <Casas x={-20 - t * 10} t={t} />}
         {t >= T.doce && <>
           <g opacity={.34}><Casas x={-70} noche={1} t={t} /></g>
           <path d="M-60 300 H1140 V1600 H-60Z" fill={K.azul} opacity={.3 + deNoche * .28} />
-          <g transform={`translate(540 1180) scale(${tw(t, T.doce, T.doce + .35, 1.5, 1) * (1 + tw(t, T.cartel + 2.6, T.cartel + 3.4, 0, -.14, E.io))}) translate(-540 -1180)`}><g transform="translate(9 11)"><Numero v={N} y={1230} c={K.noche} /></g><Numero v={N} y={1230} c={N < 9.5 ? K.ambar : K.crema} /></g>
-          <text x={540} y={N < 9.5 ? 1310 : 1320} textAnchor="middle" fontFamily="DM Sans" fontWeight={800} fontSize={0} fill={K.crema}>minutos</text>
+          <Reloj min={t < T.cartel + 3.4 ? tw(t, T.doce + .25, T.doce + 2.3, 0, 11.9, E.io) : N} a={tw(t, T.doce, T.doce + .3, 0, 1, E.back)} />
         </>}
         <Vereda />
         {t >= T.cartel && <ellipse cx={560} cy={PISO + 10} rx={620} ry={120} fill={K.ambar} opacity={luz * .3} />}
-        <Poste x={150} cartel={t > T.cartel ? cartel : 0} lineas={['29 CENTRO  4 MIN', '7 PUERTO  9 MIN']} hasta={(t - T.cartel - .7) * 90} />
+        <Poste x={142} cartel={t > T.cartel ? cartel : 0} lineas={['29   4 MIN', '7    9 MIN']} hasta={(t - T.cartel - .7) * 90} />
         <Fila t={t} perro={espera * (1 - luz)} a={(i) => ({
           pie: t > 1 && t < T.cartel + .8 && i !== 1 ? 1 : 0, gira: Math.sin(t * 1.6 + i * 2.1) * (1 - luz) + luz * (i === 3 ? 2 : 1.5), tela: espera * (1 - luz) * (1 + Math.sin(t * 5)),
           barba: espera * (1 - tw(t, T.cartel + 1 + i * .12, T.cartel + 1.35 + i * .12)), luz: luz * .9, feliz: tw(t, T.cartel + 1.2 + i * .1, T.cartel + 1.5 + i * .1)})} />
@@ -134,13 +143,13 @@ export const Parada: React.FC = () => {
     // Los colectivos, peor que antes: uno humea y los demás hacen cola; la gente, contenta.
     const k = t - T.giro;
     escena = (
-      <g transform={`translate(540 1300) scale(${1.03 + k * .008}) translate(-540 -1300)`}>
+      <g transform={k > 1.35 && k < 2.6 ? `translate(540 1230) scale(${1.75 + k * .05}) translate(-790 ${-1560 + Math.sin(t * 40) * 2})` : `translate(540 1300) scale(${1.03 + k * .008}) translate(-540 -1300)`}>
         <F d="M-60 0 H1140 V1960 H-60Z" c="#E8B765" b={[-60, 300, 1200, 1300]} s={[-90, .3]} l={[90, .5, .6]} />
         <circle cx={800} cy={760} r={150} fill="#F6D58C" />
         <g transform="translate(0 -40)" opacity={.92}><Casas x={-150 - k * 7} t={t} /></g>
         {t < T.giro + 3.35 && <g><Vereda />
-          {[0, 1, 2].map((i) => <g key={i} transform={`translate(${-520 + i * 560 + Math.min(k, 1.1) * 46 + (i === 2 ? 0 : 0)} ${PISO + 40 - (2 - i) * 6 + Math.abs(Math.sin(k * 12 + i)) * (i === 2 ? 5 : 2)}) rotate(${i === 2 ? 1.6 : 0}) scale(${.62})`}><Bus rueda={Math.min(k, 1.1) * 60} t={t + i} roto={i === 2} linea={['7', '14', '29'][i]} /></g>)}</g>}
-        {t >= T.giro + 3.35 && <g><Vereda /><Poste x={150} cartel={1} lineas={['29 CENTRO  2 MIN', '7 PUERTO  7 MIN']} hasta={99} />
+          {[0, 1, 2].map((i) => <g key={i} transform={`translate(${-1950 + i * 980 + Math.min(k, 1.1) * 60} ${PISO + 88 + Math.abs(Math.sin(k * 12 + i)) * (i === 2 ? 5 : 2)}) rotate(${i === 2 ? 1.6 : 0}) scale(.62)`}><Bus rueda={Math.min(k, 1.1) * 60} t={t + i} roto={i === 2} linea={['7', '14', '29'][i]} /></g>)}</g>}
+        {t >= T.giro + 3.35 && <g><Vereda /><Poste x={142} cartel={1} lineas={['29   2 MIN', '7    7 MIN']} hasta={99} />
           <Fila t={t} a={(i) => ({feliz: 1, gira: Math.sin(t * 5 + i) * .5, luz: .8})} />
           </g>}
         {x2 !== null && <g transform={`translate(${x2} ${PISO + 200}) scale(1.12)`}><Bus rueda={t * 500} t={t} roto /></g>}
@@ -153,9 +162,9 @@ export const Parada: React.FC = () => {
       <g>
         <path d="M0 0H1080V1920H0Z" fill={K.noche} />
         <F d="M0 460 H1080 V1900 H0Z" c={on > .5 ? '#3A3F66' : K.noche} b={[0, 460, 1080, 1440]} l={[180, on * .5, .9]} s={[0, .5]} />
-        <g transform={`translate(${560 + (t - T.frase) * 8} 2870) scale(2.45)`}><Persona q={1} t={t} a={{luz: on * 1.3, feliz: tw(t, T.frase + 1.7, T.frase + 1.95), gira: on * .6}} /></g>
+        <g transform={`translate(${640 + (t - T.frase) * 8} 2870) scale(2.35)`}><Persona q={1} t={t} a={{luz: on * 1.3, feliz: tw(t, T.frase + 1.7, T.frase + 1.95), gira: on * .6}} /></g>
         <path d="M0 460 H1080 V1900 H0Z" fill={K.noche} opacity={.62 * (1 - on)} />
-        <g opacity={on}><path d="M0 460 H430 L160 1900 H0Z" fill={K.ambar} opacity={.2} /></g>
+        <g opacity={.25 + on * .75}><path d={R(-40, 500, 640, 330, 26)} fill="#20242F" /><path d={R(-20, 522, 598, 286, 14)} fill="#120D0A" /><g transform="translate(110 572)"><Puntos lineas={['4 MIN']} cols={25} paso={19} hasta={on > .1 ? 99 : -1} /></g></g>
         <Lluvia t={t} o={.6} />
       </g>
     );
@@ -167,20 +176,19 @@ export const Parada: React.FC = () => {
       <g transform={`translate(540 1300) scale(${1.02 + k * .006}) translate(-540 -1300)`}>
         <F d="M-60 0 H1140 V1960 H-60Z" c="#D98F62" b={[-60, 300, 1200, 1300]} s={[180, .55]} l={[0, .5, .6]}>{Array.from({length: 34}, (_, i) => <path key={i} d={`M-60 ${470 + i * 36} H1140`} stroke="#8A4B34" strokeWidth={3} opacity={.32} />)}</F>
         {/* la puerta */}
-        <path d={R(610, 720, 370, 800, 14)} fill={K.crema} /><F d={R(640, 752, 310, 768, 8)} c={K.verde} b={[640, 752, 310, 768]} s={[180, .8]} l={[0, .4, .5]}>{[[668, 790, 116, 300], [806, 790, 116, 300], [668, 1130, 116, 320], [806, 1130, 116, 320]].map(([x, y, w, h]) => <path key={x + '_' + y} d={R(x, y, w, h, 8)} fill="none" stroke="#1B4038" strokeWidth={8} />)}</F>
+        <g transform={`translate(0 ${PISO - 1560})`}><path d={R(610, 720, 370, 800, 14)} fill={K.crema} /><F d={R(640, 752, 310, 768, 8)} c={K.verde} b={[640, 752, 310, 768]} s={[180, .8]} l={[0, .4, .5]}>{[[668, 790, 116, 300], [806, 790, 116, 300], [668, 1130, 116, 320], [806, 1130, 116, 320]].map(([x, y, w, h]) => <path key={x + '_' + y} d={R(x, y, w, h, 8)} fill="none" stroke="#1B4038" strokeWidth={8} />)}</F>
         <circle cx={668} cy={1112} r={15} fill={K.mostaza} /><path d={R(760, 660, 70, 48, 8)} fill={K.noche} /><text x={795} y={697} textAnchor="middle" fontFamily="DM Sans" fontWeight={800} fontSize={36} fill={K.crema}>214</text>
-        <F d={R(560, 1506, 470, 54, 8)} c="#DCCFB0" b={[560, 1506, 470, 54]} s={[90, .6]} />
+        <F d={R(560, 1506, 470, 54, 8)} c="#DCCFB0" b={[560, 1506, 470, 54]} s={[90, .6]} /></g>
         <Vereda />
-        <F d="M20 1240 Q40 1140 84 1160 Q120 1090 160 1170 Q210 1150 214 1250 L196 1360 H38Z" c={K.verdeL} b={[20, 1090, 194, 270]} s={[180, .8]} /><F d="M34 1350 H200 L180 1560 H54Z" c="#B65A36" b={[34, 1350, 166, 210]} s={[180, .8]} />
+        <g transform={`translate(0 ${PISO - 1560})`}>        <F d="M20 1240 Q40 1140 84 1160 Q120 1090 160 1170 Q210 1150 214 1250 L196 1360 H38Z" c={K.verdeL} b={[20, 1090, 194, 270]} s={[180, .8]} /><F d="M34 1350 H200 L180 1560 H54Z" c="#B65A36" b={[34, 1350, 166, 210]} s={[180, .8]} /></g>
         {n < 0 && <g transform={`translate(560 ${PISO})`}><Persona q={2} t={t} a={{pie: 1, gira: Math.sin(t * 2.4) * 1.3, tela: 1}} /></g>}
         {n >= 0 && <g transform={`translate(560 ${PISO})`}><Persona q={2} t={t} a={{gira: 1.6, luz: 1, feliz: tw(n, .7, .95)}} /></g>}
-        {n < 0 && [['¿Y mi pedido?', 60, 640, .25], ['¿Ya salió?', 96, 790, .95], ['¿Hoy llega?', 48, 930, 1.55]].map(([s, x, y, d]) => {const e = tw(k, d as number, (d as number) + .3, 0, 1, E.back); return e > 0 && <g key={s as string} transform={`translate(${x} ${y}) scale(${e})`}><path d={`${R(0, 0, (s as string).length * 30 + 70, 112, 34)} M${(s as string).length * 30 - 30} 108 l64 46 l-14 -56Z`} fill={K.crema} stroke={K.noche} strokeWidth={6} /><text x={36} y={75} fontFamily="DM Sans" fontWeight={800} fontSize={54} fill={K.noche} letterSpacing={-1}>{s}</text></g>;})}
-        {n >= 0 && <Poste x={270} cartel={c2} lineas={['PEDIDO  #214', 'EN CAMINO  17:40']} hasta={(n - .45) * 80} />}
+        {n < 0 && [['¿Y mi pedido?', 60, 690, .25], ['¿Ya salió?', 96, 840, .95], ['¿Hoy llega?', 48, 980, 1.55]].map(([s, x, y, d]) => {const e = tw(k, d as number, (d as number) + .3, 0, 1, E.back); return e > 0 && <g key={s as string} transform={`translate(${x} ${y}) scale(${e})`}><path d={`${R(0, 0, (s as string).length * 30 + 70, 112, 34)} M${(s as string).length * 30 - 30} 108 l64 46 l-14 -56Z`} fill={K.crema} stroke={K.noche} strokeWidth={6} /><text x={36} y={75} fontFamily="DM Sans" fontWeight={800} fontSize={54} fill={K.noche} letterSpacing={-1}>{s}</text></g>;})}
+        {n >= 0 && <Poste x={270} cartel={c2} paso={10.3} lineas={['EN CAMINO', 'LLEGA 17:40']} hasta={(n - .45) * 80} />}
         {n >= 0 && <ellipse cx={560} cy={PISO + 10} rx={560} ry={90} fill={K.ambar} opacity={tw(n, .5, .9) * .28} />}
       </g>
     );
   }
-  const F2 = (w: number) => anchoTexto('0'.repeat(w)); void F2; void O;
   return (
     <AbsoluteFill style={{background: K.crema}}>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', transform: `translate(${jx}px,${jy}px)`}}>
@@ -190,8 +198,8 @@ export const Parada: React.FC = () => {
       <Marco />
       <Rotulo t={t} a={-1} b={T.doce} l1="EL MISMO COLECTIVO" l2="Menos espera" />
       <Rotulo t={t} a={T.doce} b={T.cartel} l1="ANTES DECÍAN QUE ESPERABAN" l2="12 minutos" s1={52} />
-      <Rotulo t={t} a={T.cartel} b={T.cartel + 2.6} l1="PUSIERON UN CARTEL" l2="«Faltan 4»" />
-      <Rotulo t={t} a={T.cartel + 2.6} b={T.giro} l1="Y PASARON A DECIR" l2="Menos de 9" />
+      <Rotulo t={t} a={T.cartel} b={T.cartel + 3.4} l1="PUSIERON UN CARTEL" l2="«Faltan 4»" />
+      <Rotulo t={t} a={T.cartel + 3.4} b={T.giro} l1="Y PASARON A DECIR" l2="Menos de 9" />
       <Rotulo t={t} a={T.giro} b={T.giro + 3.25} l1="Y LOS COLECTIVOS" l2="Andaban peor" />
       <Rotulo t={t} a={T.giro + 3.25} b={T.frase} l1="EL 64 % DIJO" l2="«Mejoraron»" c2={K.verde} />
       <Rotulo t={t} a={T.frase} b={T.frase + 1.3} l1="NO ODIAMOS" l2="Esperar." />
@@ -199,7 +207,7 @@ export const Parada: React.FC = () => {
       <Rotulo t={t} a={T.aca} b={T.nuestro} l1="TU CLIENTE TAMBIÉN ESTÁ" l2="En una parada" s1={54} />
       {t >= T.nuestro && <svg width={1080} height={466} style={{position: 'absolute', top: 0}}><g opacity={tw(t, T.nuestro + .1, T.nuestro + .4)} transform={`translate(0 ${tw(t, T.nuestro + .1, T.nuestro + .5, 30, 0)})`}><Iso x={318} y={196} k={2.5} /><text x={462} y={296} fontFamily="DM Sans" fontWeight={700} fontSize={112} letterSpacing={-4} fill={K.noche}>Ítera</text>
         <text x={540} y={370} textAnchor="middle" fontFamily="DM Sans" fontWeight={700} fontSize={41} fill={K.noche}>Seguimiento de pedidos a medida</text><text x={540} y={426} textAnchor="middle" fontFamily="DM Sans" fontWeight={800} fontSize={41} fill="#663ADA">Escribinos por DM</text></g></svg>}
-      {t > T.doce && t < T.frase && <div style={{position: 'absolute', left: 70, bottom: 250, fontFamily: SANS, fontWeight: 600, fontSize: 25, color: K.crema, background: 'rgba(18,22,41,.78)', padding: '9px 16px', borderRadius: 8}}>Londres, carteles Countdown · TRB, TCRP Synthesis 48 (2003)</div>}
+      {t > T.doce && t < T.frase && <div style={{position: 'absolute', left: 0, width: 1080, textAlign: 'center', top: 420, fontFamily: SANS, fontWeight: 600, fontSize: 25, color: K.azul}}>Londres, carteles «Countdown» · TRB, TCRP Synthesis 48 (2003)</div>}
       <Img src={staticFile('estudio/parada/papel.png')} style={{position: 'absolute', width: 1080, height: 1920, mixBlendMode: 'soft-light', opacity: .75}} />
     </AbsoluteFill>
   );

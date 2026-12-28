@@ -79,82 +79,39 @@ lavaban la pantalla, pantalla que sobresalía del marco) se corrigieron antes de
 
 ---
 
-## 2. Por qué los videos posteriores salieron peores (diagnóstico)
+## 2. Qué no puede volver a pasar
 
-Comparados con la referencia («Mirás. Entendés. Decidís.», «Ana», «03:12», «Manos ocupadas», «Equilibrio», 21/12):
+Los videos del 21/12 («Ana», «03:12», «Manos ocupadas», «Equilibrio») salieron peores que la referencia por **optimizar cantidad y facilidad técnica**: vectores sin luz ni textura,
+productos hechos con formas simples, tarjetas flotando sobre un fondo liso, un solo encuadre quieto, fundidos sin motivo y ninguna comparación antes de entregar.
 
-| Falla | Dónde | Qué exige el estándar |
-|---|---|---|
-| Ilustración vectorial plana, sin luz, sombra ni materiales | Ana, Decidís, 03:12 | Mundo modelado e iluminado (o fotografía/imagen generada de calidad equivalente) |
-| Productos dibujados con formas simples (tazas vectoriales) | Ana | Fotos reales o imágenes de producto de calidad fotográfica |
-| Tarjetas de interfaz flotando sobre un fondo liso | 03:12, Decidís | Interfaz completa sobre un dispositivo o superficie física, con contexto |
-| Un solo encuadre por escena, cámara quieta; se animan elementos en el lugar | todos | 5-8 planos con lente, altura y movimiento distintos |
-| Fundidos y cortes sin motivo | todos | Transiciones donde algo del plano saliente se vuelve el entrante |
-| Fondo de color liso como «escenario» | Decidís, 03:12 | Escenario con profundidad (set, ciclorama, interior, exterior) |
-| Ritmo de producción alto (5 piezas en ~2 h) | todos | ~1 pieza por día de trabajo, con style frames revisados |
-| Sin comparación contra la referencia antes de entregar | todos | QC con `scripts/estudio/comparar.sh` obligatorio |
+## 3. Requisitos de cada video
 
-La causa de fondo fue **optimizar por cantidad y por facilidad técnica** (todo en Remotion 2D, renders de minutos)
-en lugar de por el resultado.
+Aplican a cualquier lenguaje (`estrategia/lenguajes.md`). Un video simple y muy bien resuelto cumple; uno complejo y flojo, no.
 
----
+1. **Mundo con materia.** Sea 3D, papel, tinta o letra: textura, luz con dirección, sombra de contacto y profundidad propias de ese material. Un fondo liso vale solo si es una
+   decisión de diseño que se sostiene como afiche.
+2. **Objetos, productos y personas bien representados:** foto con licencia, modelo detallado, imagen de Nano Banana revisada o dibujo con oficio. Prohibidos los placeholders.
+3. **Interfaces completas** (contenido, estados, microinteracciones), con datos de ejemplo rotulados. Si el proyecto es real, solo lo que el proyecto hace.
+4. **Composición y cámara con intención:** los planos o estados que la idea pida, sin repetir encuadre porque sí. Cada uno funciona solo como pieza gráfica.
+5. **Continuidad:** un hilo (tiempo, objeto, luz, recorrido) y transiciones donde algo de lo que sale se vuelve lo que entra.
+6. **Texto** grande (titular desde 88 px), con contraste, dentro de la zona segura y sin palabras pegadas ni cortadas.
+7. **Identidad:** violetas #663ADA / #382078 / lavanda #F4F0FC como acentos posibles, DM Sans + Instrument Serif cuando la dirección de arte no pide otra, isotipo real.
+8. **Cierre** propio de esa historia, con la marca y lo que pida su objetivo.
+9. **Voz y sonido** (`estrategia/audio.md`): voz por defecto, gratis con Gemini TTS (`locucion/<nombre>.json` → `locucion.yml`), textos sincronizados con lo que se dice y efectos
+   atados a lo que se ve. Sin voz cuando la pieza lo gana.
+10. **Técnico:** 1080×1920, H.264 + AAC, 24 a 60 fps, sin artefactos, atravesamientos ni bordes que sobresalgan.
 
-## 3. Requisitos mínimos de cada video
+## 4. No copiar la referencia
 
-Un video no se entrega como definitivo si falla cualquiera de estos puntos:
-
-1. **Escenario con profundidad y materiales creíbles.** Nada de fondos lisos como escenario principal.
-2. **Iluminación cinematográfica** con fuente motivada, clave y recorte; contraste y sombras de contacto.
-3. **Objetos y productos de calidad fotográfica**: fotos reales con licencia, imágenes de Nano Banana revisadas, o
-   modelos 3D detallados. **Prohibido** representar productos, personas u objetos con círculos, cuadrados,
-   triángulos, siluetas o placeholders.
-4. **Interfaces completas y convincentes** (navegación, contenido real, estados, microinteracciones) mostradas
-   sobre un dispositivo o superficie física, con datos de demostración marcados como tales.
-5. **Al menos 5 planos distintos** en 15 s, combinando general, medio y detalle, con al menos 3 lentes distintas
-   y movimiento de cámara en cada plano.
-6. **Composiciones diferenciadas**: ningún plano repite el encuadre de otro.
-7. **Continuidad narrativa**: un hilo (tiempo, objeto, luz, recorrido) que conecta las escenas.
-8. **Transiciones motivadas** en todos los cambios de escena. Sin fundidos genéricos.
-9. **Tipografía**: titular + remate, legible en celular (titular ≥ 88 px), siempre sobre velo, dentro de la zona
-   segura, sin palabras pegadas ni cortadas.
-10. **Identidad Ítera**: violetas #663ADA / #382078 / lavanda #F4F0FC como acentos (no como fondo obligatorio),
-    DM Sans + Instrument Serif, isotipo real.
-11. **Cierre publicitario**: composición propia, isotipo + «Ítera», servicio concreto y CTA.
-12. **Sonido sincronizado** con licencia comercial (sintetizado o con licencia verificada) y **voz en off por
-    defecto** (pedido de Lucas, 21/12/2026: «llaman mucho más la atención con voz»). Voz gratis de Gemini TTS
-    (acento rioplatense) con `locucion/<nombre>.json` → workflow `locucion.yml`; medir pausas con `silencedetect` y
-    sincronizar los textos con lo que se dice. Sin voz solo si Lucas lo pide para una pieza puntual.
-13. **Técnico**: 1080×1920, H.264 + AAC, 24-60 fps, sin artefactos, sin elementos que atraviesen otros, sin bordes
-    que sobresalgan (ej.: pantalla fuera del marco del teléfono).
-
----
-
-## 4. Variedad obligatoria (no copiar la referencia)
-
-Se reutiliza **la infraestructura y el nivel**, nunca el diseño. Prohibido convertir la vidriera en plantilla:
-
-- No repetir teléfono + comercio + persiana + fondo violeta + estructura «problema de noche → solución».
-- Cada servicio tiene su propio universo visual. Ideas de partida (no obligatorias):
-  - **Automatización**: maquinaria de precisión, una imprenta o un depósito que se mueve solo de madrugada,
-    procesos físicos encadenados (papel, sellos, cintas, cajas) filmados como un spot de producto.
-  - **Sistemas de gestión / ERP**: un taller u oficina real que pasa del caos al orden; macro de objetos de trabajo;
-    tablero en una notebook sobre un escritorio de madera con luz de ventana.
-  - **Integraciones**: piezas industriales que encajan (conectores, engranajes, tuberías), arquitectura, cables de
-    estudio; cámaras que siguen el «flujo» de un objeto a otro.
-  - **Desarrollo web**: estudio de diseño, impresión editorial, maqueta física de un sitio, papel y tipografía
-    corpórea; o un mundo 3D abstracto con materiales nobles.
-- Alternar estilos: motion graphics tecnológico premium · publicidad editorial · 3D abstracto conceptual · cine de
-  producto · live action generado (Nano Banana) compuesto con 3D. Registrar cada uno en `historial-videos.md` y no
-  repetir el estilo principal de los dos videos anteriores.
-- Paletas: la marca aporta los acentos; el ambiente puede ser cálido, neutro, claro, nocturno, de día, exterior.
+Se reutilizan la infraestructura y el nivel, nunca el diseño: ni teléfono + comercio + persiana + fondo violeta, ni «problema de noche → solución». Cada idea tiene su propio universo.
 
 ---
 
 ## 5. Proceso obligatorio por video
 
 1. **Concepto publicitario original**: una idea, una metáfora visual, un servicio, un público. Revisar el historial.
-2. **Storyboard**: 5-8 planos con tamaño, lente, movimiento, luz, texto, sonido y transición de cada uno.
-3. **4 a 6 style frames** a 1080×1920 (Blender 48 muestras) con la tipografía final encima
+2. **Storyboard**: qué comunica cada plano, con tamaño, cámara, luz, texto, sonido y transición.
+3. **4 a 6 style frames** a 1080×1920 con la tipografía final encima
    (`fondo` fija el cuadro en la composición).
 4. **Inspección visual** de cada style frame a tamaño completo. Cada uno debe funcionar como **pieza gráfica
    independiente** (un anuncio estático publicable).
@@ -232,7 +189,6 @@ se integra con luz, grano y color del video (no pegada encima).
 - Ante la duda entre entregar hoy o rediseñar un plano, se rediseña.
 - Si un video no llega al estándar, se informa con honestidad qué falta y no se presenta como definitivo.
 
-## 9. Música, diversidad y contenido
+## 9. Todo lo demás
 
-Desde el 26/12/2026 están en [`estrategia/`](../estrategia/README.md), un tema por archivo: `audio.md` (música y mezcla), `arte.md`, `guion.md`,
-`series.md`, `estrategia.md`, `ideas.md`, `calidad.md`, `memoria.md`, `publicacion.md` y `metricas.md`.
+Contenido, lenguajes, guion, audio, calidad y métricas: [`estrategia/`](../estrategia/README.md), un tema por archivo.

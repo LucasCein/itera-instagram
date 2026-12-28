@@ -1,0 +1,15 @@
+{
+ "video": "12e8c967c84fd849",
+ "aprobado": true,
+ "fecha": "2026-12-27 23:21",
+ "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo.",
+ "medidas": {
+  "duracion": 16.79,
+  "cuadros": 24.0,
+  "volumen": -15.7,
+  "pico": -1.5,
+  "cambiosArranque": 4
+ },
+ "errores": [],
+ "avisos": []
+}

@@ -46,7 +46,7 @@ writeFileSync(`${salida}/resumen.md`, [
   `# Métricas al ${fechaAR(fotos.at(-1).momento)}`, '', `Seguidores: ${n(c.followers_count)}. Alcance del último día: ${n(c.reach)}. Visitas al perfil: ${n(c.profile_views)}.`, '',
   '| Día | Reel | Corte | Vistas | Alcance | Envíos | Guardados | Comentarios | Retención | Se van antes de 3 s |', '|---|---|---|---|---|---|---|---|---|---|',
   ...filas.map((f) => `| ${f.fecha} | [${f.titulo}](${f.link}) | ${f.corte} h | ${n(f.m.views)} | ${n(f.m.reach)} | ${pc(f.envios)} | ${pc(f.guardados)} | ${pc(f.comentarios)} | ${pc(f.retencion)} | ${f.m.reels_skip_rate === null || f.m.reels_skip_rate === undefined ? 'sin dato' : `${f.m.reels_skip_rate} %`} |`), '',
-  ...['categoria', 'objetivo', 'rubro', 'emocion', 'serie', 'formato', 'tecnica', 'ritmo', 'tipoGancho'].flatMap((k) => { const g = grupos(k); return g.length ? [`## Por ${k} (medianas a los 7 días)`, '', '| Grupo | Videos | Alcance | Envíos | Guardados | Retención |', '|---|---|---|---|---|---|', ...g, ''] : []; }),
+  ...['categoria', 'objetivo', 'rubro', 'emocion', 'serie', 'formato', 'lenguaje', 'tecnica', 'ritmo', 'tipoGancho'].flatMap((k) => { const g = grupos(k); return g.length ? [`## Por ${k} (medianas a los 7 días)`, '', '| Grupo | Videos | Alcance | Envíos | Guardados | Retención |', '|---|---|---|---|---|---|', ...g, ''] : []; }),
   `Los videos con publicidad paga mezclan alcance comprado: no compararlos con el resto.`, '',
 ].join('\n'));
 console.log(`${fotos.length} fotos, ${filas.length} Reels, ${evaluadas.length} con 7 días. ${salida}/resumen.md`);
