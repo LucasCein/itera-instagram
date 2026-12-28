@@ -1,0 +1,14 @@
+{
+  "voice": "Puck",
+  "style": "Asombro de chico que mira aviones, con una sonrisa; se pone serio y seco cuando se apaga la torre; cierra tranquilo y seguro. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {"id": "o1", "text": "¿Y si las cajas tuvieran que pedir pista?"},
+    {"id": "o2", "text": "Esta sale primero. Carretea... y despega."},
+    {"id": "o3", "text": "Desde la torre se ve todo: cuál está lista, cuál espera, cuál va apurada."},
+    {"id": "o4", "text": "Ahora, apagá la torre."},
+    {"id": "o5", "text": "Tres cajas. La misma pista."},
+    {"id": "o6", "text": "En un depósito, muchas veces no falta lugar. Falta saber qué sale primero."},
+    {"id": "o7", "text": "Nosotros hacemos la torre."}
+  ],
+  "version": 1
+}

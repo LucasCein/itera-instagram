@@ -1,0 +1,14 @@
+{
+  "voice": "Puck",
+  "style": "Cuento cómico contado en la vereda: seco, con timing, disfrutando el chiste; cálido al final. Español rioplatense con voseo y acento porteño natural.",
+  "lines": [
+    {"id": "p1", "text": "Lunes. Este auto pide un presupuesto."},
+    {"id": "p2", "text": "Martes. ¿Y?"},
+    {"id": "p3", "text": "Miércoles. Se fue al taller de enfrente."},
+    {"id": "p4", "text": "Jueves. Llegó el presupuesto. Impecable. Y al divino botón."},
+    {"id": "p5", "text": "Pongamos que Tony es buenísimo arreglando autos. Pero presupuesta de noche, cuando cierra."},
+    {"id": "p6", "text": "Con los repuestos y la mano de obra ya cargados, lo arma en el mostrador. El mismo lunes."},
+    {"id": "p7", "text": "Y el auto, se queda. Mandáselo al que te debe un presupuesto."}
+  ],
+  "version": 1
+}
