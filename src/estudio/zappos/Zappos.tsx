@@ -20,7 +20,8 @@ const W = 2700;
 
 /** Paradas de la cámara sobre la pared: [segundo en que arranca el viaje, duración, x, y, zoom, giro]. */
 const VIAJE: [number, number, number, number, number, number][] = [
-  [0, 0, 700, 900, 1.02, -1.2],
+  [0, 0, 690, 860, 1.22, -3.5],
+  [0.3, 0.55, 700, 900, 1.02, -1.2],
   [Q.anio - 0.15, 0.42, 1960, 640, 1.22, 1.5],
   [Q.local - 0.25, 0.6, 1960, 1560, 1.12, -1],
   [Q.pega[0] - 0.32, 0.4, 700, 2560, 1.0, 1.2],
@@ -167,7 +168,7 @@ export const Zappos: React.FC<{audio?: boolean}> = ({audio}) => {
         <div style={{position: 'absolute', width: W, height: 7200, transformOrigin: '0 0', transform: `translate(540px, ${960 + golpe * 7}px) rotate(${c.r}deg) scale(${c.z * (1 + golpe * 0.006)}) translate(${-c.x}px, ${-c.y}px)`}}>
           <Pared />
           <Hilo t={t} />
-          {ve(900) && <>{PARES.map((q, i) => <Par key={q.n} t={t} q={q} i={i} />)}<Rotulo t={t} a={Q.cero} x={700} y={925} size={104} rot={-3} color={ROJO}>0 PARES</Rotulo></>}
+          {ve(900) && <>{PARES.map((q, i) => <Par key={q.n} t={t} q={q} i={i} />)}{t < Q.vuelan + 0.12 && <Rotulo t={t} a={-1} x={700} y={925} size={88} rot={-3}>VENDÍA ZAPATOS</Rotulo>}<Rotulo t={t} a={Q.cero} x={700} y={925} size={104} rot={-3} color={ROJO}>0 PARES</Rotulo></>}
 
           {/* 1999 y la cámara con el nombre */}
           {ve(700) && t > 2 && (

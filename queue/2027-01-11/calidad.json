@@ -1,13 +1,14 @@
 {
- "video": "c6c5e31256275e5c",
+ "video": "4b458e75f6cdf67d",
  "aprobado": true,
- "fecha": "2026-12-26 01:37",
- "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar. Se subió el volumen 2 dB",
+ "fecha": "2026-12-27 23:21",
+ "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo.",
  "medidas": {
   "duracion": 29.23,
   "cuadros": 24.0,
   "volumen": -16.1,
-  "pico": -1.1
+  "pico": -1.1,
+  "cambiosArranque": 7
  },
  "errores": [],
  "avisos": []

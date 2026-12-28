@@ -7,6 +7,7 @@ import {CierreItera, E, SANS, SERIF, Secuencia, Velo, Vineta, tw} from '../lib';
 export const CARRITO_DUR = 552; // 23 s
 const VOZ: [string, number][] = [['c1', 0.5], ['c2', 3.2], ['c3', 7.2], ['c4', 13.7], ['c5', 18.1]];
 const CIERRE = 20.2;
+const ABRE = 1.55;
 const CREMA = '#FFF1DC';
 const AMBAR = '#FFC27A';
 
@@ -32,14 +33,17 @@ export const Carrito: React.FC<{withAudio?: boolean; fondo?: number; dir?: strin
   const noche = '6,11,16';
   return (
     <AbsoluteFill style={{background: '#070C10'}}>
-      <Secuencia dir={dir} f={f} />
+      {/* Arranque: primero se cierran las barreras y recién después se ve el chango solo (retención, 27/12). */}
+      <AbsoluteFill style={t < ABRE ? {transform: `scale(${1.3 - 0.08 * t})`, transformOrigin: '52% 48%'} : t < 3.1 ? {transform: `scale(${1.55 - 0.3 * tw(t, ABRE, 3.1)})`, transformOrigin: '40% 52%'} : undefined}>
+        <Secuencia dir={dir} f={t < ABRE ? 226 + f : f} brillo={t < 3.1 ? 1.18 : 1} />
+      </AbsoluteFill>
       {t < 3.1 && <Velo lado="abajo" fuerza={0.75} alto={36} color={noche} />}
       {t >= 3.1 && t < 7 && <Velo lado="arriba" fuerza={0.8} alto={34} color={noche} />}
       {t >= 13.6 && t < 16 && <Velo lado="abajo" fuerza={0.75} alto={40} color={noche} />}
       {t >= 16 && <Velo lado="arriba" fuerza={0.8} alto={36} color={noche} />}
       <Vineta fuerza={0.4} color={noche} />
 
-      <Pensamiento t={t} a={0.55} b={3.1} texto="Me dijo que volvía enseguida." size={124} top={1420} paso={0.24} />
+      <Pensamiento t={t} a={0.3} b={3.1} texto="Me dijo que volvía enseguida." size={124} top={1420} paso={0.2} />
       <Pensamiento t={t} a={3.3} b={7} texto="Ya había elegido el talle." size={104} top={150} paso={0.18} />
       <Pensamiento t={t} a={5.25} b={7} texto="El color." size={104} top={270} />
       <Pensamiento t={t} a={6.45} b={7} texto="Todo." size={150} top={385} color={AMBAR} />

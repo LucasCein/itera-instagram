@@ -1,13 +1,14 @@
 {
- "video": "1e0d0df8e7d46f1a",
+ "video": "d471cfe538370fba",
  "aprobado": true,
- "fecha": "2026-12-27 11:32",
- "nota": "Vista la hoja completa y comparada con la referencia: hechos con fuente, piezas propias, etiqueta del nombre dentro de la zona segura, voz 18 dB sobre la música",
+ "fecha": "2026-12-27 23:21",
+ "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo.",
  "medidas": {
   "duracion": 36.42,
   "cuadros": 24.0,
   "volumen": -15.8,
-  "pico": -0.8
+  "pico": -0.8,
+  "cambiosArranque": 8
  },
  "errores": [],
  "avisos": []

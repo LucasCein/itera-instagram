@@ -14,10 +14,11 @@
     "tiposGancho": ["situacion", "contraste", "misterio", "pregunta", "accion", "afirmacion", "objeto"],
     "puntaje": {"gancho": 20, "retencion": 20, "relevancia": 20, "originalidad": 15, "compartible": 15, "audiovisual": 10},
     "puntajeMinimo": 70,
+    "minimos": {"gancho": 16, "retencion": 16},
     "duracion": {"min": 8, "max": 60}
   },
   "calidad": {
-    "ancho": 1080, "alto": 1920,
+    "ancho": 1080, "alto": 1920, "cambiosArranque": 3,
     "volumen": [-17.5, -13],
     "picoMaximo": -0.5,
     "negroMaximo": 0.1,

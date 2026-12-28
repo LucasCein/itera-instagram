@@ -71,7 +71,7 @@ export const Palitos: React.FC<{audio?: boolean}> = ({audio}) => {
   const f = useCurrentFrame(), t = f / 24;
   // cámara: muy cerca de la primera pregunta, y se abre para ver la semana entera
   const k = tw(t, Q.abre, Q.abre + 0.85, 0, 1, E.io);
-  const cerca = tw(t, 0, Q.abre, 1.86, 1.95, (x) => x);
+  const cerca = 1.45 + Q.toc.reduce((s, a, i) => s + [0.18, 0.17, 0.15][i] * tw(t, a - 0.04, a + 0.14, 0, 1, E.out), 0); // cada palito acerca un paso (retención, 27/12)
   const golpe = Q.toc.reduce((s, a) => s + (t > a + 0.06 ? Math.exp(-(t - a - 0.06) * 14) * Math.sin((t - a - 0.06) * 70) : 0), 0);
   const fin = tw(t, Q.fija - 0.35, Q.fija + 0.5, 0, 1, E.io) * (1 - tw(t, Q.cierre - 0.1, Q.cierre + 0.55, 0, 1, E.io));
   const z = lerp(cerca, 1.0, k) * (1 + (0.36 + 0.1 * tw(t, Q.llega - 0.1, Q.llega + 0.7, 0, 1, E.io)) * fin) + (t > Q.abre + 0.85 && t < Q.salta ? 0.03 * ((t - Q.abre - 0.85) / 5) : 0);

@@ -48,7 +48,8 @@ su tema (con fecha y sus palabras), no acá.
 7. **Portada siempre**, y texto propio para cada pieza.
 8. **Memoria.** Cada pieza queda en `historial-contenidos.json` y en `historial-videos.md`; `node scripts/contenido/revisar.mjs` termina sin errores.
 9. **Sin gastos, servicios, permisos ni cuentas nuevas** sin autorización de Lucas. Lo que ya funciona no se toca sin motivo.
-10. Lucas no aprueba cada concepto: hay autonomía creativa dentro de estas reglas. Por ahora él y Gastón no aparecen a cámara.
+10. **Vistas y retención primero** (Lucas, 27/12/2026): cada Reel pasa el control de `estrategia/visualizaciones.md` antes de producirse y antes de subirse.
+11. Lucas no aprueba cada concepto: hay autonomía creativa dentro de estas reglas. Por ahora él y Gastón no aparecen a cámara.
 
 > «No somos una fábrica de videos repetitivos. Somos una marca tecnológica que necesita campañas publicitarias
 > originales, memorables y profesionales.» — Lucas
