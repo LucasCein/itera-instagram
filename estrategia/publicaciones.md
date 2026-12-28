@@ -32,6 +32,12 @@ material de Lucas. Ozzi Socks e inmobiliarias: Lucas los nombró, pero todavía 
 - La captura nunca va pelada en un celular genérico: entra en una idea (la varilla que atraviesa el sistema, el cuaderno que es la tienda).
 - Los conceptos propios («una ferretería, tres páginas») son bienvenidos y dicen «de ejemplo».
 
+### Mención al cliente (Lucas, 28/12/2026: «Sí, mencionarlos en el texto»)
+
+Cuando una pieza muestra un proyecto, el texto nombra la cuenta del cliente una sola vez, en la frase que habla de él. Cuentas, tomadas del
+enlace de sus propias webs: Curnuta `@curnutacuadernos`, KHAM `@kham_mayorista`, Ceyba `@somos.ceyba`. Un cliente nuevo se agrega acá cuando se
+comprueba su cuenta. Es mención en el texto: no se etiqueta ni se invita como coautor sin otro permiso.
+
 ## Idea
 
 1. `node scripts/contenido/revisar-feed.mjs` y mirar `CALENDARIO.md`: qué Reel sale esos días, qué falta en la mezcla, qué se hizo.
