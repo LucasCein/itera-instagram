@@ -6,3 +6,4 @@ export * from './acabado';
 export * from './transiciones';
 export * from './CierreItera';
 export * from './esquinas';
+export * from './mapa';

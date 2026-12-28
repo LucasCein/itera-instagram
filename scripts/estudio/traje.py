@@ -18,7 +18,7 @@ from itera3d import *  # noqa: F401,F403
 from itera3d.base import bpy, move_loose_objects, clamp, lerp, eio, eout, eback, p01, smooth, srgb, link, nueva_escena, ROOT
 from mathutils import Vector
 
-Q = json.load(open(os.path.join(ROOT, 'src/estudio/traje/tiempos.json')))
+Q = json.load(open(os.path.join(ROOT, 'src/estudio/traje/tiempos.json')))['render']                # tiempos de la toma; el video la estira con «mapa»
 TEX = os.path.join(ROOT, 'public/estudio/traje/tex')
 TELA = {k: v.astype(np.float32) for k, v in np.load(os.path.join(ROOT, 'scripts/estudio/datos/traje_tela.npz')).items()}
 FPS, PI = 24, math.pi

@@ -17,7 +17,7 @@ from itera3d.base import bpy, move_loose_objects, clamp, lerp, eio, eout, eback,
 from mathutils import Vector
 from raul import malla, torno
 
-Q = json.load(open(os.path.join(ROOT, 'src/estudio/hotel/tiempos.json')))
+Q = json.load(open(os.path.join(ROOT, 'src/estudio/hotel/tiempos.json')))['render']                # tiempos de la toma; el video la estira con «mapa»
 TEX = os.path.join(ROOT, 'public/estudio/hotel/tex')
 FPS, PI = 24, math.pi
 TOTAL = round(Q['dur'] * FPS)
