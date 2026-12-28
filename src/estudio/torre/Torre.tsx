@@ -39,10 +39,11 @@ export const Torre: React.FC = () => {
       <Vineta fuerza={0.3} />
       <Radio t={t} a={0} b={Q.despega - 0.05} quien="Caja 1" ya>{'Torre,\npido pista'}</Radio>
       <Radio t={t} a={Q.despega + 0.05} b={Q.torre - 0.1} quien="Torre">{'Despegá'}</Radio>
-      <Radio t={t} a={Q.pista + 0.1} b={Q.apaga} quien="Torre">{'Sale primero\nla de las 10'}</Radio>
+      <Radio t={t} a={Q.pista + 0.1} b={Q.apaga} quien="Torre">{'Ahora sale\nla de 9:10'}</Radio>
       <Radio t={t} a={Q.tres + 0.1} b={Q.falta - 0.1} quien="Sin señal" alerta>{'¿Quién sale?'}</Radio>
       <Radio t={t} a={Q.falta + 1.3} b={Q.vuelve} quien="Sin señal" alerta>{'¿Qué va primero?'}</Radio>
-      <Radio t={t} a={Q.vuelve + 0.1} b={Q.hacemos - 0.1} quien="Torre">{'De a una:\n10, 11 y 12'}</Radio>
+      <Radio t={t} a={Q.vuelve + 0.1} b={Q.hacemos - 0.1} quien="Torre">{'De a una.\nPrimero, 9:00'}</Radio>
+      {fin > 0 ? <AbsoluteFill style={{opacity: fin, background: 'linear-gradient(180deg, rgba(8,10,20,.82) 0%, rgba(8,10,20,.7) 24%, rgba(8,10,20,0) 40%)'}} /> : null}
       {fin > 0 ? (
         <div style={{position: 'absolute', left: 0, right: 0, top: 262, textAlign: 'center', opacity: fin, transform: `translateY(${(1 - fin) * 30}px)`, color: '#FFF6E2', fontFamily: SANS, textShadow: '0 4px 30px rgba(8,10,20,.75)'}}>
           <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 22}}><svg viewBox="0 0 48 48" width={104} height={104} style={{overflow: 'visible'}}><g fill="none" strokeWidth={8} strokeLinejoin="round"><path d={ISO_A} stroke="#C9B3FF" /><path d={ISO_B} stroke="#9D7BFF" /></g></svg><span style={{fontWeight: 700, fontSize: 104, letterSpacing: -4}}>Ítera</span></div>
