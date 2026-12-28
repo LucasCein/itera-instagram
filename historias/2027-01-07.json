@@ -1,0 +1,49 @@
+{
+ "h1": {
+  "cuando": "12:00",
+  "categoria": "necesidades",
+  "problema": "turnos-y-ausencias",
+  "rubro": "salud",
+  "titulo": "15:30, sillón vacío",
+  "estilo": "foto",
+  "objetivo": "que se reconozcan en el problema",
+  "concepto": "Un sillón de consultorio con la luz de la tarde: el turno era de alguien que se olvidó",
+  "secuencia": "El sillón vacío"
+ },
+ "h2": {
+  "cuando": "12:00",
+  "categoria": "autoridad",
+  "problema": "turnos-y-ausencias",
+  "rubro": "salud",
+  "titulo": "El aviso que salió ayer",
+  "estilo": "simulacion",
+  "objetivo": "demostrar",
+  "concepto": "Simulación: el recordatorio pregunta y el turno se libera a tiempo para otro",
+  "secuencia": "El sillón vacío"
+ },
+ "h3": {
+  "cuando": "12:00",
+  "categoria": "venta",
+  "problema": "turnos-y-ausencias",
+  "rubro": "salud",
+  "titulo": "¿Trabajás con turnos?",
+  "estilo": "tipografia",
+  "objetivo": "consultas",
+  "concepto": "Pregunta directa a consultorios, peluquerías y estudios",
+  "secuencia": "El sillón vacío",
+  "cta": "contanos cómo avisás hoy",
+  "participa": true
+ },
+ "h4": {
+  "cuando": "19:00",
+  "categoria": "necesidades",
+  "problema": "dominio-y-claves",
+  "rubro": "profesional",
+  "titulo": "¿A cuál le escribirías?",
+  "estilo": "comparacion",
+  "objetivo": "respuestas",
+  "concepto": "Dos tarjetas de ejemplo: un correo con apodo y números, otro con el nombre del estudio",
+  "participa": true,
+  "relacion": "2027-01-07-reel"
+ }
+}

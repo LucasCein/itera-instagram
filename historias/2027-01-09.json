@@ -1,0 +1,25 @@
+{
+ "h1": {
+  "cuando": "12:00",
+  "categoria": "atraccion",
+  "problema": "ninguno",
+  "rubro": "restaurante",
+  "titulo": "Lo que la mesa dice y lo que quiere decir",
+  "estilo": "humor",
+  "objetivo": "compartir",
+  "concepto": "Traducciones: «estamos mirando» = nadie abrió la carta",
+  "relacion": "2027-01-09-reel",
+  "participa": true
+ },
+ "h2": {
+  "cuando": "19:00",
+  "categoria": "autoridad",
+  "problema": "producto-personalizado",
+  "rubro": "artesanal",
+  "titulo": "La foto del perro, en la tapa",
+  "estilo": "grabacion",
+  "objetivo": "mostrar una función real",
+  "concepto": "En la tienda de Curnuta se sube una foto y el cuaderno aparece armado",
+  "video": true
+ }
+}

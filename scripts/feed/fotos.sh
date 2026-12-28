@@ -8,3 +8,5 @@ D=public/estudio/feed/fotos; mkdir -p $D
 for p in "$@"; do
   i=${p#*=}; [ -s "$D/${p%%=*}.jpg" ] || curl -sf "https://images.pexels.com/photos/$i/pexels-photo-$i.jpeg?auto=compress&cs=tinysrgb&w=1900" -o "$D/${p%%=*}.jpg"
 done
+# Almacén Piggly Wiggly, Memphis, 1917. Dominio público (Library of Congress, LCCN 2006679267), vía Wikimedia Commons.
+[ -s "$D/almacen.jpg" ] || curl -sf --retry 5 --retry-delay 20 -A "contenido-research/1.0 (generic client)" "https://upload.wikimedia.org/wikipedia/commons/5/53/Shelves_in_a_Piggly_Wiggly_self-service_grocery_store_in_or_near_Memphis%2C_Tennessee_LCCN2006679267.jpg" -o "$D/almacen.jpg"

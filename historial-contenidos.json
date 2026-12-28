@@ -952,20 +952,19 @@
    "fecha": "2026-12-28",
    "turno": "carrusel",
    "titulo": "El cliente fantasma",
-   "mezcla": "educacion",
    "estilo": "collage",
    "servicio": "diagnóstico: probar tu propio negocio",
-   "objetivo": "guardados",
+   "objetivo": "educacion",
    "concepto": "Un fantasma con bombín visita tu negocio y le toma cinco pruebas de diez minutos; cierra con el informe para completar",
    "gancho": "Hoy sos el cliente fantasma de tu propio negocio",
    "cta": "guardalo y hacelo hoy",
    "puntaje": {
-    "originalidad": 17,
-    "interes": 18,
-    "guardar": 19,
-    "visual": 17,
-    "marca": 8,
-    "comercial": 7
+    "gancho": 13,
+    "retencion": 17,
+    "comercial": 13,
+    "originalidad": 13,
+    "crecimiento": 13,
+    "audiovisual": 13
    },
    "estado": "programado",
    "id": "2026-12-28-carrusel",
@@ -981,7 +980,14 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
-   }
+   },
+   "categoria": "necesidades",
+   "rubro": "general",
+   "problema": "experiencia-del-cliente",
+   "beneficio": "verte como te ve un cliente",
+   "emocion": "humor",
+   "narrativa": "prueba paso a paso",
+   "resultado": null
   },
   {
    "fecha": "2026-12-29",
@@ -1021,8 +1027,8 @@
    ],
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-26 01:37",
-    "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar"
+    "fecha": "2026-12-27 23:21",
+    "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo."
    },
    "estado": "programado",
    "locucion": "Pongamos que Bruno tiene una panadería. Cuatro de la mañana, ya está amasando. Ocho de la mañana, el celular explota: ¿Me guardás dos docenas? ¿Hacés tortas para el sábado? ¿Hasta qué hora estás? ¿Y quién contesta con las manos llenas de harina? Nadie. O peor: contesta Bruno, y se le quema el pan. Ahora mirá: con una página de encargos, el cliente elige qué, cuánto y para cuándo. Y a Bruno le llega la lista ordenada. El pan ya sale con nombre. ¿Te suena? Escribinos «encargos» y armamos la tuya.",
@@ -1173,21 +1179,20 @@
    "fecha": "2026-12-30",
    "turno": "carrusel",
    "titulo": "Una constructora en seis pulgadas",
-   "mezcla": "tecnologia",
    "estilo": "plano",
    "servicio": "web: constructora",
-   "objetivo": "mostrar trabajo",
+   "objetivo": "autoridad",
    "concepto": "La web de Ceyba acotada como un plano de obra: qué decidimos en cada pantalla y por qué",
    "gancho": "Una constructora en seis pulgadas",
    "cta": "contanos en cuál falla la tuya",
    "relacion": "2026-12-30-reel",
    "puntaje": {
-    "originalidad": 16,
-    "interes": 14,
-    "guardar": 13,
-    "visual": 18,
-    "marca": 10,
-    "comercial": 9
+    "gancho": 11,
+    "retencion": 14,
+    "comercial": 15,
+    "originalidad": 12,
+    "crecimiento": 8,
+    "audiovisual": 14
    },
    "estado": "programado",
    "id": "2026-12-30-carrusel",
@@ -1201,9 +1206,16 @@
    "descripcion": "Alguien busca una constructora mientras hace la cola del banco. Tiene el celular en una mano y diez segundos.\n\nPara esa persona pensamos la web de Ceyba: qué se lee en el primer segundo, por dónde entra cada cliente y qué pasa cuando alguien quiere consultar.\n\nCeyba construye en Salta: obra pública, obra privada y servicios mineros. Se puede ver completa en ceyba.com.ar.\n\nHacé la prueba de la última lámina con la tuya y contanos en qué número se trabó.\n\n#constructora #salta #disenoweb #paginasweb",
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-26",
-    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
-   }
+    "fecha": "2026-12-28",
+    "nota": "Todas a tamaño real, comparadas con «El cliente fantasma», «Falta hierro» y «Bingo». Textos y datos contrastados con las fuentes"
+   },
+   "categoria": "autoridad",
+   "rubro": "construccion",
+   "problema": "web-que-no-convence",
+   "beneficio": "cada cliente encuentra su puerta",
+   "emocion": "admiracion",
+   "narrativa": "recorrido de un proyecto",
+   "resultado": null
   },
   {
    "fecha": "2026-12-31",
@@ -1242,8 +1254,8 @@
    ],
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-26 01:37",
-    "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar"
+    "fecha": "2026-12-27 23:21",
+    "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo."
    },
    "estado": "programado",
    "locucion": "Última hoja del año. Atrás quedaron el día que abriste con lluvia, la noche que cerraste tardísimo, y ese sábado que salió todo bien. Ahora sí. Apagá las luces y arrancala. La que viene está en blanco. Y la escribís vos. Gracias por este año. Feliz 2027, de parte de Ítera.",
@@ -1302,10 +1314,9 @@
    "fecha": "2026-12-31",
    "turno": "imagen",
    "titulo": "Chin chin",
-   "mezcla": "emocional",
    "estilo": "collage",
    "servicio": "fecha especial",
-   "objetivo": "cercanía",
+   "objetivo": "identificacion",
    "concepto": "Collage: brindis de fin de año entre objetos del negocio",
    "gancho": "Chin chin",
    "cta": "saludo",
@@ -1321,7 +1332,22 @@
     "fecha": "2026-12-26",
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
    },
-   "festiva": true
+   "festiva": true,
+   "categoria": "atraccion",
+   "rubro": "general",
+   "problema": "ninguno",
+   "beneficio": "reconocer el año",
+   "emocion": "empatia",
+   "narrativa": "saludo",
+   "puntaje": {
+    "gancho": 10,
+    "retencion": 12,
+    "comercial": 8,
+    "originalidad": 12,
+    "crecimiento": 12,
+    "audiovisual": 13
+   },
+   "resultado": null
   },
   {
    "fecha": "2027-01-01",
@@ -1420,7 +1446,6 @@
    "fecha": "2027-01-01",
    "turno": "imagen",
    "titulo": "Página 1 de 365",
-   "mezcla": "emocional",
    "estilo": "collage-papel",
    "servicio": "fecha especial",
    "objetivo": "cercanía",
@@ -1440,7 +1465,8 @@
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
    },
    "festiva": true,
-   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/."
+   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/.",
+   "categoria": "atraccion"
   },
   {
    "fecha": "2027-01-02",
@@ -1479,8 +1505,8 @@
    ],
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-26 01:37",
-    "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar"
+    "fecha": "2026-12-27 23:21",
+    "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo."
    },
    "estado": "programado",
    "locucion": "Me dijo que volvía enseguida. Ya había elegido el talle. El color. Todo. Pero le pidieron crear una cuenta. Confirmar el mail. Y cargar todo de nuevo. Muchas veces no es el precio. Son las vueltas. Hacemos tiendas online donde comprar es fácil. Ítera.",
@@ -1540,7 +1566,6 @@
    "fecha": "2027-01-02",
    "turno": "imagen",
    "titulo": "Bingo de mostrador",
-   "mezcla": "humor",
    "estilo": "foto-3d",
    "servicio": "comunidad: frases de clientes",
    "objetivo": "compartidos",
@@ -1548,12 +1573,12 @@
    "gancho": "Bingo de mostrador",
    "cta": "¿cuál te falta?",
    "puntaje": {
-    "originalidad": 16,
-    "interes": 18,
-    "guardar": 18,
-    "visual": 18,
-    "marca": 8,
-    "comercial": 3
+    "gancho": 13,
+    "retencion": 15,
+    "comercial": 8,
+    "originalidad": 12,
+    "crecimiento": 15,
+    "audiovisual": 14
    },
    "estado": "programado",
    "id": "2027-01-02-imagen",
@@ -1569,7 +1594,14 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real y los videos enteros, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas»"
-   }
+   },
+   "categoria": "atraccion",
+   "rubro": "general",
+   "problema": "ninguno",
+   "beneficio": "reírse de lo mismo",
+   "emocion": "humor",
+   "narrativa": "juego",
+   "resultado": null
   },
   {
    "fecha": "2027-01-03",
@@ -1609,8 +1641,8 @@
    ],
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-26 01:37",
-    "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar"
+    "fecha": "2026-12-27 23:21",
+    "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo."
    },
    "estado": "programado",
    "locucion": "¿Ves tu nombre en esta hoja? Yo tampoco. Y eso que está. Pero del otro lado. Eso es estar en la página dos de Google. Existís. Pero alguien tiene que dar vuelta la hoja, y no la da vuelta casi nadie. Hacé esta prueba. Agarrá un celular que no sea el tuyo. No busques tu nombre: buscá lo que hacés, y tu barrio. Así te busca el que todavía no te conoce. ¿No aparecés? Empezá por la ficha de Google, que es gratis. ¿Y si no tenés otro celular a mano? Mandale esto a un amigo, y que te busque él.",
@@ -1728,6 +1760,50 @@
     "fecha": "2026-12-27",
     "veredicto": "conservar",
     "nota": "Emocional con solución real. No comparte idea con ninguna otra."
+   }
+  },
+  {
+   "fecha": "2027-01-04",
+   "turno": "carrusel",
+   "titulo": "El almacén donde nadie te atendía",
+   "categoria": "atraccion",
+   "rubro": "kiosco-almacen",
+   "problema": "cliente-sin-autonomia",
+   "beneficio": "comprar a su ritmo",
+   "emocion": "curiosidad",
+   "narrativa": "historia real con vuelta al presente",
+   "objetivo": "compartidos",
+   "estilo": "impreso antiguo",
+   "servicio": "comunidad: historias de negocios",
+   "concepto": "La historia real del primer autoservicio (Memphis, 1916), contada con una foto de 1917 y sus cartelitos colgados, hasta llegar a una tienda online de hoy",
+   "gancho": "1916. El almacén donde nadie te atendía",
+   "cta": "¿qué podría hacer solo tu cliente?",
+   "puntaje": {
+    "gancho": 13,
+    "retencion": 18,
+    "comercial": 14,
+    "originalidad": 14,
+    "crecimiento": 13,
+    "audiovisual": 14
+   },
+   "estado": "programado",
+   "fuentes": [
+    "https://www.smithsonianmag.com/smart-news/bizarre-story-piggly-wiggly-first-self-service-grocery-store-180964708/",
+    "https://time.com/4480303/supermarkets-history/"
+   ],
+   "id": "2027-01-04-carrusel",
+   "creado": "2026-12-28",
+   "publicado": null,
+   "recursos": [
+    "src/feed/piezas/almacen.tsx"
+   ],
+   "archivo": "queue/2027-01-04/carrusel-1.jpg",
+   "laminas": 6,
+   "descripcion": "En 1916, dejar que el cliente agarrara las cosas solo era una rareza. 🧺\n\nHasta ahí, en el almacén pedías y esperabas. Clarence Saunders abrió Piggly Wiggly en Memphis, dio vuelta el local y puso todo a la vista. En un año ya eran nueve locales en la ciudad.\n\nUna tienda online es la misma idea, un siglo más tarde: mirar tranquilo, elegir y pagar cuando uno quiere, aunque sea domingo a la noche.\n\nPensalo en tu rubro: ¿qué parte dejarías que el cliente haga solo, y cuál no soltarías nunca?\n\n#historiasdenegocios #comerciantes #tiendaonline #pymesargentinas",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-28",
+    "nota": "Todas a tamaño real, comparadas con «El cliente fantasma», «Falta hierro» y «Bingo». Textos y datos contrastados con las fuentes"
    }
   },
   {
@@ -1860,7 +1936,6 @@
    "fecha": "2027-01-06",
    "turno": "imagen",
    "titulo": "Zapatos en la puerta",
-   "mezcla": "emocional",
    "estilo": "collage",
    "servicio": "fecha especial",
    "objetivo": "cercanía",
@@ -1880,26 +1955,26 @@
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
    },
    "festiva": true,
-   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/."
+   "nota": "Retirada el 26/12/2026: Lucas pidió reducir lo festivo. Copia en queue-backlog/retiradas-2026-12-26/.",
+   "categoria": "atraccion"
   },
   {
    "fecha": "2027-01-06",
    "turno": "carrusel",
    "titulo": "Falta hierro",
-   "mezcla": "tecnologia",
    "estilo": "panorama 3D",
    "servicio": "software: compras y stock",
-   "objetivo": "mostrar capacidad técnica",
+   "objetivo": "autoridad",
    "concepto": "Una sola varilla de hierro atraviesa las seis láminas y va del faltante a la obra pasando por las pantallas reales del sistema de Ceyba",
    "gancho": "Una malla de hierro con un pedazo arrancado: FALTA HIERRO",
    "cta": "¿qué te enterás siempre tarde?",
    "puntaje": {
-    "originalidad": 19,
-    "interes": 16,
-    "guardar": 11,
-    "visual": 20,
-    "marca": 9,
-    "comercial": 13
+    "gancho": 13,
+    "retencion": 16,
+    "comercial": 17,
+    "originalidad": 14,
+    "crecimiento": 9,
+    "audiovisual": 15
    },
    "estado": "programado",
    "id": "2027-01-06-carrusel",
@@ -1915,7 +1990,14 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas»"
-   }
+   },
+   "categoria": "autoridad",
+   "rubro": "construccion",
+   "problema": "stock-desconocido",
+   "beneficio": "enterarse antes",
+   "emocion": "intriga",
+   "narrativa": "un dato que viaja",
+   "resultado": null
   },
   {
    "fecha": "2027-01-07",
@@ -2048,20 +2130,19 @@
    "fecha": "2027-01-08",
    "turno": "imagen",
    "titulo": "Está abierto. ¿Y cómo entro?",
-   "mezcla": "humor",
    "estilo": "foto-3d",
    "servicio": "web: botón para escribir",
-   "objetivo": "recordación",
+   "objetivo": "identificacion",
    "concepto": "Un local con todo menos el picaporte: así es una página sin un botón para escribirte",
    "gancho": "Está abierto. ¿Y cómo entro?",
    "cta": "mirá tu página",
    "puntaje": {
-    "originalidad": 18,
-    "interes": 16,
-    "guardar": 12,
-    "visual": 19,
-    "marca": 8,
-    "comercial": 8
+    "gancho": 13,
+    "retencion": 13,
+    "comercial": 15,
+    "originalidad": 13,
+    "crecimiento": 11,
+    "audiovisual": 14
    },
    "estado": "programado",
    "id": "2027-01-08-imagen",
@@ -2077,7 +2158,14 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
-   }
+   },
+   "categoria": "necesidades",
+   "rubro": "general",
+   "problema": "contacto-escondido",
+   "beneficio": "que te puedan escribir",
+   "emocion": "sorpresa",
+   "narrativa": "metáfora visual",
+   "resultado": null
   },
   {
    "fecha": "2027-01-09",
@@ -2242,8 +2330,8 @@
    ],
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-26 01:37",
-    "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar. Se subió el volumen 2 dB"
+    "fecha": "2026-12-27 23:21",
+    "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo."
    },
    "estado": "programado",
    "locucion": "Dos y diez. Milanesa con puré. Ahora vuelvo. Bueno. Ahora sí. Ahora... sí. Cinco menos veinte. Fría, y de parado. Tres entraron a preguntar el horario. Dos, los precios. Eso lo puede contestar tu página, sola. Y vos, comé tranquilo.",
@@ -2337,21 +2425,20 @@
    "fecha": "2027-01-13",
    "turno": "carrusel",
    "titulo": "Un cuaderno, 4 decisiones",
-   "mezcla": "tecnologia",
    "estilo": "cuaderno escolar",
    "servicio": "ecommerce: productos personalizados",
-   "objetivo": "mostrar trabajo",
+   "objetivo": "autoridad",
    "concepto": "La tienda de Curnuta contada en sus propias hojas: cada lámina es una hoja del cuaderno y una pregunta que la página resuelve sola",
    "gancho": "Tapa de cuaderno con etiqueta escolar: alumna, Curnuta; materia, tienda online",
    "cta": "tarea: anotá las preguntas que se repiten",
    "relacion": "2027-01-12-reel",
    "puntaje": {
-    "originalidad": 18,
-    "interes": 16,
-    "guardar": 12,
-    "visual": 19,
-    "marca": 9,
-    "comercial": 12
+    "gancho": 12,
+    "retencion": 16,
+    "comercial": 16,
+    "originalidad": 13,
+    "crecimiento": 10,
+    "audiovisual": 15
    },
    "estado": "programado",
    "id": "2027-01-13-carrusel",
@@ -2367,7 +2454,14 @@
     "resultado": "aprobado",
     "fecha": "2026-12-26",
     "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real y los videos enteros, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas»"
-   }
+   },
+   "categoria": "autoridad",
+   "rubro": "artesanal",
+   "problema": "producto-personalizado",
+   "beneficio": "el cliente lo arma solo",
+   "emocion": "satisfaccion",
+   "narrativa": "recorrido de un proyecto",
+   "resultado": null
   },
   {
    "titulo": "Lo sabe Raúl",
@@ -2558,8 +2652,8 @@
    "locucion": "¿Hacen envíos? ¿Hacen envíos? ¿Hacen envíos? Siete días: un palito cada vez que te preguntan lo mismo. Las tres con más palitos, contestalas una sola vez: fijadas en tu perfil y en las respuestas rápidas de WhatsApp. La próxima vez que pregunten, ya está contestado.",
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-27 11:32",
-    "nota": "Vista la hoja completa y comparada con la referencia: preguntas legibles, los palitos se cuentan, voz 18 dB sobre la música"
+    "fecha": "2026-12-27 23:21",
+    "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo."
    },
    "categoria": "necesidades",
    "rubro": "servicios",
@@ -2626,8 +2720,8 @@
    "locucion": "Vendía zapatos. No tenía ni un par. Mil novecientos noventa y nueve. Nick Suínmern entra a una zapatería, les saca fotos a los pares y los publica en internet. Si alguien compraba uno, volvía al local, lo pagaba a precio completo y lo mandaba. Ganancia: ninguna. Pero quería saber una sola cosa: si la gente compraba zapatos sin probárselos. Compraban. Esa página terminó siendo Zapos, y en dos mil nueve la compró Amazon. Antes de llenar el depósito, publicá tres fotos, por encargo. Y mirá quién pregunta.",
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-27 11:32",
-    "nota": "Vista la hoja completa y comparada con la referencia: hechos con fuente, piezas propias, etiqueta del nombre dentro de la zona segura, voz 18 dB sobre la música"
+    "fecha": "2026-12-27 23:21",
+    "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo."
    },
    "categoria": "atraccion",
    "rubro": "calzado",
