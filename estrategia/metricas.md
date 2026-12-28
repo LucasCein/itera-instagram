@@ -22,9 +22,8 @@ y cuánta gente llega al final de cada secuencia. Las historias solo se pueden m
 **Límites.** Instagram no entrega por Reel el alcance en no seguidores, la curva de retención ni los seguidores ganados: el primero y el último se
 miran por día y para toda la cuenta. Las consultas no se pueden contar solas. Lo que falta se escribe «sin dato»; no se estima.
 
-**Qué deja leer hoy la conexión** (comprobado el 26/12/2026): «me gusta», comentarios, seguidores y cantidad de publicaciones. Alcance, vistas, retención,
-guardados, envíos y visitas al perfil contestan «sin permiso» (falta `instagram_manage_insights`). Hasta que Lucas lo habilite, esas columnas dicen «sin
-dato» y las conclusiones de retención y envíos se toman del ranking manual. Cuando esté, no hay que tocar nada: se empieza a llenar solo.
+**Qué deja leer hoy la conexión** (27/12/2026, Lucas renovó la clave): vistas, alcance, tiempo promedio, cuántos pasan antes de los 3 segundos, guardados,
+envíos, comentarios y visitas al perfil, para Reels, publicaciones e historias.
 
 **Cómo se decide.** A las 24 h se mira si algo está roto, a las 72 h cómo arrancó, a los 7 días se evalúa contra el objetivo de su pilar. Se comparan
 medianas y hacen falta al menos cinco videos de un grupo para sacar una conclusión. Lo que tuvo publicidad se analiza aparte. Los domingos: qué
@@ -37,3 +36,7 @@ repetir con otra idea, qué cambiar, qué probar. Los cambios de `config.json` s
 - 27/12/2026, primer análisis semanal (capturas que pasó Lucas, todo orgánico): los Reels de estudio juntan bastante más vistas que los de plantilla y que las
   imágenes; se confirma dejar un solo Reel por día. «Qué pasa cuando tocás Pagar» arrancó muy por encima del resto. Es un solo caso: no se concluye, se prueba
   otro «qué pasa detrás de algo que todos hacemos» con idea y dibujo distintos («Adentro del QR», 17/1). Si también anda, pasa a ser sección fija.
+- 27/12/2026, primeros números completos (30 Reels, 70 seguidores; con tan pocas vistas son señales, no conclusiones): los de estudio pierden entre el
+  50 % y el 62 % antes de los 3 segundos y los de plantilla, sobre todo entre el 60 % y el 90 %. Casi nadie guarda ni envía. Lucas: «Pongamos enfoque en la retención
+  siempre. Y conseguir eso.» → nace `visualizaciones.md`, piso de 16 en gancho y retención, y siete arranques rehechos (29/12, 31/12, 2/1, 3/1, 11/1, 15/1 y 16/1).
+  Sigue un Reel por día.

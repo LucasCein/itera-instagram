@@ -9,7 +9,7 @@ Un tema por archivo. Se lee lo que hace falta para la tarea, no todo.
 | 3. Series y formatos | `series.md` | |
 | 4. Tendencias, ideas y puntaje | `tendencias.md`, `ideas.md` | `scripts/contenido/ideas.mjs` |
 | 5. Calendario | `planificacion.json` → `PLAN-30-DIAS.md` | `scripts/contenido/revisar.mjs` |
-| 6. Guion, gancho y ritmo | `guion.md` | |
+| 6. Guion, gancho y ritmo | `guion.md`, **`visualizaciones.md`** (siempre) | |
 | 7. Dirección de arte y animación | `arte.md`, `../estandares/ESTANDAR_AUDIOVISUAL.md` | `scripts/estudio/`, `src/estudio/` |
 | 8. Voz, música y mezcla | `audio.md` | `locucion/`, `musica_reels.py`, `mezclar.py` |
 | 9. Calidad | `calidad.md` | `scripts/calidad.py`, `ritmo.py`, `comparar.sh` |

@@ -82,6 +82,12 @@ def medir(video, dia=None):
     for i, d in tramos(img, 'freeze'):
         if d > L['quietoMaximo']:
             avisos.append(f'imagen quieta desde {i:.1f} s durante {d:.1f} s: ¿es a propósito?')
+    # Arranque: cuántas veces cambia la imagen en los primeros 3 s, mirando 4 cuadros por segundo (estrategia/visualizaciones.md)
+    b = subprocess.run(['ffmpeg', '-v', 'error', '-t', '3', '-i', video, '-an', '-vf', 'fps=4,scale=54:96', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True).stdout
+    q = [b[i:i + 5184] for i in range(0, len(b) - 5183, 5184)]
+    cambios = sum(sum(abs(x - y) for x, y in zip(m, n)) / 5184 > 8 for m, n in zip(q, q[1:]))
+    if cambios < L['cambiosArranque']:
+        avisos.append(f'arranque quieto: {cambios} cambios en los primeros 3 s (buscar {L["cambiosArranque"]} o más, o que se sostenga por otra cosa)')
     lufs = pico = None
     if not a:
         errores.append('no tiene sonido')
@@ -115,7 +121,7 @@ def medir(video, dia=None):
                 errores.append(f'portada {p.format} {p.size}: tiene que ser JPEG 1080×1920 de menos de 8 MB')
     nombre = dia or os.path.basename(os.path.splitext(video)[0])
     hoja(video, dur, f'{RAIZ}/out/qc/{nombre}-seguro.jpg')
-    medidas = {'duracion': round(dur, 2), 'cuadros': round(fps, 2), 'volumen': lufs, 'pico': pico}
+    medidas = {'duracion': round(dur, 2), 'cuadros': round(fps, 2), 'volumen': lufs, 'pico': pico, 'cambiosArranque': cambios}
     return medidas, errores, avisos
 
 

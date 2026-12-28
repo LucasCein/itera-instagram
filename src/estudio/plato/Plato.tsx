@@ -12,7 +12,7 @@ const CREMA = '#FFF6E6', VERDE = '#1F6B52', UW = 670, UH = 1450;
 
 /** La hora, en números grandes; en los cortes rápidos cambia de golpe. */
 const HORAS: [number, number, string, string?][] = [
-  [-1, Q.timbre1, '14:10'], [Q.saca1, Q.timbre2, '14:31', 'Ahora sí.'], [Q.saca2, Q.timbre3, '15:08', 'Ahora… sí.'],
+  [-1, Q.timbre1, '14:10', '¿A qué hora lo come?'], [Q.saca1, Q.timbre2, '14:31', 'Ahora sí.'], [Q.saca2, Q.timbre3, '15:08', 'Ahora… sí.'],
   [Q.m1, Q.m2, '15:26'], [Q.m2, Q.m3, '15:47'], [Q.m3, Q.m4, '16:05'], [Q.m4, Q.frio, '16:22'], [Q.frio, Q.tel, '16:40', 'Fría. Y de parado.'],
 ];
 const Hora: React.FC<{t: number}> = ({t}) => {
@@ -25,7 +25,7 @@ const Hora: React.FC<{t: number}> = ({t}) => {
   return (
     <div style={{position: 'absolute', left: 80, top: 218, color: CREMA, textShadow: '0 4px 40px rgba(20,10,2,.6)'}}>
       <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 268, lineHeight: 0.92, letterSpacing: -15, fontVariantNumeric: 'tabular-nums', transform: `translateY(${golpe * 34}px)`}}>{txt}</div>
-      {sub && <div style={{overflow: 'hidden', paddingBottom: 24}}><div style={{fontFamily: SERIF, fontStyle: 'italic', fontSize: 124, lineHeight: 1.05, letterSpacing: -2, transform: `translateY(${(1 - k) * 118}%)`}}>{sub}</div></div>}
+      {sub && <div style={{overflow: 'hidden', paddingBottom: 24}}><div style={{fontFamily: SERIF, fontStyle: 'italic', fontSize: a < 0 ? 112 : 124, whiteSpace: 'nowrap', lineHeight: 1.05, letterSpacing: -2, transform: `translateY(${(1 - k) * 118}%)`}}>{sub}</div></div>}
     </div>
   );
 };
@@ -123,11 +123,14 @@ export const Plato: React.FC<{withAudio?: boolean; fondo?: number; dir?: string}
   const logo = Q.fin + 0.5;
   return (
     <AbsoluteFill style={{background: '#1A120C'}}>
+      {/* Arranque: tres encuadres cortos en vez de un plano quieto (retención, 27/12). */}
+      <AbsoluteFill style={t < Q.timbre1 ? {transform: `scale(${t < 0.9 ? 1.5 - 0.05 * t : t < 1.75 ? 1.24 + 0.04 * (t - 0.9) : 1})`, transformOrigin: t < 0.9 ? '62% 64%' : '30% 66%'} : undefined}>
       <Secuencia dir={dir} f={f} />
       {q && t >= Q.tel && t < Q.otro && (
         <div style={{position: 'absolute', left: 0, top: 0, width: UW, height: UH, transformOrigin: '0 0', transform: matrizEsquinas(UW, UH, q)}}><Pantalla t={t} /></div>
       )}
       {t < Q.timbre1 && <Vapor t={t} x={520} y={1240} w={620} h={760} o={0.95} />}
+      </AbsoluteFill>
       {t >= Q.saca1 && t < Q.timbre2 && <Vapor t={t} x={520} y={1180} w={460} h={520} o={0.45 * tw(t, Q.saca1 + 0.5, Q.saca1 + 1.1)} />}
       {t >= Q.otro && t < Q.medio && <Vapor t={t} x={520} y={1200} w={620} h={720} o={0.9} />}
       <Vineta fuerza={0.22} color="24,12,4" />

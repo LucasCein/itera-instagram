@@ -41,3 +41,6 @@ Para no repetir conceptos, metáforas ni composiciones. Una fila por pieza, la m
 Ya usados antes (otros hilos): Rube Goldberg / plano secuencia vertical («La máquina»), cinta de papel con
 marcador, zambullida por la ventana, «copiar y pegar» con teclas, cinta métrica («a medida»), almacenero Beto,
 collage «a mano», mecanismos que se conectan («en conjunto»), tipográfico suizo «Tu negocio cambió/evolucionó».
+
+**27/12/2026, arranques rehechos** (Lucas: enfoque en la retención): Bruno (mensajes que se le acumulan), Última hoja (el año pasa en un segundo), El carrito (las barreras se cierran
+primero), Página dos (tres «¿acá?» buscando), El plato (tres encuadres y «¿A qué hora lo come?»), La pregunta repetida (cada palito acerca), Zapatos («VENDÍA ZAPATOS» desde el primer cuadro). Mismo sonido.

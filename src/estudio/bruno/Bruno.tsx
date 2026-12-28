@@ -28,9 +28,13 @@ const Presentacion: React.FC<P> = ({u}) => (
     <Textura fuerza={0.5} />
     <Papel pts={circulo(540, 1060, 470, 'sol')} color={C.tomate} sombra={14} />
     <Tira u={u} a={-1} texto="BRUNO" x={540} y={385} size={375} rot={-3} seed="bru" />
-    <Recorte u={u} a={0.0} img="bruno.png" x={540} y={1240} w={860} entra="abajo" temblor={0.45} />
+    <Recorte u={u} a={-1} img="bruno.png" x={540} y={1240} w={860} entra="abajo" temblor={0.45} />
     <Tira u={u} a={1.0} texto="TIENE UNA PANADERÍA" x={540} y={1430} size={118} rot={2.5} fondo={C.tinta} color={C.crema} desde={-1} />
     <Tira u={u} a={0.15} texto="Caso de ejemplo" x={280} y={1590} size={50} rot={-3} marcador />
+    <Globo u={u} a={0.5} texto={'¿Abrís hoy?'} x={245} y={690} size={66} rot={-6} />
+    <Globo u={u} a={1.35} texto={'¿Precio?'} x={835} y={820} size={74} rot={5} cola="der" fondo="#FFFDF7" />
+    <Globo u={u} a={1.65} texto={'¿Hola?'} x={215} y={1010} size={84} rot={-4} fondo="#F7B7A3" />
+    <Globo u={u} a={1.9} texto={'¿¿Estás??'} x={795} y={1130} size={84} rot={6} cola="der" fondo="#BFE4D0" />
   </Hoja>
 );
 

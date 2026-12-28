@@ -133,6 +133,7 @@ todas.forEach((p, i) => {
   if (previas.length >= 2 && previas.slice(-2).every((q) => q.cierre === p.cierre)) errores.push(`${nombre(p)}: tercer cierre «${p.cierre}» seguido`);
   try {
     if (puntos(p) < cfg.puntajeMinimo) errores.push(`${nombre(p)}: ${puntos(p)} puntos (mínimo ${cfg.puntajeMinimo})`);
+    for (const [c, min] of Object.entries(cfg.minimos)) if (p.estado !== 'programado' && p.estado !== 'publicado' && p.puntaje[c] < min) avisos.push(`${nombre(p)}: ${c} ${p.puntaje[c]}; hay que mejorarlo hasta ${min} antes de producir (estrategia/visualizaciones.md)`);
   } catch (e) { errores.push(e.message); }
   const area = (q) => q.servicio.split(':')[0];
   if (turno.length >= 2 && turno.slice(-2).every((q) => area(q) === area(p))) avisos.push(`${nombre(p)}: tercer video seguido de ${area(p)}`);
