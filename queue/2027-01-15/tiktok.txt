@@ -1,0 +1,13 @@
+Esta inmobiliaria no existe. La dibujamos de cero. ✏️
+
+🔎 La puerta es un buscador: barrio, ambientes y hasta cuánto.
+🏠 Cada casa dice todo: precio, expensas y si aceptan perro.
+📅 La visita la elegís vos, y al vendedor ya le llegó.
+👀 El dueño ve cuánta gente miró, sin llamar para preguntar.
+🔑 Y una cosa queda igual: una persona te da la llave.
+
+Quedó un lote vacío. ¿Qué negocio dibujamos ahora? Decinos el rubro en los comentarios.
+
+(Es un ejercicio nuestro, con datos de ejemplo.)
+
+#inmobiliaria #negociosinmobiliarios #paginasweb #pymesargentinas #diseño
