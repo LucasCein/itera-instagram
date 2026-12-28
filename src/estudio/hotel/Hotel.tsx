@@ -10,10 +10,10 @@ loadFont({family: 'Caprasimo', url: staticFile('fonts/caprasimo.woff2'), weight:
 export const HOTEL_DUR = Math.round(Q.dur * Q.fps);
 const LETRA = 'Caprasimo, serif';
 /** Letra de marquesina: crema, con la luz tibia del cartel. */
-const Marq: React.FC<{t: number; a: number; b: number; y: number; s?: number; c?: string; children: string; ya?: boolean}> = ({t, a, b, y, s = 118, c = '#FFF1D6', children, ya}) => {
+const Marq: React.FC<{t: number; a: number; b: number; y: number; s?: number; c?: string; children: string; ya?: boolean; placa?: boolean}> = ({t, a, b, y, s = 118, c = '#FFF1D6', children, ya, placa}) => {
   if (t < a || t >= b) return null;
   const k = ya ? 1 : tw(t, a, a + 0.28, 0, 1, E.back);
-  return <div style={{position: 'absolute', left: 40, right: 40, top: y, textAlign: 'center', whiteSpace: 'pre-line', fontFamily: LETRA, fontSize: s, lineHeight: 1.02, letterSpacing: -s * 0.02, color: c, textShadow: '0 4px 0 rgba(70,20,10,.85), 0 0 46px rgba(255,170,80,.4), 0 12px 34px rgba(20,4,0,.75)', opacity: Math.min(1, k * 2) * (1 - tw(t, b - 0.14, b, 0, 1, E.in)), transform: `translateY(${(1 - k) * 36}px)`}}>{children}</div>;
+  return <div style={{position: 'absolute', left: 40, right: 40, top: y, textAlign: 'center', whiteSpace: 'pre-line', fontFamily: LETRA, fontSize: s, lineHeight: 1.02, letterSpacing: -s * 0.02, color: c, textShadow: '0 4px 0 rgba(70,20,10,.85), 0 0 46px rgba(255,170,80,.4), 0 12px 34px rgba(20,4,0,.75)', opacity: Math.min(1, k * 2) * (1 - tw(t, b - 0.14, b, 0, 1, E.in)), transform: `translateY(${(1 - k) * 36}px)`}}>{placa ? <span style={{display: 'inline-block', background: '#143B2E', border: '6px solid #E2A95E', borderRadius: 18, padding: '10px 40px 20px', textShadow: 'none', boxShadow: '0 22px 50px rgba(20,4,0,.6)'}}>{children}</span> : children}</div>;
 };
 export const Hotel: React.FC = () => {
   const f = useCurrentFrame(), t = f / Q.fps, reb = t >= Q.rebobina && t < Q.calendario, u = t - Q.rebobina, fin = tw(t, Q.cierre + 0.5, Q.cierre + 1, 0, 1, E.io);
@@ -34,9 +34,9 @@ export const Hotel: React.FC = () => {
       <Marq t={t} a={Q.general + 0.15} b={Q.internet - 0.05} y={236} s={128}>{'Por teléfono'}</Marq>
       <Marq t={t} a={Q.internet + 0.05} b={Q.mostrador} y={236} s={128}>{'Por internet'}</Marq>
       <Marq t={t} a={Q.mostrador + 0.2} b={Q.choque - 0.1} y={1470} s={100}>{'Y nadie\nlo sabe todavía'}</Marq>
-      <Marq t={t} a={Q.calendario + 0.35} b={Q.dobla} y={1520} s={104}>{'Un solo calendario'}</Marq>
+      <Marq t={t} a={Q.calendario + 0.35} b={Q.dobla} y={132} s={92} placa>{'Un solo calendario'}</Marq>
       <Marq t={t} a={Q.dobla + 0.3} b={Q.cierre - 0.05} y={236} s={128}>{'A la 14'}</Marq>
-      <Marq t={t} a={Q.cierre + 0.25} b={99} y={1440} s={104}>{'Reservas que\nno se pisan'}</Marq>
+      <Marq t={t} a={Q.cierre + 0.25} b={99} y={1420} s={92} placa>{'Reservas que\nno se pisan'}</Marq>
       {fin > 0 && <div style={{position: 'absolute', left: 0, right: 0, top: 250, textAlign: 'center', opacity: fin, color: '#FFF1D6', textShadow: '0 4px 22px rgba(20,4,0,.8)', fontFamily: SANS, transform: `translateY(${(1 - fin) * 30}px)`}}>
         <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 18}}><svg viewBox="0 0 48 48" width={78} height={78} style={{overflow: 'visible'}}><g fill="none" strokeWidth={8} strokeLinejoin="round"><path d={ISO_A} stroke="#C9B3FF" /><path d={ISO_B} stroke="#9D7BFF" /></g></svg><span style={{fontWeight: 700, fontSize: 78, letterSpacing: -3}}>Ítera</span></div>
       </div>}
