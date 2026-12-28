@@ -38,6 +38,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}   # lo último de la rama, no el commit con que se creó la corrida: si esperó a otra, ve lo que esa ya publicó
       - uses: actions/setup-node@v4
         with:
           node-version: 22

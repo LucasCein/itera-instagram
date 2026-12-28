@@ -19,6 +19,8 @@ const yes = publish ? ['--yes'] : [];
 const chrome = process.env.CHROME_PATH ? [`--browser-executable=${process.env.CHROME_PATH}`] : [];
 const repo = process.env.GITHUB_REPOSITORY || 'LucasCein/itera-instagram';
 const branch = process.env.GITHUB_REF_NAME || 'main';
+// Commit bajado de verdad (puede ser más nuevo que GITHUB_SHA si la corrida esperó a otra). Se lee antes de registrar nada.
+const commit = process.env.GITHUB_ACTIONS ? execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim() : branch;
 console.log(`Día ${day} · ${publish ? 'PUBLICANDO' : 'modo prueba'}`);
 run('node', ['scripts/check.mjs']);
 if (!existsSync(dir)) { console.log(`No hay contenido en ${dir}. Nada que hacer.`); process.exit(0); }
@@ -49,7 +51,7 @@ if (process.env.GITHUB_EVENT_NAME === 'schedule' && !(hourAR >= 9 && hourAR < 11
 // 1. Publicación del feed, a las 19:00 (estrategia/publicaciones.md): carrusel-1.jpg, carrusel-2.jpg… o post.jpg, con post.txt.
 // Va separada del Reel de las 12:00 para que no compitan. Solo sale lo revisado (revisar-feed.mjs DIA --aprobar); la vista previa valida también lo que falta aprobar.
 // Si falla, avisa y sigue con las historias; como no queda registrada, la corrida de respaldo la vuelve a intentar.
-const enCola = (f) => `https://raw.githubusercontent.com/${repo}/${process.env.GITHUB_SHA || branch}/${dir}/${f}`; // con el commit exacto no hay caché vieja
+const enCola = (f) => `https://raw.githubusercontent.com/${repo}/${commit}/${dir}/${f}`; // con el commit exacto no hay caché vieja
 const modoIG = publish ? '--yes' : process.env.IG_ACCESS_TOKEN ? '--validar' : null;
 const intentar = (nombre, args, registro) => {
   try {
@@ -104,7 +106,7 @@ async function reel(name, idx) {
     copyFileSync(`${dir}/${name}.mp4`, `out/${day}-${name}.mp4`); // así también queda para TikTok
     // Portada elegida (scripts/portada.mjs): portada.jpg para el Reel de las 12:00, portada2.jpg para el de las 19:00.
     const tapa = `${dir}/${name === 'reel' ? 'portada' : name.replace('reel', 'portada')}.jpg`;
-    const PORTADA = existsSync(tapa) ? `https://raw.githubusercontent.com/${repo}/${process.env.GITHUB_SHA || branch}/${tapa}` : '';
+    const PORTADA = existsSync(tapa) ? `https://raw.githubusercontent.com/${repo}/${commit}/${tapa}` : '';
     const modo = publish ? '--yes' : process.env.IG_ACCESS_TOKEN ? '--validar' : null;
     run('node', ['scripts/publish.mjs', 'reel', `${dir}/${name}.mp4`, txt, ...(modo ? [modo] : [])], {PORTADA, MINIATURA: cuadroPortada(day, name)});
     record(`- ${day} ${name}`);
