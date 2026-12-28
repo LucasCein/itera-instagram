@@ -32,6 +32,12 @@ juzga por consultas ni uno de venta por vistas. Se comparan medianas. Lo que tuv
 repite con otra idea, qué se cambia, qué se prueba y qué falta en la mezcla. Se completa `resultado` en el historial y **se aplica en el plan esa misma semana**, sin esperar un pedido
 (Lucas, 28/12/2026: «vayas puliendo el Instagram»). Lo que sirva a publicaciones, historias y perfil se avisa a sus hilos.
 
+**Los que ya están cargados también se revisan** (Lucas, 28/12/2026: «si ves que tienes que reemplazar videos, reemplazalos según lo que venimos viendo que viene funcionando»). Cada domingo se miran los
+Reels de las tres semanas siguientes contra lo aprendido y se decide, sin pedirle permiso: conservar, cambiar de fecha, rehacer el arranque o reemplazar.
+- Se reemplaza el que repite algo que ya falló en varias piezas o quedó claramente por debajo de lo que funciona. Un solo video flojo no alcanza: ahí se mejora el arranque.
+- El reemplazo es una idea nueva del tipo que funciona, no una copia, y pasa el mismo control de calidad. El original se guarda en `queue-backlog/` y sale de la cola recién cuando el nuevo está aprobado.
+- Hasta tres por semana, para no bajar la calidad, y nunca quedan menos de siete días cargados. A Lucas se le cuenta cuál salió, cuál entró y por qué, con el video. Lo ya publicado no se toca.
+
 ## Cuándo se mueven los porcentajes
 
 Vale para la mezcla editorial, los lenguajes y la parte de experimentos, en Reels, publicaciones e historias.
