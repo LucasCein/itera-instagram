@@ -1,0 +1,15 @@
+{
+ "video": "bf28b98741184fee",
+ "aprobado": true,
+ "fecha": "2026-12-28 05:54",
+ "nota": "Visto por hojas y ritmo; la hoja se transforma en pantalla sin corte; voz 18,1 dB sobre la música; datos marcados de ejemplo",
+ "medidas": {
+  "duracion": 21.42,
+  "cuadros": 24.0,
+  "volumen": -15.4,
+  "pico": -1.9,
+  "cambiosArranque": 6
+ },
+ "errores": [],
+ "avisos": []
+}
