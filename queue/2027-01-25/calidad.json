@@ -1,0 +1,15 @@
+{
+ "video": "75ba36c1606db1ee",
+ "aprobado": true,
+ "fecha": "2026-12-29 05:49",
+ "nota": "Visto por hojas dos veces; la apertura estaba quieta y se rehízo con cámara y baldes en movimiento; voz 18 dB sobre la música; personajes de historia",
+ "medidas": {
+  "duracion": 26.58,
+  "cuadros": 24.0,
+  "volumen": -15.8,
+  "pico": -2.2,
+  "cambiosArranque": 8
+ },
+ "errores": [],
+ "avisos": []
+}
