@@ -22,6 +22,8 @@ def roldana(a, d, sube=1.3):
 
 
 fx.papel(0, .4)
+roldana(.08, .45, .6)
+roldana(1.12, .45, .6)
 fx.corre(Q['tira'] - .05, .4, .4, 500)
 fx.boing(Q['tira'] + .1, 170, .22)
 fx.add(fx.campana((1568, 2093), .05), Q['timbre'], .32)
