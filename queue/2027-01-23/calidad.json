@@ -1,0 +1,15 @@
+{
+ "video": "a705624287734d92",
+ "aprobado": true,
+ "fecha": "2026-12-29 05:46",
+ "nota": "Visto por hojas dos veces; la torre se apaga justo cuando lo dice la voz; se cortó una frase repetida de la locución; voz 18,1 dB sobre la música",
+ "medidas": {
+  "duracion": 24.58,
+  "cuadros": 24.0,
+  "volumen": -15.5,
+  "pico": -1.0,
+  "cambiosArranque": 5
+ },
+ "errores": [],
+ "avisos": []
+}

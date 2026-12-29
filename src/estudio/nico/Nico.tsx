@@ -18,7 +18,7 @@ type P = [number, number];
 
 /** Cámara: [llega, duración, x, y, zoom]. */
 const VIAJE: number[][] = [
-  [0, 0, 640, 1010, 1.06], [2.2, 2.0, 660, 1000, 1.0],
+  [0, 0, 400, 800, 1.62], [0.95, 0.55, 640, 1010, 1.06], [2.2, 1.2, 660, 1000, 1.0],
   [Q.tira + 0.35, 0.6, 1660, 960, 1.12], [Q.timbre + 0.1, 0.55, 1320, 720, 1.2], [Q.baja + 0.25, 0.6, 800, 860, 1.12], [Q.sube + 0.3, 0.6, 640, 800, 1.12],
   [Q.aja + 0.2, 0.45, 930, 960, 1.42], [Q.falla + 0.25, 0.45, 620, 960, 1.2], [Q.dos + 0.45, 0.6, 1560, 960, 1.05], [Q.lio + 0.15, 0.4, 1790, 930, 0.98], [Q.lio + 1.15, 0.35, 700, 930, 0.92],
   [Q.bueno + 0.2, 0.5, 600, 985, 1.08], [Q.atiende + 0.35, 0.6, 1210, 970, 1.02], [Q.como + 0.25, 0.5, 640, 940, 1.02], [Q.mirando + 0.3, 0.5, 930, 960, 1.4], [Q.cierre + 0.5, 0.8, 660, 980, 0.94],
@@ -62,10 +62,12 @@ export const Nico: React.FC = () => {
   // 1.ª pasada: tira, suena, baja el alfajor, sube la plata.
   const tira = tw(t, Q.tira + 0.3, Q.tira + 0.8, 0, 1, E.io) * tw(t, Q.sube + 0.9, Q.sube + 1.3, 1, 0, E.io), suena = (t > Q.timbre && t < Q.timbre + 0.7) || caos, din = suena ? Math.sin(t * 70) * 15 : 0;
   const baja = tw(t, Q.baja, Q.baja + 0.6, 0, 1, E.back) * tw(t, Q.falla + 0.3, Q.falla + 0.8, 1, 0, E.io), sube = tw(t, Q.sube, Q.sube + 0.6, 0, 1, E.back) * tw(t, Q.falla + 0.3, Q.falla + 0.8, 1, 0, E.io);
+  // apertura: mientras Nico anuncia, los baldes ya suben y bajan.
+  const demo = t < 2.1 ? (1 - Math.cos((t / 1.05) * Math.PI * 2)) / 2 : 0;
   // el lío: los baldes suben y bajan a contramano, se cruzan y se traban.
   const u = t - Q.lio, loco = caos ? Math.min(1, u * 1.4) : 0, sac = Math.sin(u * 8.5) * loco;
-  const AX = 700 + (caos ? Math.sin(u * 6.2) * 170 * loco : tras ? -30 : 0), AY = lerp(520, 960, baja) + (caos ? 210 + sac * 230 : tras ? 130 : 0), BX = 420 + (caos ? Math.sin(u * 6.2 + 2.4) * 210 * loco : tras ? 130 : 0), BY = lerp(960, 520, sube) + (caos ? -170 - sac * 230 : tras ? -330 : 0);
-  const ra = caos ? Math.sin(u * 7) * 34 : tras ? 21 : 0, rb = caos ? Math.cos(u * 6) * 40 : tras ? -30 : 0, giro = tira * 300 + u * (caos ? 700 : 0) + baja * 200;
+  const AX = 700 + (caos ? Math.sin(u * 6.2) * 170 * loco : tras ? -30 : 0), AY = lerp(520, 960, baja) + demo * 330 + (caos ? 210 + sac * 230 : tras ? 130 : 0), BX = 420 + (caos ? Math.sin(u * 6.2 + 2.4) * 210 * loco : tras ? 130 : 0), BY = lerp(960, 520, sube) - demo * 330 + (caos ? -170 - sac * 230 : tras ? -330 : 0);
+  const ra = caos ? Math.sin(u * 7) * 34 : tras ? 21 : 0, rb = caos ? Math.cos(u * 6) * 40 : tras ? -30 : 0, giro = demo * 260 + tira * 300 + u * (caos ? 700 : 0) + baja * 200;
   // Nico: presenta, después la soga le engancha el pie y termina colgado.
   const cuelga = tw(t, Q.lio + 1.1, Q.lio + 1.75, 0, 1, E.back), pend = Math.sin((t - Q.lio) * 2.7) * (t < Q.bueno + 1 ? 13 : 6) * cuelga, muestra = t > Q.tira - 0.4 && t < Q.aja;
   const hn = habla(t, [[0.05, 2.1], [Q.tira, Q.sube + 0.9], [Q.falla, Q.falla + 0.9], [Q.bueno + 0.15, Q.bueno + 1.35], [Q.como, Q.como + 0.7]]), hb = habla(t, [[Q.aja, Q.aja + 0.5], [Q.atiende + 0.2, Q.como - 0.5], [Q.mirando, Q.mirando + 1.9]]);
