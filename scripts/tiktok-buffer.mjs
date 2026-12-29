@@ -2,8 +2,10 @@
 // Uso: node scripts/tiktok-buffer.mjs out/AAAA-MM-DD-reel.mp4 [...]
 // El texto sale de queue/AAAA-MM-DD/<reel>.txt, adaptado a TikTok. Registra "- DIA tiktok <reel>" en published.md
 // para no repetir. Sin BUFFER_API_KEY no hace nada.
-// Métricas: node scripts/tiktok-buffer.mjs --metricas  → últimas publicaciones de TikTok con sus números.
+// Métricas: node scripts/tiktok-buffer.mjs --metricas  → metricas/tiktok/ultimo.cif (cifrado como el resto: el repo es público).
+// Se abren con scripts/metricas-leer.mjs, que deja tiktok.json junto a las de Instagram.
 import {readFileSync, existsSync, appendFileSync, statSync, writeFileSync, mkdirSync} from 'node:fs';
+import {createCipheriv, publicEncrypt, randomBytes} from 'node:crypto';
 import {basename} from 'node:path';
 
 const KEY = process.env.BUFFER_API_KEY;
@@ -30,9 +32,15 @@ if (process.argv[2] === '--metricas') {
     edges { node { id text dueAt metrics { type name value unit } metricsUpdatedAt } } } }`);
   const filas = posts.edges.map(({node: p}) => ({fecha: p.dueAt, texto: (p.text || '').split('\n')[0].slice(0, 80),
     metricas: Object.fromEntries((p.metrics || []).map((m) => [m.type || m.name, m.value])), actualizado: p.metricsUpdatedAt}));
-  mkdirSync('metricas', {recursive: true});
-  writeFileSync('metricas/tiktok.json', JSON.stringify(filas, null, 2) + '\n');
-  console.log(JSON.stringify(filas, null, 2));
+  const foto = JSON.stringify({momento: new Date().toISOString(), red: 'tiktok', piezas: filas});
+  const [clave, iv] = [randomBytes(32), randomBytes(12)];
+  const c = createCipheriv('aes-256-gcm', clave, iv);
+  const datos = Buffer.concat([c.update(foto, 'utf8'), c.final()]);
+  const sobre = publicEncrypt(readFileSync('metricas/clave-publica.pem'), clave);
+  mkdirSync('metricas/tiktok', {recursive: true});
+  writeFileSync('metricas/tiktok/ultimo.cif', JSON.stringify({clave: sobre.toString('base64'), iv: iv.toString('base64'),
+    firma: c.getAuthTag().toString('base64'), datos: datos.toString('base64')}));
+  console.log(`Métricas de TikTok guardadas (cifradas): ${filas.length} publicaciones.`);
   process.exit(0);
 }
 

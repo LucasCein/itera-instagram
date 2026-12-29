@@ -100,9 +100,9 @@ jobs:
           if ls out/*.mp4 >/dev/null 2>&1; then
             node scripts/tiktok-buffer.mjs $(ls out/*.mp4 | grep -v -e '\.raw\.mp4$' -e '\.tiktok\.mp4$') || echo "::warning::No se pudo publicar en TikTok"
           fi
-          # Números de TikTok (vistas, me gusta, etc.) para la revisión de los domingos: metricas/tiktok.json
-          node scripts/tiktok-buffer.mjs --metricas > /dev/null || echo "::warning::No se pudieron leer las métricas de TikTok"
-          git add published.md metricas/tiktok.json 2>/dev/null; git diff --cached --quiet || (git commit -m "Registro: TikTok" && git pull --rebase -q && git push) || true
+          # Números de TikTok (vistas, me gusta, etc.) para la revisión de los domingos, cifrados: metricas/tiktok/ultimo.cif
+          node scripts/tiktok-buffer.mjs --metricas || echo "::warning::No se pudieron leer las métricas de TikTok"
+          git add published.md metricas/tiktok 2>/dev/null; git diff --cached --quiet || (git commit -m "Registro: TikTok" && git pull --rebase -q && git push) || true
       - name: Métricas (24 h, 72 h y 7 días)
         if: always() && github.event.inputs.prueba != 'true'
         continue-on-error: true   # nunca frena la publicación

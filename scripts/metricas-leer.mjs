@@ -14,6 +14,13 @@ const fotos = readdirSync(raiz + 'metricas').filter((f) => f.endsWith('.cif')).s
   d.setAuthTag(b(s.firma));
   return JSON.parse(Buffer.concat([d.update(b(s.datos)), d.final()]).toString('utf8'));
 });
+// TikTok (vía Buffer, scripts/tiktok-buffer.mjs): la última foto, aparte.
+try {
+  const t = leer('metricas/tiktok/ultimo.cif');
+  const d = createDecipheriv('aes-256-gcm', privateDecrypt(privada, b(t.clave)), b(t.iv));
+  d.setAuthTag(b(t.firma));
+  writeFileSync(`${salida}/tiktok.json`, Buffer.concat([d.update(b(t.datos)), d.final()]).toString('utf8'));
+} catch { /* todavía no hay métricas de TikTok */ }
 if (!fotos.length) { console.log('Todavía no hay métricas guardadas.'); process.exit(0); }
 writeFileSync(`${salida}/metricas.json`, JSON.stringify(fotos, null, 1));
 

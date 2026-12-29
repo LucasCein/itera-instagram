@@ -103,4 +103,4 @@ Buffer (plan gratis, programador aprobado por TikTok): `scripts/tiktok-buffer.mj
 `daily.yml`. Secreto `BUFFER_API_KEY` (clave personal, vence el 28/12/2027: renovarla en publish.buffer.com/settings/api
 con los permisos account:read, posts, assets e insights:read). El texto se adapta: el «Comentá X» de Instagram pasa a
 «Escribinos X por mensaje» y se sacan las @ de Instagram. Registro en published.md (`- DIA tiktok reel`).
-Métricas de TikTok: `metricas/tiktok.json`, se actualiza en cada corrida. Si falta el secreto, no hace nada.
+Métricas de TikTok: `metricas/tiktok/ultimo.cif` (cifrado, como las de Instagram), se actualiza en cada corrida; `scripts/metricas-leer.mjs` lo abre como `tiktok.json`. Si falta el secreto, no hace nada.
