@@ -4,7 +4,7 @@ import React from 'react';
 import {AbsoluteFill, random, staticFile, useCurrentFrame} from 'remotion';
 import {loadFont} from '@remotion/fonts';
 import '../../brand';
-import {E, ISO_A, ISO_B, SANS, Secuencia, Vineta, tw} from '../lib';
+import {E, ISO_A, ISO_B, SANS, Secuencia, Vineta, cuadro, tw} from '../lib';
 import Q from './tiempos.json';
 
 loadFont({family: 'IBM Plex Mono', url: staticFile('fonts/plexmono-700.woff2'), weight: '700'});
@@ -29,11 +29,12 @@ const Radio: React.FC<{t: number; a: number; b: number; quien: string; children:
 };
 
 export const Torre: React.FC = () => {
-  const f = useCurrentFrame(), t = f / Q.fps, n = Math.min(TORRE_DUR - 1, f), fin = tw(t, Q.hacemos + 0.5, Q.hacemos + 1.1, 0, 1, E.io);
+  const f = useCurrentFrame(), t = f / Q.fps, [n, mz] = cuadro(t, Q.mapa), fin = tw(t, Q.hacemos + 0.5, Q.hacemos + 1.1, 0, 1, E.io);
   const corte = t > Q.apaga ? Math.exp(-(t - Q.apaga) * 7) : 0;
   return (
     <AbsoluteFill style={{background: '#0c0e16'}}>
       <Secuencia dir={DIR} f={n} />
+      {mz > 0.04 ? <AbsoluteFill style={{opacity: mz}}><Secuencia dir={DIR} f={n + 1} /></AbsoluteFill> : null}
       <AbsoluteFill style={{filter: 'brightness(0.72) contrast(2.3) blur(22px)', mixBlendMode: 'screen', opacity: 0.38}}><Secuencia dir={DIR} f={n} /></AbsoluteFill>
       <AbsoluteFill style={{background: '#05060c', opacity: corte * 0.75}} />
       <Vineta fuerza={0.3} />
@@ -41,7 +42,7 @@ export const Torre: React.FC = () => {
       <Radio t={t} a={Q.despega + 0.05} b={Q.torre - 0.1} quien="Torre">{'Despegá'}</Radio>
       <Radio t={t} a={Q.pista + 0.1} b={Q.apaga} quien="Torre">{'Ahora sale\nla de 9:10'}</Radio>
       <Radio t={t} a={Q.tres + 0.1} b={Q.falta - 0.1} quien="Sin señal" alerta>{'¿Quién sale?'}</Radio>
-      <Radio t={t} a={Q.falta + 1.3} b={Q.vuelve} quien="Sin señal" alerta>{'¿Qué va primero?'}</Radio>
+      <Radio t={t} a={Q.falta + 2.0} b={Q.vuelve} quien="Sin señal" alerta>{'¿Qué va primero?'}</Radio>
       <Radio t={t} a={Q.vuelve + 0.1} b={Q.hacemos - 0.1} quien="Torre">{'De a una.\nPrimero, 9:00'}</Radio>
       {fin > 0 ? <AbsoluteFill style={{opacity: fin, background: 'linear-gradient(180deg, rgba(8,10,20,.82) 0%, rgba(8,10,20,.7) 24%, rgba(8,10,20,0) 40%)'}} /> : null}
       {fin > 0 ? (

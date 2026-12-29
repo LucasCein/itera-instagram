@@ -4,17 +4,16 @@
 
 Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.
 
-**Mezcla:** atraccion 38 % (referencia 35) · necesidades 33 % (referencia 25) · autoridad 25 % (referencia 25) · venta 4 % (referencia 15)
+**Mezcla:** atraccion 35 % (referencia 35) · necesidades 35 % (referencia 25) · autoridad 26 % (referencia 25) · venta 4 % (referencia 15)
 
 **Rubros:** club, ecommerce, heladeria, hotel, indumentaria, industria, kiosco-almacen, logistica, mayorista, profesional, restaurante, salud, servicios, taller, veterinaria
 
-**Para qué sirve cada pieza:** Idea práctica 4 · Humor 4 · Proyecto real 4 · Educativo 3 · Vida de dueño 3 · Consejo tecnológico 3 · Ítera por dentro 1 · Crecimiento 1 · Venta directa 1
+**Para qué sirve cada pieza:** Idea práctica 4 · Humor 4 · Proyecto real 4 · Vida de dueño 3 · Consejo tecnológico 3 · Educativo 2 · Ítera por dentro 1 · Crecimiento 1 · Venta directa 1
 
-**Lenguajes:** collage-documental 21 % (referencia 25) · motion-tecnologico 17 % (referencia 25) · miniatura-3d 17 % (referencia 15) · mixed-media 17 % (referencia 15) · cinematografico 8 % (referencia 10) · surrealista 4 % (referencia 10) · otro 17 %
+**Lenguajes:** collage-documental 22 % (referencia 25) · motion-tecnologico 17 % (referencia 25) · miniatura-3d 17 % (referencia 15) · mixed-media 17 % (referencia 15) · cinematografico 9 % (referencia 10) · surrealista 4 % (referencia 10) · otro 13 %
 
 | Día | Video | Categoría | Objetivo | Rubro | Problema | Emoción | Formato | Lenguaje | Ritmo | Idea | Cierre | Puntos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| dom 17-01 | **Adentro del QR** | atraccion | alcance | general | tecnologia-desaprovechada | curiosidad | clasico | otro | Educativo ágil, 24 s | Alguien apunta el celular a un QR y la cámara se mete adentro: visto de cerca es un barrio. Tres plazas en las esquinas le dicen al teléfono para dónde es arriba, una cuadrilla repara las casas borradas y un cartero lee la única carta que hay: una dirección | Mandáselo al que todavía imprime la carta | 85 |
 | jue 21-01 | **Las cinco preguntas que deberías hacernos** | autoridad | autoridad | general | elegir-proveedor-tecnologico | debate | clasico | mixed-media | Editorial minimalista, 30 s | Una consultora se sienta del otro lado del interrogatorio: cinco preguntas incómodas (¿de quién es el código?, ¿qué pasa si me voy?, ¿quién lo mantiene?, ¿qué no incluye?, ¿cómo lo pruebo antes?) que apuntan a la propia Ítera con una lámpara | Guardalo para tu próxima reunión | 83 |
 | vie 22-01 | **El presupuesto llegó el jueves** | necesidades | identificacion | taller | presupuestos-lentos | identificacion | comparacion | collage-documental | Humor con corte, 24 s | Pongamos que Tony tiene un taller y hace presupuestos el domingo a la noche. El auto del cliente se va corriendo de calendario en calendario: el lunes pide, el martes pregunta, el miércoles ya está arriba del elevador de otro | Mandáselo al que te debe un presupuesto | 85 |
 | sáb 23-01 | **Un almacén con torre de control** | atraccion | alcance | logistica | pedidos-desordenados | curiosidad | futuro | miniatura-3d | 3D hipnótico, 28 s | ¿Y si un depósito funcionara como un aeropuerto? Las cajas carretean, piden pista, esperan turno y despegan en carritos; una torre de control diminuta ordena quién sale primero. Cuando se apaga la torre, tres cajas quieren la misma pista | Solo el logo | 89 |

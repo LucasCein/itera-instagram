@@ -63,5 +63,10 @@ personajes y colectivo litografiados (`parada/dibujo.tsx`), lienzo de celdas (`p
 - 24/1 «La tinta se levanta», motion tecnológico: una hoja escrita a mano se vuelve la pantalla, sin corte. `src/estudio/tinta`. Tech.
 - 28/1 «El traje de otro», surrealista: una panadería vestida con un traje enorme. `src/estudio/traje`, `scripts/estudio/traje.py`. Jazz.
 - 10/2 «Hay, no hay», mixed media: comida fotografiada, tipos de madera, tiza y una carta a la que le crece la nariz. `src/estudio/carta`. Latino suave.
+- 17/1 «Adentro del QR», motion tecnológico: un QR que de cerca es un barrio, con cartero, cuadrilla que repone casas y un QR que funciona. `src/estudio/qr`. Beat liviano.
+- 21/1 «Las cinco preguntas que deberías hacernos», collage documental: interrogatorio con sombras que dicen lo que el objeto calla. `src/estudio/preguntas`. Jazz.
+- 22/1 «El presupuesto llegó el jueves», mixed media: almanaque de gomería, auto fotografiado que se va y vuelve. `src/estudio/presupuesto`. Funk.
+- 23/1 «Un almacén con torre de control», miniatura 3D: cajas que piden pista y despegan. `src/estudio/torre`. Tech.
+- 25/1 «El sistema de Nico», papel recortado con diálogo a dos voces. `src/estudio/nico`. Curioso.
 
 Herramientas nuevas: `itera3d/foley.py` (sonidos), `voz_ajustar.py` (acorta pausas y ubica las frases), `src/estudio/lib/mapa.ts` (estira, frena o rebobina una toma de Blender sin rehacerla).

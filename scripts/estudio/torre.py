@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from itera3d import *  # noqa: F401,F403
 from itera3d.base import bpy, clamp, lerp, eio, eout, eback, p01, smooth, srgb, link, nueva_escena, ROOT, move_loose_objects
 
-Q = json.load(open(os.path.join(ROOT, 'src/estudio/torre/tiempos.json')))
+Q = json.load(open(os.path.join(ROOT, 'src/estudio/torre/tiempos.json')))['render']                # tiempos de la toma; el video la estira con «mapa»
 TEX = os.path.join(ROOT, 'public/estudio/torre/tex')
 FPS, PI = 24, math.pi
 TOTAL = round(Q['dur'] * FPS)

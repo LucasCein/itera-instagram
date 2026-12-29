@@ -1,0 +1,15 @@
+{
+ "video": "fbb72ca5ce8e9d89",
+ "aprobado": true,
+ "fecha": "2026-12-29 05:39",
+ "nota": "Visto por hojas dos veces, sincronizado con la voz; el QR del final se leyó y lleva a iteraconsultora.com.ar; voz 18,1 dB sobre la música; carta de ejemplo",
+ "medidas": {
+  "duracion": 26.42,
+  "cuadros": 24.0,
+  "volumen": -15.5,
+  "pico": -1.2,
+  "cambiosArranque": 7
+ },
+ "errores": [],
+ "avisos": []
+}
