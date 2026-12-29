@@ -4,20 +4,16 @@
 
 Es una guía móvil: antes de producir cada video se comparan tres propuestas y puede ganar otra.
 
-**Mezcla:** atraccion 35 % (referencia 35) · necesidades 35 % (referencia 25) · autoridad 26 % (referencia 25) · venta 4 % (referencia 15)
+**Mezcla:** atraccion 32 % (referencia 35) · necesidades 37 % (referencia 25) · autoridad 26 % (referencia 25) · venta 5 % (referencia 15)
 
-**Rubros:** club, ecommerce, heladeria, hotel, indumentaria, industria, kiosco-almacen, logistica, mayorista, profesional, restaurante, salud, servicios, taller, veterinaria
+**Rubros:** club, ecommerce, heladeria, hotel, indumentaria, industria, kiosco-almacen, mayorista, profesional, restaurante, salud, servicios, veterinaria
 
-**Para qué sirve cada pieza:** Idea práctica 4 · Humor 4 · Proyecto real 4 · Vida de dueño 3 · Consejo tecnológico 3 · Educativo 2 · Ítera por dentro 1 · Crecimiento 1 · Venta directa 1
+**Para qué sirve cada pieza:** Proyecto real 4 · Consejo tecnológico 3 · Humor 3 · Idea práctica 3 · Vida de dueño 2 · Educativo 2 · Crecimiento 1 · Venta directa 1
 
-**Lenguajes:** collage-documental 22 % (referencia 25) · motion-tecnologico 17 % (referencia 25) · miniatura-3d 17 % (referencia 15) · mixed-media 17 % (referencia 15) · cinematografico 9 % (referencia 10) · surrealista 4 % (referencia 10) · otro 13 %
+**Lenguajes:** collage-documental 21 % (referencia 25) · motion-tecnologico 21 % (referencia 25) · miniatura-3d 16 % (referencia 15) · mixed-media 16 % (referencia 15) · cinematografico 11 % (referencia 10) · surrealista 5 % (referencia 10) · otro 11 %
 
 | Día | Video | Categoría | Objetivo | Rubro | Problema | Emoción | Formato | Lenguaje | Ritmo | Idea | Cierre | Puntos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| jue 21-01 | **Las cinco preguntas que deberías hacernos** | autoridad | autoridad | general | elegir-proveedor-tecnologico | debate | clasico | mixed-media | Editorial minimalista, 30 s | Una consultora se sienta del otro lado del interrogatorio: cinco preguntas incómodas (¿de quién es el código?, ¿qué pasa si me voy?, ¿quién lo mantiene?, ¿qué no incluye?, ¿cómo lo pruebo antes?) que apuntan a la propia Ítera con una lámpara | Guardalo para tu próxima reunión | 83 |
-| vie 22-01 | **El presupuesto llegó el jueves** | necesidades | identificacion | taller | presupuestos-lentos | identificacion | comparacion | collage-documental | Humor con corte, 24 s | Pongamos que Tony tiene un taller y hace presupuestos el domingo a la noche. El auto del cliente se va corriendo de calendario en calendario: el lunes pide, el martes pregunta, el miércoles ya está arriba del elevador de otro | Mandáselo al que te debe un presupuesto | 85 |
-| sáb 23-01 | **Un almacén con torre de control** | atraccion | alcance | logistica | pedidos-desordenados | curiosidad | futuro | miniatura-3d | 3D hipnótico, 28 s | ¿Y si un depósito funcionara como un aeropuerto? Las cajas carretean, piden pista, esperan turno y despegan en carritos; una torre de control diminuta ordena quién sale primero. Cuando se apaga la torre, tres cajas quieren la misma pista | Solo el logo | 89 |
-| lun 25-01 | **El sistema de Nico** | atraccion | seguidores | kiosco-almacen | crecer-sin-orden | humor | personajes | otro | Tecnológico fluido, 30 s | Nico le automatiza el kiosco a Beba con una soga, dos baldes y un timbre. Funciona hermoso hasta que entra el segundo cliente. Beba atiende a los dos sin levantar la vista del cuaderno | Seguí la cuadra | 85 |
 | mar 26-01 | **La sala de espera** | necesidades | demanda | salud | visitas-y-agenda | empatia | clasico | cinematografico | Cine emocional, 28 s | La silla de una sala de espera cuenta el día: conoce a todos por cómo se sientan. Un martes la doctora viene atrasada, el aviso sale solo y la silla se queda vacía: el nene de las cinco está en la plaza, la señora de y media terminó su café | Escribinos | 86 |
 | mié 27-01 | **¿Cuánto sale una web?** | autoridad | autoridad | general | costo-de-un-sistema | curiosidad | clasico | motion-tecnologico | Rápido, 18 s | Una frase que se arma y se desarma según lo que la web tiene que hacer: cada verbo que se agrega cambia el tamaño del texto | Guardalo para cuando pidas presupuesto | 79 |
 | vie 29-01 | **El juguete que tenía demasiadas piezas** | atraccion | compartidos | industria | demasiados-productos | inspiracion | marca | collage-documental | Progresivo, 34 s | A principios de los 2000 LEGO vendía más y perdía plata: fabricaba miles de piezas distintas. La recuperación empezó sacando, no agregando. Una torre altísima se cae, y con la mitad de las piezas se arma algo mejor | Escribinos | 83 |
