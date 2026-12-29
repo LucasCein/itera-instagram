@@ -59,3 +59,4 @@
 - 2026-12-29 historia2
 - 2026-12-29 reel
 - 2026-12-29 tiktok reel
+- 2026-12-29 carrusel
