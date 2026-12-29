@@ -82,7 +82,7 @@ const Silla: React.FC<{t: number}> = ({t}) => {
     <Objeto n="silla" x={px} y={piso} h={h} o={[0.5, 1]} capa={capa} luz={luz} m={1.42}><Iso x={223} y={398} s={330} rot={rot} /></Objeto>
   );
   return (
-    <Escena luz={[luz[0], 960]} r={lerp(1010, 860, acerca)} zoom={lerp(1.02, 1.16, acerca)} centro={[540, 1150]} sombras={quien('sombra')}
+    <Escena luz={[luz[0], 960]} r={lerp(1010, 860, acerca)} zoom={lerp(1.02 + tw(t, 1.86, 2.02, 0, 0.035, E.out), 1.16, acerca)} centro={[540, 1000]} sombras={quien('sombra')}
       letras={dos ? <Letra y={372} size={tw(t, s + 0.15, s + 0.4, 520, 330)}>{'5'}<span style={{fontSize: 158}}>{' PREGUNTAS'}</span></Letra>
         : <Letra y={330} size={200}>{'DESCONFIÁ\nDE NOSOTROS'}</Letra>}>
       {quien('foto')}
