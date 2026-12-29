@@ -95,3 +95,12 @@ El texto está en `queue/AAAA-MM-DD/<reel>.txt`. Claude los pasa al hilo del pro
 Para sumar imágenes de calidad publicitaria generadas con la cuenta de Google AI Pro a los Reels: ver
 [`estudio-ia/LEEME.md`](estudio-ia/LEEME.md) (pedidos, caché, evaluación, recorte de capas, historial y el proceso
 de «Creá el video de hoy»). Instalar con `cd estudio-ia && npm ci`.
+
+## TikTok automático (Buffer)
+
+Desde el 29/12 cada Reel que sale en Instagram se publica solo en TikTok (@itera.consultora) a través de
+Buffer (plan gratis, programador aprobado por TikTok): `scripts/tiktok-buffer.mjs`, paso "Publicar en TikTok" de
+`daily.yml`. Secreto `BUFFER_API_KEY` (clave personal, vence el 28/12/2027: renovarla en publish.buffer.com/settings/api
+con los permisos account:read, posts, assets e insights:read). El texto se adapta: el «Comentá X» de Instagram pasa a
+«Escribinos X por mensaje» y se sacan las @ de Instagram. Registro en published.md (`- DIA tiktok reel`).
+Métricas de TikTok: `metricas/tiktok.json`, se actualiza en cada corrida. Si falta el secreto, no hace nada.
