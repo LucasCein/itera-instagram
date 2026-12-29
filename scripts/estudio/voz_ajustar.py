@@ -1,10 +1,11 @@
 """Ajusta el ritmo de una locución sin volver a generarla: acorta las pausas largas y, si hace falta, la apura apenas (sin cambiar el tono).
 Uso: voz_ajustar.py <nombre> [pausa máxima s] [tempo]   → public/locucion/<nombre>/aj/<id>.wav. Imprime dónde empieza cada frase, para sincronizar."""
-import glob, os, re, subprocess, sys
+import glob, json, os, re, subprocess, sys
 import numpy as np
 from scipy.io import wavfile
 x = sys.argv[1]; tope = float(sys.argv[2]) if len(sys.argv) > 2 else 0.3; tempo = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0
 d = f'public/locucion/{x}'; os.makedirs(f'{d}/aj', exist_ok=True)
+guion = {l['id']: l['text'] for l in json.load(open(f'locucion/{x}.json'))['lines']} if os.path.exists(f'locucion/{x}.json') else {}
 for f in sorted(glob.glob(f'{d}/*.wav')):
     sr, a = wavfile.read(f)
     log = subprocess.run(['ffmpeg', '-i', f, '-af', 'silencedetect=n=-38dB:d=0.12', '-f', 'null', '-'], capture_output=True, text=True).stderr
@@ -22,3 +23,5 @@ for f in sorted(glob.glob(f'{d}/*.wav')):
     out = f'{d}/aj/{os.path.basename(f)}'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', f'atempo={tempo}', out], check=True); os.remove(tmp)
     print(os.path.basename(f)[:-4], 'dura', round(len(y) / sr / tempo, 2), '· frases', ' | '.join(f'{a}–{b}' for a, b in zip(marcas[::2], marcas[1::2] + [round(len(y) / sr / tempo, 2)])))
+    letras = len(guion.get(os.path.basename(f)[:-4], ''))
+    if letras > 20 and letras / (len(y) / sr / tempo) < 9.5: print('   AVISO: muy larga para su texto; puede haber dicho la frase dos veces o agregado un sonido. Mirar el espectro y recortar en aj/.')

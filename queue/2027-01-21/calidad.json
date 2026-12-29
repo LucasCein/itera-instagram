@@ -1,0 +1,15 @@
+{
+ "video": "09c14161af9b4086",
+ "aprobado": true,
+ "fecha": "2026-12-29 05:48",
+ "nota": "Visto por hojas dos veces; se corrigió un corte a negro de tres cuadros y un título que se salía; voz 19 dB sobre la música",
+ "medidas": {
+  "duracion": 31.58,
+  "cuadros": 24.0,
+  "volumen": -15.3,
+  "pico": -1.5,
+  "cambiosArranque": 11
+ },
+ "errores": [],
+ "avisos": []
+}

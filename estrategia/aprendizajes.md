@@ -39,3 +39,5 @@ Lo que se corrigió al mirar los propios videos y conviene hacer bien de entrada
 - Los objetos no tapan la palabra que se está diciendo.
 - Lo que dice el texto coincide con lo que se ve (horas, cantidades, nombres).
 - Los motores, vibraciones y ruidos continuos van mucho más bajos que los golpes: a Lucas le molestan los zumbidos.
+- La voz generada a veces repite la frase entera o agrega un sonido (pasó en tres de 38 el 29/12). `voz_ajustar.py` avisa cuando una línea dura demasiado para su texto.
+- El tamaño de la letra de la portada se elige por el renglón más largo: en Anton, unas 15 letras entran a 130.
