@@ -104,3 +104,11 @@ Buffer (plan gratis, programador aprobado por TikTok): `scripts/tiktok-buffer.mj
 con los permisos account:read, posts, assets e insights:read). El texto se adapta: el «Comentá X» de Instagram pasa a
 «Escribinos X por mensaje» y se sacan las @ de Instagram. Registro en published.md (`- DIA tiktok reel`).
 Métricas de TikTok: `metricas/tiktok/ultimo.cif` (cifrado, como las de Instagram), se actualiza en cada corrida; `scripts/metricas-leer.mjs` lo abre como `tiktok.json`. Si falta el secreto, no hace nada.
+
+## Facebook automático (Buffer)
+
+Desde el 30/12 lo que sale en Instagram se publica también en la página de Facebook «Itera Consultora»
+(facebook.com/profile.php?id=61598139276536): Reel, publicación (imagen o carrusel) e historias. Lo hace `scripts/facebook-buffer.mjs`,
+paso "Publicar en Facebook" de `daily.yml`, con el mismo `BUFFER_API_KEY` que TikTok. Lee `published.md`: lo que ya salió ese día en
+Instagram y no tiene su línea `- DIA facebook <pieza>` se publica y se registra. Si falla, la corrida siguiente del día lo reintenta.
+Ver qué haría, sin publicar: `node scripts/facebook-buffer.mjs DIA --prueba`.
