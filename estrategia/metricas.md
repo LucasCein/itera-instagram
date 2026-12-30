@@ -32,9 +32,7 @@ envíos, comentarios y visitas al perfil, para Reels, publicaciones e historias.
 **Cómo se decide.** A las 24 h se mira si algo está roto, a las 72 h cómo arrancó, a los 7 días se evalúa contra el objetivo de su categoría: un video de alcance no se
 juzga por consultas ni uno de venta por vistas. Se comparan medianas. Lo que tuvo publicidad se analiza aparte.
 
-**Dos veces por semana** (Lucas, 30/12/2026). Los miércoles, la corta: métricas de 24 y 72 h y los Reels de los siete días siguientes; se corrige o se cambia lo que haga falta. Los domingos, la completa.
-
-**Revisión semanal (domingos).** Primero consultas y clientes que cuente Lucas, visitas al perfil y seguidores; después retención, envíos y alcance. Sale con cuatro cosas: qué se
+**Revisión semanal (solo los domingos, después de que salió el video del día; Lucas, 30/12/2026).** Primero consultas y clientes que cuente Lucas, visitas al perfil y seguidores; después retención, envíos y alcance. Sale con cuatro cosas: qué se
 repite con otra idea, qué se cambia, qué se prueba y qué falta en la mezcla. Se completa `resultado` en el historial, se actualizan las apuestas de `aprendizajes.md` y **se aplica en el plan esa misma semana**, sin esperar un pedido
 (Lucas, 28/12/2026: «vayas puliendo el Instagram»). Lo que sirva a publicaciones, historias y perfil se avisa a sus hilos.
 
