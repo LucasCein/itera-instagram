@@ -67,3 +67,6 @@
 - 2026-12-30 historia2
 - 2026-12-30 reel
 - 2026-12-30 tiktok reel
+- 2026-12-30 facebook historia1
+- 2026-12-30 facebook historia2
+- 2026-12-30 facebook reel
