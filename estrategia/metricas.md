@@ -32,6 +32,8 @@ envíos, comentarios y visitas al perfil, para Reels, publicaciones e historias.
 **Cómo se decide.** A las 24 h se mira si algo está roto, a las 72 h cómo arrancó, a los 7 días se evalúa contra el objetivo de su categoría: un video de alcance no se
 juzga por consultas ni uno de venta por vistas. Se comparan medianas. Lo que tuvo publicidad se analiza aparte.
 
+**Dos veces por semana** (Lucas, 30/12/2026). Los miércoles, la corta: métricas de 24 y 72 h y los Reels de los siete días siguientes; se corrige o se cambia lo que haga falta. Los domingos, la completa.
+
 **Revisión semanal (domingos).** Primero consultas y clientes que cuente Lucas, visitas al perfil y seguidores; después retención, envíos y alcance. Sale con cuatro cosas: qué se
 repite con otra idea, qué se cambia, qué se prueba y qué falta en la mezcla. Se completa `resultado` en el historial, se actualizan las apuestas de `aprendizajes.md` y **se aplica en el plan esa misma semana**, sin esperar un pedido
 (Lucas, 28/12/2026: «vayas puliendo el Instagram»). Lo que sirva a publicaciones, historias y perfil se avisa a sus hilos.
@@ -54,13 +56,15 @@ Vale para la mezcla editorial, los lenguajes y la parte de experimentos, en Reel
 
 ## Decisiones tomadas con datos
 
+- 30/12/2026: los dos Reels que más retuvieron al arrancar («Pagar», «La cuarta gorra») muestran un objeto que hace algo desde el primer cuadro; «Bruno» abrió con un retrato y perdió a la mayoría. Se adelantó «Adentro del QR»
+  del 17/1 al 3/1, para probar antes la familia de «Pagar»; «Página dos» pasó al 17/1 y su arranque se rehace; se rehízo el de «Los zapatos» (6/1). Pocas piezas todavía: la mezcla no se mueve.
 - 28/12/2026, primera lectura de TikTok: ahí rinden más los que muestran trabajo repetido (planillas, Excel, turnos, un pedido que se arma solo de madrugada) y menos los que hablan de
   páginas web. «Pagar», «Hecha a mano» y «No puedo atender» andan bien en las dos redes. Es una señal: se prueba como apuesta A8, sin mover la mezcla todavía.
 - 26/12/2026: publicaciones a las 19:00 e historias en tres horarios, por criterio; se revisa con datos a fin de enero.
 - 26/12/2026: porcentajes iniciales pedidos por Lucas. Todavía no hay datos propios suficientes.
 - 27/12/2026, primer análisis semanal (capturas que pasó Lucas, todo orgánico): los Reels de estudio juntan bastante más vistas que los de plantilla y que las
   imágenes; se confirma dejar un solo Reel por día. «Qué pasa cuando tocás Pagar» arrancó muy por encima del resto. Es un solo caso: no se concluye, se prueba
-  otro «qué pasa detrás de algo que todos hacemos» con idea y dibujo distintos («Adentro del QR», 17/1). Si también anda, pasa a ser sección fija.
+  otro «qué pasa detrás de algo que todos hacemos» con idea y dibujo distintos («Adentro del QR», 3/1). Si también anda, pasa a ser sección fija.
 - 27/12/2026, primeros números completos (30 Reels, 70 seguidores; con tan pocas vistas son señales, no conclusiones): los de estudio pierden entre el
   50 % y el 62 % antes de los 3 segundos y los de plantilla, sobre todo entre el 60 % y el 90 %. Casi nadie guarda ni envía. Lucas: «Pongamos enfoque en la retención
   siempre. Y conseguir eso.» → nace `guion.md`, piso de 16 en gancho y retención, y siete arranques rehechos (29/12, 31/12, 2/1, 3/1, 11/1, 15/1 y 16/1).

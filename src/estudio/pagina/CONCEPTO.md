@@ -1,4 +1,4 @@
-# «Página dos» — En criollo · 3/1/2027 · técnica: tipografía sobre una mesa de luz
+# «Página dos» — En criollo · 17/1/2027 · técnica: tipografía sobre una mesa de luz
 
 **El envío, en una frase.** Una psicóloga a una amiga: «buscame desde tu celu, a ver si salgo». El video lo pide de frente: si no
 tenés otro teléfono, mandáselo a alguien. Mandarlo *es* la forma de hacer la prueba.

@@ -11,7 +11,7 @@ export const ZAPATOS_DUR = Math.round(Q.dur * 24);
 const LUZ = '#FFF3DC', AMBAR = '#FFCB85';
 
 const Linea: React.FC<{t: number; a: number; b: number; texto: string; size: number; top: number; serif?: boolean; color?: string; sombra?: string}> = ({t, a, b, texto, size, top, serif, color = LUZ, sombra = '0 3px 34px rgba(4,6,20,.7)'}) => {
-  if (t < a || t >= b) return null;
+  if (t < a || t >= b || (a < 0 && t >= Q.obra)) return null;
   const k = a <= 0 ? 1 : tw(t, a, a + 0.45, 0, 1, E.out);
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top, textAlign: 'center', overflow: 'hidden', paddingBottom: size * 0.22}}>
@@ -58,6 +58,13 @@ const Pantalla: React.FC<{t: number}> = ({t}) => {
   );
 };
 
+/** Arranque (30/12): tres cartitas a cortes rápidos y recién después la fila entera. [desde, segundo de la toma, velocidad] */
+const CORTES = [[0, 10.35, 1.3], [1.05, 4.9, 1.3], [1.95, 7.7, 1.3], [2.85, 2.85, 1]];
+const toma = (f: number) => {
+  const t = f / 24; if (t >= Q.obra) return f;
+  const [a, x, v] = [...CORTES].reverse().find(([d]) => t >= d - 1e-6)!;
+  return Math.round((x + (t - a) * v) * 24);
+};
 export const Zapatos: React.FC<{withAudio?: boolean; fondo?: number; dir?: string}> = ({withAudio = true, fondo, dir = 'estudio/zapatos/frames'}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -68,16 +75,16 @@ export const Zapatos: React.FC<{withAudio?: boolean; fondo?: number; dir?: strin
   const dia = tw(t, Q.sabado, Q.sabado + 0.01);
   return (
     <AbsoluteFill style={{background: '#0B0D1E'}}>
-      <Secuencia dir={dir} f={f} />
+      <AbsoluteFill style={t >= 2.85 && t < Q.obra ? {transform: `translateY(-560px) scale(1.12)`} : undefined}><Secuencia dir={dir} f={toma(f)} /></AbsoluteFill>
       {q && t < Q.sabado && t >= Q.pedido - 0.05 && (
         <div style={{position: 'absolute', left: 0, top: 0, width: UW, height: UH, transformOrigin: '0 0', transform: matrizEsquinas(UW, UH, q), background: '#040407', borderRadius: 84}}><div style={{opacity: prende}}><Pantalla t={t} /></div></div>
       )}
       <Vineta fuerza={dia ? 0.12 : 0.3} color={dia ? '90,60,20' : '6,8,24'} />
       {/* la pregunta */}
-      <Velo k={1 - tw(t, Q.obra - 0.25, Q.obra - 0.02)} hasta={48} />
-      <Linea t={t} a={-1} b={Q.obra - 0.02} texto="¿Y si en Reyes" size={112} top={250} />
-      <Linea t={t} a={-1} b={Q.obra - 0.02} texto="los zapatos los ponen" size={92} top={376} />
-      <Linea t={t} a={-1} b={Q.obra - 0.02} texto="los grandes?" size={184} top={470} serif color={AMBAR} />
+      <div style={{position: 'absolute', inset: 0, opacity: t < Q.obra ? 1 : 0, background: 'linear-gradient(to top, rgb(8,9,26) 16%, rgba(8,9,26,.86) 34%, rgba(8,9,26,0) 54%)'}} />
+      <Linea t={t} a={-1} b={Q.obra + 0.2} texto="¿Y si en Reyes" size={112} top={1080} />
+      <Linea t={t} a={-1} b={Q.obra + 0.2} texto="los zapatos los ponen" size={92} top={1206} />
+      <Linea t={t} a={-1} b={Q.obra + 0.2} texto="los grandes?" size={184} top={1300} serif color={AMBAR} />
       {/* la solución */}
       <Velo k={t < Q.sabado ? tw(t, Q.tel, Q.tel + 0.3) : 0} hasta={50} fuerza={0.94} />
       <Linea t={t} a={Q.tel + 0.4} b={Q.pedido - 0.25} texto="La siesta" size={150} top={250} />

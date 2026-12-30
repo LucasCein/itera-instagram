@@ -1,14 +1,17 @@
 {
- "video": "55baf5ddb3706294",
+ "video": "25c4747ea5882ebf",
  "aprobado": true,
- "fecha": "2026-12-26 01:37",
- "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar",
+ "fecha": "2026-12-30 19:01",
+ "nota": "Arranque rehecho el 30/12: tres cartitas a cortes y la fila entera, con el título abajo; voz 18 dB sobre la música; visto por hojas",
  "medidas": {
   "duracion": 29.42,
   "cuadros": 24.0,
   "volumen": -17.1,
-  "pico": -0.7
+  "pico": -0.7,
+  "cambiosArranque": 2
  },
  "errores": [],
- "avisos": []
+ "avisos": [
+  "arranque quieto: 2 cambios en los primeros 3 s (buscar 3 o más, o que se sostenga por otra cosa)"
+ ]
 }

@@ -1666,7 +1666,7 @@
    "categoria": "necesidades"
   },
   {
-   "fecha": "2027-01-03",
+   "fecha": "2027-01-17",
    "turno": "reel",
    "titulo": "Página dos",
    "proposito": "educativo",
@@ -1689,14 +1689,14 @@
    "referencias": [
     "Studio Dumbar"
    ],
-   "archivo": "queue/2027-01-03/reel.mp4",
+   "archivo": "queue/2027-01-17/reel.mp4",
    "seccion": "En criollo",
    "serie": "La tecnología que no estás aprovechando",
-   "id": "2027-01-03-reel",
+   "id": "2027-01-17-reel",
    "creado": "2026-12-23",
    "publicado": null,
    "descripcion": "¿Estás en la página uno o en el dorso de la hoja? 📄\n\nCasi nadie pasa a la página dos de Google. Y vos, si te buscás desde tu propio celu, podés verte mejor ubicado de lo que estás.\n\nLa prueba es fácil:\n1. Mandale este video a alguien.\n2. Pedile que busque lo que hacés y tu zona. No tu nombre: lo que hacés.\n3. Que te mande la captura.\n\nSi no aparecés, empezá por el Perfil de Negocio de Google. Es gratis, y con las fotos, los horarios y el rubro completos ya cambia.\n\n¿Saliste? Contanos en qué lugar.\n\n#google #profesionalesindependientes #emprendedoresargentinos #pymesargentinas #paginaweb",
-   "portada": "queue/2027-01-03/portada.jpg",
+   "portada": "queue/2027-01-17/portada.jpg",
    "recursos": [
     "src/estudio/pagina",
     "locucion/pagina.json"
@@ -1727,7 +1727,14 @@
     "veredicto": "conservar",
     "nota": "Consejo útil, público amplio y dos pasos aplicables."
    },
-   "lenguaje": "otro"
+   "lenguaje": "otro",
+   "formato": "clasico",
+   "voz": "off",
+   "escenario": "Mesa de luz con papeles, de noche",
+   "camara": "Cenital apenas inclinada, se acerca a la hoja",
+   "transicion": "La hoja que se da vuelta",
+   "ganchoVisual": "Una hoja en blanco y tres círculos rojos que buscan un nombre",
+   "tipoGancho": "pregunta"
   },
   {
    "fecha": "2027-01-03",
@@ -3052,7 +3059,7 @@
    "aprende": "A6"
   },
   {
-   "fecha": "2027-01-17",
+   "fecha": "2027-01-03",
    "turno": "reel",
    "titulo": "Adentro del QR",
    "proposito": "educativo",
@@ -3075,7 +3082,7 @@
    "referencias": [
     "propia"
    ],
-   "archivo": "queue/2027-01-17/reel.mp4",
+   "archivo": "queue/2027-01-03/reel.mp4",
    "formato": "clasico",
    "voz": "off",
    "serie": "La tecnología que no estás aprovechando",
@@ -3113,13 +3120,14 @@
     "scripts/estudio/qr_sound.py",
     "locucion/qr.json"
    ],
-   "portada": "queue/2027-01-17/portada.jpg",
+   "portada": "queue/2027-01-03/portada.jpg",
    "creado": "2026-12-28",
-   "id": "2027-01-17-reel",
+   "id": "2027-01-03-reel",
    "publicado": null,
    "resultado": null,
    "descripcion": "¡Pará! No lo escanees todavía. 👀\n\nUn código QR, por dentro, es un barrio:\n• Las tres plazas de las esquinas le dicen al teléfono para dónde es arriba.\n• Tiene casas de repuesto: si cae café encima, muchas veces se lee igual.\n• Y tu carta no está ahí adentro. Lo único que guarda es una dirección.\n\nAhí está lo importante para tu negocio. Si esa dirección es tuya, cambiás los precios, el menú o la promo cuando quieras y el cartelito impreso sigue siendo el mismo.\n\nAntes de imprimir el próximo, preguntá a dónde apunta y quién maneja esa dirección.\n\nEl del final funciona: probalo desde otro teléfono. Lleva a nuestra página.\n\nMandáselo al que todavía imprime la carta cada vez que cambia un precio.\n\n#codigoqr #comercios #restaurantes #datoscuriosos #iteraconsultora",
-   "locucion": "¡Pará! No lo escanees todavía. Porque un QR, por dentro, es un barrio. Estas tres plazas le dicen al teléfono para dónde es arriba. ¿Cayó café? Una cuadrilla repone las casas que faltan. ¿Y tu carta? Acá no está. El cartero solo tiene una dirección. Si esa dirección es tuya, cambiás los precios hoy... y el cartelito es el mismo de siempre. Ahora sí. Escanealo."
+   "locucion": "¡Pará! No lo escanees todavía. Porque un QR, por dentro, es un barrio. Estas tres plazas le dicen al teléfono para dónde es arriba. ¿Cayó café? Una cuadrilla repone las casas que faltan. ¿Y tu carta? Acá no está. El cartero solo tiene una dirección. Si esa dirección es tuya, cambiás los precios hoy... y el cartelito es el mismo de siempre. Ahora sí. Escanealo.",
+   "nota": "Adelantado del 17/1 el 30/12: es de la familia que mejor retuvo («qué pasa adentro de algo cotidiano»)"
   },
   {
    "fecha": "2027-01-18",
