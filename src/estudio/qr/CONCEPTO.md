@@ -1,4 +1,4 @@
-# Adentro del QR (17/1) · otro (ilustración de sellos a dos tintas)
+# Adentro del QR (3/1) · otro (ilustración de sellos a dos tintas)
 
 **Idea en diez palabras.** El QR no guarda tu carta: guarda una dirección. **Envío:** «mirá, no hacía falta reimprimir los carteles», al dueño de un bar.
 

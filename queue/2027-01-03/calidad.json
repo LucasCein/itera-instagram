@@ -1,17 +1,15 @@
 {
- "video": "466a699d247271d9",
+ "video": "fbb72ca5ce8e9d89",
  "aprobado": true,
- "fecha": "2026-12-27 23:21",
- "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo.",
+ "fecha": "2026-12-30 19:01",
+ "nota": "Visto por hojas dos veces, sincronizado con la voz; el QR del final se leyó y lleva a iteraconsultora.com.ar; voz 18,1 dB sobre la música; carta de ejemplo",
  "medidas": {
-  "duracion": 28.25,
+  "duracion": 26.42,
   "cuadros": 24.0,
-  "volumen": -15.4,
-  "pico": -1.3,
-  "cambiosArranque": 2
+  "volumen": -15.5,
+  "pico": -1.2,
+  "cambiosArranque": 7
  },
  "errores": [],
- "avisos": [
-  "arranque quieto: 2 cambios en los primeros 3 s (buscar 3 o más, o que se sostenga por otra cosa)"
- ]
+ "avisos": []
 }

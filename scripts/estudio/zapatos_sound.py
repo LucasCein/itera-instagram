@@ -24,6 +24,7 @@ def roce(d, f, q=0.9, a=0.05):
 for k, p in (('obra', -0.2), ('cocina', 0.1), ('kiosco', 0.2), ('nena', 0.0)):      # cada carta
     fx.add(roce(0.32, 2700), Q[k] + 0.02, 0.24, p)
     fx.add(roce(0.12, 1100, a=0.004), Q[k] + 0.2, 0.18, p)
+for a in (1.05, 1.95, 2.85): fx.add(roce(0.2, 2700), a - .03, 0.24); fx.add(fx.tap(), a, 0.18)                          # arranque: cada cartita
 fx.add(fx.tap(), Q['tel'] + 0.05, 0.3)
 fx.add(fx.campana((1318.5, 1760.0), 0.09), Q['pedido'], 0.30)                         # entra el pedido
 fx.add(fx.click(2100, q=5, dec=0.012), Q['anotado'], 0.34)
