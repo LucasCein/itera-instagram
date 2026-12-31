@@ -1,0 +1,18 @@
+{
+ "voice": "Algenib",
+ "style": "Español latino neutro. Narrador de documental que revela un caso increíble, cara a cara: voz natural y viva, seria pero con intriga real y sorpresa contenida en los giros. Nada de locutor ni de tráiler. Ritmo ágil. Pausa breve entre oraciones y una pausa más larga en los puntos suspensivos. Es un video corto: arrancá con fuerza desde la primera palabra.",
+ "lines": [
+  {
+   "id": "s1",
+   "text": "Más de cien personas murieron por creerle a este libro. Prometía tres cosechas por año. Un clima sano. Y ríos con oro puro. Lo firmaba un capitán... que casi seguro no existió. Sobre un país... que tampoco existía. Unas doscientas cincuenta personas le creyeron. Dejaron todo y cruzaron el océano. Al llegar, buscaron la capital. Encontraron dos o tres chozas en ruinas. Se dieron vuelta... y el barco se estaba yendo. Y todo empezó con este libro."
+  },
+  {
+   "id": "s2",
+   "text": "Este hombre perdió a dos hijos por una mentira. Y después firmó un papel... para defender al mentiroso. Se llamaba James Hastie. En mil ochocientos veintitrés se fue a vivir a Poyais, un país del que contaban maravillas. Pero Poyais no existía. Había selva, lluvia y fiebre. De unas doscientas cincuenta personas, murieron unas ciento ochenta. Dos eran sus hijos. Volvió a Londres con todos los motivos para acusar al hombre que inventó ese país. Y firmó que la culpa... era de otros. Nadie sabe bien por qué. Pero pensalo así. Si el mentiroso era inocente... él no había llevado a sus hijos a morir por una mentira. ¿Vos qué hubieras firmado?"
+  },
+  {
+   "id": "s3",
+   "text": "Estás bajando del barco. Dejaste todo para llegar hasta acá. En la mano tenés un mapa. Según el mapa, estás llegando a un país nuevo. Levantás la vista...\n\nCaminás. Acá debería estar el banco. Acá, la iglesia. Buscás a alguien para preguntarle... y encontrás gente enferma, tan perdida como vos.\n\nTe das vuelta. Y el barco... se está yendo.\n\nEsto pasó de verdad, en mil ochocientos veintitrés. El país se llamaba Poyais. Y nunca existió."
+  }
+ ]
+}
