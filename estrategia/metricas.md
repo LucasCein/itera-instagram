@@ -36,11 +36,15 @@ juzga por consultas ni uno de venta por vistas. Se comparan medianas. Lo que tuv
 repite con otra idea, qué se cambia, qué se prueba y qué falta en la mezcla. Se completa `resultado` en el historial, se actualizan las apuestas de `aprendizajes.md` y **se aplica en el plan esa misma semana**, sin esperar un pedido
 (Lucas, 28/12/2026: «vayas puliendo el Instagram»). Lo que sirva a publicaciones, historias y perfil se avisa a sus hilos.
 
+**Se produce de a una semana** (Lucas, 31/12/2026: «no adelantes tantísimo los reels para poder seguir viendo métricas… adelantá una semana»). Cada domingo, después de la revisión, se hacen los Reels del martes siguiente al lunes de la otra semana:
+el lunes ya queda hecho de antes, por si algo se demora. Lo planificado más lejos queda como idea, sin producir. Los que ya estaban hechos (hasta el 25/1, el 28/1 y el 10/2) no se tiran: se revisan igual y se cambian si hace falta.
+La primera producción nueva es el domingo 24/1, para el 26/1 al 1/2.
+
 **Los que ya están cargados también se revisan** (el chequeo es siempre; el reemplazo, solo si hace falta. Lucas, 28/12/2026: «si ves que tienes que reemplazar videos, reemplazalos según lo que venimos viendo que viene funcionando»). Cada domingo se miran los
-Reels de las tres semanas siguientes contra lo aprendido y se decide, sin pedirle permiso: conservar, cambiar de fecha, rehacer el arranque o reemplazar.
+Reels de la semana siguiente en detalle, y el resto de los cargados por arriba, contra lo aprendido y se decide, sin pedirle permiso: conservar, cambiar de fecha, rehacer el arranque o reemplazar.
 - Se reemplaza el que repite algo que ya falló en varias piezas o quedó claramente por debajo de lo que funciona. Un solo video flojo no alcanza: ahí se mejora el arranque.
 - El reemplazo es una idea nueva del tipo que funciona, no una copia, y pasa el mismo control de calidad. El original se guarda en `queue-backlog/` y sale de la cola recién cuando el nuevo está aprobado.
-- Hasta tres por semana, para no bajar la calidad, y nunca quedan menos de siete días cargados. A Lucas se le cuenta cuál salió, cuál entró y por qué, con el video. Lo ya publicado no se toca.
+- Hasta tres por semana, para no bajar la calidad, y nunca queda sin cubrir la semana siguiente. A Lucas se le cuenta cuál salió, cuál entró y por qué, con el video. Lo ya publicado no se toca.
 
 ## Cuándo se mueven los porcentajes
 
