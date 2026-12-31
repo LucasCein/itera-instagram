@@ -4,10 +4,10 @@
   "categoria": "atraccion",
   "problema": "ninguno",
   "rubro": "general",
-  "titulo": "¿Qué quiere decir «en un ratito»?",
+  "titulo": "¿Cuánto es un ratito?",
   "estilo": "natural",
   "objetivo": "respuestas",
-  "concepto": "Tres definiciones posibles; se vota con una letra",
+  "concepto": "Una hamaca paraguaya al sol y tres medidas posibles de «en un ratito te lo paso»; se vota con una letra",
   "participa": true,
   "relacion": "2027-01-08-reel",
   "lenguaje": "otro"
@@ -20,7 +20,7 @@
   "titulo": "Tres palabras y una foto",
   "estilo": "captura",
   "objetivo": "mostrar una decisión de diseño",
-  "concepto": "Por qué la web de Ceyba arranca con «Hacemos que avance»",
+  "concepto": "La web de Ceyba no arranca con «Bienvenidos»: arranca con «Hacemos que avance» y una foto de obra. Por qué",
   "lenguaje": "motion-tecnologico"
  },
  "h3": {

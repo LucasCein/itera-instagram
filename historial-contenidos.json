@@ -876,10 +876,10 @@
     "crecimiento": 13,
     "audiovisual": 13
    },
-   "estado": "programado",
+   "estado": "publicado",
    "id": "2026-12-28-carrusel",
    "creado": "2026-12-26",
-   "publicado": null,
+   "publicado": "2026-12-28",
    "recursos": [
     "src/feed/piezas/fantasma.tsx"
    ],
@@ -928,7 +928,7 @@
    "serie": "Hecho por Ítera",
    "id": "2026-12-28-reel",
    "creado": "2026-12-22",
-   "publicado": null,
+   "publicado": "2026-12-28",
    "descripcion": "Una gorra, precio minorista. Dos, lo mismo. Tres, lo mismo. ¿Y con la cuarta? 🧢\n\nAsí funciona la tienda online que hicimos para KHAM Mayorista (@kham_mayorista): combinás modelos y colores, y desde cuatro gorras el carrito pasa solo a precio mayorista. Sin mandar listas ni sacar cuentas por mensaje.\n\n¿Vendés por mayor y por menor? Comentá «mayorista» y te escribimos por privado.\n\n#mayorista #tiendaonline #ventaspormayor #ecommerceargentina #gorras",
    "portada": "queue/2026-12-28/portada.jpg",
    "recursos": [
@@ -940,7 +940,7 @@
     "fecha": "2026-12-26 01:37",
     "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar. Ojo: el cartel «4 o más: mayorista» queda bajo, la voz dice lo mismo"
    },
-   "estado": "programado",
+   "estado": "publicado",
    "locucion": "Una gorra: precio minorista. Dos: lo mismo. Tres: lo mismo. ¿Y con la cuarta? ¡Cambia el precio de todas! Así funciona la tienda que hicimos para KHAM. Combinás modelos y colores, y desde cuatro pasás solo a precio mayorista. Nadie manda una lista, nadie saca la cuenta: el carrito lo calcula en el momento. ¿Vendés por mayor y seguís pasando precios por mensaje? Escribinos «mayorista» y armamos la tuya.",
    "categoria": "venta",
    "rubro": "mayorista",
@@ -1014,10 +1014,10 @@
     "crecimiento": 12,
     "audiovisual": 15
    },
-   "estado": "programado",
+   "estado": "publicado",
    "id": "2026-12-29-carrusel",
    "creado": "2026-12-28",
-   "publicado": null,
+   "publicado": "2026-12-29",
    "recursos": [
     "src/feed/piezas/ozzi.tsx",
     "scripts/feed/media.py"
@@ -1069,7 +1069,7 @@
    "serie": "Detrás de cada negocio",
    "id": "2026-12-29-reel",
    "creado": "2026-12-22",
-   "publicado": null,
+   "publicado": "2026-12-29",
    "descripcion": "¿Me guardás dos docenas? ¿Hacés tortas para el sábado? ¿Hasta qué hora estás? 🥐📱\n\nBruno es un ejemplo, pero seguro conocés a uno: hornea de madrugada y a las 8 el celular no para.\n\nCon una página de encargos, el cliente elige qué, cuánto y para cuándo, y a vos te llega la lista ordenada. Sirve para panaderías, rotiserías, pastelerías y cualquier negocio que trabaje por pedido.\n\nComentá «encargos» y te escribimos por privado.\n\n#panaderia #emprendedores #pymesargentinas #pedidosonline #paginasweb",
    "portada": "queue/2026-12-29/portada.jpg",
    "recursos": [
@@ -1081,7 +1081,7 @@
     "fecha": "2026-12-27 23:21",
     "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo."
    },
-   "estado": "programado",
+   "estado": "publicado",
    "locucion": "Pongamos que Bruno tiene una panadería. Cuatro de la mañana, ya está amasando. Ocho de la mañana, el celular explota: ¿Me guardás dos docenas? ¿Hacés tortas para el sábado? ¿Hasta qué hora estás? ¿Y quién contesta con las manos llenas de harina? Nadie. O peor: contesta Bruno, y se le quema el pan. Ahora mirá: con una página de encargos, el cliente elige qué, cuánto y para cuándo. Y a Bruno le llega la lista ordenada. El pan ya sale con nombre. ¿Te suena? Escribinos «encargos» y armamos la tuya.",
    "categoria": "necesidades",
    "rubro": "panaderia",
@@ -1155,10 +1155,10 @@
     "crecimiento": 8,
     "audiovisual": 14
    },
-   "estado": "programado",
+   "estado": "publicado",
    "id": "2026-12-30-carrusel",
    "creado": "2026-12-26",
-   "publicado": null,
+   "publicado": "2026-12-30",
    "recursos": [
     "src/feed/piezas/ceyba.tsx"
    ],
@@ -1206,7 +1206,7 @@
    "duracion": 30,
    "id": "2026-12-30-reel",
    "creado": "2026-12-22",
-   "publicado": null,
+   "publicado": "2026-12-30",
    "descripcion": "Una obra se levanta con ladrillos, hierro… y papeles. Hasta que falta uno. 🏗️📄\n\n¿Quién tiene el remito? ¿El capataz? ¿La camioneta? ¿Quedó en un pantalón?\n\nCon un sistema de compras le sacan una foto y queda guardado: qué llegó, cuánto y de quién. Los remitos del video son inventados; el lío de los papeles, no tanto.\n\n¿Tenés una constructora o hacés reformas? Comentá «obra» y te escribimos por privado.\n\n#construccion #constructora #obras #sistemasamedida #pymesargentinas",
    "portada": "queue/2026-12-30/portada.jpg",
    "recursos": [
@@ -1218,7 +1218,7 @@
     "fecha": "2026-12-26 01:37",
     "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar"
    },
-   "estado": "programado",
+   "estado": "publicado",
    "locucion": "Una obra se levanta con ladrillos, con hierro… y con papeles. Hasta que falta uno. Y se frena todo. ¿Quién tiene el remito? ¿El capataz? ¿La camioneta? ¿Quedó en un pantalón? Con un sistema de compras, le sacan una foto y queda guardado: qué llegó, cuánto y de quién. No se pierde ninguno. Y la obra sigue. ¿Tenés una constructora? Escribinos «obra» y lo pensamos juntos.",
    "categoria": "venta",
    "rubro": "construccion",
@@ -1340,7 +1340,7 @@
    "serie": "Detrás de cada negocio",
    "id": "2026-12-31-reel",
    "creado": "2026-12-22",
-   "publicado": null,
+   "publicado": "2026-12-31",
    "descripcion": "Queda una sola hoja en el almanaque. 🗓️✨\n\nAtrás quedaron el día que abriste con lluvia, la noche que cerraste tardísimo y ese sábado que salió todo bien.\n\nA cada persona que abrió su negocio este año, aunque costara: gracias por dejarnos acompañarte un rato. La hoja que viene está en blanco y la escribís vos.\n\nFeliz 2027, de parte de Ítera. ¿Qué querés cambiar este año?\n\n#feliz2027 #findeaño #emprendedores #comerciosdebarrio #pymesargentinas",
    "portada": "queue/2026-12-31/portada.jpg",
    "recursos": [
@@ -1352,7 +1352,7 @@
     "fecha": "2026-12-27 23:21",
     "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo."
    },
-   "estado": "programado",
+   "estado": "publicado",
    "locucion": "Última hoja del año. Atrás quedaron el día que abriste con lluvia, la noche que cerraste tardísimo, y ese sábado que salió todo bien. Ahora sí. Apagá las luces y arrancala. La que viene está en blanco. Y la escribís vos. Gracias por este año. Feliz 2027, de parte de Ítera.",
    "categoria": "atraccion",
    "rubro": "dietetica",
@@ -1703,7 +1703,7 @@
    ],
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-27 23:21",
+    "fecha": "2026-12-30 19:01",
     "nota": "Arranque rehecho para retener (27/12): primeros 3,5 s nuevos, el resto y el sonido son los ya aprobados. Se miró el empalme y la hoja del comienzo."
    },
    "estado": "programado",
@@ -1808,8 +1808,8 @@
    "descripcion": "En 1916, dejar que el cliente agarrara las cosas solo era una rareza. 🧺\n\nHasta ahí, en el almacén pedías y esperabas. Clarence Saunders abrió Piggly Wiggly en Memphis, dio vuelta el local y puso todo a la vista. En un año ya eran nueve locales en la ciudad.\n\nUna tienda online es la misma idea, un siglo más tarde: mirar tranquilo, elegir y pagar cuando uno quiere, aunque sea domingo a la noche. La de la última lámina es la que hicimos para KHAM (@kham_mayorista).\n\nPensalo en tu rubro: ¿qué parte dejarías que el cliente haga solo, y cuál no soltarías nunca?\n\n#historiasdenegocios #comerciantes #tiendaonline #pymesargentinas",
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-28",
-    "nota": "Todas a tamaño real, comparadas con «El cliente fantasma», «Falta hierro» y «Bingo». Textos y datos contrastados con las fuentes. 28/12: se sumó la mención al cliente en el texto"
+    "fecha": "2026-12-31",
+    "nota": "Miradas a tamaño real, y los videos cuadro a cuadro de punta a punta con su audio: se lee en el celular, zonas seguras libres, nada cortado ni pisado, datos contra lo que se ve en pantalla. Corregido: gorra agotada en la grabación, textos que tapaban el dato, papelito encimado, llave y consultorio sin color. Comparadas con las del 28/12 al 5/1"
    },
    "lenguaje": "collage-documental"
   },
@@ -1972,8 +1972,8 @@
    "descripcion": "Una obra se puede frenar por una malla de hierro que nadie avisó que faltaba. 🏗️\n\nEste es el sistema que hicimos para Ceyba (@somos.ceyba), una constructora de Salta. El mismo dato viaja solo: del depósito a la orden de compra, de la orden a la obra y de ahí al vencimiento del cheque. Nadie lo copia de una planilla a otra.\n\nLo que ves es el demo, con datos inventados. Los de verdad se quedan en la empresa.\n\nEn tu negocio capaz no es hierro. ¿Qué es eso de lo que siempre te enterás tarde?\n\n#constructoras #sistemasamedida #stock #pymesargentinas #salta",
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-28",
-    "nota": "Lucas dio el OK el 26/12 a las 09:03. Miradas todas a tamaño real, al lado de «El cliente fantasma» y «Una constructora en seis pulgadas». 28/12: se sumó la mención al cliente en el texto"
+    "fecha": "2026-12-31",
+    "nota": "Miradas a tamaño real, y los videos cuadro a cuadro de punta a punta con su audio: se lee en el celular, zonas seguras libres, nada cortado ni pisado, datos contra lo que se ve en pantalla. Corregido: gorra agotada en la grabación, textos que tapaban el dato, papelito encimado, llave y consultorio sin color. Comparadas con las del 28/12 al 5/1"
    },
    "categoria": "autoridad",
    "rubro": "construccion",
@@ -2049,8 +2049,8 @@
    ],
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-26 01:37",
-    "nota": "Visto cuadro por cuadro al producirlo y otra vez hoy en la hoja de zonas seguras; voz por encima de la música medida al mezclar"
+    "fecha": "2026-12-30 19:02",
+    "nota": "Arranque rehecho el 30/12: tres cartitas a cortes y la fila entera, con el título abajo; voz 18 dB sobre la música; visto por hojas"
    },
    "estado": "programado",
    "locucion": "¿Y si en Reyes los zapatos los pusiéramos los grandes? El de la obra pide un sábado. La de la cocina, comer sentada. El del kiosco, una siesta. Entera. Y al lado, uno chiquito: que mamá no mire el celu en la cena. La siesta no la podemos traer. Pero que los pedidos se anoten solos, sí. Y que el sábado vuelva a ser sábado.",
@@ -2170,8 +2170,8 @@
    "descripcion": "Las luces prendidas, el cartel nuevo, todo limpio. Y nadie puede pasar.\n\nPasa mucho en internet: páginas lindas donde el teléfono está escondido al final, o el botón de WhatsApp lleva a un número que ya no usás.\n\nAbrí la tuya ahora y contá cuántos toques hacen falta para escribirte. Si son más de dos, ahí tenés el picaporte que falta.\n\n#paginasweb #comercioslocales #experienciadeusuario #emprendedoresargentinos",
    "revision": {
     "resultado": "aprobado",
-    "fecha": "2026-12-26",
-    "nota": "Visto en hoja y a tamaño real contra Nochebuena, Navidad y las festivas; textos y zonas seguras controlados"
+    "fecha": "2026-12-31",
+    "nota": "Miradas a tamaño real, y los videos cuadro a cuadro de punta a punta con su audio: se lee en el celular, zonas seguras libres, nada cortado ni pisado, datos contra lo que se ve en pantalla. Corregido: gorra agotada en la grabación, textos que tapaban el dato, papelito encimado, llave y consultorio sin color. Comparadas con las del 28/12 al 5/1"
    },
    "categoria": "necesidades",
    "rubro": "general",
@@ -3127,7 +3127,12 @@
    "resultado": null,
    "descripcion": "¡Pará! No lo escanees todavía. 👀\n\nUn código QR, por dentro, es un barrio:\n• Las tres plazas de las esquinas le dicen al teléfono para dónde es arriba.\n• Tiene casas de repuesto: si cae café encima, muchas veces se lee igual.\n• Y tu carta no está ahí adentro. Lo único que guarda es una dirección.\n\nAhí está lo importante para tu negocio. Si esa dirección es tuya, cambiás los precios, el menú o la promo cuando quieras y el cartelito impreso sigue siendo el mismo.\n\nAntes de imprimir el próximo, preguntá a dónde apunta y quién maneja esa dirección.\n\nEl del final funciona: probalo desde otro teléfono. Lleva a nuestra página.\n\nMandáselo al que todavía imprime la carta cada vez que cambia un precio.\n\n#codigoqr #comercios #restaurantes #datoscuriosos #iteraconsultora",
    "locucion": "¡Pará! No lo escanees todavía. Porque un QR, por dentro, es un barrio. Estas tres plazas le dicen al teléfono para dónde es arriba. ¿Cayó café? Una cuadrilla repone las casas que faltan. ¿Y tu carta? Acá no está. El cartero solo tiene una dirección. Si esa dirección es tuya, cambiás los precios hoy... y el cartelito es el mismo de siempre. Ahora sí. Escanealo.",
-   "nota": "Adelantado del 17/1 el 30/12: es de la familia que mejor retuvo («qué pasa adentro de algo cotidiano»)"
+   "nota": "Adelantado del 17/1 el 30/12: es de la familia que mejor retuvo («qué pasa adentro de algo cotidiano»)",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-30 19:01",
+    "nota": "Visto por hojas dos veces, sincronizado con la voz; el QR del final se leyó y lleva a iteraconsultora.com.ar; voz 18,1 dB sobre la música; carta de ejemplo"
+   }
   },
   {
    "fecha": "2027-01-18",
@@ -3417,7 +3422,12 @@
    "publicado": null,
    "resultado": null,
    "descripcion": "Antes de contratarnos, desconfiá de nosotros. 🔦\n\nEstas cinco preguntas valen para cualquiera que te vaya a hacer una página, una tienda o un sistema:\n\n1. ¿De quién es el código cuando terminan?\n2. Si un día me voy, ¿qué me llevo?\n3. Cuando esté andando, ¿quién lo mantiene?\n4. ¿Qué es lo que no incluye?\n5. ¿Cómo lo pruebo antes?\n\nPedí que te las contesten por escrito. Si alguna incomoda, mejor enterarse hoy que en la factura.\n\nGuardalas para tu próxima reunión. Con nosotros o con cualquiera.\n\n¿Cuál agregarías?\n\n#emprendedores #pymes #paginasweb #consejosdenegocio #iteraconsultora",
-   "locucion": "Antes de contratarnos, desconfiá de nosotros. Sentanos acá, y hacenos estas cinco preguntas. Una. ¿De quién es el código? Porque el código son las llaves de tu sistema. Dos. Si mañana me voy... ¿qué me llevo? Tres. Cuando esté andando, ¿quién lo mantiene? Cuatro. ¿Qué es lo que no incluye? Mejor saberlo hoy que en la factura. Cinco. ¿Cómo lo pruebo antes? El que trabaja bien las contesta sin mirar al costado. Guardalas para tu próxima reunión. Con nosotros, o con cualquiera."
+   "locucion": "Antes de contratarnos, desconfiá de nosotros. Sentanos acá, y hacenos estas cinco preguntas. Una. ¿De quién es el código? Porque el código son las llaves de tu sistema. Dos. Si mañana me voy... ¿qué me llevo? Tres. Cuando esté andando, ¿quién lo mantiene? Cuatro. ¿Qué es lo que no incluye? Mejor saberlo hoy que en la factura. Cinco. ¿Cómo lo pruebo antes? El que trabaja bien las contesta sin mirar al costado. Guardalas para tu próxima reunión. Con nosotros, o con cualquiera.",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-29 05:48",
+    "nota": "Visto por hojas dos veces; se corrigió un corte a negro de tres cuadros y un título que se salía; voz 19 dB sobre la música"
+   }
   },
   {
    "fecha": "2027-01-22",
@@ -3485,7 +3495,12 @@
    "publicado": null,
    "resultado": null,
    "descripcion": "Lunes: «¿cuánto sale?». Miércoles: se fue al taller de enfrente. Jueves: llega el presupuesto. 🚗\n\nPongamos que Tony tiene un taller. Arregla bien, pero presupuesta de noche, cuando por fin para.\n\nLo que cambia la historia no es trabajar más rápido, es no arrancar de cero cada vez:\n• Los repuestos y la mano de obra que más usa, ya cargados.\n• El presupuesto se arma con el auto adelante.\n• Sale por mensaje el mismo día.\n\nPara empezar hoy: anotá los diez arreglos que más hacés con su precio. Es la lista con la que arranca cualquier presupuestador.\n\nHacemos presupuestadores a medida para talleres, oficios y servicios.\n\nMandáselo al que te debe un presupuesto. 😅\n\n(Taller y precios de ejemplo.)\n\n#talleres #mecanica #oficios #presupuestos #iteraconsultora",
-   "locucion": "Lunes. Este auto pide un presupuesto. Martes. ¿Y? Miércoles. Se fue al taller de enfrente. Jueves. Llegó el presupuesto. Impecable. Y al divino botón. Pongamos que Tony es buenísimo arreglando autos. Pero presupuesta de noche, cuando cierra. Con los repuestos y la mano de obra ya cargados, lo arma en el mostrador. El mismo lunes. Y el auto, se queda. Mandáselo al que te debe un presupuesto."
+   "locucion": "Lunes. Este auto pide un presupuesto. Martes. ¿Y? Miércoles. Se fue al taller de enfrente. Jueves. Llegó el presupuesto. Impecable. Y al divino botón. Pongamos que Tony es buenísimo arreglando autos. Pero presupuesta de noche, cuando cierra. Con los repuestos y la mano de obra ya cargados, lo arma en el mostrador. El mismo lunes. Y el auto, se queda. Mandáselo al que te debe un presupuesto.",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-29 05:41",
+    "nota": "Visto por hojas dos veces, cada día del almanaque cae con su frase; voz 20 dB sobre la música; precios y taller de ejemplo"
+   }
   },
   {
    "fecha": "2027-01-23",
@@ -3553,7 +3568,12 @@
    "publicado": null,
    "resultado": null,
    "descripcion": "¿Y si las cajas tuvieran que pedir pista? ✈️📦\n\nEn un aeropuerto todos quieren salir ya. Lo que evita el lío es que alguien ve todo y dice quién va primero.\n\nEn muchos depósitos pasa lo mismo a la mañana: tres pedidos en el mismo pasillo y nadie que ordene la salida. Antes de alquilar más lugar, probá esto mañana:\n\n1. Escribí la hora de salida en cada pedido.\n2. Preparalos en ese orden, no en el que llegaron.\n3. Que la lista la vean todos, no solo el encargado.\n\nHacemos la torre: sistemas de pedidos y stock a medida. Contanos cómo sale hoy tu primer pedido.\n\n(Escena de fantasía, con pedidos de ejemplo.)\n\n#deposito #logistica #distribuidoras #mayoristas #iteraconsultora",
-   "locucion": "¿Y si las cajas tuvieran que pedir pista? Esta sale primero. Carretea... y despega. Desde la torre se ve todo: cuál está lista, cuál espera, cuál va apurada. Ahora, apagá la torre. Tres cajas. La misma pista. En un depósito, muchas veces no falta lugar. Falta saber qué sale primero. Nosotros hacemos la torre."
+   "locucion": "¿Y si las cajas tuvieran que pedir pista? Esta sale primero. Carretea... y despega. Desde la torre se ve todo: cuál está lista, cuál espera, cuál va apurada. Ahora, apagá la torre. Tres cajas. La misma pista. En un depósito, muchas veces no falta lugar. Falta saber qué sale primero. Nosotros hacemos la torre.",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-29 05:46",
+    "nota": "Visto por hojas dos veces; la torre se apaga justo cuando lo dice la voz; se cortó una frase repetida de la locución; voz 18,1 dB sobre la música"
+   }
   },
   {
    "fecha": "2027-01-24",
@@ -3695,7 +3715,12 @@
    "publicado": null,
    "resultado": null,
    "descripcion": "«¡Tía! ¡Te automaticé el kiosco!» 🪢\n\nTirás de la soga, suena el timbre, baja el alfajor, sube la plata. No falla nunca. Con un cliente.\n\nBeba atiende a dos a la vez, sin mirar, y encima le manda saludos a tu mamá.\n\nPor eso, antes de automatizar cualquier cosa, nosotros hacemos lo de Beba: primero miramos cómo trabajás. Después vienen las sogas.\n\nLa cuadra, capítulo 1. Seguinos y ves en qué termina Nico.\n\n¿Quién es el Nico de tu negocio? 👇\n\n(Personajes inventados. Cualquier parecido con tu sobrino es casualidad.)\n\n#emprendedores #comercios #humor #negociofamiliar #iteraconsultora",
-   "locucion": "¡Tía! ¡Te automaticé el kiosco! Tirás de la soga... suena el timbre... baja el alfajor... ¡y sube la plata! No falla nunca. Bueno... con un cliente, no falla. Tía... ¿cómo hacés? Ajá. Uno para vos. Otro para vos. Y saludos a tu mamá. Miro, nene. Miro. Primero, mirar. Después, automatizar."
+   "locucion": "¡Tía! ¡Te automaticé el kiosco! Tirás de la soga... suena el timbre... baja el alfajor... ¡y sube la plata! No falla nunca. Bueno... con un cliente, no falla. Tía... ¿cómo hacés? Ajá. Uno para vos. Otro para vos. Y saludos a tu mamá. Miro, nene. Miro. Primero, mirar. Después, automatizar.",
+   "revision": {
+    "resultado": "aprobado",
+    "fecha": "2026-12-29 05:49",
+    "nota": "Visto por hojas dos veces; la apertura estaba quieta y se rehízo con cámara y baldes en movimiento; voz 18 dB sobre la música; personajes de historia"
+   }
   },
   {
    "fecha": "2027-01-28",

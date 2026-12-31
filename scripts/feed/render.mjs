@@ -1,6 +1,7 @@
 // Renderiza publicaciones e historias a JPG.
 //   node scripts/feed/render.mjs <pieza> <carpeta> [--previa]        una lámina → post.jpg; varias → carrusel-1.jpg, carrusel-2.jpg… en ese orden
-//   node scripts/feed/render.mjs historias DIA [DIA…] [--previa]     las de src/feed/historias/ → queue/DIA/historiaN.jpg, o .mp4 si es de video
+//   node scripts/feed/render.mjs historias DIA[/hN] [DIA…] [--previa]     las de src/feed/historias/ → queue/DIA/historiaN.jpg, o .mp4 si es de video
+//      DIA/h4 saca solo esa: sirve cuando el material de las otras (que no se commitea) no está en esta máquina.
 //      Las que llevan "sticker" en historias/DIA.json van a /tmp/manuales/: las sube Lucas a mano y no salen solas.
 //   node scripts/feed/render.mjs destacadas <carpeta>                portadas de las historias destacadas
 // --previa arma /tmp/hoja.jpg para revisar. Usa una entrada propia (src/feed/entrada.tsx) y copia solo lo que hace falta: tarda segundos.
@@ -30,10 +31,10 @@ const sacar = async (id, inputProps, output) => {
 };
 /** Grabaciones de pantalla: el formato que pide Instagram para historias (H.264, AAC, índice al principio). */
 const filmar = async (clave, output) => {
-  const inputProps = {clave};
+  const inputProps = {clave}, crudo = join(tmpdir(), `historia-${process.pid}.mp4`);
   const composition = await selectComposition({...comun, id: 'HistoriaVideo', inputProps});
-  await renderMedia({...comun, composition, inputProps, codec: 'h264', crf: 19, pixelFormat: 'yuv420p', imageFormat: 'jpeg', jpegQuality: 92, audioCodec: 'aac', outputLocation: '/tmp/historia.mp4'});
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', '/tmp/historia.mp4', '-c', 'copy', '-movflags', '+faststart', output]);
+  await renderMedia({...comun, composition, inputProps, codec: 'h264', crf: 19, pixelFormat: 'yuv420p', imageFormat: 'jpeg', jpegQuality: 92, audioCodec: 'aac', outputLocation: crudo});
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', crudo, '-c', 'copy', '-movflags', '+faststart', output]);
   const cuadro = `/tmp/${clave.replace('/', '-')}.jpg`;
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String((composition.durationInFrames / 30) * 0.8), '-i', output, '-frames:v', '1', cuadro]);
   salidas.push(cuadro);
@@ -42,9 +43,9 @@ const filmar = async (clave, output) => {
 try {
   if (pieza === 'historias') {
     const {props} = await selectComposition({...comun, id: 'Historia', inputProps: {}});
-    for (const dia of resto) {
+    for (const [dia, solo] of resto.map((r) => r.split('/'))) {
       const ficha = JSON.parse(readFileSync(`historias/${dia}.json`, 'utf8'));
-      for (const clave of props.claves.filter((c) => c.startsWith(`${dia}/`))) {
+      for (const clave of props.claves.filter((c) => c.startsWith(`${dia}/`) && (!solo || c === `${dia}/${solo}`))) {
         const h = clave.split('/')[1];
         if (!ficha[h]) throw new Error(`Falta ${h} en historias/${dia}.json`);
         const dir = ficha[h].sticker ? '/tmp/manuales' : `queue/${dia}`;

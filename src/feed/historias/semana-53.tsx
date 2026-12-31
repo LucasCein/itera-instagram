@@ -143,7 +143,7 @@ const Voto: React.FC = () => (
 export const historias: Historias = {'2027-01-01/h1': Juego, '2027-01-01/h2': Respuesta, '2027-01-01/h3': Corregida, '2027-01-02/h1': Audio247, '2027-01-02/h2': Ordenado, '2027-01-02/h4': Pregunta, '2027-01-03/h2': Voto};
 
 /* ---------- Grabaciones de pantalla (scripts/feed/grabar.mjs) ---------- */
-const Pantalla: React.FC<{nombre: string; cuadros: number; x: number; y: number; w: number; zoom?: [number, number, number, string]}> = ({nombre, cuadros, x, y, w, zoom}) => {
+export const Pantalla: React.FC<{nombre: string; cuadros: number; x: number; y: number; w: number; zoom?: [number, number, number, string]}> = ({nombre, cuadros, x, y, w, zoom}) => {
   const f = useCurrentFrame();
   const n = String(Math.min(cuadros, f + 1)).padStart(4, '0');
   const s = zoom ? interpolate(f, [zoom[0], zoom[1]], [1, zoom[2]], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)}) : 1;
@@ -153,13 +153,13 @@ const Pantalla: React.FC<{nombre: string; cuadros: number; x: number; y: number;
     </div>
   );
 };
-const Aparece: React.FC<{desde: number; hasta?: number; children: React.ReactNode}> = ({desde, hasta = 9999, children}) => {
+export const Aparece: React.FC<{desde: number; hasta?: number; children: React.ReactNode}> = ({desde, hasta = 9999, children}) => {
   const f = useCurrentFrame();
   if (f < desde || f >= hasta) return null;
   const e = interpolate(f - desde, [0, 7], [0, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.8))});
   return <div style={{position: 'absolute', inset: 0, opacity: Math.min(1, e * 1.4), transform: `translateY(${(1 - e) * 26}px)`}}>{children}</div>;
 };
-const Musica: React.FC<{base: string; total: number}> = ({base, total}) => <Audio src={staticFile(`music/${base}.mp3`)} volume={(f) => 0.5 * interpolate(f, [0, 8, total - 24, total], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />;
+export const Musica: React.FC<{base: string; total: number}> = ({base, total}) => <Audio src={staticFile(`music/${base}.mp3`)} volume={(f) => 0.5 * interpolate(f, [0, 8, total - 24, total], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />;
 
 const KhamCuatro: React.FC = () => (
   <AbsoluteFill style={{background: ROJO}}>

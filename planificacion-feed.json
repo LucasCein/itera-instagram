@@ -223,6 +223,67 @@
    "prueba": "si una maqueta 3D consigue más guardados que una captura"
   },
   {
+   "fecha": "2027-01-29",
+   "turno": "carrusel",
+   "titulo": "El 10 % que cuesta la mitad",
+   "categoria": "necesidades",
+   "rubro": "dietetica",
+   "problema": "margen-desconocido",
+   "beneficio": "saber cuánto hay que vender de más antes de hacer un descuento",
+   "emocion": "sorpresa",
+   "narrativa": "cuenta que se arma con objetos",
+   "objetivo": "educacion",
+   "estilo": "bodegon-de-balanza",
+   "servicio": "idea práctica: precios y margen",
+   "concepto": "Una balanza de almacén con frascos: si ganás 30 de cada 100 y descontás 10, te quedan 20, y para ganar lo mismo tenés que vender la mitad más. La última lámina trae la tabla para otros márgenes",
+   "gancho": "Hiciste un 10 % de descuento. ¿Cuánto más tenés que vender?",
+   "cta": "guardalo para la próxima promo",
+   "puntaje": {
+    "gancho": 14,
+    "retencion": 15,
+    "comercial": 15,
+    "originalidad": 14,
+    "crecimiento": 13,
+    "audiovisual": 13
+   },
+   "estado": "aprobado",
+   "lenguaje": "cinematografico",
+   "nota": "Cuenta: unidades extra = descuento ÷ (margen − descuento), sin impuestos ni costos fijos. El Reel del 12/2 habla de la bolsa y del envoltorio: no repetirlo.",
+   "prueba": "si una cuenta corta y útil consigue guardados"
+  },
+  {
+   "fecha": "2027-02-01",
+   "turno": "carrusel",
+   "titulo": "La caja que nació de un barco",
+   "categoria": "atraccion",
+   "rubro": "kiosco-almacen",
+   "problema": "gasto-sin-rastro",
+   "beneficio": "entender para qué sirve registrar cada venta",
+   "emocion": "curiosidad",
+   "narrativa": "causa y consecuencia",
+   "objetivo": "alcance",
+   "estilo": "grabado-de-patente",
+   "servicio": "comunidad: historias de negocios",
+   "concepto": "James Ritty tenía un bar en Dayton y la plata no cerraba. En un barco a Europa vio el aparato que contaba las vueltas de la hélice y pensó en contar ventas: en 1879 patentó la primera caja registradora, que no tenía cajón",
+   "gancho": "La primera caja registradora no guardaba plata",
+   "cta": "mandáselo al que cuenta la caja en tu negocio",
+   "puntaje": {
+    "gancho": 14,
+    "retencion": 16,
+    "comercial": 11,
+    "originalidad": 14,
+    "crecimiento": 14,
+    "audiovisual": 14
+   },
+   "estado": "idea",
+   "lenguaje": "collage-documental",
+   "distinto": "El Reel del cemento sigue una compra; esta es la historia real de por qué se empezó a anotar cada venta",
+   "fuentes": [
+    "https://www.invent.org/blog/inventors/who-invented-cash-register",
+    "https://blogs.loc.gov/inside_adams/2010/11/necessity-is-the-mother-of-invention/"
+   ]
+  },
+  {
    "turno": "carrusel",
    "titulo": "La media que no te podés probar",
    "categoria": "necesidades",
@@ -380,6 +441,84 @@
    },
    "nota": "Sacada del 18/1: es la misma idea que el Reel «Las cinco preguntas que deberías hacernos» (21/1).",
    "lenguaje": "otro"
+  },
+  {
+   "turno": "imagen",
+   "titulo": "Cuatro sellos de diez",
+   "categoria": "necesidades",
+   "rubro": "barberia",
+   "problema": "clientes-que-no-vuelven",
+   "beneficio": "darse cuenta a tiempo de quién dejó de venir",
+   "emocion": "empatia",
+   "narrativa": "objeto que cuenta una ausencia",
+   "objetivo": "identificacion",
+   "estilo": "foto-objeto",
+   "servicio": "software: clientes y recordatorios",
+   "concepto": "Una tarjetita de barbería con cuatro sellos y seis lugares vacíos, gastada de estar en una billetera: nadie notó que dejó de venir",
+   "gancho": "Venía cada tres semanas. ¿Cuándo fue la última?",
+   "cta": "pensá en uno que hace rato no ves",
+   "puntaje": {
+    "gancho": 13,
+    "retencion": 13,
+    "comercial": 16,
+    "originalidad": 13,
+    "crecimiento": 11,
+    "audiovisual": 13
+   },
+   "lenguaje": "cinematografico",
+   "nota": "Cerca del Reel de la veterinaria (11/2): esperar a marzo."
+  },
+  {
+   "turno": "carrusel",
+   "titulo": "Lo que se ve en tres segundos",
+   "categoria": "necesidades",
+   "rubro": "peluqueria",
+   "problema": "web-que-no-convence",
+   "beneficio": "probar la propia página con alguien de la familia",
+   "emocion": "debate",
+   "narrativa": "experimento para hacer en casa",
+   "objetivo": "compartidos",
+   "estilo": "test-de-memoria",
+   "servicio": "web: primera impresión",
+   "concepto": "Una página de ejemplo aparece y se tapa. La lámina siguiente pregunta qué vendía, dónde queda y cómo se pide turno; después se ve otra versión y se contesta de nuevo",
+   "gancho": "Mirá esta página tres segundos y deslizá",
+   "cta": "hacé la prueba con la tuya",
+   "puntaje": {
+    "gancho": 14,
+    "retencion": 16,
+    "comercial": 16,
+    "originalidad": 13,
+    "crecimiento": 13,
+    "audiovisual": 12
+   },
+   "lenguaje": "motion-tecnologico",
+   "nota": "Es un juego: solo funciona si la primera versión es creíble, no una caricatura."
+  },
+  {
+   "turno": "imagen",
+   "titulo": "Traducción simultánea",
+   "categoria": "atraccion",
+   "rubro": "ferreteria",
+   "problema": "ninguno",
+   "beneficio": "reírse de lo de todos los días",
+   "emocion": "humor",
+   "narrativa": "diccionario visual",
+   "objetivo": "compartidos",
+   "estilo": "lamina-escolar",
+   "servicio": "comunidad: humor de mostrador",
+   "concepto": "Una lámina escolar con piezas de ferretería rotuladas como las pide la gente: «el cosito», «el que va en el coso», «uno como este pero más grande»",
+   "gancho": "¿Tenés el cosito que va en el coso?",
+   "cta": "etiquetá al que lo pide así",
+   "puntaje": {
+    "gancho": 14,
+    "retencion": 13,
+    "comercial": 9,
+    "originalidad": 13,
+    "crecimiento": 15,
+    "audiovisual": 13
+   },
+   "lenguaje": "mixed-media",
+   "nota": "El horóscopo del 23/1 ya hace humor con la ferretería: dejar pasar un mes."
   }
  ]
 }

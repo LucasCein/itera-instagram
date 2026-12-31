@@ -1,0 +1,40 @@
+{
+ "h1": {
+  "cuando": "9:00",
+  "categoria": "atraccion",
+  "problema": "ninguno",
+  "rubro": "general",
+  "titulo": "¿Qué es lo más viejo que sigue andando?",
+  "estilo": "natural",
+  "objetivo": "respuestas",
+  "concepto": "Foto de una calculadora gastada sobre un mostrador: qué cosa vieja del negocio no cambiarías por nada",
+  "lenguaje": "otro",
+  "participa": true,
+  "relacion": "2027-01-11-reel"
+ },
+ "h2": {
+  "cuando": "12:00",
+  "categoria": "autoridad",
+  "problema": "descripcion-que-no-vende",
+  "rubro": "indumentaria",
+  "titulo": "De la portada al pack",
+  "estilo": "grabacion",
+  "objetivo": "mostrar una función real",
+  "concepto": "Grabación de la tienda de Ozzi: el recorrido desde la portada hasta un pack; las preguntas de la tienda se dejan para el Reel del 30/1",
+  "lenguaje": "motion-tecnologico",
+  "video": true
+ },
+ "h3": {
+  "cuando": "19:00",
+  "categoria": "atraccion",
+  "problema": "ninguno",
+  "rubro": "kiosco-almacen",
+  "titulo": "¿Qué pasó primero por el lector?",
+  "estilo": "foto",
+  "objetivo": "visitas al perfil",
+  "concepto": "Tres productos con código de barras y se vota cuál fue el primero de la historia; la respuesta está en el carrusel",
+  "lenguaje": "collage-documental",
+  "participa": true,
+  "relacion": "2027-01-11-carrusel"
+ }
+}

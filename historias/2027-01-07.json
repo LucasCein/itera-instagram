@@ -4,10 +4,10 @@
   "categoria": "necesidades",
   "problema": "turnos-y-ausencias",
   "rubro": "salud",
-  "titulo": "15:30, sillón vacío",
+  "titulo": "El turno era a las 14:30",
   "estilo": "foto",
   "objetivo": "que se reconozcan en el problema",
-  "concepto": "Un sillón de consultorio con la luz de la tarde: el turno era de alguien que se olvidó",
+  "concepto": "Un consultorio vacío; el reloj de la pared marca 14:43 y nadie lo señala: hay que mirarlo",
   "secuencia": "El sillón vacío",
   "lenguaje": "cinematografico",
   "prueba": "si una escena casi sin texto retiene más que un título grande"
@@ -18,11 +18,12 @@
   "problema": "turnos-y-ausencias",
   "rubro": "salud",
   "titulo": "El aviso que salió ayer",
-  "estilo": "simulacion",
+  "estilo": "interfaz animada",
   "objetivo": "demostrar",
-  "concepto": "Simulación: el recordatorio pregunta y el turno se libera a tiempo para otro",
+  "concepto": "Simulación: el sistema pregunta un día antes, el turno se libera y lo toma otra persona sin que nadie levante el teléfono",
   "secuencia": "El sillón vacío",
-  "lenguaje": "motion-tecnologico"
+  "lenguaje": "motion-tecnologico",
+  "video": true
  },
  "h3": {
   "cuando": "12:00",
@@ -30,13 +31,13 @@
   "problema": "turnos-y-ausencias",
   "rubro": "salud",
   "titulo": "¿Trabajás con turnos?",
-  "estilo": "tipografia",
+  "estilo": "papel de turno",
   "objetivo": "consultas",
-  "concepto": "Pregunta directa a consultorios, peluquerías y estudios",
+  "concepto": "Un papelito de turno gigante con la pregunta directa a consultorios, peluquerías, talleres y clases",
   "secuencia": "El sillón vacío",
   "cta": "contanos cómo avisás hoy",
   "participa": true,
-  "lenguaje": "otro"
+  "lenguaje": "mixed-media"
  },
  "h4": {
   "cuando": "19:00",
@@ -46,9 +47,9 @@
   "titulo": "¿A cuál le escribirías?",
   "estilo": "comparacion",
   "objetivo": "respuestas",
-  "concepto": "Dos tarjetas de ejemplo: un correo con apodo y números, otro con el nombre del estudio",
+  "concepto": "Dos tarjetas del mismo estudio contable de ejemplo: una con un correo de apodo y números, otra con nombre propio",
   "participa": true,
   "relacion": "2027-01-07-reel",
-  "lenguaje": "motion-tecnologico"
+  "lenguaje": "mixed-media"
  }
 }

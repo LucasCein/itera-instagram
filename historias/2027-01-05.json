@@ -45,12 +45,12 @@
   "categoria": "atraccion",
   "problema": "ninguno",
   "rubro": "transporte",
-  "titulo": "¿Qué harías con tres minutos más por día?",
+  "titulo": "Tres minutos más por día",
   "estilo": "natural",
   "objetivo": "respuestas",
-  "concepto": "Un reloj de pared y la pregunta; acompaña la historia del Reel sin contarla",
+  "concepto": "Un reloj de pared con tres minutos pintados de naranja: al año son 18 horas, ¿en qué las gastarías?",
   "participa": true,
   "relacion": "2027-01-05-reel",
-  "lenguaje": "otro"
+  "lenguaje": "mixed-media"
  }
 }
