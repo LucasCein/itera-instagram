@@ -17,12 +17,13 @@
   "categoria": "autoridad",
   "problema": "experiencia-del-cliente",
   "rubro": "mayorista",
-  "titulo": "Una gorra entre 1318",
+  "titulo": "Una gorra entre mil cuatrocientas",
   "estilo": "grabacion",
   "objetivo": "mostrar una función real",
-  "concepto": "Grabación del buscador de KHAM: se filtra por talle y color hasta dar con una",
+  "concepto": "Grabación del buscador de KHAM: 1414 gorras, 235 del talle, 37 rojas y una sola de Chicago",
   "video": true,
-  "lenguaje": "motion-tecnologico"
+  "lenguaje": "motion-tecnologico",
+  "prueba": "si una cuenta regresiva hacia un resultado retiene más que un recorrido"
  },
  "h3": {
   "cuando": "19:00",

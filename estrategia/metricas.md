@@ -54,6 +54,10 @@ Vale para la mezcla editorial, los lenguajes y la parte de experimentos, en Reel
 
 ## Decisiones tomadas con datos
 
+- 31/12/2026, publicaciones e historias. Todavía ninguna pieza con ficha cumplió siete días: la mezcla no se mueve y «resultado» queda para el próximo jueves. Tres ajustes:
+  (1) las únicas historias que recibieron respuesta mostraban trabajo real por dentro (cómo se hizo una pieza y el sistema de Ceyba): al menos tres por semana, de proyecto o de proceso;
+  (2) quien empieza una secuencia casi siempre llega al final, así que la invitación comercial va última y no en la primera; (3) etiquetar a Ozzi no repitió el alcance de la bienvenida a Curnuta: se
+  sigue mencionando al cliente, pero no se cuenta con eso para llegar a más gente. El feed lo ve sobre todo quien entra al perfil: cada publicación se piensa para esa persona.
 - 30/12/2026: los dos Reels que más retuvieron al arrancar («Pagar», «La cuarta gorra») muestran un objeto que hace algo desde el primer cuadro; «Bruno» abrió con un retrato y perdió a la mayoría. Se adelantó «Adentro del QR»
   del 17/1 al 3/1, para probar antes la familia de «Pagar»; «Página dos» pasó al 17/1 y su arranque se rehace; se rehízo el de «Los zapatos» (6/1). Pocas piezas todavía: la mezcla no se mueve.
 - 28/12/2026, primera lectura de TikTok: ahí rinden más los que muestran trabajo repetido (planillas, Excel, turnos, un pedido que se arma solo de madrugada) y menos los que hablan de

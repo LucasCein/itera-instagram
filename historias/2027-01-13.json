@@ -1,0 +1,40 @@
+{
+ "h1": {
+  "cuando": "9:00",
+  "categoria": "atraccion",
+  "problema": "ninguno",
+  "rubro": "ferreteria",
+  "titulo": "«Uno como este, pero más grande»",
+  "estilo": "humor",
+  "objetivo": "compartir",
+  "concepto": "Un tornillo en la palma de la mano y la frase que todo ferretero escuchó",
+  "lenguaje": "cinematografico",
+  "participa": true,
+  "relacion": "2027-01-13-reel"
+ },
+ "h2": {
+  "cuando": "12:00",
+  "categoria": "autoridad",
+  "problema": "producto-personalizado",
+  "rubro": "artesanal",
+  "titulo": "El carrusel, antes de ser carrusel",
+  "estilo": "detras de escena",
+  "objetivo": "mostrar el proceso",
+  "concepto": "Los bocetos reales de «Un cuaderno, 4 decisiones»: qué se descartó y por qué",
+  "lenguaje": "mixed-media",
+  "relacion": "2027-01-13-carrusel",
+  "prueba": "si mostrar el proceso vuelve a recibir respuestas"
+ },
+ "h3": {
+  "cuando": "19:00",
+  "categoria": "necesidades",
+  "problema": "ninguno",
+  "rubro": "general",
+  "titulo": "¿Cuántos toques hasta comprar?",
+  "estilo": "reto",
+  "objetivo": "que lo prueben",
+  "concepto": "Un desafío para hacer en el momento: abrí tu tienda y contá los toques hasta pagar",
+  "lenguaje": "mixed-media",
+  "participa": true
+ }
+}

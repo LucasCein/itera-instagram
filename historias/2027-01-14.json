@@ -1,0 +1,54 @@
+{
+ "h1": {
+  "cuando": "12:00",
+  "categoria": "necesidades",
+  "problema": "varias-sucursales",
+  "rubro": "calzado",
+  "titulo": "¿Hay 38 en el otro local?",
+  "estilo": "foto",
+  "objetivo": "que se reconozcan en el problema",
+  "concepto": "Un solo zapato en el probador mientras alguien llama a la otra sucursal",
+  "lenguaje": "cinematografico",
+  "secuencia": "El otro local"
+ },
+ "h2": {
+  "cuando": "12:00",
+  "categoria": "autoridad",
+  "problema": "varias-sucursales",
+  "rubro": "calzado",
+  "titulo": "Los dos depósitos, en la misma pantalla",
+  "estilo": "interfaz animada",
+  "objetivo": "demostrar",
+  "concepto": "Simulación: dos estanterías se juntan en una sola lista y el par aparece reservado en el otro local",
+  "lenguaje": "motion-tecnologico",
+  "secuencia": "El otro local",
+  "video": true
+ },
+ "h3": {
+  "cuando": "12:00",
+  "categoria": "venta",
+  "problema": "varias-sucursales",
+  "rubro": "calzado",
+  "titulo": "Si tenés más de un local",
+  "estilo": "tipografia",
+  "objetivo": "consultas",
+  "concepto": "Invitación a contar cómo se avisan hoy el stock entre locales",
+  "lenguaje": "otro",
+  "secuencia": "El otro local",
+  "cta": "contanos cómo se pasan el stock",
+  "participa": true
+ },
+ "h4": {
+  "cuando": "19:00",
+  "categoria": "atraccion",
+  "problema": "ninguno",
+  "rubro": "construccion",
+  "titulo": "¿Cuánto pesa tu semana?",
+  "estilo": "natural",
+  "objetivo": "respuestas",
+  "concepto": "Bolsas apiladas y la pregunta; acompaña al Reel del cemento sin contarlo",
+  "lenguaje": "otro",
+  "participa": true,
+  "relacion": "2027-01-14-reel"
+ }
+}

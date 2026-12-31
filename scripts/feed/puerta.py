@@ -12,6 +12,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--w', type=int, default=1080)
 ap.add_argument('--h', type=int, default=1350)
 ap.add_argument('--samples', type=int, default=96)
+ap.add_argument('--cerca', action='store_true', help='solo el herraje sin picaporte, para la historia del 8/1/2027')
 ap.add_argument('--out', default=os.path.join(ROOT, 'public/estudio/feed/puerta.png'))
 a = ap.parse_args()
 rng = random.Random(5)
@@ -188,6 +189,8 @@ link(sc, bpy.data.objects.new('arbol', me)).visible_camera = False
 
 cam, cd = camara(sc, 62)
 encuadrar(cam, (.42, -6.3, 1.45), (.06, 0, 1.6), fstop=4, foco=(.2, D, 1.2))
+if a.cerca:
+    encuadrar(cam, (.62, -2.1, 1.22), (MX - .12, 0, 1.1), fstop=2.8, foco=(MX, D, 1.0))
 sc.view_settings.exposure = 0.12
 sc.render.filepath = os.path.abspath(a.out)
 bpy.ops.render.render(write_still=True)

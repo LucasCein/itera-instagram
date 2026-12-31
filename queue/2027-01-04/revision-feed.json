@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-28",
- "nota": "Todas a tamaño real, comparadas con «El cliente fantasma», «Falta hierro» y «Bingo». Textos y datos contrastados con las fuentes. 28/12: se sumó la mención al cliente en el texto",
+ "fecha": "2026-12-31",
+ "nota": "Miradas a tamaño real, y los videos cuadro a cuadro de punta a punta con su audio: se lee en el celular, zonas seguras libres, nada cortado ni pisado, datos contra lo que se ve en pantalla. Corregido: gorra agotada en la grabación, textos que tapaban el dato, papelito encimado, llave y consultorio sin color. Comparadas con las del 28/12 al 5/1",
  "aprobadas": {
   "carrusel-1.jpg": "ec02b8f6ac2c8b61",
   "carrusel-2.jpg": "d018c048bfb29140",
@@ -8,6 +8,9 @@
   "carrusel-4.jpg": "200d41fb2c87a792",
   "carrusel-5.jpg": "cf69fbc9d6fd741c",
   "carrusel-6.jpg": "b305428dd2aaab5a",
-  "post.txt": "09cd9b20610a2328"
+  "post.txt": "09cd9b20610a2328",
+  "historia1.jpg": "ac0587a1c5990552",
+  "historia2.mp4": "57396a9035f88946",
+  "historia3.jpg": "2dc7eadc71d5f60d"
  }
 }

@@ -1,0 +1,54 @@
+{
+ "h1": {
+  "cuando": "12:00",
+  "categoria": "necesidades",
+  "problema": "clientes-que-no-vuelven",
+  "rubro": "veterinaria",
+  "titulo": "Milo tenía que volver en enero",
+  "estilo": "foto",
+  "objetivo": "que se reconozcan en el problema",
+  "concepto": "Retrato de un perro con la libreta de vacunas: la fecha pasó y nadie avisó",
+  "lenguaje": "cinematografico",
+  "secuencia": "La libreta de Milo"
+ },
+ "h2": {
+  "cuando": "12:00",
+  "categoria": "autoridad",
+  "problema": "clientes-que-no-vuelven",
+  "rubro": "veterinaria",
+  "titulo": "La libreta que avisa sola",
+  "estilo": "interfaz animada",
+  "objetivo": "demostrar",
+  "concepto": "Simulación: la fecha de la próxima vacuna sale de la libreta, se vuelve mensaje y vuelve como turno",
+  "lenguaje": "motion-tecnologico",
+  "secuencia": "La libreta de Milo",
+  "video": true
+ },
+ "h3": {
+  "cuando": "12:00",
+  "categoria": "venta",
+  "problema": "clientes-que-no-vuelven",
+  "rubro": "veterinaria",
+  "titulo": "¿Tenés veterinaria?",
+  "estilo": "cartel",
+  "objetivo": "consultas",
+  "concepto": "Invitación a contar cómo recuerdan hoy las vacunas",
+  "lenguaje": "otro",
+  "secuencia": "La libreta de Milo",
+  "cta": "contanos cómo avisás las vacunas",
+  "participa": true
+ },
+ "h4": {
+  "cuando": "19:00",
+  "categoria": "atraccion",
+  "problema": "ninguno",
+  "rubro": "artesanal",
+  "titulo": "¿Rayada, cuadriculada o lisa?",
+  "estilo": "natural",
+  "objetivo": "respuestas",
+  "concepto": "Tres hojas sobre una mesa y se contesta con una letra; acompaña al Reel del cuaderno",
+  "lenguaje": "mixed-media",
+  "participa": true,
+  "relacion": "2027-01-12-reel"
+ }
+}

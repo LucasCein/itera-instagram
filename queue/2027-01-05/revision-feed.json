@@ -1,9 +1,10 @@
 {
- "fecha": "2026-12-28",
- "nota": "Historias 1 a 3 miradas y escuchadas enteras; falta la 4",
+ "fecha": "2026-12-31",
+ "nota": "Miradas a tamaño real, y los videos cuadro a cuadro de punta a punta con su audio: se lee en el celular, zonas seguras libres, nada cortado ni pisado, datos contra lo que se ve en pantalla. Corregido: gorra agotada en la grabación, textos que tapaban el dato, papelito encimado, llave y consultorio sin color. Comparadas con las del 28/12 al 5/1",
  "aprobadas": {
   "historia1.mp4": "0c9e00fe00bdd363",
   "historia2.mp4": "26a60ffa7deb0138",
-  "historia3.jpg": "782095e402c55ee0"
+  "historia3.jpg": "782095e402c55ee0",
+  "historia4.jpg": "6ab141e8ed380fbf"
  }
 }
