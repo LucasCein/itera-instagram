@@ -95,8 +95,13 @@ elif T0=='bomba':  # 329.4-342.7: 334.6 habian llegado; 336.1 poco despues; expl
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub,radius=1); o=bpy.context.object; co=np.array([v.co for v in o.data.vertices]); d=np.array([sum(.55**j*abs(noise.noise(V(c)*(1.5*2**j)+V((k*7,j,0)))) for j in range(4)) for c in co]); co*=(1-.3*am_+am_*d)[:,None]; o.data.vertices.foreach_set('co',co.astype('f4').ravel()); o.data.polygons.foreach_set('use_smooth',np.ones(len(o.data.polygons),bool)); return o
     from nube import nube; NU,NP_=nube(((-40,-40,-.02),(40,40,66)),1.)
     an_=np.linspace(0,math.tau,181); ON=malla('onda',[(a*math.cos(q),a*math.sin(q),z) for a,z in((.93,0),(.97,.035),(1.0,.05),(1.02,.0)) for q in an_],rej(4,181),mat('onda','ffffff',.9,'fff0dc',.5)); ON.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.55; LB=punto((0,-6,22),0,(1,.62,.32),8); CR=[0]
+    KM=None
+    if os.environ.get('CAMV')=='s2h':
+        tx=D.curves.new('t','FONT'); tx.body='CASI 2 KM'; tx.size=6.2; tx.extrude=.35; tx.bevel_depth=.07; tx.align_x='CENTER'; tx.align_y='CENTER'; tx.font=D.fonts.load(os.path.dirname(os.path.abspath(__file__))+'/fu/InterDisplay-Black.otf'); KM=D.objects.new('km',tx); s.collection.objects.link(KM); KM.location=(0,1.2,.9); tx.materials.append(mat('km','fff0c4',.4,'ffd890',.9)); FL=[caja('fl',(0,-4.2,.7),(1,.35,.35),tx.materials[0])]+[caja('fl',(x_,-4.2,.7),(.4,2.6,.35),tx.materials[0]) for x_ in(-24,24)]
     def V_(t):
-        u=t-TB; cr_=S((u-.35)/.9); 
+        if KM: k_=brote((t-13.3)/.5) if t>13.3 else 0; KM.scale=(max(.001,k_),)*3; w_=max(.001,S((t-13.2)/.9)); FL[0].scale[0]=48*w_; FL[1].location.x=-24*w_; FL[2].location.x=24*w_
+        u=t-TB; cr_=S((u-.35)/.9); hv=0<u<3.5; s.render.resolution_percentage=66 if hv and A['w']>500 else 100; s.cycles.samples=min(A['sp'],8) if hv else A['sp']
+
         if u<=0: pone(0,0,t); [setattr(o,'hide_render',True) for o in(NU,ON)]; LB.data.energy=0; s.view_settings.exposure=.18; return
         if not CR[0]:
             CR[0]=1
@@ -110,7 +115,7 @@ elif T0=='bomba':  # 329.4-342.7: 334.6 habian llegado; 336.1 poco despues; expl
         else: pone(0,0,t)
         sube=14*(1-math.exp(-u*.8))+3.2*u; R=2+15*(1-math.exp(-u*2.6)); van=S((u-2.1)/1.4); NU.hide_render=van>=1; R=2.+17*(1-math.exp(-u*1.7))+.8*u; zc=.5*R*(1-S(u/1.2)*.4)+22*(1-math.exp(-u*.95))+1.5*u
         for k_,v_ in dict(R=R,zc=zc,rs=2.+3.1*(1-math.exp(-u*2)),Rb=4+19*(1-math.exp(-u*1.5)),Hb=2.6+1.8*S(u/1.5),den=3.2*(1-van)**1.5,fue=40*math.exp(-u*4)+2.2*math.exp(-u*.9),sub=.35*u).items(): NP_[k_].default_value=v_
-        ON.hide_render=u>2.3; rO=4+62*u; ON.scale=(rO,rO,rO*.9+6); ON.location=(0,0,.1); ON.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=max(0,.30*(1-u/2.3)**1.5)
+        ON.hide_render=u>2.3; rO=4+62*u; ON.scale=(rO,rO,rO*.9+6); ON.location=(0,0,.1); ON.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.30*max(0,1-u/2.3)**1.5
         LB.location=(0,-R-5,sube+4); LB.data.energy=5e5*math.exp(-u*5); s.view_settings.exposure=.18+5.5*math.exp(-u*5.5); 
     br_=('a5d8f5',90,420,.8,.9,('nube','onda'))
 camara(CO,K,DUR,f=f,foco=foco,golpes=golpes); bruma(*br_)

@@ -8,12 +8,13 @@ for f0,f1,sc,to,d,*op in L.tramos():
     op=op[0] if op else {}
     if P.get('solo') and to not in P['solo']: continue
     F+=[(f,sc,to,(f-f0+d) if not op.get('rev') else d-(f-f0),op.get('cam','')) for f in range(f0,f1) if f%P['paso']==P.get('fase',0) and f not in P.get('hechos',[])]
-tot=sum(CO[x[1]] for x in F); n=P['partes']
+co=lambda x:4. if x[2]=='bomba' and 213<=x[3]<300 else CO[x[1]]
+tot=sum(co(x) for x in F); n=P['partes']
 for i in map(int,g('list').split(',')):
     ac=0;M=[]
     for x in F:
         if i*tot/n<=ac<(i+1)*tot/n: M.append(x)
-        ac+=CO[x[1]]
+        ac+=co(x)
     gr={}
     for x in M: gr.setdefault((x[1],x[2],x[4]),[]).append(x)
     for (sc,to,cv),X in gr.items():

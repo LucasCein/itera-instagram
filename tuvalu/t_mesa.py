@@ -162,7 +162,7 @@ if T0=='avion':   # 417.9-427.2 : 420.4 irse; sorteo para Australia; 424.9 280 p
     MA=papel(TX+'mapa.jpg',Wm,curva=.02); roj=mat('tinta','d8321a',.35,'d8321a',.25); f_=V(enmapa(179,-8.5)); PIN=tubo('pin',[(0,0,0),(0,0,.5),(0,0,.52),(0,0,.62),(0,0,.78),(0,0,.86)],[.012,.016,.07,.13,.12,.01],roj,24); PIN.location=(f_.x,f_.y,.03); bl=mat('pap','fbf7ec',.6); AV=[]
     for k in range(26):
         o=malla('avion',[(.34,0,.02),(-.26,-.24,.07),(-.26,-.03,.05),(-.26,0,-.07),(-.26,.03,.05),(-.26,.24,.07)],[(0,1,2),(0,2,3),(0,3,4),(0,4,5)],bl,False); AV.append((o,1.9+.9*(k/25)**.6*3.4+(0 if k else -.1),r.uniform(0,1),(r.uniform(115,150),r.uniform(-35,-14))))
-    TK=[]; num=D.curves.new('t','FONT'); num.body='280 por año'; num.size=.60; num.extrude=.03; num.bevel_depth=.006; num.align_x='CENTER'; num.font=D.fonts.load(os.path.dirname(os.path.abspath(__file__))+'/fu/InterDisplay-Black.otf'); oN=D.objects.new('t',num); s.collection.objects.link(oN); num.materials.append(roj); oN.rotation_euler=(.35,0,0); cN=V(enmapa(150,-47)); oN.location=(cN.x,cN.y,.15)
+    TK=[]; num=D.curves.new('t','FONT'); num.body='280 por año'; num.size=.60; num.extrude=.03; num.bevel_depth=.006; num.align_x='CENTER'; num.font=D.fonts.load(os.path.dirname(os.path.abspath(__file__))+'/fu/InterDisplay-Black.otf'); oN=D.objects.new('t',num); s.collection.objects.link(oN); num.materials.append(roj); oN.rotation_euler=(.35,0,0); cN=V(enmapa(150,-43)); oN.location=(cN.x,cN.y,.15)
     K=[(0,f_.x+.9,f_.y-3.4,1.9, f_.x-.2,f_.y+.2,.3, 40,.03),(2.2,f_.x+.3,f_.y-3.4,2.1, f_.x-.5,f_.y-.1,.2, 40,0),(5.0,4.2,-4.9,3.2, 3.6,-1.5,0, 38,-.03),(9.4,3.6,-5.6,3.7, 3.7,-1.55,0, 38,0)]
     def an(t):
         for o,t0,v,(l,b) in AV:
