@@ -1,0 +1,57 @@
+name: Render de papel
+on:
+  push:
+    branches: ['claude/mapa-tomado-papel']
+    paths: ['render/*.json']
+permissions:
+  contents: read
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    outputs:
+      partes: ${{ steps.p.outputs.partes }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, subprocess, os
+          r = subprocess.run(['git','diff','--name-only','--diff-filter=AM','HEAD~1','HEAD','--','render/*.json'],capture_output=True,text=True)
+          fs = r.stdout.split() if r.returncode == 0 else ['render/'+x for x in os.listdir('render')]
+          o = []
+          for f in fs:
+              c = json.load(open(f))
+              o += [{'archivo': f, 'nombre': c['nombre'], 'parte': i, 'de': c['partes']} for i in range(c['partes'])]
+          print('partes=' + json.dumps(o))
+          PY
+  cuadros:
+    needs: lista
+    if: needs.lista.outputs.partes != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        p: ${{ fromJSON(needs.lista.outputs.partes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Bibliotecas
+        run: |
+          for i in 1 2 3; do
+            sudo timeout -k 5 200 sh -c 'apt-get update && apt-get install -y --no-install-recommends ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri libgl1' && break
+          done
+          pip install -q moderngl==5.13.0 numpy opencv-python-headless pillow shapely mapbox_earcut
+          tar xzf papel-base.tgz -C /tmp
+      - name: Cuadros
+        run: cd /tmp/w/p && python cuadros.py "$GITHUB_WORKSPACE/${{ matrix.p.archivo }}" ${{ matrix.p.parte }} ${{ matrix.p.de }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.p.nombre }}-${{ matrix.p.parte }}
+          path: /tmp/w/out/*.mp4
+          compression-level: 0
+          retention-days: 5
