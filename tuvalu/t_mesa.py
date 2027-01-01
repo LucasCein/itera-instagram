@@ -1,7 +1,7 @@
 from mesa import *
 import json
 T0=A['toma'] or 'darwin'; TX=os.path.dirname(os.path.abspath(__file__))+'/tex/'
-DUR=dict(darwin=5.8,vaso=7.5,carta=14.1,ruta=10.1,gente=17.1,cuaderno=11.4,diamantes=8.6,basalto=10.8,avion=9.4,granito=4.6,comparan=13.3,constit=8.2)[T0]
+DUR=dict(darwin=5.8,vaso=7.5,carta=14.1,ruta=10.1,gente=17.1,cuaderno=11.4,diamantes=8.6,basalto=10.8,avion=9.4,granito=4.6,borra=4.,comparan=13.3,constit=8.2)[T0]
 def escrito(nom,w,h,tinta='1c1830'):
     o=papel(TX+nom+'.jpg',w,h,curva=.05); m=o.data.materials[0]; t=m.node_tree; p=t.nodes['Principled BSDF']; base=p.inputs['Base Color'].links[0].from_socket
     a=t.nodes.new('ShaderNodeTexImage'); a.image=D.images.load(TX+nom+'_t.png'); a.image.colorspace_settings.name='Non-Color'; b=t.nodes.new('ShaderNodeTexImage'); b.image=D.images.load(TX+nom+'_u.png'); b.image.colorspace_settings.name='Non-Color'; b.interpolation='Closest'
@@ -154,6 +154,10 @@ elif T0=='comparan':  # 377.2-390.2: 377 lo raro; 378.4 2018 comparan fotos de 1
         for k,(a,b_,x,y,z1,z2) in enumerate(FO): cae(a,t,.05+k*.13,(x,y,.015+.002*k),z1,5,(2,-5),.42); cae(b_,t,2.3+k*.19,(x+.16,y-.12,.07+.002*k),z2,5,(-2,-5),.42)
         k=S((t-5.6)/1.0)*(1-S((t-10.6)/1.0)); LU.location=(1.8+.35*math.sin(t*1.3)+8*(1-k),-.3+.15*math.sin(t*1.9)-7*(1-k),.5)
     camara(CO,K,DUR,f=3.6)
+if T0=='borra':   # Short 2, final: el mapa y el circulo vacio
+    MA=papel(TX+'mapa.jpg',Wm,curva=.02); roj=mat('tinta','d8321a',.35,'d8321a',.25); e_=V(enmapa(162.3,11.5)); rg=random.Random(3); C_=linea([(e_.x+(.42+.02*i/30)*math.cos(i/24*math.tau+.5),e_.y+(.40-.02*i/30)*math.sin(i/24*math.tau+.5),.055) for i in range(29)],roj,.022); LU=lupa(0,0,-.9); K=[(0,e_.x-2.2,e_.y-5.2,7.,e_.x-.8,e_.y-.6,0,30,.1),(4.,e_.x,e_.y-.9,1.9,e_.x,e_.y,0,30,0)]
+    def an(t): C_.bevel_factor_end=max(.0001,S((t-.9)/1.0)); k=S((t-1.7)/.9); LU.location=(e_.x+4*(1-k),e_.y-4*(1-k),.45); LU.scale=(.42,)*3
+    camara(CO,K,DUR,f=4,foco=lambda t:tuple(e_))
 if T0=='avion':   # 417.9-427.2 : 420.4 irse; sorteo para Australia; 424.9 280 por año
     MA=papel(TX+'mapa.jpg',Wm,curva=.02); roj=mat('tinta','d8321a',.35,'d8321a',.25); f_=V(enmapa(179,-8.5)); PIN=tubo('pin',[(0,0,0),(0,0,.5),(0,0,.52),(0,0,.62),(0,0,.78),(0,0,.86)],[.012,.016,.07,.13,.12,.01],roj,24); PIN.location=(f_.x,f_.y,.03); bl=mat('pap','fbf7ec',.6); AV=[]
     for k in range(26):

@@ -109,9 +109,9 @@ for k in range(70): CH.append((inst(ch0,(0,0,-900)),r.random(),r.uniform(-1,1),r
 # marcas de profundidad, letras de bronce apoyadas en la pared
 FU='/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'; mm=mat('marca','ffe6b0',.4,'ffc060',.45); MK=[]
 for dm in(50,100,150,200,250,300,340,400,500,600):
-    t=D.curves.new('t','FONT'); t.body=f'{dm} m'; t.size=.95; t.extrude=.05; t.bevel_depth=.012; t.align_x='LEFT'; t.align_y='CENTER'
+    t=D.curves.new('t','FONT'); t.body=f'{dm} m'; t.size=.95 if A['w']>A['h'] else .56; t.extrude=.05; t.bevel_depth=.012; t.align_x='LEFT'; t.align_y='CENTER'
     if os.path.exists(FU): t.font=D.fonts.load(FU,check_existing=True)
-    o=D.objects.new('t',t); s.collection.objects.link(o); o.location=(tx0+.75,-1.35,-dm/10); o.rotation_euler=(math.pi/2,0,0); t.materials.append(mm); MK.append((dm/10,o)); q=caja('ray',(tx0+.36,-1.3,-dm/10),(.5,.05,.05),mm)
+    o=D.objects.new('t',t); s.collection.objects.link(o); o.location=(tx0+(.75 if A['w']>A['h'] else .62),-1.35,-dm/10); o.rotation_euler=(math.pi/2,0,0); t.materials.append(mm); MK.append((dm/10,o)); q=caja('ray',(tx0+.36,-1.3,-dm/10),(.5,.05,.05),mm)
 # --- luz
 SO=sol((.74,.52,-.50),5.6,(1,.82,.58)); LM=cielo()
 def punta(z):

@@ -76,6 +76,8 @@ def claves(K,t):
     u2,u3=u*u,u*u*u; return (2*u3-3*u2+1)*a+(u3-2*u2+u)*da+(-2*u3+3*u2)*b+(u3-u2)*db
 def camara(co,K,dur,res=(55,13),golpes=(),f=2.8,foco=None,temb=.0015):
     """K: (t, px,py,pz, mx,my,mz, lente, rol). Resorte: la camara llega tarde, se pasa y vuelve"""
+    if os.environ.get('CAMV'):
+        import camv; o_=camv.V[os.environ['CAMV']]; K=o_[0]; f=o_[1]; golpes=golpes if len(o_)<4 else (); pf=o_[2] if len(o_)>2 else None; foco=(lambda t:pf) if pf else None; dur=max(dur,K[-1][0])
     dt=1/96; N=int(dur*24); k0=claves(K,0); p=k0[:6].copy(); v=np.zeros(6); P=[]; t=-.8
     while t<dur+.2:
         o=claves(K,max(t,0))[:6]; v+=((o-p)*res[0]-v*res[1])*dt; p=p+v*dt; P.append(p.copy()); t+=dt

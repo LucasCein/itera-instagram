@@ -1,7 +1,7 @@
 # Modelo D/F: un islote sobre el arrecife. crece / marea / suelo / bomba. 1 unidad = 10 m (bomba: 1 unidad = 30 m)
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from base import *
-A=args(); s,CO=inicia(A,.18); r=random.Random(12); g=np.random.default_rng(12); T0=A['toma'] or 'crece'; DUR=dict(crece=11.4,marea=16.9,suelo=7.6,bomba=13.6)[T0]
+A=args(); s,CO=inicia(A,.18); r=random.Random(12); g=np.random.default_rng(12); T0=A['toma'] or 'crece'; DUR=dict(crece=11.4,marea=16.9,suelo=7.6,bomba=18.)[T0]
 n=640; LX=70.; ax=np.linspace(-1,1,n); ax=np.sign(ax)*np.abs(ax)**1.35*LX; X,Y=np.meshgrid(ax,ax)
 def rui(sg,k): a=gf(np.random.default_rng(k).standard_normal((n,n)),sg,mode='wrap'); return a/a.std()
 n1,n2,n3=rui(28,1),rui(8,2),rui(1.6,3); 
@@ -24,7 +24,7 @@ def pone(gr,niv,t,verde=1.,plat=0.,linea=0.):
     if plat: z2,c2=plat_(z,c,plat,t); z,c=z2,c2
     me=SU.data; me.vertices.foreach_set('co',np.stack([X,Y,z],-1).astype('f4').ravel()); pinta(me,np.maximum(c,0)); me.update()
     ola=.035*np.sin(1.15*(X*.94-Y*.35)+1.9*t+.8*n1)+.02*np.sin(2.3*(X*.4+Y*.9)-2.6*t+n2); w=niv+ola*np.clip((niv-z)/.5,.15,1); p=np.clip((niv-z)/6.5,0,1)[...,None]; cw=lc('22ead2')*(1-p**.55)+lc('0a4fb4')*p**.55
-    orl=np.clip(1-np.abs(niv-z-.05-.05*np.sin(1.3*t+2*n1))/.085,0,1)*(z<niv+.05)*np.clip(1-(d-2.5)/1.5,0,1); rom=np.exp(-(((X*.94-Y*.35)-34-1.2*n1-1.6*np.sin(.9*t+n2*.6))/1.1)**2)*np.clip(.5+.8*n3,0,1); rom+=np.exp(-(((X*.94-Y*.35)-29.5-1.5*n1-((t*2.4)%7))/.7)**2)*np.clip(.3+.6*n2,0,1)*.6; f=np.clip(orl*.95+rom*np.clip((niv-z)*4,0,1),0,1)[...,None]; cw=cw*(1-f)+f; al=np.clip(.26+.72*p[...,0]**.6+f[...,0],0,.98)
+    orl=np.clip(1-np.abs(niv-z-.05-.05*np.sin(1.3*t+2*n1))/.085,0,1)*(z<niv+.05)*np.clip(1-(d-2.5)/1.5,0,1); rom=np.exp(-(((X*.94-Y*.35)-34-1.2*n1-1.6*np.sin(.9*t+n2*.6))/1.1)**2)*np.clip(.5+.8*n3,0,1); rom+=np.exp(-(((X*.94-Y*.35)-29.5-1.5*n1-((t*2.4)%7))/.7)**2)*np.clip(.3+.6*n2,0,1)*.6; rom=gf(rom,1.3)*.55 if T0=='bomba' else rom; f=np.clip(orl*.95+rom*np.clip((niv-z)*4,0,1),0,1)[...,None]; cw=cw*(1-f)+f; al=np.clip(.26+.72*p[...,0]**.6+f[...,0],0,.98)
     me=AG.data; me.vertices.foreach_set('co',np.stack([X,Y,w],-1).astype('f4').ravel()); pinta(me,cw); me.attributes['al'].data.foreach_set('value',al.astype('f4').ravel()); me.update(); OL.inputs['W'].default_value=t*.55
     return z
 def zen(z,x,y): i=int(np.argmin(abs(ax-y))); j=int(np.argmin(abs(ax-x))); return float(z[i,j])
@@ -88,34 +88,30 @@ elif T0=='suelo':  # 427-434.4 suelo nuevo
         for o,u_,a,b_,e in GR: u=(t*1.15+u_)%1; viva=t<5.4; o.location=(-18.9+5.2*u+a*.22*(.3+u),-18.9+2.6*u+b_*.22*(.3+u),.95+2.3*u-4.1*u*u) if viva else (0,0,-99); o.scale=(e,)*3; o.rotation_euler=(u*9,a*4,b_*4)
         ex=min(fr-4.2,9); ex=max(ex,-12); EXC.location=(ex,-15.2,zen(z,ex,-15.2)); EXC.rotation_euler[2]=.25+.15*math.sin(t); BZ.rotation_euler=(0,.22*math.sin(t*2.6),.5*math.sin(t*1.5))
 elif T0=='bomba':  # 329.4-342.7: 334.6 habian llegado; 336.1 poco despues; explota 338.9; 340.4 ya no existe
-    TB=8.9; f=11; K=[(0,-20,-50,26, 0,0,0, 30,.05),(5.2,-3,-62,16, 0,0,2, 30,.0),(8.7,2,-66,13, 0,0,4, 30,0),(10.6,4,-84,22, 0,0,10, 28,0),(13.6,3,-56,48, 0,0,0, 28,0)]; golpes=((TB+.45,.02),(TB+.8,.012))
+    TB=8.9; f=11; K=[(0,-20,-50,26, 0,0,0, 30,.05),(5.2,-3,-62,16, 0,0,2, 30,.0),(8.7,2,-66,13, 0,0,4, 30,0),(10.6,4,-84,22, 0,0,10, 28,0),(13.6,3,-56,48, 0,0,0, 28,0),(18.,0,-40,54, 0,0,0, 28,0)]; golpes=((TB+.45,.02),(TB+.8,.012))
     to=mat('torre','e9e4da',.4,me=.4); caja('tinglado',(0,0,zen(z0,0,0)+1.0),(2.4,1.6,2.2),mat('chapab','dfe6ea',.4),.03); tubo('tuboh',[(1.2,0,1.0),(8,-.5,1.0),(24,-2,.9),(60,-6,.9)],.28,mat('chapab2','c9d2d8',.5),10)
     fue=D.materials.new('fuego'); fue.use_nodes=True; t_=fue.node_tree; t_.nodes.clear(); ou=t_.nodes.new('ShaderNodeOutputMaterial'); em=t_.nodes.new('ShaderNodeEmission'); nz=t_.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=2.2; nz.inputs['Detail'].default_value=9; tc=t_.nodes.new('ShaderNodeTexCoord'); t_.links.new(tc.outputs['Object'],nz.inputs['Vector']); cr=t_.nodes.new('ShaderNodeValToRGB'); e=cr.color_ramp; e.elements[0].position=.36; e.elements[0].color=(*lin('8a1606'),1); e.elements[1].position=.68; e.elements[1].color=(*lin('fff0b0'),1); q=e.elements.new(.52); q.color=(*lin('ff6a10'),1); t_.links.new(nz.outputs[0],cr.inputs[0]); t_.links.new(cr.outputs[0],em.inputs[0]); t_.links.new(em.outputs[0],ou.inputs[0])
     def bola(sub,am_,k):
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub,radius=1); o=bpy.context.object; co=np.array([v.co for v in o.data.vertices]); d=np.array([sum(.55**j*abs(noise.noise(V(c)*(1.5*2**j)+V((k*7,j,0)))) for j in range(4)) for c in co]); co*=(1-.3*am_+am_*d)[:,None]; o.data.vertices.foreach_set('co',co.astype('f4').ravel()); o.data.polygons.foreach_set('use_smooth',np.ones(len(o.data.polygons),bool)); return o
-    FU=bola(6,.6,1); FU.data.materials.append(fue); nb=mat('hongo','f4e2d0',1,'ff7a30',.0); HB=[bola(4,.7,10+k) for k in range(5)]
-    for o in HB: o.data.materials.append(nb); o.hide_render=True
-    HO=[(inst(HB[k%5],(0,0,-999)),r.random(),r.random()*6.28,r.uniform(.7,1.2)) for k in range(230)]; an_=np.linspace(0,math.tau,181); ON=malla('onda',[(a*math.cos(q),a*math.sin(q),z) for a,z in((.93,0),(.97,.035),(1.0,.05),(1.02,.0)) for q in an_],rej(4,181),mat('onda','ffffff',.9,'fff0dc',.5)); ON.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.55; LB=punto((0,-6,22),0,(1,.62,.32),8); CR=[0]
+    from nube import nube; NU,NP_=nube(((-40,-40,-.02),(40,40,66)),1.)
+    an_=np.linspace(0,math.tau,181); ON=malla('onda',[(a*math.cos(q),a*math.sin(q),z) for a,z in((.93,0),(.97,.035),(1.0,.05),(1.02,.0)) for q in an_],rej(4,181),mat('onda','ffffff',.9,'fff0dc',.5)); ON.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.55; LB=punto((0,-6,22),0,(1,.62,.32),8); CR=[0]
     def V_(t):
         u=t-TB; cr_=S((u-.35)/.9); 
-        if u<=0: pone(0,0,t); [setattr(o,'hide_render',True) for o in(FU,ON)]; LB.data.energy=0; s.view_settings.exposure=.18; return
+        if u<=0: pone(0,0,t); [setattr(o,'hide_render',True) for o in(NU,ON)]; LB.data.energy=0; s.view_settings.exposure=.18; return
         if not CR[0]:
             CR[0]=1
             for o in D.objects:
-                if o.type=='MESH' and o.data.name.split('.')[0] in('palma','mata','Icosphere','tinglado','tuboh') and o.location.z>-50 and o not in HB and o is not FU and not any(o is h[0] for h in HO) and o.data.users>0 and abs(o.location.x)<=61: o['x']=1
+                if o.type=='MESH' and o.data.name.split('.')[0] in('palma','mata','Icosphere','tinglado','tuboh') and o.location.z>-50 and o.data.users>0 and abs(o.location.x)<=61: o['x']=1
         for o in D.objects:
             if o.get('x'): o.hide_render=u>.30
         z,d=alto(0); rh=np.hypot(X,Y); cr2=-5.2*np.clip(1-(rh/25)**2.6,0,1)+.35*np.exp(-((rh-26.5)/2.6)**2); zc=np.where(rh<33,np.minimum(z*(1-cr_)+(-.5)*cr_,.2)+cr2*cr_,z); c=lc('efe0b8')*(1+.06*n3[...,None])*np.ones((n,n,1)); hp=np.clip(-zc/4,0,1)[...,None]; c=c*(1-hp)+lc('6a7f86')*hp; 
         if cr_>.02:
-            me=SU.data; me.vertices.foreach_set('co',np.stack([X,Y,zc],-1).astype('f4').ravel()); pinta(me,c); me.update(); me=AG.data; p=np.clip(-zc/4.6,0,1)[...,None]; cw=lc('22ead2')*(1-p**.7)+lc('04246e')*p**.7; al=np.clip(.35+.65*p[...,0]**.5,0,.98); rz_=np.exp(-((rh-27-9*((t*.35)%1))/1.)**2)*.35; cw=cw*(1-rz_[...,None])+rz_[...,None]; me.vertices.foreach_set('co',np.stack([X,Y,.03*n2*0+.05*np.sin(rh*.9-t*4)*np.exp(-rh/50)],-1).astype('f4').ravel()); pinta(me,cw); me.attributes['al'].data.foreach_set('value',al.astype('f4').ravel()); me.update()
+            me=SU.data; me.vertices.foreach_set('co',np.stack([X,Y,zc],-1).astype('f4').ravel()); pinta(me,c); me.update(); me=AG.data; p=np.clip(-zc/4.6,0,1)[...,None]; fo_=np.clip((rh-33)/10,0,1)[...,None]; pa=np.clip((n2+.5*n1-.3)/.8,0,1)[...,None]; pq=np.clip(p+.10*n2[...,None]*(p>.02)*(p<.98),0,1); cw=(lc('2af0d6')*(1-.45*pa)+lc('0f8f9a')*.45*pa)*(1-pq**.7)+(lc('03205f')*(1-fo_)+lc('0a4fb4')*fo_)*pq**.7; cw=cw*(1+.10*n3[...,None]); al=np.clip(.35+.65*p[...,0]**.5+rz_*.5 if 0 else .35+.65*p[...,0]**.5,0,.98); rz_=sum(np.exp(-((rh-20-q_*9-5*((t*.35)%1)+.9*n1)/(.55+.2*q_))**2)*(.75-.2*q_)*np.clip(.55+.55*n2+.5*n3,0,1) for q_ in range(3))+np.exp(-((rh-25.6+.7*n1)/.9)**2)*np.clip(.2+.7*n3,0,1)*.8; rz_=gf(np.clip(rz_,0,1),1.5)*.6; cw=cw*(1-rz_[...,None])+rz_[...,None]; me.vertices.foreach_set('co',np.stack([X,Y,.03*n2*0+.05*np.sin(rh*.9-t*4)*np.exp(-rh/50)],-1).astype('f4').ravel()); pinta(me,cw); me.attributes['al'].data.foreach_set('value',al.astype('f4').ravel()); me.update()
         else: pone(0,0,t)
-        sube=14*(1-math.exp(-u*.8))+3.2*u; R=2+15*(1-math.exp(-u*2.6)); van=S((u-2.1)/1.4); FU.hide_render=van>=1; FU.location=(0,0,sube*.9+R*.25); FU.scale=(R*(1-van),R*(1-van),R*.82*(1-van)); FU.rotation_euler=(u*.25,0,u*.3); em.inputs[1].default_value=14*math.exp(-u*3.2)+2.2*math.exp(-u*.7); ON.hide_render=u>2.3; rO=4+62*u; ON.scale=(rO,rO,rO*.9+6); ON.location=(0,0,.1); ON.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=max(0,.5*(1-u/2.3))
-        LB.location=(0,-R-5,sube+4); LB.data.energy=9e5*math.exp(-u*2.0); s.view_settings.exposure=.18+5.5*math.exp(-u*5.5); nb.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.6*math.exp(-u*1.3)
-        for o,a,b_,e in HO:
-            if van>=1: o.location=(0,0,-999); continue
-            if a<.45: h=(a/.45); zz=h*sube*.95; rr=(3.4+2.5*(1-h)**2)*(1-math.exp(-u*3)); o.location=(rr*math.cos(b_+u*.8),rr*math.sin(b_+u*.8),zz); k=(2.0+1.6*(1-h))*e*min(1,u*2)
-            else: q=(a-.45)/.55; ph=q*6.28*3+u*1.1; R2=R*1.02; r2=R*.38; rr=R2*.85+r2*math.cos(ph); zz=sube*.9+R*.35+r2*math.sin(ph); o.location=(rr*math.cos(b_),rr*math.sin(b_),zz); k=R*.30*e*min(1,max(0,u-.25)*2)
-            k*=(1-van); o.scale=(k,k,k*.9); o.rotation_euler=(u*.5,b_,u*.4)
-    br_=('a5d8f5',90,420,.8,.9,('fuego','hongo','onda'))
+        sube=14*(1-math.exp(-u*.8))+3.2*u; R=2+15*(1-math.exp(-u*2.6)); van=S((u-2.1)/1.4); NU.hide_render=van>=1; R=2.+17*(1-math.exp(-u*1.7))+.8*u; zc=.5*R*(1-S(u/1.2)*.4)+22*(1-math.exp(-u*.95))+1.5*u
+        for k_,v_ in dict(R=R,zc=zc,rs=2.+3.1*(1-math.exp(-u*2)),Rb=4+19*(1-math.exp(-u*1.5)),Hb=2.6+1.8*S(u/1.5),den=3.2*(1-van)**1.5,fue=40*math.exp(-u*4)+2.2*math.exp(-u*.9),sub=.35*u).items(): NP_[k_].default_value=v_
+        ON.hide_render=u>2.3; rO=4+62*u; ON.scale=(rO,rO,rO*.9+6); ON.location=(0,0,.1); ON.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=max(0,.30*(1-u/2.3)**1.5)
+        LB.location=(0,-R-5,sube+4); LB.data.energy=5e5*math.exp(-u*5); s.view_settings.exposure=.18+5.5*math.exp(-u*5.5); 
+    br_=('a5d8f5',90,420,.8,.9,('nube','onda'))
 camara(CO,K,DUR,f=f,foco=foco,golpes=golpes); bruma(*br_)
 A['N']=int(DUR*24); rinde(A,V_)

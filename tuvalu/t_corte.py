@@ -108,16 +108,17 @@ elif T0=='fosiles':  # 277.2-286.9
         if abs(x-X0)>.4+e: inst(BF[RC.randrange(7,18)] if k%4 else BF[k%7],(x,y+e*.35,z),(-RC.uniform(.6,1.5),RC.uniform(-.7,.7),RC.random()*6.3),e)
     def V_(t):
         vida(t,-34,chis=0); luzprof(-34); LZ2.data.energy=10; q=claves(K,max(0,t-.12)); oL.location=(q[3]-1.6,-4.2,q[5]+1.9); oL.rotation_euler=(V((q[3]+.3*math.sin(t*1.3),-.3,q[5]))-V(oL.location)).to_track_quat('-Z','Y').to_euler(); ln.energy=2600*(1-.92*S((t-5.0)/1.2)*(1-S((t-7.2)/.8)*.35))
-elif T0=='enewetak': # 305.4-318.9; escala: 1 unidad = 22 m
-    DUR=13.7; E_=22.; P=[(0,-.6),(3.9,-1.2),(8.2,-2.5),(9.3,-22.7),(10.8,-45.5),(12.3,-57.6),(13.7,-57.6)]
+elif T0 in('enewetak','v_enew'): # 305.4-318.9; escala: 1 unidad = 22 m
+    v_=T0=='v_enew'; DUR=13.7 if not v_ else 11.9; E_=22. if not v_ else 24.1; P=[(0,-.6),(3.9,-1.2),(8.2,-2.5),(9.3,-22.7),(10.8,-45.5),(12.3,-57.6),(13.7,-57.6)]
     K=[(0,-7.5,-8.8,3.6, .4,1.5,.6, 28,.03),(3.9,-3.4,-8.,2.2, .6,.5,.8, 28,0),(7.9,1.6,-6.6,1.1, .6,-.2,.0, 28,0),(9.4,1.8,-6.4,-21.8, .9,-.5,-23.3, 27,.04),(10.9,-.6,-6.4,-44.6, 1.0,-.5,-46.0, 27,-.04),(12.4,1.9,-4.6,-56.9, .9,-.5,-57.8, 34,0),(13.7,1.5,-3.8,-57.3, .8,-.5,-57.9, 36,0)]; golpes=((12.3,.02),); foco=lambda t:(.62,-.6,claves(K,t)[5]) if t>7 else (.6,0,.8)
+    if v_: P=[(0,-.6),(2.6,-2.0),(3.3,-3.),(4.5,-20.75),(6.1,-41.5),(8.6,-58.3),(11.9,-58.3)]; K=[(0,-3.6,-7.6,3.0,.5,.6,1.0,26,.05),(2.7,.9,-6.6,1.6,.6,.1,.3,26,0),(4.6,1.42,-4.6,-20.0,1.37,-.5,-21,26,.03),(6.2,1.12,-4.6,-40.8,1.37,-.5,-41.8,26,-.03),(8.7,1.52,-3.9,-57.4,1.37,-.5,-58.3,27,0),(11.9,0.92,-3.2,-57.8,1.27,-.5,-58.5,27,0)]; golpes=((8.6,.02),); foco=lambda t:(.62,-.6,claves(K,t)[5]) if t>2.9 else (.6,0,.8)
     for d_,o in MK: D.objects.remove(o)
     for o in list(D.objects):
         if o.type!='CAMERA' and o.name.split('.')[0] in('ray','palo','caldera','chim','techo','c'): D.objects.remove(o)
     RU.location.z=R2.location.z=-300
     for o in hum: o.hide_render=True
-    for dm in(500,1000,1267):
-        t=D.curves.new('t','FONT'); t.body=f'{dm:,} m'.replace(',','.'); t.size=.62; t.extrude=.04; t.bevel_depth=.01; t.align_y='CENTER'; t.font=D.fonts.load(FU,check_existing=True) if os.path.exists(FU) else t.font; o=D.objects.new('t',t); s.collection.objects.link(o); o.location=(X0+.75,-1.35,-dm/E_); o.rotation_euler=(math.pi/2,0,0); t.materials.append(mm); caja('ray2',(X0+.42,-1.3,-dm/E_),(.4,.04,.04),mm)
+    for dm in((500,1000,1267) if not v_ else (500,1000,1405)):
+        t=D.curves.new('t','FONT'); t.body=f'{dm:,} m'.replace(',','.'); t.size=.62 if not v_ else .5; t.extrude=.04; t.bevel_depth=.01; t.align_y='CENTER'; t.font=D.fonts.load(FU,check_existing=True) if os.path.exists(FU) else t.font; o=D.objects.new('t',t); s.collection.objects.link(o); o.location=(X0+.75,-1.35,-dm/E_); o.rotation_euler=(math.pi/2,0,0); t.materials.append(mm); caja('ray2',(X0+.42,-1.3,-dm/E_),(.4,.04,.04),mm)
     ro=mat('torrero','d8442a',.45,me=.3); bl2=mat('bl2','f4f2ec',.4); ca_='castillete'
     for i in range(7):
         h0,h1=i*.42,(i+1)*.42; w0,w1=.46*(1-i/8),.46*(1-(i+1)/8); q0=[(X0+a*w0,.1+b*w0,zs+h0) for a,b in((-1,-1),(1,-1),(1,1),(-1,1))]; q1=[(X0+a*w1,.1+b*w1,zs+h1) for a,b in((-1,-1),(1,-1),(1,1),(-1,1))]; m_=ro if i%2 else bl2
@@ -125,14 +126,14 @@ elif T0=='enewetak': # 305.4-318.9; escala: 1 unidad = 22 m
     vd=mat('verdemil','5f6f45',.7); lo=mat('lona','b9a878',.9,bump=(9,.5,.02,.15))
     for x,y in((-1.6,1.2),(-2.3,1.4),(2.2,1.3),(2.3,2.3),(-1.9,2.5)): caja('caseta',(x,y,zs+.16),(.5,.75,.34),lo,.02,r.uniform(-.2,.2)); q=tubo('chapa',[(x,y-.40,zs+.30),(x,y-.399,zs+.30),(x,y+.399,zs+.30),(x,y+.40,zs+.30)],[.01,.29,.29,.01],lo,20)
     for x,y in((-.9,.3),(-.9,.75)): q=tubo('tanque',[(x,y,zs),(x,y,zs+.001),(x,y,zs+.34),(x,y,zs+.341)],[.01,.17,.17,.01],vd,24)
-    def V_(t): z=z_(t,P); vida(t,z,8,t<12.35 or (t*9)%1<.6); luzprof(float(claves(K,t)[2])*.8)
+    def V_(t): z=z_(t,P); vida(t,z,8,t<(8.65 if v_ else 12.35) or (t*9)%1<.6); luzprof(float(claves(K,t)[2])*.8)
 elif T0=='seiscientos': # 342.7-351.1
     DUR=8.5; f=7; K=[(0,1.8,-5.0,-33.3, 1.0,-.5,-34.0, 30,.03),(2.4,1.2,-5.4,-34.5, 1.0,-.5,-35.6, 30,0),(5.2,-1.4,-9.5,-57.5, 1.2,-.5,-59.8, 30,-.03),(8.5,2.5,-19,-51, 1.2,-.5,-52.5, 28,.0)]; foco=lambda t:(.62,-.6,claves(K,t)[5]); pg=mat('fantasma','ffffff',.5,'bfe6ff',1.6); PG=[caja('pg',(X0,PY,-34.3-i*.62),(.045,.045,.34),pg,.01) for i in range(42)]
     def V_(t):
         vida(t,-34,chis=0); luzprof(-40); u=S((t-2.1)/3.0)*42; LZ2.location=(X0,PY-3,float(claves(K,t)[5])+.5); LZ2.data.energy=260+900*S((t-5.5)/2)
         for i,o in enumerate(PG): o.scale=(max(.001,min(1,(u-i)*1.)),)*3
-elif T0=='cae':      # Short 3 en primera persona, vertical: 0-57
-    pass
+elif T0=='v_cien':   # Short 1: de 0 a 151 m en 4,9 s
+    DUR=5.2; P=[(0,-.4),(1.2,-4.6),(1.9,-5.3),(3.1,-10.),(3.7,-10.6),(4.9,-15.1),(5.2,-15.1)]; K=[(0,1.92,-4.6,.4,1.32,-.5,-.6,26,.06),(1.3,1.42,-4.3,-4.0,1.37,-.5,-4.9,26,0),(3.2,0.92,-4.3,-9.4,1.37,-.5,-10.3,26,0),(4.9,1.32,-4.0,-14.5,1.37,-.5,-15.1,26,-.04),(5.2,1.32,-4.0,-14.5,1.37,-.5,-15.1,26,-.04)]; foco=lambda t:(.62,-.6,claves(K,t)[5]); V_=lambda t:(luzprof(float(claves(K,t)[2])*.8),vida(t,z_(t,P)))
 bruma(*BR); camara(CO,K,DUR,f=f,foco=foco,golpes=golpes,res=res)
 _l=luzprof
 def an(t): luzprof(float(claves(K,t)[2])); V_(t)
