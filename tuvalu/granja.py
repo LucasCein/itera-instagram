@@ -11,6 +11,7 @@ for f0,f1,sc,to,d,*op in L.tramos():
 co=lambda x:4. if x[2]=='bomba' and 213<=x[3]<300 else CO[x[1]]
 tot=sum(co(x) for x in F); n=P['partes']
 for i in map(int,g('list').split(',')):
+    i+=P.get('off',0)
     ac=0;M=[]
     for x in F:
         if i*tot/n<=ac<(i+1)*tot/n: M.append(x)
