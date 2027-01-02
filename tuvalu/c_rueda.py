@@ -48,11 +48,11 @@ def tili(t):
     else: pies=[(x-.17,.72,0),(x+.17,.74,0)]
     c=max(ag,.0); PT.pose(x,.72+.14*ag,yaw,cad=.90-.40*ag-.02*abs(an_),inc=.36*(1-S((t-3.1)/.4))+.60*ag+.05*(t>3.3),manos=h,pies=pies,dm=[(0,-.55,-.75)]*2 if ag>.5 else ([(0,-.9,-.35)]*2 if t<3.1 else None),nm=([(0,-.5,.4)]*2 if ag>.5 else [(1,0,0),(-1,0,0)]) if t<3.1 else None,cab=.28,cierre=(.35+.5*(t<.15),)*2)
 if T0=='saca':   # desentierra la rueda y la alza
-    K=[(0,.15,-2.1,.75, 0,0,.05, 30,.03),(.9,.05,-1.8,.35, 0,0,-.25, 30,0),(2.4,-.15,-2.2,.75, 0,0,.75, 30,-.03)]; TI.scale=(.30*.7,)*2+(.30,); TI.location=(.85,.75,0); raices(.0); tg=.92
+    K=[(0,.15,-2.1,.75, 0,0,.05, 30,.03),(.9,.05,-1.8,.35, 0,0,-.25, 30,0),(2.4,-.15,-2.2,.75, 0,0,.75, 30,-.03)]; TI.scale=(.30*.7,)*2+(.30,); TI.location=(.62,.70,0); raices(.42); tg=.92
     def an(t):
         ho=S(t/.9); suelo(ho*1.0,.9*(1-ho)); k=S((t-tg-.08)/.75); z=ZN+1.30*k; RU.location=(0,-.05-.10*k,z); RU.rotation_euler=(math.pi/2+.10-.12*k,1.5+.25*k,-.07)
         w=t*16; cav=[(-.20+.05*math.sin(w),.16,-.02-.16*ho+.14*max(0,math.sin(w))),(.20+.05*math.sin(w),.16,-.02-.16*ho+.14*max(0,-math.sin(w)))]; ag_=[(-.17-.085*k,-.04-.10*k,z+.20-.14*k),(.17+.085*k,-.04-.10*k,z+.20-.14*k)]; h=mez(cav,ag_,S((t-.72)/.2)); st=S((t-tg-.12)/.75); pc=S((t-.7)/.2)
-        PT.pose(0,.50+.1*st,0,cad=.30+.60*st,inc=1.30-1.04*st,manos=h,pies=[(-.27,.62,0),(.27,.62,0)],dm=[(0,-.35,-.9+.9*pc),(0,-.35,-.9+.9*pc)],nm=[(.8*pc,-.5,.3),(-.8*pc,-.5,.3)],cab=.30,cierre=(.35+.35*pc,)*2,rod=.5)
+        PT.pose(0,.50+.1*st,0,cad=.25+.65*st,inc=1.38-1.12*st,manos=h,pies=[(-.27,.62,0),(.27,.62,0)],dm=[(0,-.35,-.9+.9*pc),(0,-.35,-.9+.9*pc)],nm=[(.8*pc,-.5,.3),(-.8*pc,-.5,.3)],cab=.30,cierre=(.35+.35*pc,)*2,rod=.5)
         for i,(o,(x,y,v,e)) in enumerate(zip(gr,gv)):
             u=(t-v*.95)/.55; o.location=(x*.8+(1 if i%2 else -1)*1.3*u,.0-.5*u*abs(y)*4,-.1+2.6*u*(.55+v*.4)-4.9*u*u*.55) if 0<u<1.2 else (0,0,-9); o.scale=(e*.9,)*3; o.rotation_euler=(t*9,v*9,t*4)
     camara(CO,K,DUR,f=5,foco=lambda t:(0,-.05,-.3+.9*S((t-1)/.8)))

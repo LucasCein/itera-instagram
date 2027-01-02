@@ -38,6 +38,12 @@ elif T0=='agujero':  # 110.9-114.5
         z=z_(t,P); vida(t,z,9*(t>1.2)*1.,t>2.35)
         for o,fa,a,b,e,v in G:
             u=t-2.37; o.location=(X0+a*2.0*v*u,PY+.1+b*.9*u-.4*u,zs+2.6*v*u*(.4+fa)-4.9*u*u) if u>0 else (0,0,-900); o.scale=(e,)*3; o.rotation_euler=(u*9*a,u*7*b,0)
+elif T0=='v_agu':
+    DUR=4.9; P=[(0,2.3),(2.5,2.15),(2.95,-.1),(3.6,-2.1),(4.3,-3.0),(4.9,-3.15)]; K=[(0,2.1,-4.6,2.0, .8,0,1.3, 24,.06),(2.5,1.4,-4.1,1.0, .7,-.3,.8, 24,0),(3.3,1.45,-4.2,-.4, .7,-.5,-1.2, 24,-.02),(4.4,1.6,-4.0,-2.3, .75,-.5,-3.3, 24,0),(4.9,1.6,-3.9,-2.5, .75,-.5,-3.5, 24,0)]; golpes=((2.88,.024),); foco=lambda t:(.62,-.6,claves(K,t)[5]); G=granos(200,(.01,.045)); [o.__setattr__('hide_render',True) for d_,o in MK]; [o.__setattr__('hide_render',True) for o in D.objects if o.name.split('.')[0] in('chapa','ray')]
+    def V_(t):
+        z=z_(t,P); vida(t,z,9*(t>1.2)*1.,t>2.85)
+        for o,fa,a,b,e,v in G:
+            u=t-2.87; o.location=(X0+a*2.0*v*u,PY+.1+b*.9*u-.4*u,zs+2.6*v*u*(.4+fa)-4.9*u*u) if u>0 else (0,0,-900); o.scale=(e,)*3; o.rotation_euler=(u*9*a,u*7*b,0)
 elif T0=='esponja':  # 142.5-152.6: cuevas y arena
     DUR=10.3; P=[(0,-1.2),(3.4,-2.55),(6.6,-2.9),(10.3,-3.05)]; G=granos(520,(.012,.034)); G2=granos(420,(.012,.030))
     K=[(0,2.2,-2.6,-1.0, .8,-.2,-1.5, 36,.05),(3.3,-.9,-2.6,-2.0, .3,-.1,-2.3, 38,-.03),(6.6,.3,-2.15,-2.4, .6,-.3,-2.75, 44,.02),(10.3,2.4,-2.7,-2.2, .7,-.3,-2.9, 38,0)]; foco=lambda t:(.6,-.3,claves(K,t)[5])
@@ -99,7 +105,7 @@ elif T0=='torre':    # 263.2-277.2: 200, caldera, 250,300,340; torre Eiffel inve
     def V_(t):
         zc=float(claves(K,t)[2]); vida(t,z_(t,P)); u=S((t-10.6)/1.5); luzprof(zc); SO.data.energy=.12*(1-u)+4.2*u if t>10 else SO.data.energy; LM.inputs[3].default_value=max(LM.inputs[3].default_value,.38*u); k=brote((t-11.0)/.9); ET.scale=(1,1,max(.001,k)) ; ET.hide_render=k<=0
         for o in ET.children: o.hide_render=t<11.0
-        for d_,o in MK: o.scale=(1+2.2*u,)*3; o.location.x=X0+.75+.9*u
+        for d_,o in MK: o.scale=(1+2.2*u,)*3; o.location.x=X0+(.75 if A['w']>A['h'] else .62)+.9*u
     BR=('0a3f8c',48,190,.8,.55,('brasa','chispa','torre'))
 elif T0=='fosiles':  # 277.2-286.9
     DUR=9.9; K=[(0,2.8,-3.2,-32.9, 1.8,-.3,-33.2, 38,.05),(4.0,-.4,-2.9,-33.5, -.6,-.2,-33.7, 40,-.02),(7.0,-2.8,-4.0,-33.3, -2.2,-.3,-33.4, 36,0),(9.9,-1.2,-8.5,-31.6, .2,-.3,-32.6, 30,0)]; foco=lambda t:(claves(K,t)[3],-.35,claves(K,t)[5]); ln=D.lights.new('foco','SPOT'); ln.energy=900; ln.spot_size=.75; ln.spot_blend=.7; ln.color=(1,.86,.66); ln.shadow_soft_size=.25; oL=D.objects.new('foco',ln); s.collection.objects.link(oL)
@@ -134,7 +140,7 @@ elif T0=='seiscientos': # 342.7-351.1
         vida(t,-34,chis=0); luzprof(-40); u=S((t-2.1)/3.0)*42; LZ2.location=(X0,PY-3,float(claves(K,t)[5])+.5); LZ2.data.energy=420+4200*S((t-3.4)/2.2)
         for i,o in enumerate(PG): o.scale=(max(.001,min(1,(u-i)*1.)),)*3
 elif T0=='v_cien':   # Short 1: de 0 a 151 m en 4,9 s
-    DUR=5.2; P=[(0,-.4),(1.7,-3.0),(2.7,-5.0),(3.45,-5.35),(4.05,-10.),(4.3,-10.25),(4.7,-15.1),(5.2,-15.2)]; K=[(0,1.92,-4.6,.1,1.42,-.5,-1.2,26,.06),(1.7,1.62,-4.5,-3.0,1.5,-.5,-3.9,26,0),(2.8,1.42,-4.4,-5.0,1.5,-.5,-5.9,26,0),(3.5,1.3,-4.4,-5.3,1.5,-.5,-6.2,26,0),(4.1,1.1,-4.4,-9.9,1.5,-.5,-10.8,26,.03),(4.75,1.42,-4.2,-15.,1.5,-.5,-15.9,26,-.04),(5.2,1.42,-4.1,-15.,1.5,-.5,-15.9,26,-.04)]; foco=lambda t:(.62,-.6,claves(K,t)[5]); V_=lambda t:(luzprof(float(claves(K,t)[2])*.8),vida(t,z_(t,P)))
+    DUR=5.2; P=[(0,-.4),(1.7,-3.0),(2.7,-5.0),(3.45,-5.35),(4.05,-10.),(4.3,-10.25),(4.7,-15.1),(5.2,-15.2)]; K=[(0,1.92,-4.6,.1,1.42,-.5,-1.2,26,.06),(1.7,1.62,-4.5,-2.0,1.5,-.5,-2.7,26,0),(2.8,1.42,-4.4,-5.0,1.5,-.5,-5.9,26,0),(3.5,1.3,-4.4,-5.3,1.5,-.5,-6.2,26,0),(4.1,1.1,-4.4,-9.9,1.5,-.5,-10.8,26,.03),(4.75,1.42,-4.2,-15.,1.5,-.5,-15.9,26,-.04),(5.2,1.42,-4.1,-15.,1.5,-.5,-15.9,26,-.04)]; foco=lambda t:(.62,-.6,claves(K,t)[5]); V_=lambda t:(luzprof(float(claves(K,t)[2])*.8),vida(t,z_(t,P)))
 bruma(*BR); camara(CO,K,DUR,f=f,foco=foco,golpes=golpes,res=res)
 _l=luzprof
 def an(t): luzprof(float(claves(K,t)[2])); V_(t)
