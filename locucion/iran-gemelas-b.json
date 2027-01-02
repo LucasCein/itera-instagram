@@ -1,0 +1,14 @@
+{
+ "voice": "Algenib",
+ "style": "Español latino neutro. Le cuenta una historia increíble a un amigo, cara a cara: voz natural y viva, ritmo ágil, intriga real, con sorpresa en los giros y humor seco cuando corresponde. Cuando habla de muertos, sobrio. Nada de locutor ni de tráiler. Sin pausas largas.",
+ "lines": [
+  {
+   "id": "s1b",
+   "text": "Y la línea del mapa pasa a separar a un aliado de un enemigo. En Farsi, la Guardia Revolucionaria pone una base. Y el primero de enero de dos mil veintisiete, Estados Unidos le tira una bomba de casi diez toneladas. En una isla que se cruza en diez minutos. Si firmaban al revés... ¿a cuál de estas dos islas?"
+  },
+  {
+   "id": "s3b",
+   "text": "Y a la mañana, los sueltan: dos ministros se llamaron por teléfono, y se arregló. Once años después, en esa misma isla, cayó una bomba. Pero a esos diez marinos no los llevó una guerra. Los llevó alguien que miró un mapa, y dibujó una línea recta."
+  }
+ ]
+}
