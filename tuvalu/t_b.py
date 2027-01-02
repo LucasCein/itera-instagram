@@ -11,8 +11,11 @@ elif T0=='principal':   # 63.4-90.7: rebobina y vuelve a hundirse
         re=S((t-1.0)/1.9); h=3.9*(1-re) if t<4.2 else hund(t); cre=1-(1-.08*1)*re if t<4.2 else .08+.92*min(1,h/3.9); bri=S((t-2.2)/.8)*(1-S((t-7.2)/3))*(.8+.2*noise.noise((t*3,0,0))); anima(h,max(cre,.02) if t<2.6 else (.0+.08*S((t-4.9)/1.4) if t<7.6 else cre),1,bri,S((t-23.5)/2.6) if t>4.2 else 1-S((t-.6)/1.),0,1-S((t-.5)/1.2))
 elif T0=='dos':   # 97.6-111: dos ideas, misma foto desde arriba
     K=[(0,-7,-24,4.5, -2.5,0,-1.6, 34,-.02),(3.6,4.5,-24,3.2, 2.5,0,-1.6, 34,.02),(7.6,6.5,-21.5,3.8, 2.0,.4,-1.2, 34,.0),(9.4,1,-15,13, 0,2,-.5, 34,0),(13.4,0,-4.2,29, 0,4.1,-.4, 34,0)]
+    MV=A['w']<A['h']
     l1,_=letra('DARWIN',(-4.6,-.9,-3.0),1.55); l2,_=letra('SUS RIVALES',(4.7,-.9,-3.0),1.35)
-    if A['h']>A['w']: l1.data.size=1.25; l1.location.x=-3.9; l2.data.size=.95; l2.location.x=3.9
+    if A['h']>A['w']: l1.data.size=1.25; l1.location.x=-3.9; l2.data.size=.95; l2.location.x=3.9; _.default_value=1.6; [setattr(q.inputs['Emission Strength'],'default_value',1.6) for m in D.materials if m.name.startswith('letra') for q in m.node_tree.nodes if q.type=='BSDF_PRINCIPLED']
+    if MV:
+        for l_,w_,h_ in((l1,6.0,1.75),(l2,7.6,1.45)): q=caja('pl',(0,-0.0,-.16),(w_,h_,.12),mat('placa_','151b24',.5),.05); q.parent=l_
     def V_(t): anima(3.9,1,1,0,1,S((t-1.2)/2.0),0); l1.scale=(max(.001,brote((t-.5)/.5)),)*3; l2.scale=(max(.001,brote((t-2.6)/.5)),)*3
 elif T0=='completo':  # 350.9-364.5
     K=[(0,6.5,-9,-10.5, 1.5,0,-8.2, 30,.05),(3.6,4.2,-11,-6.0, .6,0,-4.6, 32,0),(5.2,2.6,-9.5,-3.0, .9,0,-2.5, 34,-.02),(8.6,-3.2,-8.6,-.9, -2.2,0,-1.2, 36,.02),(10.4,-5.2,-7.,.25, -4.6,0,-.25, 36,0),(14,-8.2,-7.6,1.3, -6.4,1.2,.0, 38,.02)]

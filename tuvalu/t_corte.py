@@ -111,14 +111,15 @@ elif T0=='fosiles':  # 277.2-286.9
 elif T0 in('enewetak','v_enew'): # 305.4-318.9; escala: 1 unidad = 22 m
     v_=T0=='v_enew'; DUR=13.7 if not v_ else 11.9; E_=22. if not v_ else 24.1; P=[(0,-.6),(3.9,-1.2),(8.2,-2.5),(9.3,-22.7),(10.8,-45.5),(12.3,-57.6),(13.7,-57.6)]
     K=[(0,-7.5,-8.8,3.6, .4,1.5,.6, 28,.03),(3.9,-3.4,-8.,2.2, .6,.5,.8, 28,0),(7.9,1.6,-6.6,1.1, .6,-.2,.0, 28,0),(9.4,1.8,-6.4,-21.8, .9,-.5,-23.3, 27,.04),(10.9,-.6,-6.4,-44.6, 1.0,-.5,-46.0, 27,-.04),(12.4,1.9,-4.6,-56.9, .9,-.5,-57.8, 34,0),(13.7,1.5,-3.8,-57.3, .8,-.5,-57.9, 36,0)]; golpes=((12.3,.02),); foco=lambda t:(.62,-.6,claves(K,t)[5]) if t>7 else (.6,0,.8)
-    if v_: P=[(0,-.6),(2.6,-2.0),(3.3,-3.),(4.5,-20.75),(6.1,-41.5),(8.6,-58.3),(11.9,-58.3)]; K=[(0,-3.6,-7.6,3.0,.5,.6,1.0,26,.05),(2.7,.9,-6.6,1.6,.6,.1,.3,26,0),(4.6,1.42,-4.6,-20.0,1.37,-.5,-21,26,.03),(6.2,1.12,-4.6,-40.8,1.37,-.5,-41.8,26,-.03),(8.7,1.72,-4.2,-57.4,1.62,-.5,-58.2,26,0),(11.9,1.3,-3.7,-57.6,1.56,-.5,-58.2,26,0)]; golpes=((8.6,.02),); foco=lambda t:(.62,-.6,claves(K,t)[5]) if t>2.9 else (.6,0,.8)
+    if v_: P=[(0,-.6),(2.6,-2.0),(3.3,-3.),(4.5,-20.75),(6.1,-41.5),(8.6,-58.3),(11.9,-58.3)]; K=[(0,-3.6,-7.6,3.0,.5,.6,1.0,26,.05),(2.7,.9,-6.6,1.6,.6,.1,.3,26,0),(4.6,1.6,-4.6,-20.4,1.6,-.5,-21.6,26,.03),(6.2,1.3,-4.6,-41.2,1.6,-.5,-42.4,26,-.03),(8.7,1.95,-4.0,-57.5,1.7,-.5,-58.25,28,0),(11.9,1.7,-3.7,-57.6,1.72,-.5,-58.2,28,0)]; golpes=((8.6,.02),); foco=lambda t:(.62,-.6,claves(K,t)[5]) if t>2.9 else (.6,0,.8)
     for d_,o in MK: D.objects.remove(o)
     for o in list(D.objects):
-        if o.type!='CAMERA' and o.name.split('.')[0] in('ray','palo','caldera','chim','techo','c'): D.objects.remove(o)
+        if o.type!='CAMERA' and o.name.split('.')[0] in('ray','chapa','palo','caldera','chim','techo','c'): D.objects.remove(o)
     RU.location.z=R2.location.z=-300
     for o in hum: o.hide_render=True
     for dm in((500,1000,1267) if not v_ else (500,1000,1405)):
-        t=D.curves.new('t','FONT'); t.body=f'{dm:,} m'.replace(',','.'); t.size=.62 if not v_ else .5; t.extrude=.04; t.bevel_depth=.01; t.align_y='CENTER'; t.font=D.fonts.load(FU,check_existing=True) if os.path.exists(FU) else t.font; o=D.objects.new('t',t); s.collection.objects.link(o); o.location=(X0+.75,-1.35,-dm/E_); o.rotation_euler=(math.pi/2,0,0); t.materials.append(mm); caja('ray2',(X0+.42,-1.3,-dm/E_),(.4,.04,.04),mm)
+        t=D.curves.new('t','FONT'); t.body=f'{dm:,} m'.replace(',','.'); t.size=.62 if not v_ else .5; t.extrude=.04 if not v_ else .006; t.bevel_depth=.01 if not v_ else .003; t.align_y='CENTER'; t.font=D.fonts.load(FU,check_existing=True) if os.path.exists(FU) else t.font; o=D.objects.new('t',t); s.collection.objects.link(o); o.location=(X0+.75,-1.35,-dm/E_); o.rotation_euler=(math.pi/2,0,0); t.materials.append(mm); caja('ray2',(X0+.42,-1.3,-dm/E_),(.4,.04,.04),mm)
+        if v_: bpy.context.view_layer.update(); w_=o.dimensions.x; o.location.x-=.1; mm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.1; caja('chapa',(X0+.65+w_/2,-1.27,-dm/E_),(w_+.22,.07,.62),D.materials.get('chapa_') or mat('chapa_','1d2530',.5,me=.4),.03)
     ro=mat('torrero','d8442a',.45,me=.3); bl2=mat('bl2','f4f2ec',.4); ca_='castillete'
     for i in range(7):
         h0,h1=i*.42,(i+1)*.42; w0,w1=.46*(1-i/8),.46*(1-(i+1)/8); q0=[(X0+a*w0,.1+b*w0,zs+h0) for a,b in((-1,-1),(1,-1),(1,1),(-1,1))]; q1=[(X0+a*w1,.1+b*w1,zs+h1) for a,b in((-1,-1),(1,-1),(1,1),(-1,1))]; m_=ro if i%2 else bl2

@@ -109,7 +109,7 @@ for k in range(70): CH.append((inst(ch0,(0,0,-900)),r.random(),r.uniform(-1,1),r
 # marcas de profundidad, letras de bronce apoyadas en la pared
 FU='/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'; mm=mat('marca','ffe6b0',.4,'ffc060',.45); MK=[]
 for dm in(50,100,150,200,250,300,340,400,500,600):
-    t=D.curves.new('t','FONT'); t.body=f'{dm} m'; t.size=.95 if A['w']>A['h'] else .56; t.extrude=.05; t.bevel_depth=.012; t.align_x='LEFT'; t.align_y='CENTER'
+    t=D.curves.new('t','FONT'); t.body=f'{dm} m'; t.size=.95 if A['w']>A['h'] else .56; t.extrude=.05 if A['w']>A['h'] else .006; t.bevel_depth=.012 if A['w']>A['h'] else .003; t.align_x='LEFT'; t.align_y='CENTER'
     if os.path.exists(FU): t.font=D.fonts.load(FU,check_existing=True)
     o=D.objects.new('t',t); s.collection.objects.link(o); o.location=(tx0+(.75 if A['w']>A['h'] else .62),-1.35,-dm/10); o.rotation_euler=(math.pi/2,0,0); t.materials.append(mm); MK.append((dm/10,o)); q=caja('ray',(tx0+.36,-1.3,-dm/10),(.5,.05,.05),mm)
     if A['w']<A['h']: bpy.context.view_layer.update(); w_=o.dimensions.x; mch_=D.materials.get('chapa_') or mat('chapa_','1d2530',.5,me=.4); mm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.1; caja('chapa',(tx0+.62+w_/2,-1.27,-dm/10),(w_+.22,.07,.66),mch_,.03)
