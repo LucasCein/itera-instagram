@@ -1,6 +1,7 @@
 # toma C2: la maquina de 1897 de cerca. rey / rompe / encaja
 from playa import *
-T0=A['toma'] or 'rey'; DUR={'rey':10.9,'rompe':9.1,'encaja':9.2,'sigue':4.,'parche':3.2,'miran':7.4}[T0]
+from gente import Persona
+T0=A['toma'] or 'rey'; DUR={'rey':10.9,'rompe':9.8,'encaja':9.2,'sigue':4.,'parche':3.2,'miran':9.0}[T0]
 X,Y,Z,c=arena(-6,6,-3,12,620,520,lambda X,Y,Z:Z*.7); malla('suelo',np.stack([X,Y,Z],-1),rej(520,620),MAr,True,c)
 zs=lambda x,y:float(Z[min(max(int((y+3)/15*519),0),519),min(max(int((x+6)/12*619),0),619)])
 trozos(2600,lambda r:(lambda x,y:(x,y,zs(x,y)+.004))(r.uniform(-4,4),-2.6+r.random()**1.4*8),(.008,.03)); pastos(330,lambda r:(lambda x,y:(x,y,zs(x,y)))(r.uniform(-5.5,5.5),1.7+r.random()*8),(.12,.36)); pastos(40,lambda r:(lambda x,y:(x,y,zs(x,y)))(r.choice((-1,1))*r.uniform(1.5,3),-1.6+r.random()*2),(.10,.26))
@@ -30,7 +31,7 @@ for x in(1.85,3.2): caja('pata',(x,1.5,.25),(.16,.8,.6),ma,.01)
 tubo('tubov',[(1.9,1.5,1.4),(1.9,1.5,1.75),(1.7,1.45,1.85),(.9,1.1,1.85),(.66,.95,1.7),(.66,.9,1.2)],.045,bro,14)
 VAL=rueda(.13,40,.18,mat('valv','c9281a',.35),rayos=4); VAL.location=(1.18,.62,1.0); VAL.rotation_euler=(math.pi/2,0,0); tubo('vas',[(1.18,.62,1.0),(1.18,1.1,1.0),(1.4,1.4,1.0)],.03,bro,12)
 # vapor
-mv=mat('vapor','ffffff',1); mv.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.13; VP=[]
+mv=mat('vapor','ffffff',1); humo_suave(mv,.34,5); VP=[]
 for k in range(46):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3,radius=1); o=bpy.context.object; co=np.array([v.co for v in o.data.vertices]); co*=(1+.28*np.array([noise.noise(V(c)*1.7+V((k*3,0,0))) for c in co]))[:,None]; o.data.vertices.foreach_set('co',co.astype('f4').ravel()); o.data.polygons.foreach_set('use_smooth',np.ones(len(o.data.polygons),bool)); o.data.materials.append(mv); VP.append((o,r.random(),r.uniform(-1,1),r.uniform(-1,1)))
 def vapor(t,t0,p=(1.1,.4,.95),d=(-.9,-.3,.5),dur=2.5):
@@ -70,7 +71,7 @@ if T0=='rey':    # 189.9-200.8: silla y sombrero; se abre la valvula; giran; el 
 elif T0=='rompe':   # 225.2-234.3  se acabo; se destroza
     PE=parte(G1); tb=2.35; HA.location=(0,0,-20); R_=[x for x in G1.children if x.name.startswith('rayo')]; P0=[(x.location.copy(),x.rotation_euler.copy()) for x in R_]; Qr=random.Random(3); AZ=[(Qr.uniform(-1,1),Qr.uniform(-1,1),Qr.uniform(.5,1)) for _ in R_]
     for x in R_: x.parent=None; x.rotation_mode='QUATERNION'
-    K=[(0,.9,-1.25,1.15, .2,0,.85, 50,.05),(2.2,.35,-1.15,.95, .08,0,.82, 50,-.02),(2.9,-.1,-1.9,.85, -.05,0,.7, 40,.04),(5.2,-.7,-2.1,.45, -.05,-.2,.45, 36,0),(9.1,-.9,-1.5,.22, .0,-.35,.06, 38,0)]
+    K=[(0,.9,-1.25,1.15, .2,0,.85, 50,.05),(2.2,.35,-1.15,.95, .08,0,.82, 50,-.02),(2.9,-.1,-1.9,.85, -.05,0,.7, 40,.04),(5.2,-.7,-2.1,.45, -.05,-.2,.45, 36,0),(9.8,-.95,-1.4,.20, .0,-.35,.06, 39,0)]
     def an(t):
         v=4.6*(1-.35*S(t/2.3)); w=v*min(t,tb)+.05*math.sin(t*40)*(t>1.2)*(t<tb); gira(w); roto=t>=tb; G1.hide_render=roto
         if roto: VO.rotation_euler[1]-=3.5*(1-math.exp(-(t-tb)*.9)); G2.rotation_euler[1]-=3.5*(1-math.exp(-(t-tb)*.9))
@@ -92,14 +93,16 @@ elif T0=='rompe':   # 225.2-234.3  se acabo; se destroza
         vapor(t,tb-.05,(CE[0],-.05,CE[2]),(0,-.5,.5),.9)
     camara(CO,K,DUR,f=3.2,foco=lambda t:(.1,0,.8) if t<3.4 else (-.05,-.3,.2),golpes=((tb,.022),))
 elif T0=='encaja':  # 241.5-250.7 nadie le cree(0) se va(1.7) vuelve(2.2) la otra(4.2) encaja(7.2)
-    G1.location=(0,0,-20); HA.location=(0,0,-20)
+    G1.location=(0,0,-20); HA.location=(0,0,-20); B_=[cascote(500+k,(MAr,ox,ox)[k%3]) for k in range(6)]; GR_=[(inst(B_[k%6],(0,0,-20)),r.uniform(0,6.28),r.uniform(.5,2.4),r.uniform(.3,1.6),r.uniform(.007,.020)) for k in range(170)]
+    def polvo(q):
+        for o,a,v,w,e in GR_: z=CE[2]+R1*math.sin(a)+v*math.sin(a)*q+.8*q-4.9*q*q; o.location=(CE[0]+(R1+v*q)*math.cos(a),-.08-w*q,max(z,.03)) if 0<q<1.6 and z>-.1 else (0,0,-20); o.scale=(e,)*3; o.rotation_euler=(q*9*w,q*8*v,a)
     def an(t):
         # rueda sola: entra rodando por la arena, frena, sube y calza
-        x0=-4.3; u=S((t-1.9)/2.6); x=x0+(CE[0]-.0-x0)*u; rod=(x-x0)/R1; s_=S((t-5.1)/1.5); y=-.75+(CE[1]+.75)*S((t-6.2)/.95); sob=.02*brote((t-7.1)/.5) if t>7.1 else 0
-        OXI.location=(x,y,R1*1.05+zs(x,-.7)*(1-s_)+(CE[2]-R1*1.05)*s_+.12*math.sin(math.pi*s_)*(t<6.7)); wt=max(0,t-7.55); gg=rod*1.0+.35*s_; w=gg+2.2*wt**2/(wt+.7); OXI.rotation_euler=(math.pi/2+.10*(1-s_)*math.sin(t*3),w,.25*(1-u)+.0); G2.rotation_euler[1]=-(w-gg)*n1/n2+.2; VO.rotation_euler[1]=-(w-gg)*n1/n2
-        vapor(t,7.5,dur=3)
+        x0=-4.3; u=S((t-1.9)/2.6); x=x0+(CE[0]-.0-x0)*u; rod=(x-x0)/R1; s_=S((t-5.1)/1.4); pe=min(1,max(0,(t-6.35)/.75)); y=-.75-.12*S((t-6.0)/.4)*(1-pe)+(CE[1]+.75)*pe**3; q_=t-7.1; y-=.09*abs(math.sin(q_*17))*math.exp(-q_*8) if q_>0 else 0; polvo(q_)
+        OXI.location=(x,y,R1*1.05+zs(x,-.7)*(1-s_)+(CE[2]-R1*1.05)*s_+.12*math.sin(math.pi*s_)*(t<6.7)); wt=max(0,t-7.45); gg=rod*1.0+.35*s_; w=gg+3.6*wt**2/(wt+.45); OXI.rotation_euler=(math.pi/2+.10*(1-s_)*math.sin(t*3),w,.25*(1-u)+.0); G2.rotation_euler[1]=-(w-gg)*n1/n2+.2; VO.rotation_euler[1]=-(w-gg)*n1/n2
+        vapor(t,7.08,(CE[0],-.05,CE[2]-.1),(.2,-.9,.3),.55) if t<7.75 else vapor(t,7.45,dur=3)
     K=[(0,1.0,-2.3,.55, .0,0,.75, 38,.0),(1.9,.6,-2.6,.42, -.9,-.4,.5, 34,.02),(4.3,-.2,-2.7,.5, -.15,-.5,.5, 36,0),(6.0,.1,-2.2,.75, -.05,-.3,.65, 40,0),(7.3,.45,-1.5,1.0, .15,0,.83, 46,-.03),(9.2,.9,-1.9,1.15, .15,0,.8, 40,0)]
-    camara(CO,K,DUR,f=3.2,foco=lambda t:tuple(OXI.location) if 0 else ((-1.,-.7,.5) if t<2.6 else (-.1,-.6,.55) if t<6 else (.1,0,.8)),golpes=((7.15,.008),))
+    camara(CO,K,DUR,f=3.2,foco=lambda t:tuple(OXI.location) if 0 else ((-1.,-.7,.5) if t<2.6 else (-.1,-.6,.55) if t<6 else (.1,0,.8)),golpes=((7.1,.030),))
 elif T0=='miran':  # 234.4-241.7: sombras alrededor de la rueda rota; 236.5 se acerca Tili
     HA.location=(0,0,-20); PE=parte(G1); G1.location=(0,0,-20); q=random.Random(5)
     for i,(o,c0,a,b,e) in enumerate(PE): o.hide_render=False; an0=i*2.4; rr=.16+.11*math.sqrt(i); o.location=(.0+rr*math.cos(an0),-.75+.7*rr*math.sin(an0),zs(rr*math.cos(an0),-.75)+.06); o.rotation_euler=(q.uniform(-.2,.2),q.uniform(-.2,.2),q.random()*6)
@@ -108,11 +111,13 @@ elif T0=='miran':  # 234.4-241.7: sombras alrededor de la rueda rota; 236.5 se a
         SI=D.objects.new('si',None); s.collection.objects.link(SI); bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=16,radius=.12,location=(0,0,1.62)); pz=[bpy.context.object,tubo('tor',[(0,0,.78),(0,0,1.0),(0,0,1.3),(0,0,1.45),(0,0,1.55)],[.17,.15,.20,.18,.05],so,18),tubo('sulu',[(0,0,0.0),(0,0,.5),(0,0,.85)],[.16,.17,.17],so,18)]; br1=tubo('bra',[(0,0,0),(0,0,-.3),(0,0,-.62)],[.05,.045,.035],so,12); br2=tubo('bra',[(0,0,0),(0,0,-.3),(0,0,-.62)],[.05,.045,.035],so,12); br1.location=(.24,0,1.42); br2.location=(-.24,0,1.42); br1.rotation_euler=(0,-.16,0); br2.rotation_euler=(0,.16,0)
         for o in pz+[br1,br2]: o.parent=SI; o.visible_camera=False; o.visible_glossy=False; o.visible_diffuse=False
         return SI,br1
-    FI=[(figura(),x,y,r.uniform(.9,1.06),r.random()*6) for x,y in((-2.5,-2.3),(-1.9,-2.7),(-1.25,-2.75),(-3.0,-1.55),(-.1,-3.0))]; TI=figura(); SO.rotation_euler=V((.62,.58,-.46)).to_track_quat('-Z','Y').to_euler()
-    K=[(0,.9,-3.0,2.3, .0,-.7,0, 40,.06),(2.2,.5,-2.9,2.0, 0,-.75,0, 42,0),(4.4,.1,-2.6,1.6, .1,-.7,.05, 44,0),(7.4,-.3,-2.5,1.5, .1,-.7,.05, 46,-.03)]
+    FI=[(figura(),x,y,r.uniform(.9,1.06),r.random()*6) for x,y in((-2.5,-2.3),(-1.9,-2.7),(-1.25,-2.75),(-3.0,-1.55),(-.1,-3.0))]; TI=figura(); PT=Persona(tela='1c6fd6',tela2='ffd23f'); SH=os.environ.get('CAMV')=='s1j'; [setattr(o,'visible_shadow',False) for o in TI[0].children]; SO.rotation_euler=V((.62,.58,-.46)).to_track_quat('-Z','Y').to_euler()
+    K=[(0,.9,-3.0,2.3, .0,-.7,0, 40,.06),(2.2,.5,-2.9,2.0, 0,-.75,0, 42,0),(4.4,.1,-2.6,1.6, .1,-.7,.05, 44,0),(7.4,-.3,-2.5,1.5, .1,-.7,.05, 46,-.03),(9.2,-.1,-2.9,1.6, .2,-.5,.25, 42,-.03)]
     def an(t):
         gira(0); vapor(t,99)
         for (S_i,b_),x,y,e,f_ in FI: S_i.location=(x+.02*math.sin(t*1.1+f_),y,0); S_i.rotation_euler=(0,.03*math.sin(t*.9+f_),f_); S_i.scale=(e,)*3
+        ll=min(1,max(0,(t-1.2)/1.1)); ll=ll*ll*(3-2*ll); sa=max(0,t-(5.05 if SH else 6.3)); yw=math.pi+.25-.25-1.5*S(sa/.45); x_=.52+1.9*(1-ll)+1.5*max(0,sa-.25)**1.2; an_=math.sin(t*8.6)*((0<ll<1)*1. if sa<=0 else S(sa/.3)); yw=yw+ (-.9*(1-S((t-1.9)/.5)) if sa<=0 else 0); fx,fy=math.sin(yw),-math.cos(yw); dx,dy=math.cos(yw),math.sin(yw); y_=-1.85; ap=S((t-3.35)/.3)*(1-S((t-4.9)/.3)); zt=zs(x_,y_)
+        PT.pose(x_,y_,yw,z=zt,cad=.91-.02*abs(an_),inc=.10+.10*ap,pies=[(x_-dx*.1+fx*.28*an_,y_-dy*.1+fy*.28*an_,zt+.05*max(0,math.cos(t*8.6))*(abs(an_)>.05)),(x_+dx*.1-fx*.28*an_,y_+dy*.1-fy*.28*an_,zt+.05*max(0,-math.cos(t*8.6))*(abs(an_)>.05))],manos=[None,(x_-.46*ap-.27*(1-ap),y_+.40*ap+.05,zt+.80+.22*ap+.02*math.sin(t*9)*ap)],dm=[None,(-.65*ap-.05,.60*ap+.05,-.35-.6*(1-ap))],nm=[None,(.3,0,-1)],cab=.35-.15*S((t-4.2)/.4),giro=-.25*S((t-4.1)/.4),cierre=(.45,.45-.2*ap))
         u=S((t-1.9)/1.7); v=S((t-6.3)/1.2); TI[0].location=(-.75+2.6*(1-u)+2.4*v,-2.2-.9*(1-u),.02*abs(math.sin(t*9))*(0<u<1)); TI[1].rotation_euler=(0,-.16-1.25*S((t-3.9)/.5)*(1-S((t-5.6)/.5)),0)
     camara(CO,K,DUR,f=3.5)
 elif T0=='parche':  # 219.6-222.6: revienta la caldera y el parche

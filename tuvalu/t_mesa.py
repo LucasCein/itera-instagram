@@ -63,8 +63,8 @@ elif T0=='ruta':   # 128.4-138.3 barco de Londres a Funafuti
     n=30; u=np.linspace(-1,1,n); an_=np.linspace(0,math.pi,12); W_=.16*np.clip(1-np.abs(u)**2.6,0,1); BA=malla('casco',[(.62*a*(1+.06*(1-math.sin(q))),w*math.cos(q),.16+.05*a*a-.14*math.sin(q)*min(1,1.2*(1-a**6))) for a,w in zip(u,W_) for q in an_],rej(n,12),hie2); cub=malla('cub',[(.62*a*1.06,y*w*.96,.155+.05*a*a) for a,w in zip(u,W_) for y in(-1,1)],rej(n,2),bl)
     PZ=[caja('cas',(-.05,0,.24),(.34,.17,.12),bl,.015),caja('cas',(.10,0,.33),(.12,.13,.08),bl,.01),tubo('ch',[(-.10,0,.28),(-.11,0,.52),(-.11,0,.53)],[.045,.04,.035],ama,16),tubo('m1',[(.34,0,.15),(.34,0,.75)],[.014,.006],bl,8),tubo('m2',[(-.38,0,.15),(-.38,0,.68)],[.014,.006],bl,8)]; B0=D.objects.new('barco',None); s.collection.objects.link(B0)
     for o in [BA,cub]+PZ: o.parent=B0
-    B0.scale=(1.25,)*3; mh_=mat('humo','ffffff',1); mh_.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.35; HU=[]
-    for k in range(16): bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); o=bpy.context.object; o.data.materials.append(mh_); o.data.polygons.foreach_set('use_smooth',np.ones(len(o.data.polygons),bool)); HU.append(o)
+    B0.scale=(1.25,)*3; mh_=mat('humo','ffffff',1); humo_suave(mh_,.62,6); HU=[]
+    for k in range(40): bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3,radius=1); o=bpy.context.object; o.data.materials.append(mh_); o.data.polygons.foreach_set('use_smooth',np.ones(len(o.data.polygons),bool)); HU.append(o)
     PIN=tubo('pin',[(0,0,0),(0,0,.5),(0,0,.52),(0,0,.62),(0,0,.78),(0,0,.86)],[.012,.016,.07,.13,.12,.01],roj,24); pos=lambda t:S((t-.5)/5.9)
     def pt(u): i=min(max(u,0),1)*(len(P)-1); k=min(int(i),len(P)-2); return V(P[k]).lerp(V(P[k+1]),i-k)
     K=[]
@@ -73,7 +73,7 @@ elif T0=='ruta':   # 128.4-138.3 barco de Londres a Funafuti
     def an(t):
         u=pos(t); L.bevel_factor_end=max(.0001,u); p=pt(u); d=pt(u+.012)-pt(u-.012); B0.location=p+V((0,0,.02+.02*math.sin(t*7))); B0.rotation_euler=(.06*math.sin(t*4.2),.05*math.sin(t*5.1),math.atan2(d.y,d.x)) if u<.995 else B0.rotation_euler; fu=S((t-6.7)/.5); B0.scale=(1.25*(1-fu)+.001,)*3
         for i,o in enumerate(HU):
-            a=(t*1.1+i/16)%1; q=pt(u-.055*a*(u<.99)); o.location=q+V((-.12,.05*math.sin(i*4)*a,.62+.85*a)); o.scale=((.05+.16*a)*(1-fu)*(t>.3)+.0001,)*3
+            a=(t*1.1+i/40)%1; q=pt(u-.055*a*(u<.99)); o.location=q+V((-.12,.05*math.sin(i*4)*a,.62+.85*a)); o.scale=((.05+.16*a)*(1-fu)*(t>.3)+.0001,)*3
         k=(t-6.9)/.28; PIN.location=(f_[0],f_[1],.03+5*(1-min(1,max(0,k)))**2) if k>0 else (0,0,-9); k2=S((t-8.3)/.5); PIN.location.z+=6*k2
     camara(CO,K,DUR,f=3.2,res=(40,12.5),golpes=((7.18,.006),))
 elif T0=='gente':  # 173 equipo; 175.9 David; 178.6 bultos; 180.7 mina de oro; 185.1 Cara; 188.4

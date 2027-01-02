@@ -107,6 +107,10 @@ def poroso(m,esc=3.2):
         u=t.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value=f; u.inputs['Distance'].default_value=d_; t.links.new(mx_.outputs[0],u.inputs['Height']); t.links.new(prev,u.inputs['Normal']); prev=u.outputs[0]
         r_=t.nodes.new('ShaderNodeMapRange'); r_.inputs[3].default_value=1-osc_; r_.inputs[4].default_value=1; t.links.new(mx_.outputs[0],r_.inputs[0]); q=t.nodes.new('ShaderNodeMix'); q.data_type='RGBA'; q.blend_type='MULTIPLY'; q.inputs[0].default_value=1; t.links.new(base,q.inputs[6]); t.links.new(r_.outputs[0],q.inputs[7]); base=q.outputs[2]
     t.links.new(prev,b.inputs['Normal']); t.links.new(base,b.inputs['Base Color'])
+def humo_suave(m,a=.5,esc=2.2,pot=1.6):
+    """alfa = (de frente)^pot x ruido: sin contorno de globo"""
+    t=m.node_tree; b=t.nodes['Principled BSDF']; bpy.context.scene.cycles.transparent_max_bounces=48; lw=t.nodes.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; i=t.nodes.new('ShaderNodeMath'); i.operation='SUBTRACT'; i.inputs[0].default_value=1; t.links.new(lw.outputs['Facing'],i.inputs[1]); p=t.nodes.new('ShaderNodeMath'); p.operation='POWER'; p.inputs[1].default_value=pot; t.links.new(i.outputs[0],p.inputs[0])
+    g=t.nodes.new('ShaderNodeNewGeometry'); z=t.nodes.new('ShaderNodeTexNoise'); z.inputs['Scale'].default_value=esc; z.inputs['Detail'].default_value=5; t.links.new(g.outputs['Position'],z.inputs['Vector']); r=t.nodes.new('ShaderNodeMapRange'); r.inputs[1].default_value=.34; r.inputs[2].default_value=.64; r.inputs[3].default_value=.15; t.links.new(z.outputs[0],r.inputs[0]); q=t.nodes.new('ShaderNodeMath'); q.operation='MULTIPLY'; t.links.new(p.outputs[0],q.inputs[0]); t.links.new(r.outputs[0],q.inputs[1]); k=t.nodes.new('ShaderNodeMath'); k.operation='MULTIPLY'; k.inputs[1].default_value=a; t.links.new(q.outputs[0],k.inputs[0]); t.links.new(k.outputs[0],b.inputs['Alpha']); return m
 # --- piezas
 def palma(r,h,mt,mh):
     co=[];fa=[];M=10;cx=r.uniform(-.9,.9)*h*.22;cy=r.uniform(-.25,.25)*h*.5

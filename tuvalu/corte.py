@@ -94,8 +94,8 @@ for h_ in(.45,.85,1.2):
     for i in range(4): palo(q[i],q[(i+1)%4],.013)
 ca_=tubo('caldera',[(1.5,.9,zs+.22),(1.5,.91,zs+.22),(1.5,1.9,zs+.22),(1.5,1.91,zs+.22)],[.02,.21,.21,.02],hi,24); tubo('chim',[(1.5,1.75,zs+.3),(1.5,1.75,zs+1.0),(1.5,1.75,zs+1.06)],[.055,.05,.07],hi,14)
 RU=rueda(.20,26,.22,ht); RU.location=(tx0+.33,.0,zs+.34); RU.rotation_euler=(math.pi/2,0,0); R2=rueda(.09,12,.3,hi); R2.location=(tx0+.33-.305,.0,zs+.34); R2.rotation_euler=(math.pi/2,0,0)
-hum=[]; mhu=mat('humo','ffffff',1); mhu.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.30
-for k in range(12): bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3,radius=1); o=bpy.context.object; co=np.array([v.co for v in o.data.vertices]); co*=(1+.22*np.array([noise.noise(V(c)*1.8+V((k*3,0,0))) for c in co]))[:,None]; o.data.vertices.foreach_set('co',co.astype('f4').ravel()); o.data.polygons.foreach_set('use_smooth',np.ones(len(o.data.polygons),bool)); o.data.materials.append(mhu); hum.append(o)
+hum=[]; mhu=mat('humo','ffffff',1); humo_suave(mhu,.62,1.5)
+for k in range(34): bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4,radius=1); o=bpy.context.object; co=np.array([v.co for v in o.data.vertices]); co*=(1+.22*np.array([noise.noise(V(c)*1.8+V((k*3,0,0))) for c in co]))[:,None]; o.data.vertices.foreach_set('co',co.astype('f4').ravel()); o.data.polygons.foreach_set('use_smooth',np.ones(len(o.data.polygons),bool)); o.data.materials.append(mhu); hum.append(o)
 # --- pozo: canal abierto, caño de acero y punta encendida
 NZ=900; zc=np.linspace(zs,-64,NZ); M=14; an_=np.linspace(0,math.pi,M); MR_=mat('canal','2b1d1a',.9,bump=(6,.8,.05,.3)); PY=-.62
 ac=mat('acero','aeb6c2',.25,me=1.,bump=(8,.15,.01,.2)); lat=mat('laton','a8763a',.42,me=.9,bump=(14,.4,.02,.35))
@@ -112,6 +112,7 @@ for dm in(50,100,150,200,250,300,340,400,500,600):
     t=D.curves.new('t','FONT'); t.body=f'{dm} m'; t.size=.95 if A['w']>A['h'] else .56; t.extrude=.05; t.bevel_depth=.012; t.align_x='LEFT'; t.align_y='CENTER'
     if os.path.exists(FU): t.font=D.fonts.load(FU,check_existing=True)
     o=D.objects.new('t',t); s.collection.objects.link(o); o.location=(tx0+(.75 if A['w']>A['h'] else .62),-1.35,-dm/10); o.rotation_euler=(math.pi/2,0,0); t.materials.append(mm); MK.append((dm/10,o)); q=caja('ray',(tx0+.36,-1.3,-dm/10),(.5,.05,.05),mm)
+    if A['w']<A['h']: bpy.context.view_layer.update(); w_=o.dimensions.x; mch_=D.materials.get('chapa_') or mat('chapa_','1d2530',.5,me=.4); mm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.1; caja('chapa',(tx0+.62+w_/2,-1.27,-dm/10),(w_+.22,.07,.66),mch_,.03)
 # --- luz
 SO=sol((.74,.52,-.50),5.6,(1,.82,.58)); LM=cielo()
 def punta(z):
@@ -131,7 +132,7 @@ def vida(t,z,giro=7.,chis=1):
     LZ.data.energy=26*(1+.25*noise.noise((t*9,0,0)))*(1 if chis else .6)
     for o,f,dx,dy,vv,e in CH:
         u=(t*vv+f)%1; o.location=(tx0+dx*(.1+.9*u),PY-dy*.9*u,z+.05+1.1*u*vv*.6-1.5*u*u) if chis else (0,0,-900); k=e*(1-u); o.scale=(k,)*3
-    for i,o in enumerate(hum): u=((t*.22+i/12)%1); o.location=(1.5+.9*u**1.4,1.75+.3*u,zs+1.1+2.1*u); o.scale=(.05+.42*u,)*3; o.rotation_euler=(u*2,i,u); 
+    for i,o in enumerate(hum): u=((t*.22+i/34)%1); o.location=(1.5+.9*u**1.4,1.75+.3*u,zs+1.1+2.1*u); o.scale=(.06+.46*u,)*3; o.location.x+=.10*u*math.sin(i*2.4); o.location.y+=.10*u*math.cos(i*1.7); o.rotation_euler=(u*2,i,u); 
 def osc(z): return 1-.90*S(-z/34)   # cuanto sol llega segun hondura de camara
 def luzprof(zc):
     k=osc(zc); SO.data.energy=.12+5.1*k; LZ2.data.energy=150*(1-k); LM.inputs[3].default_value=.05+.40*k
