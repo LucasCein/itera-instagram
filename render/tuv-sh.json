@@ -1,0 +1,1 @@
+{"nombre": "tuv-sh", "script": "tuvalu/granja.py", "antes": ["cp tuvalu/plan_tuv-sh.json tuvalu/plan.json"], "total": 9, "partes": 9, "w": 720, "h": 1280, "samples": 14}
