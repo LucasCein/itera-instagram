@@ -1,1 +1,1 @@
-{"nombre": "s3", "guion": "s3", "esc": 1, "n": 16, "partes": 3, "vert": true, "escenas": [["v3s", "Isla", 0.0, 30.609999999999996], ["v3s", "Bahia3", 30.609999999999996, 54.1], ["v3s", "Amanece", 54.1, 60.93]], "v": 2}
+{"nombre": "s3", "guion": "s3", "esc": 1, "n": 16, "partes": 3, "vert": true, "escenas": [["v3s", "Isla", 0.0, 30.609999999999996], ["v3s", "Bahia3", 30.609999999999996, 54.1], ["v3s", "Amanece", 54.1, 60.93]], "v": 3}
